@@ -297,11 +297,6 @@ $$('form.qform').forEach(function(form){
     if(bad.length){var bd=bad[0].closest('details');if(bd)bd.open=true;bad[0].focus();bad[0].scrollIntoView({block:'center'});return}
     if(navigator.onLine===false){save(false);showFail();return}
     sending=true;var btn=$('button[type=submit]',form);btn.disabled=true;btn.querySelector('span').textContent='Sending…';
-    var reset=function(){sending=false;btn.disabled=false;btn.querySelector('span').textContent='Send Enquiry'};
-    /* check the email service is up first; if it is down, offer WhatsApp instead of an error page */
-    var up=/formsubmit\.co\//.test(form.action)&&window.fetch?new Promise(function(ok){var done=false,t=setTimeout(function(){if(!done){done=true;ok(false)}},8000);
-      fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'GET',cache:'no-store'}).then(function(r){if(!done){done=true;clearTimeout(t);ok(r.status<500)}},function(){if(!done){done=true;clearTimeout(t);ok(false)}})}):Promise.resolve(true);
-    up.then(function(isUp){if(!isUp){save(false);reset();showFail();return}
     Promise.all(files.map(shrink)).then(function(out){
       var inputs=$$('input[type=file][name^=photo_]',slots);
       inputs.forEach(function(inp){try{inp.value=''}catch(e){}});
@@ -309,7 +304,6 @@ $$('form.qform').forEach(function(form){
       fillAttribution(form);save(true);
       try{sessionStorage.setItem('sdg-lead',(form.querySelector('input[name=need]:checked')||{}).value||'quote')}catch(err){}
       HTMLFormElement.prototype.submit.call(form);
-    });
     });
   });
   /* coming back to the page after a failed send */

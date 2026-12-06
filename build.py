@@ -254,7 +254,7 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
     wa_fb = f"https://wa.me/{WHATSAPP}"
     return f'''<div class="form-card" id="quote-form">
 <div class="fc-head">{ic("edit")}<h3>{title}</h3></div><p class="fc-sub">{sub}</p>
-<div class="fail" role="alert" hidden><b>Sorry — we couldn't send your enquiry just now.</b><p>Tap below to send it on WhatsApp instead. Your details are already filled in, and you can attach your photos there.</p><a class="btn btn-wa wa-fallback" href="{wa_fb}" rel="noopener">{ic("wa")}Send on WhatsApp instead</a></div>
+<div class="fail" role="alert" hidden><b>Your enquiry may not have been sent.</b><p>Your details are still filled in below — please try again, or send them to us on WhatsApp instead.</p><a class="btn btn-wa wa-fallback" href="{wa_fb}" rel="noopener">{ic("wa")}Send on WhatsApp instead</a></div>
 <form class="qform" name="quote" {FORM_ATTRS} method="POST" enctype="multipart/form-data" data-next="{R}thank-you/" novalidate>
  <input type="hidden" name="form-name" value="quote">
  {FORM_HIDDEN}
