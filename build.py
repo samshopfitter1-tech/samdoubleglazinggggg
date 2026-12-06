@@ -347,7 +347,8 @@ def reviews_block(R, home=False):
         logo = f'<img src="{R}assets/logo-{p["key"]}.png" alt="{p["name"]}" width="44" height="44" loading="lazy">' if p["key"] in ("mybuilder", "myjobquote") else p["letter"]
         pcards.append(f'<div class="rx-pc" data-k="{p["key"]}" style="--c:{p["color"]}"><span class="rx-lg{" img" if p["key"] in ("mybuilder", "myjobquote") else ""}">{logo}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
     revs = FEATURED_REVIEWS
-    used = [p for p in plats if p.get("live_id") or any(r["platform"] == p["name"] for r in revs)]
+    used = [p for p in plats if p.get("live_id") or p["widget"] or any(r["platform"] == p["name"] for r in revs)]
+    gw = "".join(f'<div class="rx-widget" data-p="{p["key"]}"><h3 class="rx-wh">{p["name"]} reviews</h3>{p["widget"]}</div>' for p in plats if p["widget"])
     live = next((p for p in plats if p.get("live_id")), None)
     tabs = ""
     if len(used) > 1:
@@ -364,9 +365,9 @@ def reviews_block(R, home=False):
         cards += (f'<figure class="rx-card" data-p="{k}" style="--c:{c}"><div class="rx-top"><span class="st" role="img" aria-label="{n} out of 5 stars">{st}</span>'
                   f'<span class="rx-badge">{esc(r["platform"])}</span></div>{title}<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["name"])}{date}</figcaption></figure>')
     slider = ""
-    if cards or live:
+    if cards or live or gw:
         slider = (tabs + f'<div class="rx-slider"><button class="rx-arr prev" type="button" aria-label="Previous review">{ic("chevl")}</button>'
-                  f'<div class="rx-track">{cards}</div><button class="rx-arr next" type="button" aria-label="Next review">{ic("chevr")}</button></div><div class="rx-dots"></div>')
+                  f'<div class="rx-track">{cards}</div><button class="rx-arr next" type="button" aria-label="Next review">{ic("chevr")}</button></div><div class="rx-dots"></div>' + gw)
     g = next((p for p in REVIEW_PLATFORMS if p["key"] == "google"), {})
     second = f'<a class="btn btn-line" href="{R}reviews/">See all reviews</a>' if home else f'<a class="btn btn-line" href="{R}contact/">Get a free quote</a>'
     cta = f'<div class="rx-cta"><a class="btn btn-red" href="{g.get("url", "")}" target="_blank" rel="noopener">Leave us a Google review</a>{second}</div>'
