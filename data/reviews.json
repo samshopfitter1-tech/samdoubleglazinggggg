@@ -1,3 +1,19 @@
 {
-  "reviews": []
+  "reviews": [
+    {"name": "Tammy", "area": "Upminster", "platform": "MyBuilder", "stars": 5, "date": "30 Oct 2026",
+     "title": "Replace window handle and mechanism",
+     "text": "Punctual and polite. The window size was larger than expected so Sam went to get the right size came back and fixed everything. The new lock is secure with no breeze coming through. Thanks Sam"},
+    {"name": "MyBuilder customer", "area": "Tilbury", "platform": "MyBuilder", "stars": 4, "date": "23 Apr 2026",
+     "title": "French Door Tempered Glass",
+     "text": "Good work... Thx"},
+    {"name": "MyBuilder customer", "area": "Chatham", "platform": "MyBuilder", "stars": 5, "date": "16 Apr 2026",
+     "title": "Replace window glass",
+     "text": "Great Jobs. He fitted it very quickly!"},
+    {"name": "Melissa", "area": "Reading", "platform": "MyBuilder", "stars": 4, "date": "30 Mar 2026",
+     "title": "Replace blown windows 4+ and general maintenance",
+     "text": "Sam responded quickly and came around once the initial quote was accepted to do final measurements. The blown units were replaced the same week, so really timely service. Thanks Sam"},
+    {"name": "MyBuilder customer", "area": "Hornchurch", "platform": "MyBuilder", "stars": 5, "date": "26 Mar 2026",
+     "title": "Replace 1 window",
+     "text": "Nice guy. Took a little longer than expected, he was very apologetic and did a nice job of the window"}
+  ]
 }

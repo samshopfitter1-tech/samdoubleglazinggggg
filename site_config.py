@@ -41,10 +41,10 @@ SOCIAL = {
 #  widget  : official badge / widget HTML copied from the platform (e.g. MyJobQuote > Badges > Copy Badge Code)
 REVIEW_PLATFORMS = [
     {"key": "google", "name": "Google", "color": "#4285F4", "letter": "G",
-     "url": "https://maps.app.goo.gl/uBbdPT43oaHz8xc46?g_st=iwb",
+     "url": "https://maps.app.goo.gl/EnbvHhUTT2bTyLPp9?g_st=ic",
      "score": "", "stars": None, "count": None, "unit": "reviews", "widget": ""},
-    {"key": "mybuilder", "name": "MyBuilder", "color": "#e8542e", "letter": "M",
-     "url": "", "score": "", "stars": None, "count": None, "unit": "feedback", "widget": ""},
+    {"key": "mybuilder", "name": "MyBuilder", "color": "#5b2a86", "letter": "M",
+     "url": "https://www.mybuilder.com/profile/sam-double-glazing-ltd", "score": "", "stars": None, "count": None, "unit": "feedback", "widget": ""},
     {"key": "myjobquote", "name": "MyJobQuote", "color": "#0a7cc1", "letter": "Q",
      "url": "", "score": "", "stars": None, "count": None, "unit": "reviews", "widget": ""},
 ]

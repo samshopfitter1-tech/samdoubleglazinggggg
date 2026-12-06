@@ -27,6 +27,7 @@ collections:
               - {label: "Area (optional, e.g. Croydon)", name: area, widget: string, required: false}
               - {label: Platform, name: platform, widget: select, options: ["Google", "MyBuilder", "MyJobQuote"]}
               - {label: Stars, name: stars, widget: number, value_type: int, min: 1, max: 5, default: 5}
+              - {label: "Job title (optional)", name: title, widget: string, required: false}
               - {label: "Review text (copy it exactly)", name: text, widget: text}
               - {label: "Date (optional)", name: date, widget: string, required: false}
       - label: "Homepage slideshow (house photos)"

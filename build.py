@@ -333,6 +333,45 @@ def platform_cards(R):
         out.append(f'<div class="plat rv"><div class="plat-top"><span class="plat-logo" style="background:{p["color"]}">{p["letter"]}</span><span class="plat-name">{p["name"]} reviews</span></div>{score}{widget}{blurb}{link}</div>')
     return '<div class="rev-plat">' + "".join(out) + "</div>"
 
+def reviews_block(R, home=False):
+    """Reviews section: platform score cards, tabs, auto-sliding cards. Only real reviews and figures are shown."""
+    plats = [p for p in REVIEW_PLATFORMS if p["url"] or p["widget"]]
+    pcards = []
+    for p in plats:
+        n = sum(1 for r in FEATURED_REVIEWS if r["platform"] == p["name"])
+        sc = f'<span class="sc">{esc(str(p["score"]))}</span> ' if p["score"] else ""
+        st = '<span class="st">★★★★★</span>' if p["score"] else ""
+        cnt = f'<small>{p["count"]} {p["unit"]}</small>' if p["count"] else ""
+        wid = f'<div class="widget">{p["widget"]}</div>' if p["widget"] else ""
+        link = f'<a href="{p["url"]}" target="_blank" rel="noopener">Read all on {p["name"]} →</a>' if p["url"] else ""
+        pcards.append(f'<div class="rx-pc" style="--c:{p["color"]}"><span class="rx-lg">{p["letter"]}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
+    revs = FEATURED_REVIEWS
+    used = [p for p in plats if any(r["platform"] == p["name"] for r in revs)]
+    tabs = ""
+    if len(used) > 1:
+        tabs = '<div class="rx-tabs"><button type="button" data-f="all" aria-pressed="true">All reviews</button>' + "".join(
+            f'<button type="button" data-f="{p["key"]}" aria-pressed="false">{p["name"]}</button>' for p in used) + "</div>"
+    col = {p["name"]: (p["color"], p["key"]) for p in REVIEW_PLATFORMS}
+    cards = ""
+    for r in revs:
+        c, k = col.get(r["platform"], ("#10294B", "other"))
+        n = int(r.get("stars") or 5)
+        title = f'<h3>{esc(r["title"])}</h3>' if r.get("title") else ""
+        date = f'<small> · {esc(r["date"])}</small>' if r.get("date") else ""
+        st = "★" * n + "<i>" + "★" * (5 - n) + "</i>"
+        cards += (f'<figure class="rx-card" data-p="{k}" style="--c:{c}"><div class="rx-top"><span class="st" role="img" aria-label="{n} out of 5 stars">{st}</span>'
+                  f'<span class="rx-badge">{esc(r["platform"])}</span></div>{title}<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["name"])}{date}</figcaption></figure>')
+    slider = ""
+    if cards:
+        slider = (tabs + f'<div class="rx-slider"><button class="rx-arr prev" type="button" aria-label="Previous review">{ic("chevl")}</button>'
+                  f'<div class="rx-track">{cards}</div><button class="rx-arr next" type="button" aria-label="Next review">{ic("chevr")}</button></div><div class="rx-dots"></div>')
+    g = next((p for p in REVIEW_PLATFORMS if p["key"] == "google"), {})
+    second = f'<a class="btn btn-line" href="{R}reviews/">See all reviews</a>' if home else f'<a class="btn btn-line" href="{R}contact/">Get a free quote</a>'
+    cta = f'<div class="rx-cta"><a class="btn btn-red" href="{g.get("url", "")}" target="_blank" rel="noopener">Leave us a Google review</a>{second}</div>'
+    head = '<div class="ctitle"><p class="kicker">Customer feedback</p><h2>What our customers say</h2><p>Real reviews from Google, MyBuilder and MyJobQuote</p></div>' if home else ""
+    cls = "sec rx tint" if home else "sec rx"
+    return f'<section class="{cls}" id="reviews"><div class="wrap">{head}<div class="rx-plats">{"".join(pcards)}</div>{slider}{cta}</div></section>'
+
 def featured_reviews(limit=None):
     revs = FEATURED_REVIEWS[:limit] if limit else FEATURED_REVIEWS
     if not revs: return ""
@@ -563,29 +602,7 @@ def build_home():
  <div class="ctitle left"><h2>Why Choose Us?</h2><p>A trusted, local team for quality doors and windows across London.</p></div>
  <div class="wlist">{"".join(f'<div class="witem rv"><span class="wic">{ic(i)}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in why_items)}</div>
 </div></section>'''
-    google = next((p for p in REVIEW_PLATFORMS if p["key"] == "google"), {})
-    greviews = google.get("url", "")
-    google_reviews = [r for r in FEATURED_REVIEWS if str(r.get("platform", "Google")).lower() == "google"][:3]
-    if google_reviews:
-        cards = "".join(
-            f'<figure class="rc">{stars(r.get("stars") or 5)}<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["name"])}</figcaption><span class="review-source">Google review</span></figure>'
-            for r in google_reviews
-        )
-        rating = ""
-        if google.get("score") and google.get("count"):
-            rating = f'<div class="google-rating"><b>{esc(str(google["score"]))}</b><span class="rating-stars">★★★★★</span><small>{esc(str(google["count"]))} Google reviews</small></div>'
-        reviews = f'''<section class="sec home-reviews" id="reviews"><div class="wrap">
- <div class="ctitle"><p class="kicker">Customer feedback</p><h2>What customers say about us</h2></div>
- {rating}
- <div class="carousel home-google-carousel"><button class="cbtn prev" type="button" aria-label="Previous review">{ic("chevl")}</button><div class="ctrack">{cards}</div><button class="cbtn next" type="button" aria-label="Next review">{ic("chevr")}</button><div class="cdots"></div></div>
- <div class="center"><a class="link" href="{greviews}" target="_blank" rel="noopener">Read all reviews on Google {ic("arrow")}</a></div>
-</div></section>'''
-    else:
-        # Do not fabricate reviews or rating figures: the project currently contains no verified Google review text.
-        reviews = f'''<section class="sec home-reviews" id="reviews"><div class="wrap home-reviews-empty">
- <div><p class="kicker">Customer feedback</p><h2>Customer Reviews</h2><p>Read genuine feedback from customers on our Google Business Profile.</p></div>
- <a class="link" href="{greviews}" target="_blank" rel="noopener">Read all reviews on Google {ic("arrow")}</a>
-</div></section>'''
+    reviews = reviews_block(R, home=True)
     faqs = [("Do you offer free quotations?", "Yes — every quote is free and without obligation. Send us a few photos and rough sizes using the quote form or WhatsApp and we'll come back to you."),
             ("Can I replace just the glass unit?", "Often, yes. If the frame is in good condition we replace just the sealed glass unit — ideal for misted or broken double glazing. See <a href=\"{R}services/misted-glass-replacement/\">misted glass replacement</a>."),
             ("What areas in London do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
@@ -808,9 +825,7 @@ def build_reviews():
     R = "../"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Reviews", "reviews/")])}
  <h1>Customer reviews</h1><p class="lead">See what customers across London say about {BRAND} on Google, MyBuilder and MyJobQuote.</p></div></section>
-<section><div class="wrap">{platform_cards(R)}{featured_reviews()}</div></section>
-<section class="tint"><div class="wrap narrow" style="text-align:center"><h2>Had work done by us?</h2><p class="lead" style="margin:1rem auto 1.5rem">We'd really appreciate a review — it helps other Londoners find a trader they can trust.</p>
-<a class="btn btn-primary" href="{REVIEW_PLATFORMS[0]["url"]}" rel="noopener">Leave a Google review {ic("arrow")}</a></div></section>
+{reviews_block(R)}
 {cta_band(R)}'''
     page("reviews/", f"Reviews — Google, MyBuilder & MyJobQuote | {BRAND}",
          "Read customer reviews of Sam Double Glazing Ltd on Google, MyBuilder and MyJobQuote. Windows, doors and glazing across London.",
@@ -1033,7 +1048,8 @@ def apply_admin_data():
     revs = load_json("reviews.json", {}).get("reviews") or []
     if revs:
         FEATURED_REVIEWS = [{"text": r.get("text", ""), "name": (r.get("name", "") + (", " + r["area"] if r.get("area") else "")),
-                             "platform": r.get("platform", "Google"), "stars": r.get("stars") or 5} for r in revs if r.get("text")]
+                             "platform": r.get("platform", "Google"), "stars": r.get("stars") or 5,
+                             "title": r.get("title", ""), "date": r.get("date", "")} for r in revs if r.get("text")]
     photos = load_json("gallery.json", {}).get("photos") or []
     gal = []
     for ph in photos:
@@ -1090,6 +1106,7 @@ collections:
               - {{label: "Area (optional, e.g. Croydon)", name: area, widget: string, required: false}}
               - {{label: Platform, name: platform, widget: select, options: ["Google", "MyBuilder", "MyJobQuote"]}}
               - {{label: Stars, name: stars, widget: number, value_type: int, min: 1, max: 5, default: 5}}
+              - {{label: "Job title (optional)", name: title, widget: string, required: false}}
               - {{label: "Review text (copy it exactly)", name: text, widget: text}}
               - {{label: "Date (optional)", name: date, widget: string, required: false}}
       - label: "Homepage slideshow (house photos)"
