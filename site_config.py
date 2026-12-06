@@ -57,7 +57,6 @@ FEATURED_REVIEWS = []
 # Old site URLs -> new pages, so Google rankings carry over.
 # Example: "services.html": "services/", "contact-us.html": "contact/"
 REDIRECTS = {
-    "double-glazing-ilford": "areas/east-london/",
 }
 
 TAGLINE = "Windows • Doors • Double Glazing"

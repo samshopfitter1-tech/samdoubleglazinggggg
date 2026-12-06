@@ -572,8 +572,8 @@ def build_home():
  <div class="hero2-shade"></div>
  <div class="wrap hero2-in">
   <div class="hero2-txt">
-   <h1>London Windows &amp; Doors</h1>
-   <p class="hero2-kicker">Installation &amp; Repairs</p>
+   <h1>Double Glazing London</h1>
+   <p class="hero2-kicker">Windows, Doors, Installation &amp; Repairs</p>
    <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
   </div>
   <div class="hero2-dots" role="group" aria-label="Photos">{dots}</div>
@@ -636,7 +636,7 @@ def build_home():
  <span class="btn btn-primary">{ic("window")}Design Your Window or Door</span></span></a></div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
     body = hero + options + before_after(R, limit=2, more=True, heading="Our Recent Work") + tool + trust_row(R) + services + faq_quote + reviews + why + areas
-    page("", f"Windows & Doors London | {BRAND}",
+    page("", f"Double Glazing London & Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
          body, schema=[business_schema(), faq_schema([(q, a) for q, a in faqs])], priority="1.0")
 
@@ -785,7 +785,7 @@ def build_areas():
     for r in REGIONS:
         chips += f'<h3 style="margin:1.6rem 0 .7rem"><a href="{R}areas/{r["slug"]}/" class="link">{r["name"]} {ic("arrow")}</a></h3><div class="chips">' + "".join(f'<a href="{R}areas/{r["slug"]}/">{p}</a>' for p in r["postcodes"]) + "</div>"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Areas we cover", "areas/")])}
- <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in Ilford.</p></div></section>
+ <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in <a href="{R}double-glazing-ilford/">Ilford</a>.</p></div></section>
 <section><div class="wrap areas-grid"><div>{region_cards(R)}</div><div>{london_map(R)}</div></div></section>
 <section class="tint"><div class="wrap"><p class="kicker">Postcodes</p><h2>Find your postcode</h2><p class="lead" style="margin-top:.8rem">Not listed? We very likely still cover you — just <a href="{R}contact/">ask</a>.</p>{chips}</div></section>
 {cta_band(R)}'''
@@ -815,6 +815,34 @@ def build_areas():
         page(path, f"Double Glazing, Windows & Doors {r['name']} | {BRAND}",
              f"uPVC and aluminium windows, doors, double glazing, glass replacement and repairs in {r['name']} — {', '.join(r['places'][:4])}. Free quotes: {PHONE_DISPLAY}.",
              body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": f"Windows and doors in {r['name']}", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": r["name"]}}], priority="0.8")
+
+def build_ilford():
+    path = "double-glazing-ilford/"; R = "../"
+    cr = [("Home", ""), ("Areas", "areas/"), ("Double glazing Ilford", path)]
+    places = ["Ilford town centre", "Seven Kings", "Goodmayes", "Newbury Park", "Gants Hill", "Barkingside", "Cranbrook", "Loxford", "Clementswood", "Redbridge", "Clayhall", "Hainault", "Chadwell Heath", "Wanstead"]
+    pcs = ["IG1", "IG2", "IG3", "IG4", "IG5", "IG6", "IG7", "IG8", "IG11", "RM6", "E11", "E12"]
+    chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in pcs)
+    svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
+    body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Double glazing in Ilford</h1><p class="lead">{BRAND} is based on {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}. Ilford is our home patch, so we are never far away for new windows and doors, misted glass replacement or a quick repair.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+<section><div class="wrap two">
+ <div class="prose">
+  <h2>Local double glazing, from people who live and work here</h2>
+  <p>Ilford has every kind of home, from Victorian and Edwardian terraces around Seven Kings and Goodmayes to 1930s semis in Gants Hill and Newbury Park, and newer flats near the town centre. We supply, fit and repair uPVC and aluminium windows and doors to suit each of them, and we often just replace the sealed glass unit when the frame is still in good condition.</p>
+  <h2>What we do in Ilford</h2><ul class="ticks">{svc}</ul>
+  <h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we measure the unit, make a new one to size and fit it into your existing frame, which costs far less than a new window. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
+  <h2>Our guarantee</h2><p>Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We are fully insured, and every quote is free with no obligation.</p>
+  <h2>Places we cover around Ilford</h2><p>{", ".join(places)} — and the rest of <a href="{R}areas/east-london/">East London</a> and <a href="{R}areas/">all of London</a>.</p>
+  <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
+ </div>
+ <aside class="side"><div class="box navy"><h3>Free quote in Ilford</h3><p>Send a few photos and rough sizes — we'll reply during opening hours.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
+ <div class="box"><h3>Find us</h3><p style="color:var(--ink-2)">{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p><p style="color:var(--ink-2);margin-top:.6rem">{HOURS_TEXT}</p></div></aside>
+</div></section>
+{cta_band(R)}"""
+    page(path, f"Double Glazing Ilford | Windows & Doors | {BRAND}",
+         f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in Ilford (IG1–IG11). Based on Thornton Road, Ilford. Free quotes: {PHONE_DISPLAY}.",
+         body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": "Double glazing in Ilford", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "Ilford"}}], priority="0.9")
 
 def build_work():
     R = "../"
@@ -1234,6 +1262,6 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
-    build_home(); build_design(); build_services(); build_areas(); build_work(); build_reviews(); build_about()
+    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")

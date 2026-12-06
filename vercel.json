@@ -2,17 +2,5 @@
   "framework": null,
   "buildCommand": ".venv/bin/python build.py",
   "outputDirectory": "dist",
-  "installCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
-  "redirects": [
-    {
-      "source": "/double-glazing-ilford",
-      "destination": "/areas/east-london/",
-      "permanent": true
-    },
-    {
-      "source": "/double-glazing-ilford/",
-      "destination": "/areas/east-london/",
-      "permanent": true
-    }
-  ]
+  "installCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt"
 }
