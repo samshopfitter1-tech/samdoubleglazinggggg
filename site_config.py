@@ -77,3 +77,8 @@ GITHUB_REPO = "samshopfitter1-tech/samdoubleglazinggggg"
 # Homepage cover video (silent, looping). Leave "" to show the still photo only.
 # Put the approved clip in src/video/ and set e.g. HERO_VIDEO = "video/hero.mp4"
 HERO_VIDEO = ""
+
+# Service areas: the Google Business Profile list plus places from reviews (used in the Google schema)
+GBP_AREAS = ["Barnet", "Ilford", "Barking", "Bromley", "Croydon", "Enfield", "Mitcham", "Romford", "Chigwell", "Dagenham",
+             "Gravesend", "Chelmsford", "Bexleyheath", "Lewisham", "Streatham", "Walthamstow", "Whitechapel", "Shenfield",
+             "Brentwood", "Sydenham", "Dartford", "Chatham", "Tilbury", "Reading"]
