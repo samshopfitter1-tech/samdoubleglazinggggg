@@ -95,7 +95,9 @@ def business_schema():
                   "addressRegion": "London", "postalCode": ADDRESS["postcode"], "addressCountry": ADDRESS["country"]},
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:30", "closes": "19:00"}],
-      "areaServed": [{"@type": "City", "name": "London"}] + [{"@type": "Place", "name": r["name"]} for r in REGIONS],
+      "areaServed": [{"@type": "City", "name": "London"}] + [{"@type": "Place", "name": r["name"]} for r in REGIONS]
+                    + [{"@type": "AdministrativeArea", "name": n} for n in ("Essex", "Kent")]
+                    + [{"@type": "City", "name": n} for n in ("Dartford", "Chatham", "Tilbury", "Reading")],
       "identifier": {"@type": "PropertyValue", "propertyID": "Companies House number", "value": COMPANY_NO},
       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Windows, doors and glazing services",
          "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{DOMAIN}/services/{s['slug']}/"}} for s in SERVICES]},
