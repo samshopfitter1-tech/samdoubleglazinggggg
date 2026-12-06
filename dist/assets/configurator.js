@@ -12,7 +12,7 @@ var PRODUCTS={
   bifold:{name:'Bi-fold doors',full:'Bi-fold doors',svc:{uPVC:'Bi-fold Doors',Aluminium:'Bi-fold Doors'},w:2400,h:2100,dir:'Outward',mat:'Aluminium'},
   sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Outward'}
 };
-var st={product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#383e42',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
+var st={product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
 var started=false;function track(n,p){if(window.sdgTrack)window.sdgTrack(n,p||{})}
 function touched(){if(!started){started=true;track('configurator_start',{product:st.product})}}
 
@@ -294,7 +294,7 @@ function setPressed(){
 }
 function renderSpec(){
   $('.wz-dl').innerHTML=rows().map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
-  $('.spec').innerHTML=rows().map(function(r,i){var stp=[1,2,3,6,6,4,4,5,5][i];return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td><button type="button" class="edit" data-go="'+stp+'">Edit</button></td></tr>'}).join('');
+  $('.spec').innerHTML=rows().map(function(r,i){var stp=[1,2,4,5,5,3,3,6,6][i];return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td><button type="button" class="edit" data-go="'+stp+'">Edit</button></td></tr>'}).join('');
   $$('.spec .edit').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
 }
 function fillForm(){
@@ -327,7 +327,7 @@ function go(n){
   $('.wz-n').textContent=st.step;$('.pct').textContent=Math.round(st.step/8*100)+'% complete';$('.bar i').style.width=(st.step/8*100)+'%';
   back.style.visibility=st.step===1?'hidden':'visible';next.hidden=st.step===8;
   next.innerHTML=(st.step===7?'Get my free quote':'Next')+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-  $('.wz-mid').textContent=['','Product','Style & material','Size','Colour','Glass & handles','Layout & opening','Review','Your details'][st.step];
+  $('.wz-mid').textContent=['','Product','Style & material','Colour','Size','Layout & opening','Glass & handles','Review','Your details'][st.step];
   root.classList.toggle('on-send',st.step===8);
   if(st.step===7)track('design_review',{product:st.product});
   var top=root.getBoundingClientRect().top+window.scrollY-90;if(window.scrollY>top)window.scrollTo({top:top,behavior:'smooth'});

@@ -627,7 +627,7 @@ def build_design():
     R = "../"
     cr = [("Home", ""), ("3D configurator", "design-your-window/")]
     rules = CFG_RULES_DEFAULT.copy(); rules.update(load_json("configurator.json", {}))
-    steps = ["Product", "Style", "Size", "Colour", "Glass", "Layout", "Review", "Send"]
+    steps = ["Product", "Style", "Colour", "Size", "Layout", "Glass", "Review", "Send"]
     stp = "".join(f'<li><button type="button" data-go="{i + 1}"><b>{i + 1}</b><span>{n}</span></button></li>' for i, n in enumerate(steps))
     sw = lambda k: "".join(f'<button type="button" class="sw" data-k="{k}" data-v="{v}" title="{n}" aria-label="{n}" style="--c:{v.split(":")[-1]}"{" data-wood" if v.startswith("wood") else ""}><i></i><span>{n}</span></button>' for v, n in CFG_COLOURS)
     body = f'''<section class="wz-hero"><div class="wrap"><h1>Window &amp; Door Configurator</h1><p>Design · Customise · Get a Free Quote</p></div></section>
@@ -650,22 +650,22 @@ def build_design():
     <h3>Frame material</h3><div class="opts" data-group="material"><button type="button" data-k="material" data-v="uPVC">uPVC</button><button type="button" data-k="material" data-v="Aluminium">Aluminium</button></div>
     <div class="only-win"><h3>Opening style</h3><div class="opts"><button type="button" data-k="style" data-v="Casement">Casement</button><button type="button" data-k="style" data-v="Tilt &amp; Turn">Tilt &amp; Turn</button><button type="button" data-k="style" data-v="Bay Window">Bay Window</button><button type="button" data-k="style" data-v="Sash Window">Sash Window</button></div></div>
    </div>
-   <div class="wz-pane" data-step="3"><h2>Size</h2><p class="hint">Enter the approximate size of the opening in millimetres.</p>
+   <div class="wz-pane" data-step="4"><h2>Size</h2><p class="hint">Enter the approximate size of the opening in millimetres.</p>
     <div class="dims"><label>Width (mm)<input type="number" inputmode="numeric" class="in-w" min="300" max="8000" step="10"></label><label>Height (mm)<input type="number" inputmode="numeric" class="in-h" min="300" max="3000" step="10"></label></div>
     <p class="dim-msg" hidden></p>
     <h3>Suggested layouts</h3><div class="sugs"></div><p class="note">Suggestion only – final design confirmed at your free survey.</p>
    </div>
-   <div class="wz-pane" data-step="4"><h2>Colour</h2>
+   <div class="wz-pane" data-step="3"><h2>Colour</h2>
     <h3>Outside colour <em class="cn-out"></em></h3><div class="sws">{sw("out")}</div>
     <h3>Inside colour <em class="cn-in"></em></h3><div class="sws">{sw("in")}</div>
     <p class="note">Tap "Inside" above the picture to see the inside colour.</p>
    </div>
-   <div class="wz-pane" data-step="5"><h2>Glass &amp; handles</h2>
+   <div class="wz-pane" data-step="6"><h2>Glass &amp; handles</h2>
     <h3>Glass</h3><div class="opts"><button type="button" data-k="glass" data-v="Clear">Clear</button><button type="button" data-k="glass" data-v="Obscure">Obscure (frosted)</button></div>
     <h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div>
     <h3>Handle colour</h3><div class="opts">{"".join(f'<button type="button" class="hsw" data-k="handle" data-v="{n}" style="--c:{v}"><i></i>{n}</button>' for v, n in CFG_HANDLES)}</div>
    </div>
-   <div class="wz-pane" data-step="6"><h2>Panel layout &amp; opening</h2>
+   <div class="wz-pane" data-step="5"><h2>Panel layout &amp; opening</h2>
     <div class="bifold-controls" hidden></div><div class="standard-layout-controls"><h3>Number of panels</h3><div class="opts pcount"></div>
     <h3 class="op-h">Opening or fixed <small>(tap a panel)</small></h3><div class="ptoggles"></div></div>
     <div class="dir-hand"><h3>Opening direction</h3><div class="opts"><button type="button" data-k="dir" data-v="Outward">Outward</button><button type="button" data-k="dir" data-v="Inward">Inward</button></div>
