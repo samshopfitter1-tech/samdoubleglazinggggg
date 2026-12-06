@@ -173,7 +173,7 @@ def footer(R):
   <div class="fcols">
    <div><h4>Our services</h4><ul class="two-col">{svc}</ul></div>
    <div><h4>Company</h4><ul>{comp}</ul></div>
-   <div><h4>10-Year Frame Guarantee</h4><ul><li>Fully insured</li><li>Free, no-obligation quotes</li><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 2 years</li></ul></div>
+   <div><h4>10-Year Frame Guarantee</h4><ul><li>Fully insured</li><li>Free, no-obligation quotes</li><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 5 years</li></ul></div>
   </div>
   <nav class="fnav" aria-label="Footer">{fnav}</nav>
   <div class="fbottom"><span>© {datetime.date.today().year} {LEGAL_NAME} ({SHORT_LEGAL}) · Registered in England &amp; Wales · Company no. {COMPANY_NO}</span><span class="flegal">{legal}</span></div>
@@ -290,7 +290,7 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
 </div>'''.replace("{FID}", "")
 
 def promise_list():
-    items = [("shield", "10-Year Frame Guarantee", "Frames – 10 years · Glass – 5 years · Locking mechanisms – 2 years"),
+    items = [("shield", "10-Year Frame Guarantee", "Frames – 10 years · Glass – 5 years · Locking mechanisms – 5 years"),
              ("check", "Fully insured", "on every job"),
              ("quote", "Free quotations", "no obligation, no pressure")]
     return '<ul class="promise">' + "".join(f'<li><span class="pi">{ic(i)}</span><div><b>{t}</b><span>{s}</span></div></li>' for i, t, s in items) + "</ul>"
@@ -415,7 +415,7 @@ def cta_band(R, svc=None):
 
 def steps_html():
     s = [("Send photos", "Use the quote form or WhatsApp a few photos and rough sizes."), ("Free quote", "We send a clear price, and visit to measure where needed."),
-         ("Made & fitted", "Made to measure and fitted by our own team, with the mess cleared away."), ("Guaranteed", "Frames – 10 years, Glass – 5 years, Locking mechanisms – 2 years.")]
+         ("Made & fitted", "Made to measure and fitted by our own team, with the mess cleared away."), ("Guaranteed", "Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years.")]
     return '<ol class="steps">' + "".join(f'<li class="rv"><b>{a}</b><p>{b}</p></li>' for a, b in s) + "</ol>"
 
 def london_map(R):
@@ -558,7 +558,7 @@ def build_home():
                  ("shield", "Security &amp; Peace of Mind", "Modern, reliable multi-point locking systems."),
                  ("wrench", "Repairs &amp; Replacements", "Keep your doors and windows in top condition."),
                  ("users", "Friendly, Local Service", "Honest advice and a no-pressure, free quote."),
-                 ("check", "Fully Insured &amp; Guaranteed", "Frames – 10 years, Glass – 5 years, Locking mechanisms – 2 years.")]
+                 ("check", "Fully Insured &amp; Guaranteed", "Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years.")]
     why = f'''<section class="sec tint"><div class="wrap">
  <div class="ctitle left"><h2>Why Choose Us?</h2><p>A trusted, local team for quality doors and windows across London.</p></div>
  <div class="wlist">{"".join(f'<div class="witem rv"><span class="wic">{ic(i)}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in why_items)}</div>
@@ -589,7 +589,7 @@ def build_home():
     faqs = [("Do you offer free quotations?", "Yes — every quote is free and without obligation. Send us a few photos and rough sizes using the quote form or WhatsApp and we'll come back to you."),
             ("Can I replace just the glass unit?", "Often, yes. If the frame is in good condition we replace just the sealed glass unit — ideal for misted or broken double glazing. See <a href=\"{R}services/misted-glass-replacement/\">misted glass replacement</a>."),
             ("What areas in London do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
-            ("What guarantee do you provide?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 2 years. We're also fully insured."),
+            ("What guarantee do you provide?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We're also fully insured."),
             ("How long does installation take?", "We'll confirm this with your quote. As a guide, a single window takes a few hours and a typical house is often done in one to two days. Glass replacements are usually done in one visit."),
             ("Do you supply and install, or just install?", "We do both — we measure, supply and install, and we also repair existing windows and doors.")]
     faq_quote = f'''<section class="sec tint" id="quote"><div class="wrap fq">
@@ -603,7 +603,7 @@ def build_home():
   <a class="link" href="{R}areas/">See all areas {ic("arrow")}</a></div></div>
  <div class="side-cards">
   <a class="consult rv" href="{R}contact/"><span class="cic">{ic("cal")}</span><span><b>Book Your Free Home Survey</b>At a time that works for you — 7 days, 9am – 5pm.</span>{ic("arrow")}</a>
-  <div class="guar-mini rv"><h3>10-Year Frame Guarantee</h3><div><b>10</b><span>years<br>Frames</span></div><div><b>5</b><span>years<br>Glass</span></div><div><b>2</b><span>years<br>Locking mechanisms</span></div></div>
+  <div class="guar-mini rv"><h3>10-Year Frame Guarantee</h3><div><b>10</b><span>years<br>Frames</span></div><div><b>5</b><span>years<br>Glass</span></div><div><b>5</b><span>years<br>Locking mechanisms</span></div></div>
   <div class="cta-mini rv"><h3>Ready to upgrade your windows or doors?</h3><div class="btn-row"><a class="btn btn-call" href="tel:{PHONE_TEL}">{ic("phone")}Call Now</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp</a></div></div>
  </div>
 </div></section>'''
@@ -730,7 +730,7 @@ def build_service(s):
         emerg = f'''<div class="box navy rv" style="margin-top:2rem"><h3>{ic("alert")} Emergency glass replacement</h3><p>Broken window or door glass? We're available <strong style="color:#fff">7 days a week, 9am – 5pm</strong>. Call now and we'll make it safe and secure, and arrange the replacement glass.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>'''
     side = f'''<aside class="side">
  <div class="box navy"><h3>Free, no-obligation quote</h3><p>Send photos and rough sizes and we'll get back to you.</p><a class="btn btn-light" href="{R}contact/?service={s['slug']}">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>10-Year Frame Guarantee</h3><ul class="ticks prose" style="margin:0"><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 2 years</li><li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
+ <div class="box"><h3>10-Year Frame Guarantee</h3><ul class="ticks prose" style="margin:0"><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 5 years</li><li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div>
 </aside>'''
     body = f'''<section class="phero"><div class="wrap phero-grid">
@@ -830,7 +830,7 @@ def build_about():
   <h2>How we work</h2>
   <ul class="ticks"><li>Free, no-obligation quotes — send photos for a fast quote</li><li>Everything measured and made to order</li><li>Tidy installation, with the old windows and doors taken away</li><li>Repairs where a repair makes more sense than a replacement</li><li>Open 7 days, 9am – 5pm</li></ul>
   <h2>Our guarantees</h2>
-  <ul class="ticks"><li><strong>Frames</strong> – 10 years</li><li><strong>Glass</strong> – 5 years</li><li><strong>Locking mechanisms</strong> – 2 years</li><li>Fully insured</li></ul>
+  <ul class="ticks"><li><strong>Frames</strong> – 10 years</li><li><strong>Glass</strong> – 5 years</li><li><strong>Locking mechanisms</strong> – 5 years</li><li>Fully insured</li></ul>
  </div>
  <aside class="side"><div class="box navy"><h3>Talk to us</h3><p>Call or WhatsApp {PHONE_DISPLAY} — open 7 days, 9am – 5pm.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a></div></aside>
 </div></section>
@@ -928,7 +928,7 @@ def build_terms():
 <h2>Orders and payment</h2><p>An order is confirmed when you accept our written quote and pay the deposit stated on it. The balance is due on completion of the work. Products are made to measure for your property.</p>
 <h2>Cancellation</h2><p>If you entered the contract at your home or away from our premises, you may have a legal right to cancel within 14 days. Because products are made to measure, if you cancel after manufacture has started at your request we may charge for costs already incurred, as allowed by law.</p>
 <h2>Installation</h2><p>We'll agree a date for installation. Please make sure we have clear access to the work areas. We'll remove the old windows or doors and leave the site tidy.</p>
-<h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms (locks, handles and hinges) – 2 years</li></ul>
+<h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms (locks, handles and hinges) – 5 years</li></ul>
 <p>Guarantees cover faults in materials and workmanship and don't cover accidental damage, misuse or normal wear. They are in addition to your statutory rights.</p>
 <h2>Website</h2><p>We aim to keep the information on this website accurate but it may change without notice. Photos show examples of our work.</p>
 <h2>Contact</h2><p>Questions about these terms? Contact <a href="mailto:{EMAIL}">{EMAIL}</a> or call {PHONE_DISPLAY}.</p>
