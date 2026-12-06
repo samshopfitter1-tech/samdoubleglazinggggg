@@ -253,7 +253,7 @@ function renderProducts(){
     var n=k==='windows'?2:k==='french'?2:k==='bifold'?3:2;t.panels=n;t.open=openPattern(k,n);t.fan=null;t.pw=null;t.out='#f7f7f5';t.view='out';t.glass='Clear';t.bars='No';t.style='Casement';
     var b=document.createElement('button');b.type='button';b.className='prod';b.setAttribute('aria-pressed',st.product===k);
     b.innerHTML='<span class="pv">'+draw(t,{size:150,view:'out'})+'</span><b>'+(k==='windows'?'Windows':P.full)+'</b><small>'+({windows:'Casement and tilt & turn',french:'Classic pair of doors',bifold:'Fold the whole wall open',sliding:'Big glass panels that slide'})[k]+'</small>';
-    b.addEventListener('click',function(){touched();st.product=k;st.w=P.w;st.h=P.h;st.dir=P.dir;if(P.mat)st.material=P.mat;if(k==='bifold'){st.material='Aluminium';st.panels=3;st.open=[true,true,true]}applySug(suggestions()[0]||{n:2,open:openPattern(k,2)});sync()});
+    b.addEventListener('click',function(){touched();if(st.product!==k){st.material='uPVC';st.style='Casement';st.out='#f7f7f5';st.in='#f7f7f5';st.glass='Clear';st.bars='No';st.handle='Chrome';st.hand='Right';st.bifoldMode='321';st.masterSide='Right';st.foldSide='Left';st.view='out'}st.product=k;st.w=P.w;st.h=P.h;st.dir=P.dir;if(P.mat)st.material=P.mat;if(k==='bifold'){st.material='Aluminium';st.panels=3;st.open=[true,true,true]}applySug(suggestions()[0]||{n:2,open:openPattern(k,2)});sync()});
     box.appendChild(b);
   });
 }
@@ -312,6 +312,8 @@ function waText(){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for 
 function sync(){
   var wv=$('.in-w'),hv=$('.in-h');if(document.activeElement!==wv)wv.value=st.w;if(document.activeElement!==hv)hv.value=st.h;
   if(st.open.length!==st.panels)st.open=openPattern(st.product,st.panels);
+  var noBars=st.product==='bifold'||st.product==='sliding';if(noBars)st.bars='No';
+  $$('.bars-opt').forEach(function(e){e.hidden=noBars});
   var casN=st.product==='windows'&&st.style==='Casement';
   if(st.fan&&(!casN||st.fan.length!==st.panels||st.h<winRules().fanFrom))st.fan=null;
   if(st.pw&&st.pw.length!==st.panels)st.pw=null;

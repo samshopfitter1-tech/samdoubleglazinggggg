@@ -662,7 +662,7 @@ def build_design():
    </div>
    <div class="wz-pane" data-step="6"><h2>Glass &amp; handles</h2>
     <h3>Glass</h3><div class="opts"><button type="button" data-k="glass" data-v="Clear">Clear</button><button type="button" data-k="glass" data-v="Obscure">Obscure (frosted)</button></div>
-    <h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div>
+    <div class="bars-opt"><h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div></div>
     <h3>Handle colour</h3><div class="opts">{"".join(f'<button type="button" class="hsw" data-k="handle" data-v="{n}" style="--c:{v}"><i></i>{n}</button>' for v, n in CFG_HANDLES)}</div>
    </div>
    <div class="wz-pane" data-step="5"><h2>Panel layout &amp; opening</h2>
