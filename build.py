@@ -344,7 +344,8 @@ def reviews_block(R, home=False):
         cnt = f'<small><span class="cn">{p["count"]}</span> {p["unit"]}</small>' if p["count"] else ""
         wid = ""
         link = f'<a href="{p["url"]}" target="_blank" rel="noopener">Read all on {p["name"]} →</a>' if p["url"] else ""
-        pcards.append(f'<div class="rx-pc" data-k="{p["key"]}" style="--c:{p["color"]}"><span class="rx-lg">{p["letter"]}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
+        logo = f'<img src="{R}assets/logo-{p["key"]}.png" alt="{p["name"]}" width="44" height="44" loading="lazy">' if p["key"] in ("mybuilder", "myjobquote") else p["letter"]
+        pcards.append(f'<div class="rx-pc" data-k="{p["key"]}" style="--c:{p["color"]}"><span class="rx-lg{" img" if p["key"] in ("mybuilder", "myjobquote") else ""}">{logo}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
     revs = FEATURED_REVIEWS
     used = [p for p in plats if p.get("live_id") or any(r["platform"] == p["name"] for r in revs)]
     live = next((p for p in plats if p.get("live_id")), None)
