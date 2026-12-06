@@ -84,12 +84,13 @@ def ld(obj):
 
 BIZ_ID = DOMAIN + "/#business"
 def business_schema():
-    same = [u for u in SOCIAL.values() if u] + [p["url"] for p in REVIEW_PLATFORMS if p["url"] and p["key"] != "google"]
+    same = [u for u in SOCIAL.values() if u] + [p["url"] for p in REVIEW_PLATFORMS if p["url"]]
+    gmap = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google" and p["url"]), "")
     o = {
       "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BIZ_ID,
       "name": BRAND, "legalName": LEGAL_NAME, "url": DOMAIN + "/",
       "logo": DOMAIN + "/images/logo.png", "image": DOMAIN + "/images/og-image.jpg",
-      "telephone": PHONE_TEL, "email": EMAIL,
+      "telephone": PHONE_TEL, "email": EMAIL, **({"hasMap": gmap} if gmap else {}),
       "address": {"@type": "PostalAddress", "streetAddress": ADDRESS["street"], "addressLocality": ADDRESS["town"],
                   "addressRegion": "London", "postalCode": ADDRESS["postcode"], "addressCountry": ADDRESS["country"]},
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
@@ -706,7 +707,7 @@ def build_design():
  </div>
 </div>
 </div></section>'''
-    page("design-your-window/", f"3D Window & Door Configurator | Design Your Own | {BRAND}",
+    page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
          body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js",))
 
@@ -723,7 +724,7 @@ def build_services():
 <section><div class="wrap"><div class="slists">{secs}</div></div></section>
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>Four simple steps</h2></div></div>{steps_html()}</div></section>
 {cta_band(R)}'''
-    page("services/", f"Windows, Doors & Double Glazing Services London | {BRAND}",
+    page("services/", f"Double Glazing Services London | {BRAND}",
          "uPVC and aluminium windows, French, patio, bi-fold and sliding doors, conservatories, roof lanterns, misted glass replacement and repairs across London.",
          body, schema=[crumbs_schema([("Home", ""), ("Services", "services/")])], priority="0.9")
     for s in SERVICES:
@@ -813,7 +814,7 @@ def build_areas():
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><p style="color:var(--ink-2);margin-top:.6rem">Glass replacement and repairs 7 days a week, 7:30am – 7pm.</p></div></aside>
 </div></section>
 {cta_band(R2)}'''
-        page(path, f"Double Glazing, Windows & Doors {r['name']} | {BRAND}",
+        page(path, f"Double Glazing {r['name']} | {BRAND}",
              f"uPVC and aluminium windows, doors, double glazing, glass replacement and repairs in {r['name']} — {', '.join(r['places'][:4])}. Free quotes: {PHONE_DISPLAY}.",
              body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": f"Windows and doors in {r['name']}", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": r["name"]}}], priority="0.8")
 
@@ -841,7 +842,7 @@ def build_ilford():
  <div class="box"><h3>Find us</h3><p style="color:var(--ink-2)">{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p><p style="color:var(--ink-2);margin-top:.6rem">{HOURS_TEXT}</p></div></aside>
 </div></section>
 {cta_band(R)}"""
-    page(path, f"Double Glazing Ilford | Windows & Doors | {BRAND}",
+    page(path, f"Double Glazing Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in Ilford (IG1–IG11). Based on Thornton Road, Ilford. Free quotes: {PHONE_DISPLAY}.",
          body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": "Double glazing in Ilford", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "Ilford"}}], priority="0.9")
 
@@ -852,7 +853,7 @@ def build_work():
 {before_after(R, None, "Before &amp; After")}
 <section><div class="wrap">{"<h2 style='margin-bottom:1.2rem'>More of our work</h2>" if ba_items() else ""}{work_grid(R, [g[0] for g in GALLERY], filters=True)}</div></section>
 {cta_band(R)}'''
-    page("our-work/", f"Recent Work — Windows & Doors Gallery London | {BRAND}",
+    page("our-work/", f"Our Work – Windows & Doors London | {BRAND}",
          "Photos of uPVC and aluminium windows, French doors, bi-folds and roof glazing installed by Sam Double Glazing Ltd across London.",
          body, schema=[crumbs_schema([("Home", ""), ("Recent work", "our-work/")])])
 
@@ -862,7 +863,7 @@ def build_reviews():
  <h1>Customer reviews</h1><p class="lead">See what customers across London say about {BRAND} on Google, MyBuilder and MyJobQuote.</p></div></section>
 {reviews_block(R)}
 {cta_band(R)}'''
-    page("reviews/", f"Reviews — Google, MyBuilder & MyJobQuote | {BRAND}",
+    page("reviews/", f"Customer Reviews | {BRAND}",
          "Read customer reviews of Sam Double Glazing Ltd on Google, MyBuilder and MyJobQuote. Windows, doors and glazing across London.",
          body, schema=[crumbs_schema([("Home", ""), ("Reviews", "reviews/")])])
 
@@ -992,7 +993,7 @@ def build_blog():
     cards = "".join(f'<a class="post-card rv" href="{R}blog/{p["slug"]}/"><div class="im">{img(R, p["img"], p["alt"])}</div><div class="bd"><small>{p["cat"]} · {p["mins"]} min read</small><h3>{esc(p["title"])}</h3><p>{esc(p["desc"])}</p><span class="link">Read article {ic("arrow")}</span></div></a>' for p in POSTS)
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Blog", "blog/")])}<h1>Advice &amp; guides</h1><p class="lead">Plain-English advice on windows, doors, glass and repairs from the {BRAND} team.</p></div></section>
 <section><div class="wrap"><div class="posts">{cards}</div></div></section>{cta_band(R)}'''
-    page("blog/", f"Blog — Windows, Doors & Glazing Advice | {BRAND}", "Practical advice on misted double glazing, choosing bifold, sliding or French doors, and adding roof windows to your loft.",
+    page("blog/", f"Window & Door Advice Blog | {BRAND}", "Practical advice on misted double glazing, choosing bifold, sliding or French doors, and adding roof windows to your loft.",
          body, schema=[crumbs_schema([("Home", ""), ("Blog", "blog/")])])
     for p in POSTS:
         path = f"blog/{p['slug']}/"; R2 = "../../"
@@ -1007,7 +1008,7 @@ def build_blog():
         art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"], "description": p["desc"], "image": f'{DOMAIN}/images/{p["img"]}.webp',
                "datePublished": TODAY, "dateModified": TODAY, "author": {"@type": "Organization", "name": BRAND, "url": DOMAIN + "/"},
                "publisher": {"@id": BIZ_ID}, "mainEntityOfPage": DOMAIN + "/" + path}
-        page(path, f'{p["title"]} | {BRAND}', p["desc"], body, schema=[crumbs_schema(cr), art], og=p["img"], priority="0.6")
+        page(path, p.get("seo_title") or f'{p["title"]} | {BRAND}', p["desc"], body, schema=[crumbs_schema(cr), art], og=p["img"], priority="0.6")
 
 def build_404():
     body = f'''<section><div class="wrap narrow" style="text-align:center;padding-block:3rem"><h1>Page not found</h1><p class="lead" style="margin:1rem auto 2rem">Sorry, that page doesn't exist. Try one of these instead:</p>

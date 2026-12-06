@@ -4,7 +4,7 @@ SERVICES = [
   {
     "slug": "new-windows-doors", "group": "New installations", "name": "New Windows & Doors", "short": "New windows & doors", "tag": "Installation and replacement across London",
     "icon": "window", "img": "card-new-windows-doors", "alt": "Anthracite grey French doors with side panel fitted by Sam Double Glazing Ltd",
-    "title": "New Windows & Doors London | Installation & Replacement | Sam Double Glazing Ltd",
+    "title": "New Windows & Doors London | Sam Double Glazing Ltd",
     "desc": "New uPVC and aluminium windows and doors installed and replaced across London — French, patio, bi-fold and sliding doors. Free quotes: 07399 331633.",
     "intro": "We install and replace uPVC and aluminium windows and doors across London — measured, supplied and fitted by our own team, with the old frames taken away.",
     "offer": ["<a href=\"{R}services/upvc-windows/\">uPVC windows</a> — casement and tilt &amp; turn", "<a href=\"{R}services/aluminium-windows/\">Aluminium windows</a> — slim, modern frames",
@@ -19,7 +19,7 @@ SERVICES = [
   {
     "slug": "upvc-windows", "group": "Windows", "name": "uPVC Windows", "short": "uPVC windows", "tag": "Warm, low-maintenance and made to measure",
     "icon": "window", "img": "card-upvc-windows", "alt": "White uPVC windows and back door fitted by Sam Double Glazing Ltd",
-    "title": "uPVC Windows London | Supply & Installation | Sam Double Glazing Ltd",
+    "title": "uPVC Windows London | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC windows supplied and fitted across London. Warmer, quieter, more secure homes. Free quotes — call or WhatsApp 07399 331633.",
     "intro": "Made-to-measure uPVC double glazed windows, supplied and fitted by our own team across London — warmer, quieter and more secure rooms with no painting ever again.",
     "offer": ["Casement and tilt & turn windows", "Replacement of single glazing or old double glazing", "White, anthracite grey, black and woodgrain (golden oak, rosewood) finishes", "Clear or obscure (frosted) glass", "Multi-point locking and child-safe restrictors", "Removal of your old windows and tidy making-good"],
@@ -33,7 +33,7 @@ SERVICES = [
   {
     "slug": "aluminium-windows", "group": "Windows", "name": "Aluminium Windows", "short": "Aluminium windows", "tag": "Slim frames, more glass, a modern look",
     "icon": "window", "img": "card-aluminium-windows", "alt": "Slim dark grey aluminium window frame",
-    "title": "Aluminium Windows London | Slim Modern Frames | Sam Double Glazing Ltd",
+    "title": "Aluminium Windows London | Sam Double Glazing Ltd",
     "desc": "Aluminium windows supplied and fitted across London — slim, strong frames with more glass and a modern finish. Free quotes on 07399 331633.",
     "intro": "Aluminium windows have slimmer, stronger frames than uPVC, so you get more glass, more light and a clean modern look — ideal for extensions, modern homes and flats.",
     "offer": ["Casement and tilt & turn aluminium windows", "Slim sightlines for maximum daylight", "Powder-coated colours, including black and anthracite grey", "Dual colour — one colour outside, another inside", "Double glazed sealed units", "Removal of old windows and tidy finishing"],
@@ -46,7 +46,7 @@ SERVICES = [
   {
     "slug": "french-doors", "group": "Doors", "name": "French Doors", "short": "French doors", "tag": "A classic pair of doors to the garden",
     "icon": "door", "img": "card-french-doors", "alt": "White uPVC French door with side panel fitted by Sam Double Glazing Ltd",
-    "title": "French Doors London | uPVC & Aluminium | Sam Double Glazing Ltd",
+    "title": "French Doors London | Sam Double Glazing Ltd",
     "desc": "uPVC and aluminium French doors supplied and fitted across London, with optional side panels. Free, no-obligation quotes — 07399 331633.",
     "intro": "French doors are a pair of doors that open from the middle — a classic, affordable way to open a kitchen or living room up to the garden.",
     "offer": ["uPVC and aluminium French doors", "Outward or inward opening", "Side panels and top lights for extra light", "Georgian bar options for a traditional look", "Multi-point locking and secure hinges", "Fitting into existing or new openings"],
@@ -59,7 +59,7 @@ SERVICES = [
   {
     "slug": "patio-doors", "group": "Doors", "name": "Patio Doors", "short": "Patio doors", "tag": "Big glass panels that slide open",
     "icon": "bifold", "img": "illus-patio-doors", "alt": "Illustration of a white sliding patio door partly open",
-    "title": "Patio Doors London | uPVC Sliding Patio Doors | Sam Double Glazing Ltd",
+    "title": "Sliding Patio Doors London | Sam Double Glazing Ltd",
     "desc": "uPVC patio doors supplied and fitted across London — large glass panels, smooth sliding and secure locking. Free quotes on 07399 331633.",
     "intro": "Patio doors give you big panels of glass and a clear view of the garden, sliding open without needing any space for doors to swing.",
     "offer": ["uPVC sliding patio doors", "Two, three and four panel layouts", "Smooth-running sliding tracks", "Secure multi-point locking", "White, grey and woodgrain finishes", "Replacement of old, stiff patio doors"],
@@ -72,7 +72,7 @@ SERVICES = [
   {
     "slug": "bifold-doors", "group": "Doors", "name": "Bi-fold Doors", "short": "Bi-fold doors", "tag": "Open the whole wall to the garden",
     "icon": "bifold", "img": "illus-bifold-doors", "alt": "Charcoal aluminium bi-fold doors folded open onto a garden patio",
-    "title": "Bi-fold Doors London | Aluminium Bifolds | Sam Double Glazing Ltd",
+    "title": "Bifold Doors London | Sam Double Glazing Ltd",
     "desc": "Aluminium bi-fold doors supplied and fitted across London. Fold the whole wall open to the garden. Free quotes — 07399 331633.",
     "intro": "Bi-fold doors fold back like a concertina so you can open almost the whole width of the room to the garden — perfect for kitchens, extensions and summer.",
     "offer": ["Aluminium bi-fold doors", "2 to 6 panel layouts", "Fold inward or outward, to the left or right", "A 'traffic door' for everyday use", "Low threshold options", "Colours including black, anthracite grey and white"],
@@ -98,7 +98,7 @@ SERVICES = [
   {
     "slug": "conservatories", "group": "Conservatories & roofs", "name": "Conservatories", "short": "Conservatories", "tag": "Extra living space full of light",
     "icon": "home", "img": "illus-conservatory", "alt": "Illustration of a white conservatory",
-    "title": "Conservatories London | uPVC Conservatories | Sam Double Glazing Ltd",
+    "title": "Conservatories London | Sam Double Glazing Ltd",
     "desc": "uPVC conservatories designed, supplied and fitted across London, plus repairs and glass replacement for existing conservatories. Free quotes: 07399 331633.",
     "intro": "A conservatory adds a bright extra room to your home — a dining space, playroom, office or somewhere to enjoy the garden all year.",
     "offer": ["New uPVC conservatories in a range of styles", "Double glazed windows and doors throughout", "Replacement of failed or misted conservatory glass", "Repairs to conservatory doors, locks and hinges", "Help with layout and design"],
@@ -111,7 +111,7 @@ SERVICES = [
   {
     "slug": "roof-lanterns", "group": "Conservatories & roofs", "name": "Roof Lanterns", "short": "Roof lanterns", "tag": "Daylight for flat roofs and extensions",
     "icon": "skylight", "img": "card-roof-lanterns", "alt": "White roof lantern fitted on a flat roof",
-    "title": "Roof Lanterns London | Flat Roof Skylights | Sam Double Glazing Ltd",
+    "title": "Roof Lanterns London | Sam Double Glazing Ltd",
     "desc": "Roof lanterns supplied and fitted across London for flat-roof extensions, kitchens and orangeries. Free, no-obligation quotes — 07399 331633.",
     "intro": "A roof lantern is a glazed roof light that sits on a flat roof, flooding the room below with daylight — ideal for kitchen extensions and orangeries.",
     "offer": ["Aluminium roof lanterns for flat roofs", "Sizes to suit your extension", "Double glazed, energy-efficient glass", "Self-cleaning and solar-control glass options", "Replacement of old or leaking roof lights"],
@@ -124,7 +124,7 @@ SERVICES = [
   {
     "slug": "misted-glass-replacement", "group": "Glass & repairs", "name": "Misted Glass Replacement", "short": "Misted glass replacement", "tag": "Clear glass again — no new window needed",
     "icon": "glass", "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the glass was replaced",
-    "title": "Misted Glass Replacement London | Failed Double Glazing Units | Sam Double Glazing Ltd",
+    "title": "Misted Glass Replacement London | Sam Double Glazing Ltd",
     "desc": "Misted or foggy double glazing replaced across London. New sealed units fitted into your existing frames — no new window needed. Free quotes: 07399 331633.",
     "intro": "Condensation between the panes means the seal on the glass unit has failed. We replace just the sealed unit in your existing frame, so your window is clear again without the cost of a new window.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
@@ -137,7 +137,7 @@ SERVICES = [
   {
     "slug": "double-glazed-glass-replacement", "group": "Glass & repairs", "name": "Double Glazed Glass Replacement", "short": "Glass replacement", "tag": "Broken, cracked or old glass units replaced",
     "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after",
-    "title": "Double Glazed Glass Replacement London | Broken Glass | Sam Double Glazing Ltd",
+    "title": "Broken Glass Replacement London | Sam Double Glazing Ltd",
     "desc": "Broken, cracked or old double glazed glass units replaced across London — windows, doors and conservatories. Open 7 days 7:30am–7pm. Call 07399 331633.",
     "intro": "Broken, cracked or old double glazed units replaced with new energy-efficient glass — in windows, doors and conservatories across London.",
     "offer": ["Broken and cracked glass units replaced", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
@@ -150,7 +150,7 @@ SERVICES = [
   {
     "slug": "window-door-repairs", "group": "Glass & repairs", "name": "Window & Door Repairs", "short": "Window & door repairs", "tag": "Hinges, locks, handles and dropped doors",
     "icon": "wrench", "img": "card-window-hinge", "alt": "Rusted window hinge before and new hinge after",
-    "title": "Window & Door Repairs London | uPVC Repairs | Sam Double Glazing Ltd",
+    "title": "Window & Door Repairs London | Sam Double Glazing Ltd",
     "desc": "uPVC and aluminium window and door repairs across London: hinges, locks, handles, dropped doors and draughty frames. Free quotes — 07399 331633.",
     "intro": "Most window and door problems don't need a new window or door. We repair what's there and only replace the parts that are broken.",
     "offer": ["<strong>Hinges</strong> — stiff, sagging or broken hinges replaced", "<strong>Locks and handles</strong> — faulty multi-point locks and snapped handles", "<strong>Dropped uPVC doors</strong> — adjusted and re-packed so they close and lock", "<strong>Patio and sliding doors</strong> — rollers and tracks repaired", "<strong>Draughty frames</strong> — seals and gaskets replaced"],
@@ -206,7 +206,7 @@ HOME_FAQS = [
 POSTS = [
   {
     "slug": "misted-double-glazing-how-to-fix-it", "cat": "Repairs",
-    "title": "Misted double glazing: why it happens and how to fix it",
+    "title": "Misted double glazing: why it happens and how to fix it", "seo_title": "Misted Double Glazing: Why It Happens & How to Fix It",
     "h1": "Misted double glazing: why it happens and how to fix it without a new window",
     "desc": "Condensation between your window panes means the sealed unit has failed. Here's why it happens, why wiping won't help, and how it's fixed without replacing the whole window.",
     "img": "card-misted-glass", "alt": "Misted window before and clear after the glass was replaced", "mins": 4,
@@ -247,7 +247,7 @@ POSTS = [
   },
   {
     "slug": "bifold-vs-sliding-vs-french-doors", "cat": "Doors",
-    "title": "Bifold vs sliding vs French doors: which suits your home?",
+    "title": "Bifold vs sliding vs French doors: which suits your home?", "seo_title": "Bifold vs Sliding vs French Doors: Which to Choose?",
     "h1": "Bifold vs sliding vs French doors: which suits your London home?",
     "desc": "Bifold, sliding or French doors? A plain-English comparison of light, space, security and cost to help you choose the right garden doors.",
     "img": "card-french-doors", "alt": "White uPVC French door with side panel", "mins": 5,
@@ -298,7 +298,7 @@ POSTS = [
   },
   {
     "slug": "adding-a-roof-window-to-your-loft", "cat": "Skylights",
-    "title": "Adding a roof window to your loft: what to know",
+    "title": "Adding a roof window to your loft: what to know", "seo_title": "Adding a Roof Window to Your Loft: What to Know",
     "h1": "Adding a roof window to your loft: what to know before you start",
     "desc": "Thinking of adding a roof window or skylight to your loft? Planning rules, Building Regulations, sizing and positioning explained in plain English.",
     "img": "card-roof-lanterns", "alt": "White roof lantern fitted on a flat roof", "mins": 5,
