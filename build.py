@@ -483,7 +483,8 @@ def region_pills(R):
     return '<div class="pills rv">' + "".join(f'<a href="{R}areas/{r["slug"]}/">{r["name"]} {ic("arrow")}</a>' for r in REGIONS) + "</div>"
 
 def region_cards(R):
-    return '<div class="region-list">' + "".join(f'<a class="region rv{" wide" if r["slug"] == "central-london" else ""}" href="{R}areas/{r["slug"]}/"><b>{r["name"]}</b><span>{", ".join(r["places"][:4])} and more</span></a>' for r in REGIONS) + "</div>"
+    ilf = f'<a class="region rv wide home-base" href="{R}double-glazing-ilford/"><b>Ilford — our home base</b><span>Seven Kings, Goodmayes, Gants Hill, Newbury Park and all IG postcodes</span></a>'
+    return '<div class="region-list">' + ilf + "".join(f'<a class="region rv{" wide" if r["slug"] == "central-london" else ""}" href="{R}areas/{r["slug"]}/"><b>{r["name"]}</b><span>{", ".join(r["places"][:4])} and more</span></a>' for r in REGIONS) + "</div>"
 
 # ================================================================ PAGES
 HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows", "White uPVC windows and back door fitted by Sam Double Glazing Ltd"),
@@ -804,7 +805,7 @@ def build_areas():
 <section><div class="wrap two">
  <div class="prose">
   <h2>Our services in {r["name"]}</h2><ul class="ticks">{svc}</ul>
-  <h2>Places we cover</h2><p>{", ".join(r["places"])} — and everywhere in between.</p>
+  <h2>Places we cover</h2><p>{", ".join(f'<a href="{R2}double-glazing-ilford/">{p}</a>' if p == "Ilford" else p for p in r["places"])} — and everywhere in between.</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{pcs}</div>
   <h2>Other areas</h2><p>{others}</p>
  </div>
