@@ -1,8 +1,8 @@
 {
   "framework": null,
-  "buildCommand": "python3 build.py",
+  "buildCommand": ".venv/bin/python build.py",
   "outputDirectory": "dist",
-  "installCommand": "python3 -m pip install -r requirements.txt",
+  "installCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
   "redirects": [
     {
       "source": "/double-glazing-ilford",
