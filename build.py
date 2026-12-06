@@ -339,14 +339,15 @@ def reviews_block(R, home=False):
     pcards = []
     for p in plats:
         n = sum(1 for r in FEATURED_REVIEWS if r["platform"] == p["name"])
-        sc = f'<span class="sc">{esc(str(p["score"]))}</span> ' if p["score"] else ""
+        sc = f'<span class="sc">{esc(str(p["score"]))}</span> ' if p["score"] else ('<span class="sc"></span> ' if p.get("live_id") else "")
         st = '<span class="st">★★★★★</span>' if p["score"] else ""
-        cnt = f'<small>{p["count"]} {p["unit"]}</small>' if p["count"] else ""
-        wid = f'<div class="widget">{p["widget"]}</div>' if p["widget"] else ""
+        cnt = f'<small><span class="cn">{p["count"]}</span> {p["unit"]}</small>' if p["count"] else ""
+        wid = ""
         link = f'<a href="{p["url"]}" target="_blank" rel="noopener">Read all on {p["name"]} →</a>' if p["url"] else ""
-        pcards.append(f'<div class="rx-pc" style="--c:{p["color"]}"><span class="rx-lg">{p["letter"]}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
+        pcards.append(f'<div class="rx-pc" data-k="{p["key"]}" style="--c:{p["color"]}"><span class="rx-lg">{p["letter"]}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
     revs = FEATURED_REVIEWS
-    used = [p for p in plats if any(r["platform"] == p["name"] for r in revs)]
+    used = [p for p in plats if p.get("live_id") or any(r["platform"] == p["name"] for r in revs)]
+    live = next((p for p in plats if p.get("live_id")), None)
     tabs = ""
     if len(used) > 1:
         tabs = '<div class="rx-tabs"><button type="button" data-f="all" aria-pressed="true">All reviews</button>' + "".join(
@@ -362,7 +363,7 @@ def reviews_block(R, home=False):
         cards += (f'<figure class="rx-card" data-p="{k}" style="--c:{c}"><div class="rx-top"><span class="st" role="img" aria-label="{n} out of 5 stars">{st}</span>'
                   f'<span class="rx-badge">{esc(r["platform"])}</span></div>{title}<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["name"])}{date}</figcaption></figure>')
     slider = ""
-    if cards:
+    if cards or live:
         slider = (tabs + f'<div class="rx-slider"><button class="rx-arr prev" type="button" aria-label="Previous review">{ic("chevl")}</button>'
                   f'<div class="rx-track">{cards}</div><button class="rx-arr next" type="button" aria-label="Next review">{ic("chevr")}</button></div><div class="rx-dots"></div>')
     g = next((p for p in REVIEW_PLATFORMS if p["key"] == "google"), {})
@@ -370,7 +371,8 @@ def reviews_block(R, home=False):
     cta = f'<div class="rx-cta"><a class="btn btn-red" href="{g.get("url", "")}" target="_blank" rel="noopener">Leave us a Google review</a>{second}</div>'
     head = '<div class="ctitle"><p class="kicker">Customer feedback</p><h2>What our customers say</h2><p>Real reviews from Google, MyBuilder and MyJobQuote</p></div>' if home else ""
     cls = "sec rx tint" if home else "sec rx"
-    return f'<section class="{cls}" id="reviews"><div class="wrap">{head}<div class="rx-plats">{"".join(pcards)}</div>{slider}{cta}</div></section>'
+    mjq = f' data-mjq="{esc(live["live_id"])}" data-mjq-c="{live["color"]}"' if live else ""
+    return f'<section class="{cls}" id="reviews"{mjq}><div class="wrap">{head}<div class="rx-plats">{"".join(pcards)}</div>{slider}{cta}</div></section>'
 
 def featured_reviews(limit=None):
     revs = FEATURED_REVIEWS[:limit] if limit else FEATURED_REVIEWS
@@ -1042,7 +1044,7 @@ def apply_admin_data():
     plats = load_json("platforms.json", {})
     for p in REVIEW_PLATFORMS:
         d = plats.get(p["key"], {})
-        for k in ("url", "score", "widget"):
+        for k in ("url", "score", "widget", "live_id"):
             if d.get(k) is not None: p[k] = d[k]
         p["stars"] = d.get("stars") or p["stars"]; p["count"] = d.get("count") or p["count"]
     revs = load_json("reviews.json", {}).get("reviews") or []
@@ -1076,7 +1078,8 @@ def build_admin():
               - {{label: "Score shown (e.g. 4.9 or 100%)", name: score, widget: string, required: false}}
               - {{label: "Stars to show (0-5)", name: stars, widget: number, value_type: int, min: 0, max: 5, required: false}}
               - {{label: "Number of reviews", name: count, widget: number, value_type: int, required: false}}
-              - {{label: "Official badge / widget code (optional)", name: widget, widget: text, required: false}}""" for p in REVIEW_PLATFORMS)
+              - {{label: "Official badge / widget code (optional)", name: widget, widget: text, required: false}}
+              - {{label: "Live reviews ID (MyJobQuote userId from the badge code)", name: live_id, widget: string, required: false}}""" for p in REVIEW_PLATFORMS)
     open(os.path.join(d, "config.yml"), "w").write(f"""# Admin panel settings (Decap CMS). Sign in with the GitHub account that owns the repository.
 backend:
   name: github

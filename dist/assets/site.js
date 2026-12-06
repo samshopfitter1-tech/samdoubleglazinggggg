@@ -78,6 +78,31 @@ $$('.rx').forEach(function(rx){
   tr.addEventListener('touchstart',pause,{passive:true});tr.addEventListener('touchend',resume,{passive:true});
   rx.addEventListener('mouseenter',function(){paused=true});rx.addEventListener('mouseleave',function(){paused=false});
   if(!RM)setInterval(function(){if(!paused&&!d.hidden&&pages()>1)go(cur()+1)},5000);
+  /* MyJobQuote live reviews (official widget feed), shown in our own card design */
+  if(rx.dataset.mjq&&window.fetch&&window.DOMParser){
+    var tabQ=$('.rx-tabs button[data-f="myjobquote"]',rx);
+    fetch('https://www.myjobquote.co.uk/widget?userId='+encodeURIComponent(rx.dataset.mjq)+'&numberOfReviews=10').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.success||!j.html)throw 0;
+      var doc=new DOMParser().parseFromString(j.html,'text/html'),rt=$$('.fullwidth-reviewrating b',doc),pc=$('.rx-pc[data-k="myjobquote"]',rx);
+      if(pc&&rt.length>1){var sc=$('.sc',pc),cn=$('.cn',pc);if(sc)sc.textContent=rt[0].textContent.trim();if(cn)cn.textContent=rt[1].textContent.trim()}
+      var old=all.slice(),k=0;
+      $$('.fullwidth-review',doc).forEach(function(rv){
+        var nm=$('.mjq-review-name',rv),tx=$('p',rv),dt=$('.mjq-review-date',rv);if(!nm||!tx||!tx.textContent.trim())return;
+        var n=$$('.mjq-review-stars i',rv).filter(function(i){return !/empty|half|grey|gray|off/.test(i.className)}).length||5;n=Math.min(5,n);
+        var f=d.createElement('figure');f.className='rx-card';f.dataset.p='myjobquote';f.style.setProperty('--c',rx.dataset.mjqC);
+        var top=d.createElement('div');top.className='rx-top';var st=d.createElement('span');st.className='st';st.setAttribute('role','img');st.setAttribute('aria-label',n+' out of 5 stars');st.textContent='★★★★★'.slice(0,n);
+        if(n<5){var e=d.createElement('i');e.textContent='★★★★★'.slice(0,5-n);st.appendChild(e)}
+        var bd=d.createElement('span');bd.className='rx-badge';bd.textContent='MyJobQuote';top.appendChild(st);top.appendChild(bd);
+        var q=d.createElement('blockquote');q.textContent='“'+tx.textContent.trim()+'”';
+        var c=d.createElement('figcaption');c.textContent=nm.textContent.trim();if(dt){var s=d.createElement('small');s.textContent=' · '+dt.textContent.trim();c.appendChild(s)}
+        f.appendChild(top);f.appendChild(q);f.appendChild(c);
+        var ref=old[k]?old[k].nextSibling:null;k++;tr.insertBefore(f,ref);all.splice(all.indexOf(old[k-1])+1||all.length,0,f);
+      });
+      if(all.length===old.length)throw 0;
+      var act=$('.rx-tabs button[aria-pressed=true]',rx);if(act&&act.dataset.f!=='all'&&act.dataset.f!=='myjobquote')all.forEach(function(c){if(c.dataset.p==='myjobquote')c.hidden=true});
+      build();
+    }).catch(function(){if(tabQ)tabQ.hidden=true;if(!all.length){var s=$('.rx-slider',rx);if(s)s.hidden=true}});
+  }
   window.addEventListener('resize',function(){clearTimeout(rx._z);rx._z=setTimeout(build,150)});build();
 });
 
