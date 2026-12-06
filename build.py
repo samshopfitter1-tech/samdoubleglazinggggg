@@ -617,7 +617,8 @@ def build_home():
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
          body, schema=[business_schema(), faq_schema([(q, a) for q, a in faqs])], priority="1.0")
 
-CFG_RULES_DEFAULT = {"windows": {"min_panel": 450, "max_panel": 1000, "max_panels": 5},
+CFG_RULES_DEFAULT = {"windows": {"min_panel": 450, "max_panel": 800, "max_panels": 6, "two_panel_max": 1300, "three_panel_max": 2000,
+                                 "fanlight_from": 1000, "fanlight_height": 300, "side_hung_min_height": 700},
                      "french": {"door_min": 1000, "door_max": 1600, "side_min": 300},
                      "bifold": {"min_panel": 600, "max_panel": 1000, "max_panels": 7},
                      "sliding": {"min_panel": 800, "max_panel": 1800, "max_panels": 4}}
@@ -647,7 +648,7 @@ def build_design():
    <div class="wz-pane" data-step="1"><h2>{ic("cube")}Choose your product</h2><p class="hint">Select the product you'd like to design. You can customise the style, size, colour and glass in the next steps.</p><div class="prods"></div></div>
    <div class="wz-pane" data-step="2"><h2>Style &amp; material</h2>
     <h3>Frame material</h3><div class="opts" data-group="material"><button type="button" data-k="material" data-v="uPVC">uPVC</button><button type="button" data-k="material" data-v="Aluminium">Aluminium</button></div>
-    <div class="only-win"><h3>Opening style</h3><div class="opts"><button type="button" data-k="style" data-v="Casement">Casement</button><button type="button" data-k="style" data-v="Tilt &amp; Turn">Tilt &amp; Turn</button><button type="button" data-k="style" data-v="Bay Window">Bay Window</button><button type="button" data-k="style" data-v="Sash Window">Sash Window</button></div><figure class="sash-reference"><img src="{R}images/sash-window-reference.webp" alt="uPVC sash window with two vertically sliding sections, shown from outside and inside" loading="lazy"><figcaption>uPVC sash window — external and internal reference</figcaption></figure></div>
+    <div class="only-win"><h3>Opening style</h3><div class="opts"><button type="button" data-k="style" data-v="Casement">Casement</button><button type="button" data-k="style" data-v="Tilt &amp; Turn">Tilt &amp; Turn</button><button type="button" data-k="style" data-v="Bay Window">Bay Window</button><button type="button" data-k="style" data-v="Sash Window">Sash Window</button></div></div>
    </div>
    <div class="wz-pane" data-step="3"><h2>Size</h2><p class="hint">Enter the approximate size of the opening in millimetres.</p>
     <div class="dims"><label>Width (mm)<input type="number" inputmode="numeric" class="in-w" min="300" max="8000" step="10"></label><label>Height (mm)<input type="number" inputmode="numeric" class="in-h" min="300" max="3000" step="10"></label></div>
@@ -667,8 +668,8 @@ def build_design():
    <div class="wz-pane" data-step="6"><h2>Panel layout &amp; opening</h2>
     <div class="bifold-controls" hidden></div><div class="standard-layout-controls"><h3>Number of panels</h3><div class="opts pcount"></div>
     <h3 class="op-h">Opening or fixed <small>(tap a panel)</small></h3><div class="ptoggles"></div></div>
-    <h3>Opening direction</h3><div class="opts"><button type="button" data-k="dir" data-v="Outward">Outward</button><button type="button" data-k="dir" data-v="Inward">Inward</button></div>
-    <h3>Handle side <small>(main opening panel)</small></h3><div class="opts"><button type="button" data-k="hand" data-v="Left">Left</button><button type="button" data-k="hand" data-v="Right">Right</button></div>
+    <div class="dir-hand"><h3>Opening direction</h3><div class="opts"><button type="button" data-k="dir" data-v="Outward">Outward</button><button type="button" data-k="dir" data-v="Inward">Inward</button></div>
+    <h3>Handle side <small>(main opening panel)</small></h3><div class="opts"><button type="button" data-k="hand" data-v="Left">Left</button><button type="button" data-k="hand" data-v="Right">Right</button></div></div>
    </div>
    <div class="wz-pane" data-step="7"><h2>Review your design</h2><p class="hint">Check your selections, then send them to us for a free quote.</p>
     <table class="spec"></table>
@@ -1128,6 +1129,11 @@ collections:
               - {{label: "Smallest panel width", name: min_panel, widget: number, value_type: int}}
               - {{label: "Largest panel width", name: max_panel, widget: number, value_type: int}}
               - {{label: "Most panels", name: max_panels, widget: number, value_type: int}}
+              - {{label: "Widest window with 2 panels", name: two_panel_max, widget: number, value_type: int}}
+              - {{label: "Widest window with 3 panels", name: three_panel_max, widget: number, value_type: int}}
+              - {{label: "Top lights offered from height", name: fanlight_from, widget: number, value_type: int}}
+              - {{label: "Top light height", name: fanlight_height, widget: number, value_type: int}}
+              - {{label: "Lowest side-hung sash height", name: side_hung_min_height, widget: number, value_type: int}}
           - label: French doors
             name: french
             widget: object

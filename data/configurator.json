@@ -1,8 +1,13 @@
 {
   "windows": {
     "min_panel": 450,
-    "max_panel": 1000,
-    "max_panels": 5
+    "max_panel": 800,
+    "max_panels": 6,
+    "two_panel_max": 1300,
+    "three_panel_max": 2000,
+    "fanlight_from": 1000,
+    "fanlight_height": 300,
+    "side_hung_min_height": 700
   },
   "french": {
     "door_min": 1000,

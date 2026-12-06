@@ -66,6 +66,11 @@ collections:
               - {label: "Smallest panel width", name: min_panel, widget: number, value_type: int}
               - {label: "Largest panel width", name: max_panel, widget: number, value_type: int}
               - {label: "Most panels", name: max_panels, widget: number, value_type: int}
+              - {label: "Widest window with 2 panels", name: two_panel_max, widget: number, value_type: int}
+              - {label: "Widest window with 3 panels", name: three_panel_max, widget: number, value_type: int}
+              - {label: "Top lights offered from height", name: fanlight_from, widget: number, value_type: int}
+              - {label: "Top light height", name: fanlight_height, widget: number, value_type: int}
+              - {label: "Lowest side-hung sash height", name: side_hung_min_height, widget: number, value_type: int}
           - label: French doors
             name: french
             widget: object
