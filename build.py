@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static website into ./dist  —  run:  python3 build.py"""
-import json, os, shutil, html, math, datetime
+import json, os, re, shutil, html, math, datetime
 from site_config import *
 from content import SERVICES, REGIONS, GALLERY, HOME_WORK, HOME_FAQS, POSTS
 
@@ -75,9 +75,16 @@ def img(R, name, alt, cls="", eager=False, sizes=None):
     from PIL import Image
     p = os.path.join(SRC, "images", name + ".webp")
     if not os.path.exists(p): p = os.path.join(OUT, "images", name + ".webp")
-    w, h = Image.open(p).size
+    im = Image.open(p); w, h = im.size
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="{R}images/{name}.webp" alt="{esc(alt)}" width="{w}" height="{h}" {load}{(" class=%s" % cls) if cls else ""}>'
+    srcset = ""
+    if w > 900:  # smaller copy for phones
+        small = os.path.join(OUT, "images", name + "-800.webp")
+        if not os.path.exists(small):
+            os.makedirs(os.path.dirname(small), exist_ok=True)
+            im.convert("RGB").resize((800, round(h * 800 / w)), Image.LANCZOS).save(small, quality=80, method=6)
+        srcset = f' srcset="{R}images/{name}-800.webp 800w, {R}images/{name}.webp {w}w" sizes="{sizes or "(max-width: 760px) 100vw, 1200px"}"'
+    return f'<img src="{R}images/{name}.webp"{srcset} alt="{esc(alt)}" width="{w}" height="{h}" {load}{(" class=%s" % cls) if cls else ""}>'
 
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
@@ -1018,7 +1025,9 @@ def build_404():
 <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="/">Homepage</a><a class="btn btn-outline" href="/services/">Our services</a><a class="btn btn-outline" href="/contact/">Get a quote</a></div></div></section>'''
     # 404 is served from any URL depth, so it uses root-relative links
     page("404-tmp/", f"Page not found | {BRAND}", "Page not found.", body, noindex=True)
-    s = open(os.path.join(OUT, "404-tmp", "index.html")).read().replace('href="../', 'href="/').replace('src="../', 'src="/')
+    s = open(os.path.join(OUT, "404-tmp", "index.html")).read()
+    s = re.sub(r'(="|, )\.\./', r'\1/', s)  # root-relative paths (src, href, srcset)
+    s = re.sub(r'<link rel="canonical"[^>]*>', '', s).replace(DOMAIN + "/404-tmp/", DOMAIN + "/")
     open(os.path.join(OUT, "404.html"), "w").write(s); shutil.rmtree(os.path.join(OUT, "404-tmp"))
 
 def build_redirects():

@@ -1356,3 +1356,12 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .rx-widget{margin:0 0 clamp(1.6rem,3vw,2.4rem)}.rx-lg.img svg{width:100%;height:100%}.rx-widget[hidden],.rx-slider[hidden]{display:none}.rx-wh{font-size:1.05rem;color:var(--navy);margin:0 0 .6rem;text-align:center}
 
 .region.home-base{background:var(--navy);border-color:var(--navy)}.region.home-base b{color:#fff}.region.home-base span{color:var(--silver)}
+
+/* bigger tap targets on phones */
+@media (max-width:760px){
+ .mstrip{padding:0 .8rem}
+ .mstrip a{min-height:44px;padding:0 .5rem}
+ .crumbs a{display:inline-block;padding:.7rem .2rem;margin:-.7rem -.2rem}
+ .chips{gap:.5rem}
+ .chips a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:.4rem .9rem}
+}
