@@ -23,24 +23,30 @@ function draw(s,opt){
   opt=opt||{};var id='w'+(uid++);
   var col=(opt.view||s.view)==='in'?s.in:s.out,wood=col.indexOf('wood:')===0,base=col.replace('wood:',''),edge=shade(base,base==='#f7f7f5'||base==='#efe6cf'?-.25:-.35),hi=shade(base,.15);
   var frame=wood?'url(#wd'+id+')':base,hc=HANDLES[s.handle]||'#c9ccd1';
+  var OBS=s.glass==='Stippolyte'||s.glass==='Satin'||s.glass==='Obscure',GF=s.glass==='Satin'?'url(#sa'+id+')':OBS?'url(#sb'+id+')':'url(#gl'+id+')';
   var MAX=opt.size||340,W=s.w,H=s.h,sc=Math.min(MAX/W,MAX/H),w=W*sc,h=H*sc,P=14,isDoor=s.product!=='windows';
   var F=Math.max(7,Math.min(16,70*sc)),S=Math.max(5,Math.min(12,55*sc));
   var o=[],X=P,Y=P;
   var defs='<defs><linearGradient id="gl'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f1fb"/><stop offset=".55" stop-color="#b9d9ee"/><stop offset="1" stop-color="#8dbcd9"/></linearGradient>'+
    '<linearGradient id="rf'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+   '<linearGradient id="sa'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset=".6" stop-color="#e3eaef"/><stop offset="1" stop-color="#d3dde4"/></linearGradient>'+
+   '<linearGradient id="sb'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f6"/><stop offset="1" stop-color="#d6e0e7"/></linearGradient>'+
+   '<filter id="st'+id+'" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.62  0 0 0 0 0.7  0 0 0 0 0.76  0 0 0 -3 1.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
    '<pattern id="fr'+id+'" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e8eef3"/><circle cx="2" cy="2" r="1.1" fill="#fff"/><circle cx="5" cy="4.5" r=".8" fill="#d0dbe4"/></pattern>'+
    '<pattern id="wd'+id+'" width="44" height="12" patternUnits="userSpaceOnUse"><rect width="44" height="12" fill="'+base+'"/><path d="M0 3Q11 1 22 3T44 3M0 8Q13 10 24 8T44 9" stroke="'+shade(base,-.3)+'" stroke-width="1.1" fill="none" opacity=".55"/></pattern></defs>';
   function R(x,y,ww,hh,f,ex){o.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,ww).toFixed(1)+'" height="'+Math.max(0,hh).toFixed(1)+'" fill="'+f+'" '+(ex||'')+'/>')}
   function glass(x,y,ww,hh){
-    R(x,y,ww,hh,s.glass==='Obscure'?'url(#fr'+id+')':'url(#gl'+id+')','stroke="'+edge+'" stroke-width="1"');
-    if(s.glass!=='Obscure')o.push('<polygon points="'+(x+ww*.12)+','+y+' '+(x+ww*.4)+','+y+' '+(x+ww*.04)+','+(y+hh*.5)+' '+x+','+(y+hh*.36)+'" fill="url(#rf'+id+')" opacity=".85"/>');
+    R(x,y,ww,hh,GF,'stroke="'+edge+'" stroke-width="1"');
+    if(s.glass==='Satin')R(x,y,ww,hh,'#fff','opacity=".25"');
+    if(OBS&&s.glass!=='Satin')R(x,y,ww,hh,'#fff','filter="url(#st'+id+')"');
+    if(!OBS)o.push('<polygon points="'+(x+ww*.12)+','+y+' '+(x+ww*.4)+','+y+' '+(x+ww*.04)+','+(y+hh*.5)+' '+x+','+(y+hh*.36)+'" fill="url(#rf'+id+')" opacity=".85"/>');
     if(s.bars==='Yes'){var b=Math.max(2,S*.35),cols=Math.max(2,Math.round(ww/(hh>ww*1.6?ww/2:70))),rows=Math.max(2,Math.round(hh/(ww/cols)));cols=Math.min(cols,4);rows=Math.min(rows,6);
       for(var i=1;i<cols;i++)R(x+ww*i/cols-b/2,y,b,hh,frame);for(var j=1;j<rows;j++)R(x,y+hh*j/rows-b/2,ww,b,frame)}
   }
   function handle(x,y,vert){var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
   function vmark(x,y,ww,hh,hinge){ /* dashed opening lines point to the hinge side */
     var dash=s.dir==='Inward'?'2 0':'6 5',a=hinge==='left'?x:x+ww,b=hinge==='left'?x+ww:x;
-    if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(s.glass==='Obscure'?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
+    if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
     if(s.product==='windows'&&s.style==='Tilt & Turn')o.push('<path d="M'+x+' '+y+' L'+(x+ww/2)+' '+(y+hh)+' L'+(x+ww)+' '+y+'" stroke="#5b7489" stroke-width="1.2" fill="none" stroke-dasharray="6 5" opacity=".6"/>');
     if(s.product==='windows'&&s.style==='Push Opening')o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-dasharray="6 5" opacity=".75"/>');
   }
@@ -93,9 +99,9 @@ function draw(s,opt){
     o.push('<polygon points="'+leftPts+'" fill="'+frame+'" stroke="'+edge+'" stroke-width="1.4"/>');
     o.push('<polygon points="'+midPts+'" fill="'+frame+'" stroke="'+edge+'" stroke-width="1.4"/>');
     o.push('<polygon points="'+rightPts+'" fill="'+frame+'" stroke="'+edge+'" stroke-width="1.4"/>');
-    o.push('<polygon points="'+(ix+S)+','+(top+depth+S)+' '+(ix+side-S)+','+(top+S)+' '+(ix+side-S)+','+(bottom-S)+' '+(ix+S)+','+(bottom-depth-S)+'" fill="'+(s.glass==='Obscure'?'url(#fr'+id+')':'url(#gl'+id+')')+'" stroke="'+edge+'"/>');
-    o.push('<rect x="'+(midX+S)+'" y="'+(top+S)+'" width="'+(mid-2*S)+'" height="'+(ih-2*S)+'" fill="'+(s.glass==='Obscure'?'url(#fr'+id+')':'url(#gl'+id+')')+'" stroke="'+edge+'"/>');
-    o.push('<polygon points="'+(rightX+S)+','+(top+S)+' '+(rightX+side-S)+','+(top+depth+S)+' '+(rightX+side-S)+','+(bottom-depth-S)+' '+(rightX+S)+','+(bottom-S)+'" fill="'+(s.glass==='Obscure'?'url(#fr'+id+')':'url(#gl'+id+')')+'" stroke="'+edge+'"/>');
+    o.push('<polygon points="'+(ix+S)+','+(top+depth+S)+' '+(ix+side-S)+','+(top+S)+' '+(ix+side-S)+','+(bottom-S)+' '+(ix+S)+','+(bottom-depth-S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
+    o.push('<rect x="'+(midX+S)+'" y="'+(top+S)+'" width="'+(mid-2*S)+'" height="'+(ih-2*S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
+    o.push('<polygon points="'+(rightX+S)+','+(top+S)+' '+(rightX+side-S)+','+(top+depth+S)+' '+(rightX+side-S)+','+(bottom-depth-S)+' '+(rightX+S)+','+(bottom-S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
     /* Opening indicators point from each outer sash towards its centre hinge. */
     o.push('<path d="M'+(ix+S)+' '+(top+depth+S)+' L'+(ix+side-S)+' '+(top+ih*.5)+' L'+(ix+S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
     o.push('<path d="M'+(rightX+side-S)+' '+(top+depth+S)+' L'+(rightX+S)+' '+(top+ih*.5)+' L'+(rightX+side-S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
@@ -240,7 +246,7 @@ function rows(){
   var layout=st.product==='windows'&&st.style==='Sash Window'?'Two vertically sliding sashes':st.product==='windows'&&st.style==='Bay Window'?'Three-part bay (opening sides, fixed centre)':st.product==='windows'&&st.style==='Casement'?winLayout:st.product==='bifold'?(st.bifoldMode==='321'?'2 folding sashes + 1 independent master sash ('+st.masterSide.toLowerCase()+' side)':'3 folding sashes, folding to the '+st.foldSide.toLowerCase()):st.product==='french'?(st.panels===2?'Pair of doors':'Pair of doors + 2 side panels'):st.panels+' panels ('+no+' opening, '+(st.panels-no)+' fixed)';
   return[['Product',st.product==='windows'?(/window$/i.test(st.style)?st.style:st.style+' window'):P.full],['Material',st.material],['Size',st.w+' mm (W) × '+st.h+' mm (H)'],['Layout',layout],
     ['Opening',st.product==='windows'&&st.style==='Sash Window'?'Vertical sliding':st.dir+(st.product==='sliding'?'':', handle '+st.hand.toLowerCase())],['Colour (outside)',COLOURS[st.out]+' · '+RAL[st.out]],['Colour (inside)',COLOURS[st.in]+' · '+RAL[st.in]],
-    ['Glass',st.glass+(st.bars==='Yes'?', Georgian bars':'')],['Handles',st.handle]];
+    ['Glass',(st.glass==='Clear'?'Clear':'Obscure – '+st.glass)+(st.bars==='Yes'?', Georgian bars':'')],['Handles',st.handle]];
 }
 function summaryText(){return rows().map(function(r){return r[0]+': '+r[1]}).join('; ')}
 

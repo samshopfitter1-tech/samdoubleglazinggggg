@@ -661,7 +661,7 @@ def build_design():
     <p class="note">Tap "Inside" above the picture to see the inside colour.</p>
    </div>
    <div class="wz-pane" data-step="6"><h2>Glass &amp; handles</h2>
-    <h3>Glass</h3><div class="opts"><button type="button" data-k="glass" data-v="Clear">Clear</button><button type="button" data-k="glass" data-v="Obscure">Obscure (frosted)</button></div>
+    <h3>Glass</h3><div class="opts glass-opts"><button type="button" data-k="glass" data-v="Clear"><i class="gsw g-clear"></i>Clear<small>Clear double glazing</small></button><button type="button" data-k="glass" data-v="Stippolyte"><i class="gsw g-stip"></i>Stippolyte<small>Obscure · dimpled bathroom glass</small></button><button type="button" data-k="glass" data-v="Satin"><i class="gsw g-satin"></i>Satin<small>Obscure · smooth frosted glass</small></button></div>
     <div class="bars-opt"><h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div></div>
     <h3>Handle colour</h3><div class="opts">{"".join(f'<button type="button" class="hsw" data-k="handle" data-v="{n}" style="--c:{v}"><i></i>{n}</button>' for v, n in CFG_HANDLES)}</div>
    </div>
