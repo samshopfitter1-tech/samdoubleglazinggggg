@@ -76,8 +76,8 @@ $$('.rx').forEach(function(rx){
   $$('.rx-tabs button',rx).forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;$$('.rx-tabs button',rx).forEach(function(x){x.setAttribute('aria-pressed',x===b)});all.forEach(function(c){c.hidden=!(f==='all'||c.dataset.p===f)});tr.scrollLeft=0;build()})});
   var pause=function(){paused=true;clearTimeout(rx._r)},resume=function(){clearTimeout(rx._r);rx._r=setTimeout(function(){paused=false},6000)};
   tr.addEventListener('touchstart',pause,{passive:true});tr.addEventListener('touchend',resume,{passive:true});
-  rx.addEventListener('mouseenter',function(){paused=true});rx.addEventListener('mouseleave',function(){paused=false});
-  if(!RM)setInterval(function(){if(!paused&&!d.hidden&&pages()>1)go(cur()+1)},5000);
+  rx.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')paused=true});rx.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')paused=false});
+  setInterval(function(){if(!paused&&!d.hidden&&pages()>1)go(cur()+1)},5000);
   /* MyJobQuote live reviews (official widget feed), shown in our own card design */
   if(rx.dataset.mjq&&window.fetch&&window.DOMParser){
     var tabQ=$('.rx-tabs button[data-f="myjobquote"]',rx);
