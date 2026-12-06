@@ -1353,4 +1353,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
  .rx-cta .btn{flex:1 1 100%}
 }
 
-.rx-widget{margin-top:1.6rem}.rx-widget[hidden],.rx-slider[hidden]{display:none}.rx-wh{font-size:1.05rem;color:var(--navy);margin:0 0 .6rem;text-align:center}
+.rx-widget{margin:0 0 clamp(1.6rem,3vw,2.4rem)}.rx-lg.img svg{width:100%;height:100%}.rx-widget[hidden],.rx-slider[hidden]{display:none}.rx-wh{font-size:1.05rem;color:var(--navy);margin:0 0 .6rem;text-align:center}

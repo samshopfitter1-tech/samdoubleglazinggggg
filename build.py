@@ -333,6 +333,8 @@ def platform_cards(R):
         out.append(f'<div class="plat rv"><div class="plat-top"><span class="plat-logo" style="background:{p["color"]}">{p["letter"]}</span><span class="plat-name">{p["name"]} reviews</span></div>{score}{widget}{blurb}{link}</div>')
     return '<div class="rev-plat">' + "".join(out) + "</div>"
 
+GOOGLE_G = '<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+
 def reviews_block(R, home=False):
     """Reviews section: platform score cards, tabs, auto-sliding cards. Only real reviews and figures are shown."""
     plats = [p for p in REVIEW_PLATFORMS if p["url"] or p["widget"]]
@@ -344,11 +346,11 @@ def reviews_block(R, home=False):
         cnt = f'<small><span class="cn">{p["count"]}</span> {p["unit"]}</small>' if p["count"] else ""
         wid = ""
         link = f'<a href="{p["url"]}" target="_blank" rel="noopener">Read all on {p["name"]} →</a>' if p["url"] else ""
-        logo = f'<img src="{R}assets/logo-{p["key"]}.png" alt="{p["name"]}" width="44" height="44" loading="lazy">' if p["key"] in ("mybuilder", "myjobquote") else p["letter"]
-        pcards.append(f'<div class="rx-pc" data-k="{p["key"]}" style="--c:{p["color"]}"><span class="rx-lg{" img" if p["key"] in ("mybuilder", "myjobquote") else ""}">{logo}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
+        logo = f'<img src="{R}assets/logo-{p["key"]}.png" alt="{p["name"]}" width="44" height="44" loading="lazy">' if p["key"] in ("mybuilder", "myjobquote") else (GOOGLE_G if p["key"] == "google" else p["letter"])
+        pcards.append(f'<div class="rx-pc" data-k="{p["key"]}" style="--c:{p["color"]}"><span class="rx-lg{" img" if p["key"] in ("mybuilder", "myjobquote", "google") else ""}">{logo}</span><div><b>{p["name"]}</b><div>{sc}{st}</div>{cnt}{wid}{link}</div></div>')
     revs = FEATURED_REVIEWS
-    used = [p for p in plats if p.get("live_id") or p["widget"] or any(r["platform"] == p["name"] for r in revs)]
-    gw = "".join(f'<div class="rx-widget" data-p="{p["key"]}"><h3 class="rx-wh">{p["name"]} reviews</h3>{p["widget"]}</div>' for p in plats if p["widget"])
+    used = [p for p in plats if p.get("live_id") or any(r["platform"] == p["name"] for r in revs)]
+    gw = "".join(f'<div class="rx-widget" data-p="{p["key"]}">{p["widget"]}</div>' for p in plats if p["widget"])
     live = next((p for p in plats if p.get("live_id")), None)
     tabs = ""
     if len(used) > 1:
@@ -365,16 +367,16 @@ def reviews_block(R, home=False):
         cards += (f'<figure class="rx-card" data-p="{k}" style="--c:{c}"><div class="rx-top"><span class="st" role="img" aria-label="{n} out of 5 stars">{st}</span>'
                   f'<span class="rx-badge">{esc(r["platform"])}</span></div>{title}<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["name"])}{date}</figcaption></figure>')
     slider = ""
-    if cards or live or gw:
+    if cards or live:
         slider = (tabs + f'<div class="rx-slider"><button class="rx-arr prev" type="button" aria-label="Previous review">{ic("chevl")}</button>'
-                  f'<div class="rx-track">{cards}</div><button class="rx-arr next" type="button" aria-label="Next review">{ic("chevr")}</button></div><div class="rx-dots"></div>' + gw)
+                  f'<div class="rx-track">{cards}</div><button class="rx-arr next" type="button" aria-label="Next review">{ic("chevr")}</button></div><div class="rx-dots"></div>')
     g = next((p for p in REVIEW_PLATFORMS if p["key"] == "google"), {})
     second = f'<a class="btn btn-line" href="{R}reviews/">See all reviews</a>' if home else f'<a class="btn btn-line" href="{R}contact/">Get a free quote</a>'
     cta = f'<div class="rx-cta"><a class="btn btn-red" href="{g.get("url", "")}" target="_blank" rel="noopener">Leave us a Google review</a>{second}</div>'
     head = '<div class="ctitle"><p class="kicker">Customer feedback</p><h2>What our customers say</h2><p>Real reviews from Google, MyBuilder and MyJobQuote</p></div>' if home else ""
     cls = "sec rx tint" if home else "sec rx"
     mjq = f' data-mjq="{esc(live["live_id"])}" data-mjq-c="{live["color"]}"' if live else ""
-    return f'<section class="{cls}" id="reviews"{mjq}><div class="wrap">{head}<div class="rx-plats">{"".join(pcards)}</div>{slider}{cta}</div></section>'
+    return f'<section class="{cls}" id="reviews"{mjq}><div class="wrap">{gw}{head}<div class="rx-plats">{"".join(pcards)}</div>{slider}{cta}</div></section>'
 
 def featured_reviews(limit=None):
     revs = FEATURED_REVIEWS[:limit] if limit else FEATURED_REVIEWS
