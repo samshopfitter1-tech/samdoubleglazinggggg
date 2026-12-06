@@ -29,16 +29,16 @@ function draw(s,opt){
   var o=[],X=P,Y=P;
   var defs='<defs><linearGradient id="gl'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f1fb"/><stop offset=".55" stop-color="#b9d9ee"/><stop offset="1" stop-color="#8dbcd9"/></linearGradient>'+
    '<linearGradient id="rf'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="sa'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset=".6" stop-color="#e3eaef"/><stop offset="1" stop-color="#d3dde4"/></linearGradient>'+
-   '<linearGradient id="sb'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f6"/><stop offset="1" stop-color="#d6e0e7"/></linearGradient>'+
-   '<filter id="st'+id+'" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.62  0 0 0 0 0.7  0 0 0 0 0.76  0 0 0 -3 1.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+   '<linearGradient id="sa'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset="1" stop-color="#dde5eb"/></linearGradient>'+
+   '<linearGradient id="sb'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6edf2"/><stop offset="1" stop-color="#cbd8e1"/></linearGradient>'+
+   '<filter id="st'+id+'" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="2.6" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter>'+
    '<pattern id="fr'+id+'" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e8eef3"/><circle cx="2" cy="2" r="1.1" fill="#fff"/><circle cx="5" cy="4.5" r=".8" fill="#d0dbe4"/></pattern>'+
    '<pattern id="wd'+id+'" width="44" height="12" patternUnits="userSpaceOnUse"><rect width="44" height="12" fill="'+base+'"/><path d="M0 3Q11 1 22 3T44 3M0 8Q13 10 24 8T44 9" stroke="'+shade(base,-.3)+'" stroke-width="1.1" fill="none" opacity=".55"/></pattern></defs>';
   function R(x,y,ww,hh,f,ex){o.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,ww).toFixed(1)+'" height="'+Math.max(0,hh).toFixed(1)+'" fill="'+f+'" '+(ex||'')+'/>')}
   function glass(x,y,ww,hh){
     R(x,y,ww,hh,GF,'stroke="'+edge+'" stroke-width="1"');
-    if(s.glass==='Satin')R(x,y,ww,hh,'#fff','opacity=".25"');
-    if(OBS&&s.glass!=='Satin')R(x,y,ww,hh,'#fff','filter="url(#st'+id+')"');
+    if(s.glass==='Satin')R(x,y,ww,hh,'#fff','opacity=".3"');
+    if(OBS&&s.glass!=='Satin')R(x,y,ww,hh,'#fff','filter="url(#st'+id+')" style="mix-blend-mode:multiply" opacity=".75"');
     if(!OBS)o.push('<polygon points="'+(x+ww*.12)+','+y+' '+(x+ww*.4)+','+y+' '+(x+ww*.04)+','+(y+hh*.5)+' '+x+','+(y+hh*.36)+'" fill="url(#rf'+id+')" opacity=".85"/>');
     if(s.bars==='Yes'){var b=Math.max(2,S*.35),cols=Math.max(2,Math.round(ww/(hh>ww*1.6?ww/2:70))),rows=Math.max(2,Math.round(hh/(ww/cols)));cols=Math.min(cols,4);rows=Math.min(rows,6);
       for(var i=1;i<cols;i++)R(x+ww*i/cols-b/2,y,b,hh,frame);for(var j=1;j<rows;j++)R(x,y+hh*j/rows-b/2,ww,b,frame)}
