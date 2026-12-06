@@ -10,7 +10,7 @@ SERVICES = [
     "offer": ["<a href=\"{R}services/upvc-windows/\">uPVC windows</a> — casement and tilt &amp; turn", "<a href=\"{R}services/aluminium-windows/\">Aluminium windows</a> — slim, modern frames",
               "<a href=\"{R}services/french-doors/\">French doors</a>", "<a href=\"{R}services/patio-doors/\">Patio doors</a>", "<a href=\"{R}services/bifold-doors/\">Bi-fold doors</a>",
               "<a href=\"{R}services/aluminium-sliding-doors/\">Aluminium sliding doors</a>", "Front and back doors", "<a href=\"{R}services/conservatories/\">Conservatories</a> and <a href=\"{R}services/roof-lanterns/\">roof lanterns</a>"],
-    "benefits": ["Warmer, quieter rooms", "Better security with multi-point locking", "Colours: white, anthracite grey, black, golden oak and rosewood", "10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 2 years"],
+    "benefits": ["Warmer, quieter rooms", "Better security with multi-point locking", "Colours: white, anthracite grey, black, golden oak and rosewood", "10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years"],
     "faqs": [
       ("Do I need measurements to get a quote?", "No. Send a photo and a rough idea of the size if you have it — we measure everything properly at the free survey."),
       ("Can I design my window or door online first?", "Yes — try our <a href=\"{R}design-your-window/\">3D designer</a> to choose the style, colour, glass and handles, then send the design with your quote request."),
@@ -26,7 +26,7 @@ SERVICES = [
     "benefits": ["Rooms stay warmer and lose less heat", "Less outside noise from traffic and neighbours", "Better security with multi-point locking", "No painting — just wipe the frames clean"],
     "energy": True,
     "faqs": [
-      ("How long do uPVC windows last?", "Good quality uPVC windows that are fitted properly last for many years with very little maintenance. Our 10-Year Frame Guarantee covers Frames – 10 years, Glass – 5 years and Locking mechanisms – 2 years."),
+      ("How long do uPVC windows last?", "Good quality uPVC windows that are fitted properly last for many years with very little maintenance. Our 10-Year Frame Guarantee covers Frames – 10 years, Glass – 5 years and Locking mechanisms – 5 years."),
       ("Do you remove the old windows?", "Yes. We take out the old frames, fit the new windows, seal and finish them, and take the old windows away."),
     ],
   },
@@ -198,7 +198,7 @@ HOME_WORK = [g[0] for g in GALLERY]
 HOME_FAQS = [
   ("How much do new windows or doors cost?", "Every job is different — the price depends on the size, style, material and number of windows or doors. Send us a few photos with rough sizes using the <a href=\"{R}contact/\">quote form</a> or on WhatsApp and we'll give you a free, no-obligation quote. We don't publish prices because every job is measured and made to order."),
   ("How long does fitting take?", "We'll confirm the fitting time with your quote. As a general guide, a single window takes a few hours and a typical house is often done in one to two days. Repairs, such as replacing a misted glass unit, are usually finished in one visit."),
-  ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 2 years. We're also fully insured."),
+  ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We're also fully insured."),
   ("Which areas do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
   ("My glass is broken — can you help quickly?", "Yes — we're open 7 days a week, 9am to 5pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> and we'll make it safe and arrange the new glass."),
 ]

@@ -73,7 +73,7 @@ META_PIXEL_ID = ""   # Meta (Facebook/Instagram) Pixel, e.g. "123456789012345"
 # GA_ID (above) = GA4 measurement ID, e.g. "G-ABC123XYZ". Use GA_ID or GTM_ID — not both for the same GA4 property.
 
 # Admin panel (/admin): the GitHub repository that holds this project, "owner/repo-name".
-GITHUB_REPO = "AkxshHans/samdoubleglazinggggg"
+GITHUB_REPO = "samshopfitter1-tech/samdoubleglazinggggg"
 
 # Homepage cover video (silent, looping). Leave "" to show the still photo only.
 # Put the approved clip in src/video/ and set e.g. HERO_VIDEO = "video/hero.mp4"
