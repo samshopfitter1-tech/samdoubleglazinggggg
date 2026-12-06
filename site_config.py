@@ -14,8 +14,8 @@ WHATSAPP = "447399331633"
 EMAIL = "info@samdoubleglazingltd.co.uk"        # shown on the site
 FORM_EMAIL = "info@samdoubleglazingltd.co.uk"   # where quote-form enquiries are delivered
 ADDRESS = {"street": "Thornton Road", "town": "Ilford", "postcode": "IG1 2ER", "country": "GB"}
-HOURS_TEXT = "Monday to Sunday, 9am – 5pm"
-HOURS_SHORT = "Open 7 days, 9am – 5pm"
+HOURS_TEXT = "Monday to Sunday, 7:30am – 7pm"
+HOURS_SHORT = "Open 7 days, 7:30am – 7pm"
 
 # Quote form: FormSubmit emails every enquiry (and photos as attachments) to FORM_EMAIL.
 # The first test submission sends an activation email to FORM_EMAIL — click the link in it once.

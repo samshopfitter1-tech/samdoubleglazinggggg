@@ -138,12 +138,12 @@ SERVICES = [
     "slug": "double-glazed-glass-replacement", "group": "Glass & repairs", "name": "Double Glazed Glass Replacement", "short": "Glass replacement", "tag": "Broken, cracked or old glass units replaced",
     "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after",
     "title": "Double Glazed Glass Replacement London | Broken Glass | Sam Double Glazing Ltd",
-    "desc": "Broken, cracked or old double glazed glass units replaced across London — windows, doors and conservatories. Open 7 days 9am–5pm. Call 07399 331633.",
+    "desc": "Broken, cracked or old double glazed glass units replaced across London — windows, doors and conservatories. Open 7 days 7:30am–7pm. Call 07399 331633.",
     "intro": "Broken, cracked or old double glazed units replaced with new energy-efficient glass — in windows, doors and conservatories across London.",
     "offer": ["Broken and cracked glass units replaced", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
-    "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 9am – 5pm"],
+    "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 7:30am – 7pm"],
     "faqs": [
-      ("My glass is broken — how quickly can you help?", "Call us on <a href=\"tel:{TEL}\">{PHONE}</a> — we're open 7 days, 9am to 5pm. We'll make the window or door safe and secure and arrange the new glass unit."),
+      ("My glass is broken — how quickly can you help?", "Call us on <a href=\"tel:{TEL}\">{PHONE}</a> — we're open 7 days, 7:30am to 7pm. We'll make the window or door safe and secure and arrange the new glass unit."),
       ("Do doors need safety glass?", "Glass in and around doors, and low-level glass, usually needs to be toughened or laminated safety glass. We'll always fit the right type."),
     ],
   },
@@ -200,7 +200,7 @@ HOME_FAQS = [
   ("How long does fitting take?", "We'll confirm the fitting time with your quote. As a general guide, a single window takes a few hours and a typical house is often done in one to two days. Repairs, such as replacing a misted glass unit, are usually finished in one visit."),
   ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We're also fully insured."),
   ("Which areas do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
-  ("My glass is broken — can you help quickly?", "Yes — we're open 7 days a week, 9am to 5pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> and we'll make it safe and arrange the new glass."),
+  ("My glass is broken — can you help quickly?", "Yes — we're open 7 days a week, 7:30am to 7pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> and we'll make it safe and arrange the new glass."),
 ]
 
 POSTS = [
