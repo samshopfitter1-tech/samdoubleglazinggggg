@@ -1297,7 +1297,7 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
  .hero2--cinematic .hero2-kicker{font-size:1.15rem}
  .hero2--cinematic .hero2-quote{width:100%;max-width:340px}
  .hero-details-actions{display:grid;grid-template-columns:1fr;gap:.8rem}
- .hero-details-actions .btn{width:100%;justify-content:center}
+ .hero-details-actions .btn{width:100%;justify-content:center;white-space:normal;text-align:center}
  .home-reviews-empty{display:block;text-align:center}
  .home-reviews-empty .link{margin-top:1rem}
  .google-rating{flex-wrap:wrap}

@@ -593,7 +593,7 @@ def build_home():
 <section class="hero-details"><div class="wrap hero-details-in">
  <p class="hero-details-copy">We supply and fit uPVC and aluminium windows and doors, replace misted glass and repair faulty hinges, handles and locks across London.</p>
  <div class="hero-details-actions">
-  <a class="btn btn-wa btn-lg" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo</a>
+  <a class="btn btn-wa btn-lg" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a>
   <a class="hero-design-link" href="{R}design-your-window/">Design Your Own {ic("arrow")}</a>
   <a class="hero-form-link" href="#quote">{ic("edit")}Get a quote using our form</a>
  </div>
