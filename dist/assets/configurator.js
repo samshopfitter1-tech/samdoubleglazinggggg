@@ -256,7 +256,11 @@ function suggestions(){
   });
 }
 function applyLayout(n,op,fan,pw){st.panels=n;st.open=op.slice();st.fan=fan?fan.slice():null;st.pw=pw?pw.slice():null}
-function applySug(sg){if(sg)applyLayout(sg.n,sg.open,sg.fan,sg.pw)}
+function applySug(sg){
+  if(!sg)return;
+  applyLayout(sg.n,sg.open,sg.fan,sg.pw);
+  if(sg.frenchToplight){st.frenchToplight=sg.frenchToplight;st.toplightLayout=sg.toplightLayout}
+}
 
 /* ---------- summary ---------- */
 function rows(){
@@ -286,9 +290,20 @@ function renderProducts(){
 }
 function renderSugs(){
   var box=$('.sugs');box.innerHTML='';
-  suggestions().forEach(function(sg){
-    var b=document.createElement('button');b.type='button';b.className='sug';var on=sg.n===st.panels&&sg.open.join()===st.open.join()&&String(sg.fan||'')===String(st.fan||'');b.setAttribute('aria-pressed',on);
-    var t=JSON.parse(JSON.stringify(st));t.panels=sg.n;t.open=sg.open;t.fan=sg.fan;t.pw=sg.pw;t.view='out';
+  var cards=suggestions();
+  if(hasFrenchToplight(st)){
+    cards=cards.flatMap(function(layout){
+      return ['Push-opening','Fixed'].flatMap(function(opening){
+        return ['Full width','Two equal panels'].map(function(division){
+          return Object.assign({},layout,{frenchToplight:opening,toplightLayout:division,
+            label:opening+' top window',sub:division+' · '+layout.label});
+        });
+      });
+    });
+  }
+  cards.forEach(function(sg){
+    var b=document.createElement('button');b.type='button';b.className='sug';var on=sg.n===st.panels&&sg.open.join()===st.open.join()&&String(sg.fan||'')===String(st.fan||'');if(sg.frenchToplight)on=on&&sg.frenchToplight===st.frenchToplight&&sg.toplightLayout===st.toplightLayout;b.setAttribute('aria-pressed',on);
+    var t=JSON.parse(JSON.stringify(st));if(sg.frenchToplight){t.frenchToplight=sg.frenchToplight;t.toplightLayout=sg.toplightLayout}t.panels=sg.n;t.open=sg.open;t.fan=sg.fan;t.pw=sg.pw;t.view='out';
     b.innerHTML='<span class="pv">'+draw(t,{size:90})+'</span><span><b>'+sg.label+'</b><small>'+sg.sub+'</small></span>';
     b.addEventListener('click',function(){touched();applySug(sg);sync()});box.appendChild(b);
   });
