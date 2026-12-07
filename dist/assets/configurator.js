@@ -12,12 +12,15 @@ var PRODUCTS={
   bifold:{name:'Bi-fold doors',full:'Bi-fold doors',svc:{uPVC:'Bi-fold Doors',Aluminium:'Bi-fold Doors'},w:2400,h:2100,dir:'Outward',mat:'Aluminium'},
   sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Outward'}
 };
-var st={product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
+var st={frenchToplight:'Fixed',product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
 var started=false;function track(n,p){if(window.sdgTrack)window.sdgTrack(n,p||{})}
 function touched(){if(!started){started=true;track('configurator_start',{product:st.product})}}
 
 /* ---------- drawing ---------- */
 function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;var m=function(c){return Math.max(0,Math.min(255,Math.round(f<0?c*(1+f):c+(255-c)*f)))};return 'rgb('+m(r)+','+m(g)+','+m(b)+')'}
+function hasFrenchToplight(design){
+  return design.product==='french' && design.h>2100;
+}
 var uid=0;
 function draw(s,opt){
   opt=opt||{};var id='w'+(uid++);
@@ -57,6 +60,17 @@ function draw(s,opt){
   if(isDoor)R(X-3,Y+h-Math.max(4,F*.5),w+6,Math.max(4,F*.5),'#9aa3ad','rx="1"');
   else R(X-6,Y+h-2,w+12,Math.max(6,F*.8),hi,'stroke="'+edge+'" stroke-width="1" rx="2"');
   var n=s.panels,ix=X+F,iy=Y+F,iw=w-2*F,ih=h-2*F-(isDoor?F*.2:0),pw=[],i,tot=0;
+  if(hasFrenchToplight(s)){
+    var lightHeight=Math.max(12,(H-2100)*sc);
+    glass(ix,iy,iw,lightHeight);
+    if(s.frenchToplight==='Push-opening'){
+      tmark(ix,iy,iw,lightHeight);
+      hbar(ix+iw/2,iy+lightHeight-2);
+    }
+    var transom=lightHeight+F;
+    iy+=transom;
+    ih-=transom;
+  }
   /* panel widths (French doors: side panels narrower) */
   if(s.product==='french'&&n===4){var side=Math.max(.15,Math.min(.3,(s.w-1300)/2/s.w));pw=[side,(1-2*side)/2,(1-2*side)/2,side]}
   else if(s.pw&&s.pw.length===n)pw=s.pw.slice();
@@ -244,6 +258,7 @@ function rows(){
   var KIND=function(v){return v==='top'?'top-hung':v?'side-hung':'fixed'};
   var winLayout=st.panels+(st.panels===1?' panel: ':' panels: ')+st.open.map(KIND).join(', ')+(st.fan?'; top lights: '+st.fan.map(function(v){return v?'top opener':'fixed'}).join(', '):'');
   var layout=st.product==='windows'&&st.style==='Sash Window'?'Two vertically sliding sashes':st.product==='windows'&&st.style==='Bay Window'?'Three-part bay (opening sides, fixed centre)':st.product==='windows'&&st.style==='Casement'?winLayout:st.product==='bifold'?(st.bifoldMode==='321'?'2 folding sashes + 1 independent master sash ('+st.masterSide.toLowerCase()+' side)':'3 folding sashes, folding to the '+st.foldSide.toLowerCase()):st.product==='french'?(st.panels===2?'Pair of doors':'Pair of doors + 2 side panels'):st.panels+' panels ('+no+' opening, '+(st.panels-no)+' fixed)';
+  if(hasFrenchToplight(st))layout+='; '+st.frenchToplight+' toplight';
   return[['Product',st.product==='windows'?(/window$/i.test(st.style)?st.style:st.style+' window'):P.full],['Material',st.material],['Size',st.w+' mm (W) × '+st.h+' mm (H)'],['Layout',layout],
     ['Opening',st.product==='windows'&&st.style==='Sash Window'?'Vertical sliding':st.dir+(st.product==='sliding'?'':', handle '+st.hand.toLowerCase())],['Colour (outside)',COLOURS[st.out]+' · '+RAL[st.out]],['Colour (inside)',COLOURS[st.in]+' · '+RAL[st.in]],
     ['Glass',(st.glass==='Clear'?'Clear':'Obscure – '+st.glass)+(st.bars==='Yes'?', Georgian bars':'')],['Handles',st.handle]];
@@ -278,6 +293,12 @@ function renderLayout(){
   for(var n=min;n<=max;n++){if(p==='french'&&n===3)continue;(function(n){var b=document.createElement('button');b.type='button';b.textContent=n+(n===1?' panel':' panels');b.setAttribute('aria-pressed',st.panels===n);
     b.addEventListener('click',function(){touched();applyLayout(n,openPattern(p,n),null,null);sync()});pc.appendChild(b)})(n)}
   var pt=$('.ptoggles');pt.innerHTML='';var can=(p==='windows'&&!bay&&!sash)||p==='sliding';$('.op-h').hidden=!(can||bay);pt.hidden=!(can||bay);$('.standard-layout-controls').hidden=p==='bifold'||sash;var bc=$('.bifold-controls');bc.hidden=p!=='bifold';bc.innerHTML='';if(p==='bifold'){st.panels=3;st.open=[true,true,true];bc.innerHTML='<h3>Bi-fold configuration</h3><div class="opts"><button type="button" data-bifold-mode="321" aria-pressed="'+(st.bifoldMode==='321')+'">2 folding sashes + 1 independent sash<small>Two panels fold together; one master door opens independently.</small></button><button type="button" data-bifold-mode="330" aria-pressed="'+(st.bifoldMode==='330')+'">3 folding sashes + 0 independent sash<small>All three panels fold and stack to one side.</small></button></div>'+(st.bifoldMode==='321'?'<h3>Independent master door position</h3><div class="opts"><button type="button" data-master-side="Left" aria-pressed="'+(st.masterSide==='Left')+'">Left</button><button type="button" data-master-side="Right" aria-pressed="'+(st.masterSide==='Right')+'">Right</button></div><p class="note">The selected panel opens independently; the other two panels fold together.</p>':'<h3>Folding direction</h3><div class="opts"><button type="button" data-fold-side="Left" aria-pressed="'+(st.foldSide==='Left')+'">Fold left</button><button type="button" data-fold-side="Right" aria-pressed="'+(st.foldSide==='Right')+'">Fold right</button></div><p class="note">All three panels fold and stack to the selected side.</p>');}
+  if(hasFrenchToplight(st)){
+    pt.hidden=false;
+    var group=document.createElement('div');
+    group.innerHTML='<h3>Window above French doors</h3><div class="opts"><button type="button" data-k="frenchToplight" data-v="Fixed">Fixed</button><button type="button" data-k="frenchToplight" data-v="Push-opening">Push-opening</button></div>';
+    pt.appendChild(group);
+  }
   if(bay){var info=document.createElement('p');info.className='note';info.textContent='Bay window: fixed centre section with opening side casements.';pt.appendChild(info)}if(sash){pt.hidden=false;var sinfo=document.createElement('p');sinfo.className='note';sinfo.textContent='Sash window: two vertically sliding sashes with a central meeting rail.';pt.appendChild(sinfo)}
   var cas=p==='windows'&&st.style==='Casement',WRr=winRules();
   if(can)st.open.forEach(function(v,k){var b=document.createElement('button');b.type='button';b.className='ptg'+(v?' on':'');b.innerHTML='<span>Panel '+(k+1)+'</span><b>'+(cas?(v==='top'?'Top-hung':v?'Side-hung':'Fixed'):v?(p==='sliding'?'Sliding':'Opening'):'Fixed')+'</b>';
