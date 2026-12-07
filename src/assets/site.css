@@ -1247,6 +1247,7 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
   margin:0 0 1.35rem;
   text-shadow:0 2px 14px rgba(0,0,0,.35);
 }
+.hero-quote-actions{display:flex;flex-wrap:wrap;gap:.65rem;width:100%}
 .hero2--cinematic .hero2-quote{
   display:inline-flex;
   align-items:center;

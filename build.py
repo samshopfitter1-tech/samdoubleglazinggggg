@@ -155,7 +155,7 @@ def header(R, path):
   <a href="{R or './'}" class="home"{home_cur}>{ic("home")}Home</a>
   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"{svc_cur}>Our Services {ic("chev")}</button><div class="dd-menu">{dd}</div></div>
   {links}
-  <a class="navcta" href="{quote_href}">Get a Free Quote {ic("arrow")}</a>
+  <a class="navcta" href="{quote_href}">Online Quote Form {ic("arrow")}</a>
  </div>
 </nav>
 <nav class="mobnav" id="mobnav" aria-label="Mobile">
@@ -585,7 +585,10 @@ def build_home():
   <div class="hero2-txt">
    <h1>Double Glazing London</h1>
    <p class="hero2-kicker">Windows, Doors, Installation &amp; Repairs</p>
-   <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
+   <div class="hero-quote-actions">
+    <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
+    <a class="btn btn-wa btn-lg hero2-quote" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a>
+   </div>
   </div>
   <div class="hero2-dots" role="group" aria-label="Photos">{dots}</div>
  </div>
@@ -593,7 +596,6 @@ def build_home():
 <section class="hero-details"><div class="wrap hero-details-in">
  <p class="hero-details-copy">We supply and fit uPVC and aluminium windows and doors, replace misted glass and repair faulty hinges, handles and locks across London.</p>
  <div class="hero-details-actions">
-  <a class="btn btn-wa btn-lg" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a>
   <a class="hero-design-link" href="{R}design-your-window/">Design Your Own {ic("arrow")}</a>
   <a class="hero-form-link" href="#quote">{ic("edit")}Get a quote using our form</a>
  </div>
