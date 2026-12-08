@@ -279,8 +279,8 @@ $$('form.qform').forEach(function(form){
     drop.addEventListener('drop',function(e){add(e.dataTransfer.files)});
   }
   var shrink=function(f){return new Promise(function(res){
-    if(!window.createImageBitmap||f.size<500000)return res(f);
-    createImageBitmap(f).then(function(bm){var s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=d.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    if(!window.createImageBitmap||f.size<300000)return res(f);
+    createImageBitmap(f).then(function(bm){var s=Math.min(1,1400/Math.max(bm.width,bm.height)),c=d.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
       c.toBlob(function(b){res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.8)}).catch(function(){res(f)})})};
 
   /* validation — shown only after a submit attempt or leaving a field */
@@ -303,6 +303,27 @@ $$('form.qform').forEach(function(form){
       out.forEach(function(f,i){if(!inputs[i])return;try{var dt=new DataTransfer();dt.items.add(f);inputs[i].files=dt.files}catch(err){}});
       fillAttribution(form);save(true);
       try{sessionStorage.setItem('sdg-lead',(form.querySelector('input[name=need]:checked')||{}).value||'quote')}catch(err){}
+      /* send in the background (hidden frame) and thank the customer straight away */
+      var hasPhotos=out.length>0,fr=d.createElement('iframe'),fname='sdg-send-'+Date.now(),done=false;
+      fr.name=fname;fr.title='Sending enquiry';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+      fr.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0';
+      d.body.appendChild(fr);
+      var guard=function(ev){if(!done){ev.preventDefault();ev.returnValue='';return ''}};
+      window.addEventListener('beforeunload',guard);
+      var card=form.closest('.form-card')||form.parentNode,tel=d.querySelector('a[href^="tel:"]'),telHref=tel?tel.getAttribute('href'):'tel:+447399331633';
+      var ty=d.createElement('div');ty.className='ty-panel';ty.setAttribute('role','status');ty.setAttribute('aria-live','polite');
+      ty.innerHTML='<div class="ty-tick" aria-hidden="true">✓</div><h3>Thank you — we\'ve got your enquiry</h3>'+
+        '<p>We\'ll look at your details'+(hasPhotos?' and photos':'')+' and get back to you with a quote during opening hours.</p>'+
+        '<p class="ty-status"><span class="ty-spin" aria-hidden="true"></span><span class="ty-txt">'+(hasPhotos?'Uploading your photos — please keep this page open for a moment…':'Finishing sending…')+'</span></p>'+
+        '<p class="ty-urgent">Urgent, e.g. broken glass? Call <a href="'+telHref+'"><strong>07399 331633</strong></a>.</p>';
+      fail.hidden=true;form.hidden=true;card.appendChild(ty);ty.scrollIntoView({behavior:'smooth',block:'center'});
+      var finish=function(ok){if(done)return;done=true;window.removeEventListener('beforeunload',guard);clearTimeout(slow);
+        var st=$('.ty-status',ty);
+        if(ok){st.classList.add('ok');st.innerHTML='<span class="ty-txt">✓ '+(hasPhotos?'Photos sent — all done.':'All sent.')+'</span>';try{localStorage.removeItem(DK)}catch(err){}}
+        else{st.classList.add('warn');st.innerHTML='<span class="ty-txt">This is taking longer than usual. If you don\'t hear from us, please <a class="ty-wa" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText())+'" rel="noopener">send your details on WhatsApp</a>.</span>'}};
+      var slow=setTimeout(function(){finish(false)},180000);
+      fr.addEventListener('load',function(){var h='';try{h=fr.contentWindow.location.href}catch(err){h='x'}if(h&&h!=='about:blank')finish(true)});
+      form.target=fname;
       HTMLFormElement.prototype.submit.call(form);
     });
   });
