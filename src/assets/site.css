@@ -1378,3 +1378,6 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 @keyframes tyspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ty-spin{animation:none}}
 .ty-urgent{font-size:.88rem!important}
+
+/* Keep the complete French door installation visible in its service card. */
+.pim.pim-portrait img{object-fit:contain}

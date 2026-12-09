@@ -499,7 +499,7 @@ def region_cards(R):
 # ================================================================ PAGES
 HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows", "White uPVC windows and back door fitted by Sam Double Glazing Ltd"),
             ("Aluminium Windows", "services/aluminium-windows/", "card-aluminium-windows", "Slim dark grey aluminium window frame"),
-            ("French Doors", "services/french-doors/", "card-french-doors", "White uPVC French door with side panel"),
+            ("French Doors", "services/french-doors/", "card-french-doors-retouched", "White uPVC French double doors fitted by Sam Double Glazing Ltd"),
             ("Bi-fold Doors", "services/bifold-doors/", "illus-bifold-doors", "Illustration of bi-fold doors partly folded"),
             ("Sliding Patio Doors", "services/patio-doors/", "illus-patio-doors", "Illustration of a sliding patio door partly open"),
             ("Misted Glass Replacement", "services/misted-glass-replacement/", "card-misted-glass", "The same window misted before and clear after")]
@@ -601,7 +601,7 @@ def build_home():
  </div>
 </div></section>'''
     options = f'''<section class="opts-sec" id="options"><div class="wrap"><div class="opt3">{"".join(f'<a class="ocard rv" href="{R}{u}"><span class="oic">{ic(i)}</span><span class="obody"><b>{t}</b><span>{d}</span></span><span class="ogo">{ic("arrow")}</span></a>' for i, t, d, u in OPTIONS)}</div></div></section>'''
-    cards = "".join(f'''<a class="pcard rv" href="{R}{u}"><span class="pim">{img(R, im, alt)}</span><span class="plb"><b>{esc(n)}</b><i>{ic("arrow")}</i></span></a>''' for n, u, im, alt in HOME_SVC)
+    cards = "".join(f'''<a class="pcard rv" href="{R}{u}"><span class="pim{' pim-portrait' if im == 'card-french-doors-retouched' else ''}">{img(R, im, alt)}</span><span class="plb"><b>{esc(n)}</b><i>{ic("arrow")}</i></span></a>''' for n, u, im, alt in HOME_SVC)
     services = f'''<section id="services" class="sec"><div class="wrap">
  <div class="ctitle"><h2>Our Services</h2><p>Professional installation, replacement and repairs for your home or business.</p></div>
  <div class="pgrid">{cards}</div>
