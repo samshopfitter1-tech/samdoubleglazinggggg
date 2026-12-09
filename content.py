@@ -160,6 +160,48 @@ SERVICES = [
       ("Can you repair windows you didn't fit?", "Yes — we repair most uPVC and aluminium windows and doors, whoever fitted them."),
     ],
   },
+  {
+    "slug": "window-hinge-repair", "group": "Glass & repairs", "name": "Window Hinge Repair", "short": "Window hinge repair", "tag": "Sagging, stiff or broken hinges fixed",
+    "icon": "wrench", "img": "card-window-hinge", "alt": "Rusted uPVC window hinge before and new hinge after",
+    "title": "Window Hinge Repair London | uPVC Hinges Replaced | Sam Double Glazing Ltd",
+    "desc": "uPVC and aluminium window hinges repaired and replaced across London. Windows that sag, stick, won't close or won't lock fixed in one visit. Free quotes: 07399 331633.",
+    "intro": "If a window drops, sticks, won't close properly or swings open in the wind, the hinges are usually worn out. We replace the hinges and set the window back in line, so it opens, closes and locks properly again.",
+    "offer": ["Friction stay hinges replaced on casement windows", "Easy-clean and egress (fire escape) hinges", "Tilt &amp; turn window hinges and corner gear", "Sagging sashes lifted and re-packed", "Restrictors fitted on upper-floor windows", "Locking checked and adjusted after the repair"],
+    "benefits": ["Usually done in one visit", "Far cheaper than a new window", "Window closes, seals and locks properly again", "Send a photo or short video for a quick price"],
+    "faqs": [
+      ("How do I know if my window hinges need replacing?", "Common signs are a window that drops when you open it, rubs on the frame, won't stay open, won't close flush or only locks if you push hard. Rust or cracks on the metal hinge arms are another sign."),
+      ("Can you match the hinges on my old windows?", "Usually, yes. Send us a photo of the hinge and the length of the hinge arm, and we'll bring the right size. We repair most uPVC and aluminium windows, whoever fitted them."),
+      ("Is a broken hinge dangerous?", "It can be. A window with a failed hinge can drop out of line or swing open, and on upper floors that is a safety risk. It's worth fixing early."),
+    ],
+  },
+  {
+    "slug": "door-lock-repair", "group": "Glass & repairs", "name": "Door Lock & Mechanism Repair", "short": "Door lock repair", "tag": "uPVC doors that won't lock or open",
+    "icon": "door", "img": "work-white-french-door", "alt": "White uPVC door with side panel",
+    "title": "uPVC Door Lock Repair London | Multi-Point Mechanisms | Sam Double Glazing Ltd",
+    "desc": "uPVC and composite door locks, multi-point mechanisms (gearboxes), handles and cylinders repaired and replaced across London. Free quotes: 07399 331633.",
+    "intro": "When a uPVC door won't lock, the handle goes floppy or you have to lift it hard, the problem is usually the multi-point mechanism or a door that has dropped. We find the cause, fix the door's alignment and replace only the parts that have failed.",
+    "offer": ["Multi-point locking mechanisms (gearboxes) replaced", "Floppy or snapped handles replaced", "Euro cylinders replaced, including anti-snap cylinders", "Dropped doors adjusted so the lock lines up again", "Hinges and keeps adjusted or replaced", "uPVC, composite, French and patio doors"],
+    "benefits": ["Security restored the same visit where possible", "We fix the cause, not just the lock", "No new door needed in most cases", "Send a photo of the edge of the door for a quick price"],
+    "faqs": [
+      ("My uPVC door won't lock — is it the lock or the door?", "Often it's both. When a door drops even a few millimetres, the locking points stop lining up and forcing the handle strains the mechanism. We adjust the door first, then replace the mechanism if it has been damaged."),
+      ("What should I send for a quote?", "A photo of the whole door, a photo of the metal strip on the edge of the door (where the lock points are), and a short note of what happens when you lift the handle."),
+      ("Can you upgrade to an anti-snap cylinder?", "Yes. We can fit an anti-snap euro cylinder when we repair the lock, or on its own."),
+    ],
+  },
+  {
+    "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Emergency Glass Replacement", "short": "Emergency glass replacement", "tag": "Broken glass measured today, fitted next day",
+    "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after", "emergency": True,
+    "title": "Emergency Glass Replacement London | Broken Window Glass | Sam Double Glazing Ltd",
+    "desc": "Broken or smashed double glazing? Measured the same day and new glass fitted the next day across London. Open 7 days, 7:30am–7pm. Call 07399 331633.",
+    "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call us and we'll come out to measure the same day, then fit the new sealed glass unit the next day in most cases.",
+    "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
+    "benefits": ["Open 7 days a week, 7:30am – 7pm", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 5 years"],
+    "faqs": [
+      ("How quickly can you replace broken glass?", "We usually measure the same day you call and fit a standard double glazed unit the next day. Toughened safety glass takes about 3–4 days to make, and a next-day option is available for an extra charge."),
+      ("Do I need toughened glass?", "Building rules require safety glass in some places, such as glass in and next to doors and low-level glass near the floor. We'll tell you which type your window or door needs when we measure."),
+      ("Can I claim on my insurance?", "Many home insurance policies cover accidental glass breakage. We can give you a written quote and invoice to send to your insurer."),
+    ],
+  },
 ]
 
 REGIONS = [
