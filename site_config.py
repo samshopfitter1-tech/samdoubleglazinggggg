@@ -78,14 +78,13 @@ GITHUB_REPO = "samshopfitter1-tech/samdoubleglazinggggg"
 # Put the approved clip in src/video/ and set e.g. HERO_VIDEO = "video/hero.mp4"
 HERO_VIDEO = ""
 
-# Service areas: the Google Business Profile list plus places from reviews (used in the Google schema)
-GBP_AREAS = ["Barnet", "Ilford", "Barking", "Bromley", "Croydon", "Enfield", "Mitcham", "Romford", "Chigwell", "Dagenham",
-             "Gravesend", "Chelmsford", "Bexleyheath", "Lewisham", "Streatham", "Walthamstow", "Whitechapel", "Shenfield",
-             "Brentwood", "Sydenham", "Dartford", "Chatham", "Tilbury",
-             "Redbridge", "Gants Hill", "Barkingside", "Seven Kings", "Goodmayes", "Newbury Park", "Wanstead", "Woodford Green",
-             "Leytonstone", "Forest Gate", "Manor Park", "Beckton", "Chingford", "Hornchurch", "Upminster", "Rainham", "Harold Wood",
-             "Gidea Park", "Collier Row", "Loughton", "Buckhurst Hill", "Epping", "Grays", "Thurrock", "Basildon", "Billericay",
-             "Erith", "Sidcup", "Welling", "Thamesmead", "Abbey Wood"]
+# Service areas: the 20 Google Business Profile areas (updated 9 Dec 2026) first, then nearby places (used in the Google schema)
+GBP_AREAS = ["Ilford", "Redbridge", "Barking", "Dagenham", "Romford", "Havering", "Hornchurch", "Woodford", "Wanstead", "Chigwell",
+             "Walthamstow", "Waltham Forest", "Stratford", "Newham", "Enfield", "Lewisham", "Bexleyheath", "Dartford", "Chelmsford",
+             "Gants Hill", "Barkingside", "Seven Kings", "Goodmayes", "Newbury Park", "Woodford Green", "Leyton", "Leytonstone",
+             "Forest Gate", "Manor Park", "East Ham", "Beckton", "Chingford", "Upminster", "Rainham", "Harold Wood", "Gidea Park",
+             "Collier Row", "Chadwell Heath", "Loughton", "Buckhurst Hill", "Epping", "Brentwood", "Grays", "Thurrock", "Basildon",
+             "Billericay", "Erith", "Sidcup", "Welling", "Thamesmead", "Abbey Wood"]
 # Outside London, shown on the Areas page
 SURROUNDING = ["Chigwell", "Loughton", "Buckhurst Hill", "Epping", "Brentwood", "Shenfield", "Billericay", "Basildon", "Chelmsford",
                "Grays", "Thurrock", "Tilbury", "Dartford", "Gravesend", "Chatham"]
