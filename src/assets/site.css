@@ -1292,7 +1292,7 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
  .hero-details-actions{align-items:flex-start}
 }
 @media(max-width:560px){
- .hero2--cinematic{min-height:clamp(510px,68svh,650px)}
+ .hero2--cinematic{min-height:clamp(558px,calc(68svh + 48px),698px)}
  .hero2--cinematic .hero2-in{padding-bottom:1.25rem}
  .hero2--cinematic h1{font-size:clamp(1.9rem,7.5vw,2.6rem);max-width:15ch}
  .hero2--cinematic .hero2-kicker{font-size:1rem}
