@@ -1378,3 +1378,14 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 @keyframes tyspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ty-spin{animation:none}}
 .ty-urgent{font-size:.88rem!important}
+
+/* Phone cover: keep the photo visible — text and buttons sit lower and slimmer (9 Dec 2026) */
+@media (max-width:560px){
+ .hero2--cinematic .hero2-in{min-height:540px!important;justify-content:flex-end;padding-bottom:1.4rem}
+ .hero2--cinematic .hero2-shade{background:linear-gradient(0deg,rgba(9,27,51,.92) 0%,rgba(9,27,51,.7) 30%,rgba(9,27,51,.08) 58%,rgba(9,27,51,0) 100%)}
+ .hero2--cinematic h1{font-size:2.1rem;margin-bottom:.35rem}
+ .hero2--cinematic .hero2-kicker{font-size:1rem;margin-bottom:.9rem}
+ .hero2--cinematic .hero-quote-actions{flex-wrap:nowrap;gap:.5rem}
+ .hero2--cinematic .hero2-quote{flex:1 1 0;min-width:0;width:auto;max-width:none;min-height:46px;padding:.5rem .6rem;font-size:.82rem;line-height:1.2;white-space:normal;text-align:center;gap:.35rem}
+ .hero2--cinematic .hero2-quote svg{width:16px;height:16px;flex:none}
+}
