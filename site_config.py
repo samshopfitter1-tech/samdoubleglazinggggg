@@ -3,7 +3,7 @@
 Anything left empty ("") is simply hidden on the site until it is filled in.
 """
 
-DOMAIN = "https://samdoubleglazingltd.co.uk"
+DOMAIN = "https://www.samdoubleglazingltd.co.uk"
 BRAND = "Sam Double Glazing Ltd"
 LEGAL_NAME = "Sam Double Glazing Limited"   # official company name
 SHORT_LEGAL = "Sam Double Glazing Ltd"     # correct short form
