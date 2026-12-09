@@ -2,7 +2,7 @@
 """Builds the static website into ./dist  —  run:  python3 build.py"""
 import json, os, re, shutil, html, math, datetime
 from site_config import *
-from content import SERVICES, REGIONS, GALLERY, HOME_WORK, HOME_FAQS, POSTS
+from content import SERVICES, REGIONS, GALLERY, HOME_WORK, HOME_FAQS, POSTS, TOWNS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
@@ -818,7 +818,7 @@ def build_areas():
 <section><div class="wrap two">
  <div class="prose">
   <h2>Our services in {r["name"]}</h2><ul class="ticks">{svc}</ul>
-  <h2>Places we cover</h2><p>{", ".join(f'<a href="{R2}double-glazing-ilford/">{p}</a>' if p == "Ilford" else p for p in r["places"])} — and everywhere in between.</p>
+  <h2>Places we cover</h2><p>{", ".join(place_link(R2, p) for p in r["places"])} — and everywhere in between.</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{pcs}</div>
   <h2>Other areas</h2><p>{others}</p>
  </div>
@@ -857,6 +857,49 @@ def build_ilford():
     page(path, f"Double Glazing Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in Ilford (IG1–IG11). Based on Thornton Road, Ilford. Free quotes: {PHONE_DISPLAY}.",
          body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": "Double glazing in Ilford", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "Ilford"}}], priority="0.9")
+
+TOWN_PLACE = {"Ilford": "double-glazing-ilford/", "Romford": "double-glazing-romford/", "Barking": "double-glazing-barking-dagenham/",
+              "Dagenham": "double-glazing-barking-dagenham/", "Walthamstow": "double-glazing-walthamstow/",
+              "Woodford": "double-glazing-woodford-wanstead/", "Wanstead": "double-glazing-woodford-wanstead/"}
+def place_link(R, p):
+    return f'<a href="{R}{TOWN_PLACE[p]}">{p}</a>' if p in TOWN_PLACE else p
+
+def build_towns():
+    R = "../"
+    for t in TOWNS:
+        path = f"double-glazing-{t['slug']}/"
+        region = next(r for r in REGIONS if r["slug"] == t["region"])
+        cr = [("Home", ""), ("Areas", "areas/"), (f"Double glazing {t['name']}", path)]
+        chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in t["postcodes"])
+        svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
+        nearby = " · ".join([f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t])
+        faqs = [(f"Do you cover {t['name']}?", f"Yes. We are based in Ilford and cover {t['name']} and nearby areas including {', '.join(t['places'][:5])}, plus postcodes {', '.join(t['postcodes'])}."),
+                (f"Can you replace misted glass in {t['name']} without a new window?", "Usually, yes. If the frame is in good condition we make a new sealed glass unit to size and fit it into your existing frame, which costs far less than a new window."),
+                ("Do you charge for quotes or call-outs?", "No. Quotes are free with no obligation. Send a few photos and rough sizes on WhatsApp or through the quote form and we will price the job."),
+                ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 5 years, locking mechanisms 5 years. We are fully insured.")]
+        body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Double glazing in {esc(t["name"])}</h1><p class="lead">{esc(t["lead"])}</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+<section><div class="wrap two">
+ <div class="prose">
+  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{esc(t["homes"])}</p>
+  <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
+  <h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
+  <h2>Landlords and letting agents</h2><p>We price from photos with no call-out charge, can deal with tenants directly, and send before and after photos when the job is done. Read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
+  <h2>Places we cover</h2><p>{", ".join(t["places"])} — and the rest of <a href="{R}areas/{region["slug"]}/">{region["name"]}</a>.</p>
+  <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
+  <h2>Questions</h2>{faq_html(faqs, R)}
+  <h2>Nearby</h2><p>{nearby}</p>
+ </div>
+ <aside class="side"><div class="box navy"><h3>Free quote in {esc(t["name"])}</h3><p>Send a few photos and rough sizes — we'll reply during opening hours.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
+ <div class="box"><h3>Based nearby</h3><p style="color:var(--ink-2)">{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p><p style="color:var(--ink-2);margin-top:.6rem">{HOURS_TEXT}</p></div></aside>
+</div></section>
+{cta_band(R)}"""
+        page(path, f"Double Glazing {t['name']} | Windows & Doors | {BRAND}",
+             f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in {t['name']} ({', '.join(t['postcodes'][:4])}). Based in Ilford. Free quotes: {PHONE_DISPLAY}.",
+             body, schema=[crumbs_schema(cr), faq_schema(faqs),
+                           {"@context": "https://schema.org", "@type": "Service", "name": f"Double glazing in {t['name']}", "provider": {"@id": BIZ_ID},
+                            "areaServed": [{"@type": "Place", "name": p} for p in t["places"]]}], priority="0.8")
 
 def build_work():
     R = "../"
@@ -1005,7 +1048,7 @@ def build_blog():
     cards = "".join(f'<a class="post-card rv" href="{R}blog/{p["slug"]}/"><div class="im">{img(R, p["img"], p["alt"])}</div><div class="bd"><small>{p["cat"]} · {p["mins"]} min read</small><h3>{esc(p["title"])}</h3><p>{esc(p["desc"])}</p><span class="link">Read article {ic("arrow")}</span></div></a>' for p in POSTS)
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Blog", "blog/")])}<h1>Advice &amp; guides</h1><p class="lead">Plain-English advice on windows, doors, glass and repairs from the {BRAND} team.</p></div></section>
 <section><div class="wrap"><div class="posts">{cards}</div></div></section>{cta_band(R)}'''
-    page("blog/", f"Window & Door Advice Blog | {BRAND}", "Practical advice on misted double glazing, choosing bifold, sliding or French doors, and adding roof windows to your loft.",
+    page("blog/", f"Window & Door Advice Blog | {BRAND}", "Practical advice on misted double glazing, dropped doors, FENSA certificates, EPC C rules for landlords, garden doors and roof windows.",
          body, schema=[crumbs_schema([("Home", ""), ("Blog", "blog/")])])
     for p in POSTS:
         path = f"blog/{p['slug']}/"; R2 = "../../"
@@ -1044,6 +1087,16 @@ def build_seo_files():
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you/\nDisallow: /admin/\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write(DOMAIN.split("//")[1] + "\n")
+    llms = [f"# {BRAND}", "",
+            f"> {BRAND} (Companies House {COMPANY_NO}) is a window, door and glazing company based in Ilford, East London. "
+            "It supplies, installs and repairs uPVC and aluminium windows and doors, French, patio, bifold and sliding doors, "
+            "conservatories and roof lanterns, and replaces misted and broken double glazed glass units across all of London, plus nearby Essex and Kent.", "",
+            f"- Phone and WhatsApp: {PHONE_DISPLAY}", f"- Email: {EMAIL}", f"- Address: {ADDRESS['street']}, {ADDRESS['town']} {ADDRESS['postcode']}",
+            f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
+            "- Guarantee on new windows and doors: frames 10 years, glass 5 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
+            "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+    open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
 # ---------------------------------------------------------------- admin data (edited in /admin)
@@ -1278,6 +1331,6 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
-    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_work(); build_reviews(); build_about()
+    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")

@@ -336,3 +336,134 @@ POSTS = [
 """
   },
 ]
+
+# ---------------------------------------------------------------- town pages (local search and AI answers)
+# Each town gets its own page at /double-glazing-<slug>/ with content written for that town.
+TOWNS = [
+  {"slug": "romford", "name": "Romford", "region": "east-london",
+   "places": ["Romford town centre", "Gidea Park", "Collier Row", "Harold Wood", "Harold Hill", "Hornchurch", "Upminster", "Elm Park", "Rush Green", "Chadwell Heath"],
+   "postcodes": ["RM1", "RM2", "RM3", "RM5", "RM7", "RM11", "RM12", "RM14"],
+   "lead": "Romford is a short drive from our Ilford base, so we cover Romford and the rest of Havering for new windows and doors, misted glass replacement and repairs.",
+   "homes": "Most homes around Romford, Collier Row and Harold Wood are 1930s semis and post-war houses, many still on their first or second set of double glazing. Older glazing like this often has misted units, dropped doors and worn hinges, which we can usually repair without replacing the whole window. Gidea Park also has older Edwardian and garden-suburb homes in a conservation area, where we can advise on styles that suit the house."},
+  {"slug": "barking-dagenham", "name": "Barking & Dagenham", "region": "east-london",
+   "places": ["Barking", "Dagenham", "Becontree", "Chadwell Heath", "Barking Riverside", "Upney", "Marks Gate", "Castle Point"],
+   "postcodes": ["IG11", "RM6", "RM8", "RM9", "RM10"],
+   "lead": "Barking and Dagenham sits right next to Ilford, so we are close by for window and door repairs, glass replacement and new installations.",
+   "homes": "Large parts of the borough, especially around Becontree, are 1920s and 1930s houses where windows have been replaced over the years, often at different times and in different styles. Many are now rented, so we work with landlords and letting agents as well as homeowners. Newer flats in Barking town centre and Barking Riverside often need hinge, handle and lock repairs rather than new windows."},
+  {"slug": "walthamstow", "name": "Walthamstow", "region": "east-london",
+   "places": ["Walthamstow", "Walthamstow Village", "Higham Hill", "Blackhorse Road", "Leyton", "Leytonstone", "Chingford", "Highams Park"],
+   "postcodes": ["E17", "E10", "E11", "E4"],
+   "lead": "We supply, fit and repair windows and doors in Walthamstow and across Waltham Forest, from our base in nearby Ilford.",
+   "homes": "Walthamstow is mostly Victorian and Edwardian terraces, many of them flats or rented homes. Typical jobs here are misted double glazing, draughty windows and back doors that have dropped and no longer lock. Walthamstow Village is a conservation area, so if you live there it is worth checking with the council before changing the style of front windows."},
+  {"slug": "woodford-wanstead", "name": "Woodford & Wanstead", "region": "east-london",
+   "places": ["Woodford", "Woodford Green", "South Woodford", "Woodford Bridge", "Wanstead", "Snaresbrook", "Aldersbrook"],
+   "postcodes": ["E18", "E11", "IG8"],
+   "lead": "Woodford and Wanstead are only minutes from our Ilford base, so we are close by for new windows and doors, glass replacement and repairs.",
+   "homes": "Homes here range from large Edwardian and 1930s houses to modern flats. Bigger homes often want aluminium bifold or sliding doors to the garden and slim aluminium windows, while older double glazing in the area often just needs new sealed glass units or hinge repairs. Parts of Wanstead and Woodford are conservation areas, so we can advise on window styles that suit the street."},
+]
+
+# ---------------------------------------------------------------- extra advice posts (questions people ask AI and Google)
+POSTS += [
+  {
+    "slug": "do-i-need-a-fensa-certificate", "cat": "Regulations",
+    "title": "Do I need a FENSA certificate for new windows?", "seo_title": "Do I Need a FENSA Certificate for New Windows? | Sam Double Glazing Ltd",
+    "h1": "Do I need a FENSA certificate for new windows and doors?",
+    "desc": "When a FENSA (or similar) certificate is needed, when it isn't, and what happens with repairs, glass replacement and extensions. Plain-English guide for London homeowners.",
+    "img": "card-upvc-windows", "alt": "White uPVC windows and back door", "mins": 4,
+    "body": """
+<p><strong>Short answer:</strong> in England, if you replace a whole window or external door, the work must meet Building Regulations. The easiest way to prove it is a certificate from a registered installer scheme such as FENSA. Repairs and replacing just the glass in an existing frame do not normally need one.</p>
+
+<h2>Why the certificate matters</h2>
+<p>Replacing a window or door changes how warm and safe your home is, so it is controlled by Building Regulations. A certificate from a competent person scheme (FENSA is the best known) shows the work was done to the rules and registered with your local council. When you sell your home, your buyer's solicitor will usually ask for it.</p>
+
+<h2>When you need one</h2>
+<ul>
+<li>Replacing a complete window, including the frame.</li>
+<li>Replacing a complete external door that is more than half glazed.</li>
+<li>Replacing roof windows or rooflights.</li>
+</ul>
+<p>The alternative to a scheme certificate is to apply to your council's building control yourself, which usually costs more and takes longer.</p>
+
+<h2>When you normally don't</h2>
+<ul>
+<li><strong>Misted or broken glass:</strong> replacing just the sealed glass unit in an existing frame is a repair. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</li>
+<li><strong>Repairs:</strong> new hinges, handles, locks, mechanisms and seals. See <a href="{R}services/window-door-repairs/">window and door repairs</a>.</li>
+<li><strong>Extensions and new builds:</strong> the windows are signed off by building control as part of the whole extension.</li>
+</ul>
+
+<h2>How it works with us</h2>
+<p>For full window replacement where we supply and install the windows, FENSA certification is provided through our FENSA-registered partner. We'll tell you at the quote stage whether your job needs a certificate. Repairs and glass replacement don't need one, and every new installation comes with our guarantee: frames 10 years, glass 5 years, locking mechanisms 5 years.</p>
+
+<h2>Lost your certificate?</h2>
+<p>If your windows were fitted by a FENSA-registered company, you can usually get a replacement certificate from FENSA's website using your address.</p>
+"""
+  },
+  {
+    "slug": "landlords-epc-c-2030-windows", "cat": "Landlords",
+    "title": "EPC C by 2030: what landlords need to know about windows", "seo_title": "EPC C by 2030 for Landlords: Do Windows Help? | Sam Double Glazing Ltd",
+    "h1": "EPC C by 2030: what landlords need to know about windows and doors",
+    "desc": "Private rented homes in England and Wales must reach EPC C by 1 October 2030. What the rule means, where windows and doors fit in, and cheap fixes to do first.",
+    "img": "card-misted-glass", "alt": "Misted double glazed window before replacement", "mins": 5,
+    "body": """
+<p><strong>Short answer:</strong> the government has confirmed that privately rented homes in England and Wales will need to reach EPC band C (or the equivalent under the new EPC system) by 1 October 2030. Windows and doors are only one part of the rating, but failed glass, draughts and single glazing all pull a score down.</p>
+
+<h2>The key dates</h2>
+<ul>
+<li><strong>Now:</strong> the legal minimum for letting is still EPC band E.</li>
+<li><strong>Before 1 October 2029:</strong> a home with an EPC of C or above under the current rating is treated as compliant until that certificate expires.</li>
+<li><strong>1 October 2030:</strong> all private tenancies must meet the new standard.</li>
+</ul>
+<p>The detailed regulations can still change before 2030, so check the latest guidance on <a href="https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update" rel="nofollow">GOV.UK</a> before planning big work.</p>
+
+<h2>Where windows and doors fit in</h2>
+<p>An EPC looks at the whole home: insulation, heating, hot water, lighting and glazing. Insulation and heating usually make the biggest difference, but glazing still counts, and tenants notice cold, draughty rooms straight away.</p>
+<ul>
+<li><strong>Single glazing:</strong> replacing it with modern double glazing is a real improvement.</li>
+<li><strong>Misted double glazing:</strong> a failed sealed unit insulates less well. Replacing just the glass unit is much cheaper than a new window.</li>
+<li><strong>Draughts:</strong> dropped doors, worn hinges and tired seals let heat out. These are usually quick repairs.</li>
+</ul>
+
+<h2>Cheap fixes to do first</h2>
+<p>Before replacing whole windows, check what can be repaired. New sealed glass units, hinges, seals and door adjustments often fix the problem for a fraction of the price, and they are worth doing anyway when a tenant reports a fault. Ask your EPC assessor which improvements would change your rating most.</p>
+
+<h2>Help for landlords and agents</h2>
+<p>We work with landlords and letting agents across London: price from photos with no call-out charge, deal with tenants directly, and send before and after photos when the job is done. For full replacements we can provide FENSA certification through our registered partner. <a href="{R}contact/">Send us photos</a> or WhatsApp {PHONE}.</p>
+"""
+  },
+  {
+    "slug": "dropped-upvc-door-repair-or-replace", "cat": "Repairs",
+    "title": "Dropped uPVC door or stiff window: repair or replace?", "seo_title": "Dropped uPVC Door or Stiff Window: Repair or Replace? | Sam Double Glazing Ltd",
+    "h1": "Dropped uPVC door or stiff window: repair or replace?",
+    "desc": "Door catching, won't lock, or a window that's hard to close? Most of these are repairs, not replacements. How to tell the difference, and what a repair involves.",
+    "img": "card-window-hinge", "alt": "uPVC window hinge being repaired", "mins": 4,
+    "body": """
+<p><strong>Short answer:</strong> most dropped uPVC doors and stiff windows can be repaired. New hinges, an adjustment, re-packing the glass or a new locking mechanism usually fixes them for far less than a new door or window.</p>
+
+<h2>Common signs</h2>
+<ul>
+<li>The door catches on the frame or the floor.</li>
+<li>You have to lift the handle hard to lock the door.</li>
+<li>A window sags, won't close properly or lets in draughts.</li>
+<li>The key turns but the lock doesn't fully engage.</li>
+</ul>
+
+<h2>Why it happens</h2>
+<p>Doors and windows are heavy, and over the years hinges wear and the glass can settle in the frame. Once the sash or door drops even a few millimetres, the locking points stop lining up, and forcing the handle can then damage the mechanism.</p>
+
+<h2>What a repair usually involves</h2>
+<ul>
+<li><strong>Adjusting or replacing hinges</strong> to lift the door or sash back into line.</li>
+<li><strong>Re-packing the glass unit</strong> so the weight sits correctly in the frame.</li>
+<li><strong>Replacing the locking mechanism</strong> (gearbox) if it has been strained.</li>
+<li><strong>Replacing worn seals</strong> to stop draughts.</li>
+</ul>
+<p>Most repairs are done in one visit. A photo or short video on WhatsApp is often enough for us to bring the right parts first time.</p>
+
+<h2>When replacement makes more sense</h2>
+<p>If the frame is cracked, badly warped or rotten, if the door has been forced in a break-in, or if parts are no longer made for an old system, a new door or window can be better value. We'll tell you honestly which it is.</p>
+
+<h2>Don't leave it</h2>
+<p>A door that only locks if you force it can fail completely, leaving your home insecure. Fixing it early is usually the cheapest option. See <a href="{R}services/window-door-repairs/">window and door repairs</a> or send us a photo on WhatsApp ({PHONE}).</p>
+"""
+  },
+]
