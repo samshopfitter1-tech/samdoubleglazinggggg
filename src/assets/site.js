@@ -412,9 +412,13 @@ if(cb&&(GA||GTM||PIX)){
 /* ---------- homepage cover video: silent loop, still image while loading and for reduced motion ---------- */
 (function(){var v=document.querySelector('.hero2-video');if(!v)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var s=document.createElement('source');s.src=v.dataset.src;s.type='video/mp4';v.appendChild(s);
-  v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){v.remove()},true);
-  v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});
+  function startCover(){
+    var s=document.createElement('source');s.src=v.dataset.src;s.type='video/mp4';v.appendChild(s);
+    v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){v.remove()},true);
+    v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  function afterLoad(){requestAnimationFrame(function(){requestAnimationFrame(startCover);});}
+  if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
 })();
 
 /* ---------- header height -> anchor offset, so jumped-to headings sit fully below the fixed header ---------- */
