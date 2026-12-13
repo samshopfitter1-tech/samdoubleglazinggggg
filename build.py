@@ -811,7 +811,7 @@ def build_areas():
  <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in <a href="{R}double-glazing-ilford/">Ilford</a>.</p></div></section>
 <section><div class="wrap areas-grid"><div>{region_cards(R)}</div><div>{london_map(R)}</div></div></section>
 <section><div class="wrap"><h2>Surrounding areas</h2><p class="lead" style="margin-top:.8rem">We also cover nearby Essex and Kent: {", ".join(SURROUNDING)}.</p></div></section>
-<section><div class="wrap"><h2>Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a></p></div></section>
+<section><div class="wrap"><h2>Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a> · <a href="{R}window-repairs-chigwell/">Window repairs in Chigwell</a></p></div></section>
 <section class="tint"><div class="wrap"><p class="kicker">Postcodes</p><h2>Find your postcode</h2><p class="lead" style="margin-top:.8rem">Not listed? We very likely still cover you — just <a href="{R}contact/">ask</a>.</p>{chips}</div></section>
 {cta_band(R)}'''
     page("areas/", f"Areas We Cover — All of London | {BRAND}",
@@ -974,6 +974,37 @@ def build_loughton_repairs():
  <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Loughton | Sam Double Glazing", "Window repairs in Loughton IG10: misted double glazing, faulty hinges, locks and door repairs. Keep sound frames and request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Loughton", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Loughton"}, "url": DOMAIN + "/" + path}], priority="0.8")
+
+def build_chigwell_repairs():
+    path = "window-repairs-chigwell/"; R = "../"
+    cr = [("Home", ""), ("Areas", "areas/"), ("Window repairs Chigwell", path)]
+    faqs = [
+        ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
+        ("Why does my uPVC door need lifting before it will lock?", "The door may have dropped out of alignment, or its hinges or locking mechanism may be worn. We check the cause before recommending an adjustment or replacement part."),
+        ("How do I get a repair quote in Chigwell?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
+    ]
+    body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Window &amp; Double Glazing Repairs in Chigwell</h1>
+ <p class="lead">Cloudy glass, a loose window handle or a door that needs lifting to lock? Our Ilford-based team provides window and double glazing repairs in Chigwell and the IG7 area, for both uPVC and aluminium frames.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+<section><div class="wrap two"><div class="prose">
+ <h2>Repair failed glass and hardware without unnecessary replacement</h2>
+ <p>A misted sealed unit does not automatically mean the frame needs replacing. Equally, a stiff handle may be caused by a faulty mechanism or poor alignment. We assess the condition of the window or door and explain which parts need attention before you commit to the repair.</p>
+ <h2>Double glazing repair services in Chigwell</h2>
+ <ul class="ticks"><li><a href="{R}services/misted-glass-replacement/">Misted and blown double glazing</a> — replace failed sealed units in sound frames.</li>
+ <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass replacement</a> — made-to-measure glass units.</li>
+ <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
+ <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
+ <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
+ <h2>Local coverage</h2><p>Our repair service covers Chigwell, Grange Hill and Chigwell Row, including IG7 addresses. Send photos showing the whole window or door and the affected part, together with your postcode, to help us assess the job. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>
+ <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Chigwell.</p>
+ {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
+ <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
+ <h2>Questions about repairs</h2>{faq_html(faqs, R)}
+ </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+{cta_band(R)}'''
+    page(path, "Window & Double Glazing Repairs Chigwell | Sam Double Glazing", "Window and double glazing repairs in Chigwell IG7. Misted glass, hinges, handles and faulty door locks repaired. Request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Chigwell", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Chigwell"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
 def build_work():
     R = "../"
@@ -1405,6 +1436,6 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
-    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_work(); build_reviews(); build_about()
+    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
