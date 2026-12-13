@@ -124,9 +124,9 @@ SERVICES = [
   {
     "slug": "misted-glass-replacement", "group": "Glass & repairs", "name": "Misted Glass Replacement", "short": "Misted glass replacement", "tag": "Clear glass again — no new window needed",
     "icon": "glass", "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the glass was replaced",
-    "title": "Misted Glass Replacement London | Sam Double Glazing Ltd",
-    "desc": "Misted or foggy double glazing replaced across London. New sealed units fitted into your existing frames — no new window needed. Free quotes: 07399 331633.",
-    "intro": "Condensation between the panes means the seal on the glass unit has failed. We replace just the sealed unit in your existing frame, so your window is clear again without the cost of a new window.",
+    "title": "Misted Double Glazing Replacement London | Sam Double Glazing",
+    "desc": "Misted, foggy or blown double glazing replaced in Ilford, East London and nearby Essex. Keep sound frames. Five-year glass guarantee. Free quotes.",
+    "intro": "Condensation trapped between the panes is a sign of a failed double glazing seal. Based in Ilford, we replace misted, foggy and blown sealed units across London and nearby Essex, including Dagenham, Loughton and Chigwell. If your frame is sound, you can keep it and replace just the glass.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
     "benefits": ["Much cheaper than a new window", "Clear glass and a warmer room again", "Usually done in a single visit once the unit is made", "Glass – 5 years guarantee"],
     "faqs": [
@@ -137,9 +137,9 @@ SERVICES = [
   {
     "slug": "double-glazed-glass-replacement", "group": "Glass & repairs", "name": "Double Glazed Glass Replacement", "short": "Glass replacement", "tag": "Broken, cracked or old glass units replaced",
     "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after",
-    "title": "Broken Glass Replacement London | Sam Double Glazing Ltd",
-    "desc": "Broken, cracked or old double glazed glass units replaced across London — windows, doors and conservatories. Open 7 days 7:30am–7pm. Call 07399 331633.",
-    "intro": "Broken, cracked or old double glazed units replaced with new energy-efficient glass — in windows, doors and conservatories across London.",
+    "title": "Double Glazed Glass Replacement London | Sam Double Glazing",
+    "desc": "Replace broken or cracked double glazed glass in Ilford, East London and nearby Essex without replacing sound frames. Free quotes: 07399 331633.",
+    "intro": "We replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
     "offer": ["Broken and cracked glass units replaced", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
     "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 7:30am – 7pm"],
     "faqs": [
@@ -150,9 +150,9 @@ SERVICES = [
   {
     "slug": "window-door-repairs", "group": "Glass & repairs", "name": "Window & Door Repairs", "short": "Window & door repairs", "tag": "Hinges, locks, handles and dropped doors",
     "icon": "wrench", "img": "card-window-hinge", "alt": "Rusted window hinge before and new hinge after",
-    "title": "Window & Door Repairs London | Sam Double Glazing Ltd",
-    "desc": "uPVC and aluminium window and door repairs across London: hinges, locks, handles, dropped doors and draughty frames. Free quotes — 07399 331633.",
-    "intro": "Most window and door problems don't need a new window or door. We repair what's there and only replace the parts that are broken.",
+    "title": "Window & Door Repairs East London | Sam Double Glazing",
+    "desc": "uPVC window and door repairs in Ilford, East London and nearby Essex. Hinges, locks, handles and draughts fixed. Free quotes: 07399 331633.",
+    "intro": "Based in Ilford, we repair uPVC and aluminium windows and doors across London and nearby Essex, including Dagenham, Loughton and Chigwell. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, and adjust dropped doors.",
     "offer": ["<strong>Hinges</strong> — stiff, sagging or broken hinges replaced", "<strong>Locks and handles</strong> — faulty multi-point locks and snapped handles", "<strong>Dropped uPVC doors</strong> — adjusted and re-packed so they close and lock", "<strong>Patio and sliding doors</strong> — rollers and tracks repaired", "<strong>Draughty frames</strong> — seals and gaskets replaced"],
     "benefits": ["Usually far cheaper than replacing", "Security restored", "Draughts and leaks stopped", "Send a photo for a quick price"],
     "faqs": [
