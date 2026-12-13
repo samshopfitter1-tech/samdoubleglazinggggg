@@ -765,9 +765,19 @@ def build_service(s):
     emerg = ""
     if s.get("emergency"):
         emerg = f'''<div class="box navy rv" style="margin-top:2rem"><h3>{ic("alert")} Emergency glass replacement</h3><p>Broken window or door glass? We're available <strong style="color:#fff">7 days a week, 7:30am – 7pm</strong>. Call now and we'll make it safe and secure, and arrange the replacement glass.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>'''
+    repair_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "window-door-repairs", "window-hinge-repair", "door-lock-repair", "emergency-glass-replacement"}
+    glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
+    repair = s["slug"] in repair_slugs
+    guarantee_heading = "Repair Guarantee" if repair else "10-Year Frame Guarantee"
+    guarantee_text = ("Replacement glass – 5 years" if s["slug"] in glass_slugs else "Guarantee on the parts fitted, confirmed in your written quote") if repair else "Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years."
+    guarantee_items = (f"<li>{guarantee_text}</li>" if repair else "<li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 5 years</li>")
+    service_steps = steps_html()
+    if repair:
+        service_steps = service_steps.replace("Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years.", guarantee_text)
+    fensa_note = f'<p>FENSA certification available through our registered partner, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>' if s["slug"] == "new-windows-doors" else ""
     side = f'''<aside class="side">
  <div class="box navy"><h3>Free, no-obligation quote</h3><p>Send photos and rough sizes and we'll get back to you.</p><a class="btn btn-light" href="{R}contact/?service={s['slug']}">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>10-Year Frame Guarantee</h3><ul class="ticks prose" style="margin:0"><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 5 years</li><li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
+ <div class="box"><h3>{guarantee_heading}</h3><ul class="ticks prose" style="margin:0">{guarantee_items}<li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div>
 </aside>'''
     body = f'''<section class="phero"><div class="wrap phero-grid">
@@ -778,13 +788,13 @@ def build_service(s):
 <section><div class="wrap two">
  <div class="prose">
   <h2>What we offer</h2><ul class="ticks">{offer}</ul>
-  <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>
+  <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>{fensa_note}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{emerg}
   <h2>Questions</h2>{faq_html(faqs, R)}
  </div>
  {side}
 </div></section>
-<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>From photo to fitted</h2></div></div>{steps_html()}</div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>From photo to fitted</h2></div></div>{service_steps}</div></section>
 <section><div class="wrap"><p class="kicker">More services</p><div class="pills">{"".join(f'<a href="{R}services/{o["slug"]}/">{esc(o["name"])} {ic("arrow")}</a>' for o in SERVICES if o is not s)}</div></div></section>
 {cta_band(R, s["slug"])}'''
     schema = [crumbs_schema(cr), faq_schema(faqs),
