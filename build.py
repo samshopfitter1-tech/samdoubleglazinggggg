@@ -811,6 +811,7 @@ def build_areas():
  <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in <a href="{R}double-glazing-ilford/">Ilford</a>.</p></div></section>
 <section><div class="wrap areas-grid"><div>{region_cards(R)}</div><div>{london_map(R)}</div></div></section>
 <section><div class="wrap"><h2>Surrounding areas</h2><p class="lead" style="margin-top:.8rem">We also cover nearby Essex and Kent: {", ".join(SURROUNDING)}.</p></div></section>
+<section><div class="wrap"><h2>Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a></p></div></section>
 <section class="tint"><div class="wrap"><p class="kicker">Postcodes</p><h2>Find your postcode</h2><p class="lead" style="margin-top:.8rem">Not listed? We very likely still cover you — just <a href="{R}contact/">ask</a>.</p>{chips}</div></section>
 {cta_band(R)}'''
     page("areas/", f"Areas We Cover — All of London | {BRAND}",
@@ -942,6 +943,37 @@ def build_dagenham_repairs():
  <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Dagenham | Sam Double Glazing", "Window and door repairs in Dagenham RM8, RM9 and RM10. Misted glass, broken hinges and faulty locks repaired. Free quotes from our Ilford-based team.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Dagenham", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Dagenham"}, "url": DOMAIN + "/" + path}], priority="0.8")
+
+def build_loughton_repairs():
+    path = "window-repairs-loughton/"; R = "../"
+    cr = [("Home", ""), ("Areas", "areas/"), ("Window repairs Loughton", path)]
+    faqs = [
+        ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
+        ("Can you fix a draughty window in Loughton?", "We check the hinges, seals and alignment to identify where the draught comes from and whether an adjustment or replacement part is needed."),
+        ("How do I get a repair quote in Loughton?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
+    ]
+    body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Window &amp; Double Glazing Repairs in Loughton</h1>
+ <p class="lead">If your double glazing has become cloudy, your window is difficult to shut or your patio door no longer locks correctly, our Ilford-based repair team covers Loughton and the IG10 postcode.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+<section><div class="wrap two"><div class="prose">
+ <h2>Keep your existing frames where possible</h2>
+ <p>Replacing a failed sealed glass unit or worn window hardware can restore a serviceable window without a full installation. We check the condition of the frame, identify the fault and explain the repair options before work begins.</p>
+ <h2>Double glazing repair services in Loughton</h2>
+ <ul class="ticks"><li><a href="{R}services/misted-glass-replacement/">Misted and blown double glazing</a> — replace failed sealed units in sound frames.</li>
+ <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass replacement</a> — made-to-measure glass units.</li>
+ <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
+ <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
+ <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
+ <h2>Local coverage</h2><p>We cover Loughton town centre, Debden and nearby areas around IG10. Whether you have a misted bedroom window, a draughty casement or a sticking door, send us photos and your postcode for a repair quote. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>
+ <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Loughton.</p>
+ {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
+ <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
+ <h2>Questions about repairs</h2>{faq_html(faqs, R)}
+ </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+{cta_band(R)}'''
+    page(path, "Window & Double Glazing Repairs Loughton | Sam Double Glazing", "Window repairs in Loughton IG10: misted double glazing, faulty hinges, locks and door repairs. Keep sound frames and request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Loughton", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Loughton"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
 def build_work():
     R = "../"
@@ -1373,6 +1405,6 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
-    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_work(); build_reviews(); build_about()
+    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
