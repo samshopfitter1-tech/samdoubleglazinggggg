@@ -895,6 +895,7 @@ def build_towns():
   <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{esc(t["homes"])}</p>
   <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
   <h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
+  {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}
   <h2>Landlords and letting agents</h2><p>We price from photos with no call-out charge, can deal with tenants directly, and send before and after photos when the job is done. Read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
   <h2>Places we cover</h2><p>{", ".join(t["places"])} — and the rest of <a href="{R}areas/{region["slug"]}/">{region["name"]}</a>.</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
@@ -910,6 +911,37 @@ def build_towns():
              body, schema=[crumbs_schema(cr), faq_schema(faqs),
                            {"@context": "https://schema.org", "@type": "Service", "name": f"Double glazing in {t['name']}", "provider": {"@id": BIZ_ID},
                             "areaServed": [{"@type": "Place", "name": p} for p in t["places"]]}], priority="0.8")
+
+def build_dagenham_repairs():
+    path = "window-repairs-dagenham/"; R = "../"
+    cr = [("Home", ""), ("Areas", "areas/"), ("Barking & Dagenham", "double-glazing-barking-dagenham/"), ("Window repairs Dagenham", path)]
+    faqs = [
+        ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
+        ("Can you repair a uPVC window that will not close?", "We inspect the hinges, locking mechanism and alignment to identify the fault before recommending replacement parts."),
+        ("How do I get a repair quote in Dagenham?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
+    ]
+    body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Window &amp; Double Glazing Repairs in Dagenham</h1>
+ <p class="lead">From misted glass and draughty windows to faulty locks and dropped uPVC doors, our Ilford-based team repairs existing windows and doors across Dagenham, including RM8, RM9 and RM10.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+<section><div class="wrap two"><div class="prose">
+ <h2>Repair your windows and doors instead of replacing them</h2>
+ <p>A window that catches on the frame, lets in a draught or has condensation between the panes may only need a replacement component. We assess the frame and hardware first so you can make an informed decision about repair or replacement.</p>
+ <h2>Double glazing repair services in Dagenham</h2>
+ <ul class="ticks"><li><a href="{R}services/misted-glass-replacement/">Misted and blown double glazing</a> — replace failed sealed units in sound frames.</li>
+ <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass replacement</a> — made-to-measure glass units.</li>
+ <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
+ <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
+ <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
+ <h2>Local coverage</h2><p>We cover Dagenham Heathway, Becontree and surrounding neighbourhoods. For full installations as well as repairs, see our <a href="{R}double-glazing-barking-dagenham/">Barking and Dagenham double glazing services</a>.</p>
+ <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Dagenham.</p>
+ {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
+ <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
+ <h2>Questions about repairs</h2>{faq_html(faqs, R)}
+ </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+{cta_band(R)}'''
+    page(path, "Window & Double Glazing Repairs Dagenham | Sam Double Glazing", "Window and door repairs in Dagenham RM8, RM9 and RM10. Misted glass, broken hinges and faulty locks repaired. Free quotes from our Ilford-based team.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Dagenham", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Dagenham"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
 def build_work():
     R = "../"
@@ -1341,6 +1373,6 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
-    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_work(); build_reviews(); build_about()
+    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
