@@ -648,7 +648,7 @@ def build_home():
  <span class="dprev-txt"><b>Design your window or door in 3D</b><span>Choose the style, colour, glass and handles, see it from outside, then send the design with your quote — no need to type it all again.</span>
  <span class="btn btn-primary">{ic("window")}Design Your Window or Door</span></span></a></div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
-    body = hero + options + before_after(R, limit=2, more=True, heading="Our Recent Work") + tool + trust_row(R) + services + faq_quote + reviews + why + areas
+    body = hero + options + before_after(R, limit=2, more=True, heading="Our Recent Work") + reviews + tool + trust_row(R) + services + faq_quote + why + areas
     page("", f"Double Glazing London & Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
          body, schema=[business_schema(), faq_schema([(q, a) for q, a in faqs])], priority="1.0")
