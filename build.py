@@ -183,7 +183,7 @@ def footer(R):
   <div class="fcols">
    <div><h4>Our services</h4><ul class="two-col">{svc}</ul></div>
    <div><h4>Company</h4><ul>{comp}</ul></div>
-   <div><h4>10-Year Frame Guarantee</h4><ul><li>Fully insured</li><li>Free, no-obligation quotes</li><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 5 years</li></ul></div>
+   <div><h4>10-Year Frame Guarantee</h4><ul><li>Fully insured</li><li>Free, no-obligation quotes</li><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li></ul></div>
   </div>
   <nav class="fnav" aria-label="Footer">{fnav}</nav>
   <div class="fbottom"><span>© {datetime.date.today().year} {LEGAL_NAME} ({SHORT_LEGAL}) · Registered in England &amp; Wales · Company no. {COMPANY_NO}</span><span class="flegal">{legal}</span></div>
@@ -300,7 +300,7 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
 </div>'''.replace("{FID}", "")
 
 def promise_list():
-    items = [("shield", "10-Year Frame Guarantee", "Frames – 10 years · Glass – 5 years · Locking mechanisms – 5 years"),
+    items = [("shield", "10-Year Frame Guarantee", "Frames – 10 years · Glass – 10 years · Locking mechanisms – 5 years"),
              ("check", "Fully insured", "on every job"),
              ("quote", "Free quotations", "no obligation, no pressure")]
     return '<ul class="promise">' + "".join(f'<li><span class="pi">{ic(i)}</span><div><b>{t}</b><span>{s}</span></div></li>' for i, t, s in items) + "</ul>"
@@ -470,7 +470,7 @@ def cta_band(R, svc=None):
 
 def steps_html():
     s = [("Send photos", "Use the quote form or WhatsApp a few photos and rough sizes."), ("Free quote", "We send a clear price, and visit to measure where needed."),
-         ("Made & fitted", "Made to measure and fitted by our own team, with the mess cleared away."), ("Guaranteed", "Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years.")]
+         ("Made & fitted", "Made to measure and fitted by our own team, with the mess cleared away."), ("Guaranteed", "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.")]
     return '<ol class="steps">' + "".join(f'<li class="rv"><b>{a}</b><p>{b}</p></li>' for a, b in s) + "</ol>"
 
 def london_map(R):
@@ -616,7 +616,7 @@ def build_home():
                  ("shield", "Security &amp; Peace of Mind", "Modern, reliable multi-point locking systems."),
                  ("wrench", "Repairs &amp; Replacements", "Keep your doors and windows in top condition."),
                  ("users", "Friendly, Local Service", "Honest advice and a no-pressure, free quote."),
-                 ("check", "Fully Insured &amp; Guaranteed", "Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years.")]
+                 ("check", "Fully Insured &amp; Guaranteed", "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.")]
     why = f'''<section class="sec tint"><div class="wrap">
  <div class="ctitle left"><h2>Why Choose Us?</h2><p>A trusted, local team for quality doors and windows across London.</p></div>
  <div class="wlist">{"".join(f'<div class="witem rv"><span class="wic">{ic(i)}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in why_items)}</div>
@@ -625,7 +625,7 @@ def build_home():
     faqs = [("Do you offer free quotations?", "Yes — every quote is free and without obligation. Send us a few photos and rough sizes using the quote form or WhatsApp and we'll come back to you."),
             ("Can I replace just the glass unit?", "Often, yes. If the frame is in good condition we replace just the sealed glass unit — ideal for misted or broken double glazing. See <a href=\"{R}services/misted-glass-replacement/\">misted glass replacement</a>."),
             ("What areas in London do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
-            ("What guarantee do you provide?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We're also fully insured."),
+            ("What guarantee do you provide?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We're also fully insured."),
             ("How long does installation take?", "We'll confirm this with your quote. As a guide, a single window takes a few hours and a typical house is often done in one to two days. Glass replacements are usually done in one visit."),
             ("Do you supply and install, or just install?", "We do both — we measure, supply and install, and we also repair existing windows and doors.")]
     faq_quote = f'''<section class="sec tint" id="quote"><div class="wrap fq">
@@ -769,11 +769,11 @@ def build_service(s):
     glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
     repair = s["slug"] in repair_slugs
     guarantee_heading = "Repair Guarantee" if repair else "10-Year Frame Guarantee"
-    guarantee_text = ("Replacement glass – 5 years" if s["slug"] in glass_slugs else "Guarantee on the parts fitted, confirmed in your written quote") if repair else "Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years."
-    guarantee_items = (f"<li>{guarantee_text}</li>" if repair else "<li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms – 5 years</li>")
+    guarantee_text = ("Replacement glass – 10 years" if s["slug"] in glass_slugs else "Guarantee on the parts fitted, confirmed in your written quote") if repair else "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years."
+    guarantee_items = (f"<li>{guarantee_text}</li>" if repair else "<li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li>")
     service_steps = steps_html()
     if repair:
-        service_steps = service_steps.replace("Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years.", guarantee_text)
+        service_steps = service_steps.replace("Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.", guarantee_text)
     fensa_note = f'<p>FENSA certification available through our registered partner, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>' if s["slug"] == "new-windows-doors" else ""
     side = f'''<aside class="side">
  <div class="box navy"><h3>Free, no-obligation quote</h3><p>Send photos and rough sizes and we'll get back to you.</p><a class="btn btn-light" href="{R}contact/?service={s['slug']}">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
@@ -857,7 +857,7 @@ def build_ilford():
   <p>Ilford has every kind of home, from Victorian and Edwardian terraces around Seven Kings and Goodmayes to 1930s semis in Gants Hill and Newbury Park, and newer flats near the town centre. We supply, fit and repair uPVC and aluminium windows and doors to suit each of them, and we often just replace the sealed glass unit when the frame is still in good condition.</p>
   <h2>What we do in Ilford</h2><ul class="ticks">{svc}</ul>
   <h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we measure the unit, make a new one to size and fit it into your existing frame, which costs far less than a new window. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
-  <h2>Our guarantee</h2><p>Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We are fully insured, and every quote is free with no obligation.</p>
+  <h2>Our guarantee</h2><p>Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We are fully insured, and every quote is free with no obligation.</p>
   <h2>Places we cover around Ilford</h2><p>{", ".join(places)} — and the rest of <a href="{R}areas/east-london/">East London</a> and <a href="{R}areas/">all of London</a>.</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
  </div>
@@ -887,7 +887,7 @@ def build_towns():
         faqs = [(f"Do you cover {t['name']}?", f"Yes. We are based in Ilford and cover {t['name']} and nearby areas including {', '.join(t['places'][:5])}, plus postcodes {', '.join(t['postcodes'])}."),
                 (f"Can you replace misted glass in {t['name']} without a new window?", "Usually, yes. If the frame is in good condition we make a new sealed glass unit to size and fit it into your existing frame, which costs far less than a new window."),
                 ("Do you charge for quotes or call-outs?", "No. Quotes are free with no obligation. Send a few photos and rough sizes on WhatsApp or through the quote form and we will price the job."),
-                ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 5 years, locking mechanisms 5 years. We are fully insured.")]
+                ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years. We are fully insured.")]
         body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
  <h1>Double glazing in {esc(t["name"])}</h1><p class="lead">{esc(t["lead"])}</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
@@ -940,7 +940,7 @@ def build_dagenham_repairs():
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
  <h2>Questions about repairs</h2>{faq_html(faqs, R)}
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a ten-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Dagenham | Sam Double Glazing", "Window and door repairs in Dagenham RM8, RM9 and RM10. Misted glass, broken hinges and faulty locks repaired. Free quotes from our Ilford-based team.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Dagenham", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Dagenham"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
@@ -971,7 +971,7 @@ def build_loughton_repairs():
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
  <h2>Questions about repairs</h2>{faq_html(faqs, R)}
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a ten-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Loughton | Sam Double Glazing", "Window repairs in Loughton IG10: misted double glazing, faulty hinges, locks and door repairs. Keep sound frames and request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Loughton", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Loughton"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
@@ -1002,7 +1002,7 @@ def build_chigwell_repairs():
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
  <h2>Questions about repairs</h2>{faq_html(faqs, R)}
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a five-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a ten-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Chigwell | Sam Double Glazing", "Window and double glazing repairs in Chigwell IG7. Misted glass, hinges, handles and faulty door locks repaired. Request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Chigwell", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Chigwell"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
@@ -1140,7 +1140,7 @@ def build_terms():
 <h2>Orders and payment</h2><p>An order is confirmed when you accept our written quote and pay the deposit stated on it. The balance is due on completion of the work. Products are made to measure for your property.</p>
 <h2>Cancellation</h2><p>If you entered the contract at your home or away from our premises, you may have a legal right to cancel within 14 days. Because products are made to measure, if you cancel after manufacture has started at your request we may charge for costs already incurred, as allowed by law.</p>
 <h2>Installation</h2><p>We'll agree a date for installation. Please make sure we have clear access to the work areas. We'll remove the old windows or doors and leave the site tidy.</p>
-<h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 5 years</li><li>Locking mechanisms (locks, handles and hinges) – 5 years</li></ul>
+<h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms (locks, handles and hinges) – 5 years</li></ul>
 <p>Guarantees cover faults in materials and workmanship and don't cover accidental damage, misuse or normal wear. They are in addition to your statutory rights.</p>
 <h2>Website</h2><p>We aim to keep the information on this website accurate but it may change without notice. Photos show examples of our work.</p>
 <h2>Contact</h2><p>Questions about these terms? Contact <a href="mailto:{EMAIL}">{EMAIL}</a> or call {PHONE_DISPLAY}.</p>
@@ -1198,7 +1198,7 @@ def build_seo_files():
             "conservatories and roof lanterns, and replaces misted and broken double glazed glass units across all of London, plus nearby Essex and Kent.", "",
             f"- Phone and WhatsApp: {PHONE_DISPLAY}", f"- Email: {EMAIL}", f"- Address: {ADDRESS['street']}, {ADDRESS['town']} {ADDRESS['postcode']}",
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
-            "- Guarantee on new windows and doors: frames 10 years, glass 5 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
+            "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
             f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))

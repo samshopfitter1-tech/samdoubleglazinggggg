@@ -10,7 +10,7 @@ SERVICES = [
     "offer": ["<a href=\"{R}services/upvc-windows/\">uPVC windows</a> — casement and tilt &amp; turn", "<a href=\"{R}services/aluminium-windows/\">Aluminium windows</a> — slim, modern frames",
               "<a href=\"{R}services/french-doors/\">French doors</a>", "<a href=\"{R}services/patio-doors/\">Patio doors</a>", "<a href=\"{R}services/bifold-doors/\">Bi-fold doors</a>",
               "<a href=\"{R}services/aluminium-sliding-doors/\">Aluminium sliding doors</a>", "Front and back doors", "<a href=\"{R}services/conservatories/\">Conservatories</a> and <a href=\"{R}services/roof-lanterns/\">roof lanterns</a>"],
-    "benefits": ["Warmer, quieter rooms", "Better security with multi-point locking", "Colours: white, anthracite grey, black, golden oak and rosewood", "10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years"],
+    "benefits": ["Warmer, quieter rooms", "Better security with multi-point locking", "Colours: white, anthracite grey, black, golden oak and rosewood", "10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years"],
     "faqs": [
       ("Do I need measurements to get a quote?", "No. Send a photo and a rough idea of the size if you have it — we measure everything properly at the free survey."),
       ("Can I design my window or door online first?", "Yes — try our <a href=\"{R}design-your-window/\">3D designer</a> to choose the style, colour, glass and handles, then send the design with your quote request."),
@@ -26,7 +26,7 @@ SERVICES = [
     "benefits": ["Rooms stay warmer and lose less heat", "Less outside noise from traffic and neighbours", "Better security with multi-point locking", "No painting — just wipe the frames clean"],
     "energy": True,
     "faqs": [
-      ("How long do uPVC windows last?", "Good quality uPVC windows that are fitted properly last for many years with very little maintenance. Our 10-Year Frame Guarantee covers Frames – 10 years, Glass – 5 years and Locking mechanisms – 5 years."),
+      ("How long do uPVC windows last?", "Good quality uPVC windows that are fitted properly last for many years with very little maintenance. Our 10-Year Frame Guarantee covers Frames – 10 years, Glass – 10 years and Locking mechanisms – 5 years."),
       ("Do you remove the old windows?", "Yes. We take out the old frames, fit the new windows, seal and finish them, and take the old windows away."),
     ],
   },
@@ -125,10 +125,10 @@ SERVICES = [
     "slug": "misted-glass-replacement", "group": "Glass & repairs", "name": "Misted Glass Replacement", "short": "Misted glass replacement", "tag": "Clear glass again — no new window needed",
     "icon": "glass", "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the glass was replaced",
     "title": "Misted Double Glazing Replacement London | Sam Double Glazing",
-    "desc": "Misted, foggy or blown double glazing replaced in Ilford, East London and nearby Essex. Keep sound frames. Five-year glass guarantee. Free quotes.",
+    "desc": "Misted, foggy or blown double glazing replaced in Ilford, East London and nearby Essex. Keep sound frames. Ten-year glass guarantee. Free quotes.",
     "intro": "Condensation trapped between the panes is a sign of a failed double glazing seal. Based in Ilford, we replace misted, foggy and blown sealed units across London and nearby Essex, including Dagenham, Loughton and Chigwell. If your frame is sound, you can keep it and replace just the glass.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
-    "benefits": ["Much cheaper than a new window", "Clear glass and a warmer room again", "Usually done in a single visit once the unit is made", "Glass – 5 years guarantee"],
+    "benefits": ["Much cheaper than a new window", "Clear glass and a warmer room again", "Usually done in a single visit once the unit is made", "Glass – 10 years guarantee"],
     "faqs": [
       ("Why is my double glazing misty between the panes?", "The seal around the unit has failed and moist air has got in. Wiping won't help — the unit needs replacing. Our <a href=\"{R}blog/misted-double-glazing-how-to-fix-it/\">misted glass guide</a> explains more."),
       ("Do I need a whole new window?", "Usually not. If the frame is sound, we just replace the sealed glass unit."),
@@ -195,7 +195,7 @@ SERVICES = [
     "desc": "Broken or smashed double glazing? Measured the same day and new glass fitted the next day across London. Open 7 days, 7:30am–7pm. Call 07399 331633.",
     "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call us and we'll come out to measure the same day, then fit the new sealed glass unit the next day in most cases.",
     "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
-    "benefits": ["Open 7 days a week, 7:30am – 7pm", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 5 years"],
+    "benefits": ["Open 7 days a week, 7:30am – 7pm", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
     "faqs": [
       ("How quickly can you replace broken glass?", "We usually measure the same day you call and fit a standard double glazed unit the next day. Toughened safety glass takes about 3–4 days to make, and a next-day option is available for an extra charge."),
       ("Do I need toughened glass?", "Building rules require safety glass in some places, such as glass in and next to doors and low-level glass near the floor. We'll tell you which type your window or door needs when we measure."),
@@ -240,7 +240,7 @@ HOME_WORK = [g[0] for g in GALLERY]
 HOME_FAQS = [
   ("How much do new windows or doors cost?", "Every job is different — the price depends on the size, style, material and number of windows or doors. Send us a few photos with rough sizes using the <a href=\"{R}contact/\">quote form</a> or on WhatsApp and we'll give you a free, no-obligation quote. We don't publish prices because every job is measured and made to order."),
   ("How long does fitting take?", "We'll confirm the fitting time with your quote. As a general guide, a single window takes a few hours and a typical house is often done in one to two days. Repairs, such as replacing a misted glass unit, are usually finished in one visit."),
-  ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 5 years, Locking mechanisms – 5 years. We're also fully insured."),
+  ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We're also fully insured."),
   ("Which areas do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
   ("My glass is broken — can you help quickly?", "Yes — we're open 7 days a week, 7:30am to 7pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> and we'll make it safe and arrange the new glass."),
 ]
@@ -284,7 +284,7 @@ POSTS = [
 <p>Some companies drill holes in the glass to dry out the gap. It can improve the look for a while, but it doesn't restore the seal, so we recommend a new sealed unit for a lasting fix.</p>
 
 <h2>Get a price</h2>
-<p>Send us a photo of the misted window with a rough size, and we'll give you a free quote. Glass is guaranteed for 5 years.</p>
+<p>Send us a photo of the misted window with a rough size, and we'll give you a free quote. Glass is guaranteed for 10 years.</p>
 """
   },
   {
@@ -434,7 +434,7 @@ POSTS += [
 </ul>
 
 <h2>How it works with us</h2>
-<p>For full window replacement where we supply and install the windows, FENSA certification is provided through our FENSA-registered partner. We'll tell you at the quote stage whether your job needs a certificate. Repairs and glass replacement don't need one, and every new installation comes with our guarantee: frames 10 years, glass 5 years, locking mechanisms 5 years.</p>
+<p>For full window replacement where we supply and install the windows, FENSA certification is provided through our FENSA-registered partner. We'll tell you at the quote stage whether your job needs a certificate. Repairs and glass replacement don't need one, and every new installation comes with our guarantee: frames 10 years, glass 10 years, locking mechanisms 5 years.</p>
 
 <h2>Lost your certificate?</h2>
 <p>If your windows were fitted by a FENSA-registered company, you can usually get a replacement certificate from FENSA's website using your address.</p>
