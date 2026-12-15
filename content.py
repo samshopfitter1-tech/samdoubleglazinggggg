@@ -59,14 +59,18 @@ SERVICES = [
   {
     "slug": "patio-doors", "group": "Doors", "name": "Patio Doors", "short": "Patio doors", "tag": "Big glass panels that slide open",
     "icon": "bifold", "img": "illus-patio-doors", "alt": "Illustration of a white sliding patio door partly open",
-    "title": "Sliding Patio Doors London | Sam Double Glazing Ltd",
-    "desc": "uPVC patio doors supplied and fitted across London — large glass panels, smooth sliding and secure locking. Free quotes on 07399 331633.",
-    "intro": "Patio doors give you big panels of glass and a clear view of the garden, sliding open without needing any space for doors to swing.",
+    "title": "Patio Doors London | uPVC Sliding Doors | Sam Double Glazing",
+    "desc": "uPVC sliding patio doors supplied, fitted and replaced in London and Essex. Based in Ilford. Free quotes for new patio doors and repairs.",
+    "intro": "Looking for sliding patio doors in London? Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can assess whether an old door can be repaired instead.",
     "offer": ["uPVC sliding patio doors", "Two, three and four panel layouts", "Smooth-running sliding tracks", "Secure multi-point locking", "White, grey and woodgrain finishes", "Replacement of old, stiff patio doors"],
     "benefits": ["Lots of daylight and a clear view", "No swing space needed", "Warm double glazed panels", "Good value for wide openings"],
     "faqs": [
       ("My old patio door is hard to slide — can you help?", "Often the rollers or track can be repaired. If the door is worn out, we'll quote for a replacement. See <a href=\"{R}services/window-door-repairs/\">window and door repairs</a>."),
-      ("What's the difference between patio and aluminium sliding doors?", "Both slide. Aluminium sliding doors have slimmer frames and can take larger panels; uPVC patio doors are a warmer, more affordable option."),
+      ("What's the difference between patio and aluminium sliding doors?", "Both slide. Aluminium sliding doors have slimmer frames and can take larger panels; uPVC patio doors are often a more affordable option. Thermal performance depends on the complete door specification. See our <a href=\"{R}services/aluminium-sliding-doors/\">aluminium sliding doors</a> for wider glazing options."),
+      ("How much do sliding patio doors cost in London?", "The price depends on the opening size, number of panels, frame finish, glazing and installation requirements. Send us photos and approximate measurements for a free initial quote."),
+      ("Can you replace an existing patio door?", "Yes. We can measure the existing opening and recommend a suitable replacement, including the frame, glazing, locking and threshold options."),
+      ("Do you cover my area?", "We are based in Ilford and cover East London, Greater London and nearby Essex. Contact us with your postcode and photos to discuss your installation."),
+      ("Can I get a quote on WhatsApp?", "Yes. Send a photo of the existing door or opening, approximate width and height, and your postcode to 07399 331633. We will confirm what further measurements are needed."),
     ],
   },
   {
