@@ -424,6 +424,11 @@ TOWNS = [
    "postcodes": ["RM14", "RM12"],
    "lead": "Looking for double glazing in Upminster? We supply and install made-to-measure uPVC and aluminium windows and doors, and offer repairs to existing double glazing, from our base in Ilford.",
    "homes": "For home renovations in Upminster and Cranham, we can discuss window opening styles, frame colours, secure locking and larger glazed doors for extensions. If a window is cloudy between the panes or a door is difficult to close, we assess whether replacing the sealed glass unit or repairing the hardware is a practical alternative to a full replacement. Contact us with your postcode to arrange a quote."},
+  {"slug": "lewisham", "name": "Lewisham", "region": "south-london",
+   "places": ["Lewisham", "Hither Green", "Catford", "Ladywell", "Brockley", "Forest Hill", "Sydenham"],
+   "postcodes": ["SE13", "SE6", "SE4", "SE23", "SE26"],
+   "lead": "Looking for aluminium sliding doors in Lewisham? Sam Double Glazing Ltd supplies and fits slim-frame aluminium sliding patio doors, uPVC windows, French doors and other double glazing across Lewisham and South London. Send us your drawings, approximate opening dimensions and postcode for a free initial quote.",
+   "homes": "For a rear extension or kitchen renovation, aluminium sliding doors can maximise the glazed area without requiring swing space. We discuss panel configurations, frame colours, glazing, locking and threshold details with you or your builder before manufacture. For existing windows and doors in Lewisham, we also assess misted sealed units, worn hinges and faulty locks to see whether repairs are suitable instead of full replacement. We serve Lewisham from our Ilford base, not from a separate local showroom."},
 ]
 
 # ---------------------------------------------------------------- extra advice posts (questions people ask AI and Google)
