@@ -58,10 +58,10 @@ SERVICES = [
   },
   {
     "slug": "patio-doors", "group": "Doors", "name": "Patio Doors", "short": "Patio doors", "tag": "Big glass panels that slide open",
-    "icon": "bifold", "img": "illus-patio-doors", "alt": "Illustration of a white sliding patio door partly open",
+    "icon": "bifold", "img": "card-french-doors", "alt": "White uPVC French patio doors with side panel fitted by Sam Double Glazing Ltd",
     "title": "Patio Doors London | uPVC Sliding Doors | Sam Double Glazing",
     "desc": "uPVC sliding patio doors supplied, fitted and replaced in London and Essex. Based in Ilford. Free quotes for new patio doors and repairs.",
-    "intro": "Looking for sliding patio doors in London? Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can assess whether an old door can be repaired instead.",
+    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. The pictured installation is a white uPVC French door with a side panel. Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can assess whether an old door can be repaired instead.",
     "offer": ["uPVC sliding patio doors", "Two, three and four panel layouts", "Smooth-running sliding tracks", "Secure multi-point locking", "White, grey and woodgrain finishes", "Replacement of old, stiff patio doors"],
     "benefits": ["Lots of daylight and a clear view", "No swing space needed", "Warm double glazed panels", "Good value for wide openings"],
     "faqs": [
