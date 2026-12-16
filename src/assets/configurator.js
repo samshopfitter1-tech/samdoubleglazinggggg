@@ -429,13 +429,11 @@ $$('.go-wa',root).forEach(function(a){a.addEventListener('click',function(e){
   var pcEl=$('.cfg-pc'),msg=$('.cfg-pc-msg');
   if(pcEl&&!UK_PC.test(pcVal())){pcEl.setAttribute('aria-invalid','true');if(msg)msg.hidden=false;pcEl.focus();return}
   track('whatsapp_click',{product:st.product,ref:refCode(),postcode_given:!!pcVal()});
-  var canFile=!!(navigator.canShare&&window.File);
-  if(!canFile){makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')});openWa();return}
-  makePng(function(b){
-    var f=new File([b],'my-design-'+refCode()+'.png',{type:'image/png'}),data={files:[f],text:waText()};
-    if(navigator.canShare(data)){navigator.share(data).catch(function(){})}
-    else{saveBlob(b,'my-design-'+refCode()+'.png');openWa()}
-  });
+  /* Direct: open the company WhatsApp chat with design details, postcode and ref in the text (one tap).
+     The design PNG is saved to the phone at the same time, so the customer can attach it with one tap in the chat.
+     A separate native-share button can be added later if needed (iOS share sheets do not always list WhatsApp). */
+  makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')});
+  openWa();
 })});
 if($('.cfg-pc'))$('.cfg-pc').addEventListener('input',function(){var m=$('.cfg-pc-msg');if(m)m.hidden=true;this.removeAttribute('aria-invalid')});
 
