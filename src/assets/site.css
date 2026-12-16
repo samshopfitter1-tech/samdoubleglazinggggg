@@ -663,6 +663,11 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 .svc-card .go svg{width:1.05rem;height:1.05rem}
 .svc-card:hover .go{background:var(--red);border-color:var(--red);color:#fff}
 .cfg-go .btn{min-height:3rem}
+.cfg-pc-lbl{display:block;font-weight:600;margin:1rem 0 .35rem}
+.cfg-pc-lbl small{font-weight:400;color:var(--mute)}
+.cfg-pc{width:min(100%,16rem);min-height:2.8rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;text-transform:uppercase}
+.cfg-pc[aria-invalid=true]{border-color:#c0392b}
+.cfg-pc-msg{color:#c0392b;font-size:.85rem;margin:.4rem 0 0}
 .cfg-go small{flex-basis:100%}
 .site-foot .brand .bn{color:#fff}
 .site-foot .brand .bn em{color:#ff5d65}

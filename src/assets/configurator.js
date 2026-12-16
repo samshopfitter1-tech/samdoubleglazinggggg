@@ -359,7 +359,10 @@ function fillForm(){
   var setSel=function(sel,txt){if(!sel||!txt)return;Array.prototype.forEach.call(sel.options,function(o){if(txt.toLowerCase().indexOf(o.text.toLowerCase())===0)sel.value=o.value})};
   setSel(f.colour,COLOURS[st.out]);setSel(f.handles,st.handle);
 }
-function waText(){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for this design:\n'+rows().map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+'\nPostcode: '}
+function refCode(){var s=summaryText()+'|'+st.w+'x'+st.h,h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'SDG-'+h.toString(36).toUpperCase().slice(0,6)}
+function pcVal(){var el=$('.cfg-pc');return el?el.value.trim().toUpperCase().replace(/\s+/g,' '):''}
+var UK_PC=/^[A-Z]{1,2}[0-9][A-Z0-9]?\s?[0-9][A-Z]{2}$/;
+function waText(){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for this design (ref '+refCode()+'):\n'+rows().map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+'\nPostcode: '+(pcVal()||'(not given)')}
 function sync(){
   var wv=$('.in-w'),hv=$('.in-h');if(document.activeElement!==wv)wv.value=st.w;if(document.activeElement!==hv)hv.value=st.h;
   if(st.open.length!==st.panels)st.open=openPattern(st.product,st.panels);
@@ -371,7 +374,6 @@ function sync(){
   if(!casN)st.open=st.open.map(function(v){return v==='top'?true:v});
   view.innerHTML=draw(st);
   renderProducts();renderSugs();renderLayout();setPressed();renderSpec();fillForm();
-  $('.go-wa').href='https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(waText());
 }
 function go(n){
   st.step=Math.max(1,Math.min(8,n));
@@ -405,16 +407,37 @@ function loop(t){if(!spin)return;if(!t0)t0=t;set(Math.sin((t-t0)/900)*42);raf=re
 sb.addEventListener('click',function(){if(spin){stop();return}spin=true;t0=0;sb.setAttribute('aria-pressed','true');raf=requestAnimationFrame(loop)});
 
 /* download image */
-$('.go-dl').addEventListener('click',function(){
+/* design image as PNG blob (shared by download and WhatsApp share) */
+function makePng(cb){
   var svg=view.querySelector('svg'),vb=svg.viewBox.baseVal,W=1000,H=1400,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
   c.fillStyle='#F4F6F8';c.fillRect(0,0,W,H);var im=new Image();
   im.onload=function(){var sc=Math.min(760/vb.width,700/vb.height),dw=vb.width*sc,dh=vb.height*sc;c.drawImage(im,(W-dw)/2,60+(700-dh)/2,dw,dh);
     c.fillStyle='#10294B';c.fillRect(0,820,W,580);c.fillStyle='#fff';c.font='700 40px Poppins, sans-serif';c.fillText('Sam Double Glazing Ltd — my design',60,895);
     c.font='400 26px Poppins, sans-serif';rows().forEach(function(r,i){c.fillStyle='#9fb0c4';c.fillText(r[0],60,950+i*42);c.fillStyle='#fff';c.fillText(r[1],330,950+i*42)});
+    c.fillStyle='#9fb0c4';c.font='400 24px Poppins, sans-serif';c.fillText('Ref '+refCode(),60,1300);
     c.fillStyle='#ff8a90';c.font='600 26px Poppins, sans-serif';c.fillText('07399 331633 · samdoubleglazingltd.co.uk · Final design confirmed at your free survey',60,1360);
-    var a=document.createElement('a');a.download='my-window-door-design.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
+    cv.toBlob(cb,'image/png')};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg).replace('<svg ','<svg width="'+vb.width+'" height="'+vb.height+'" '));
-});
+}
+function saveBlob(blob,name){var a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('.go-dl').addEventListener('click',function(){makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')})});
+
+/* WhatsApp: needs a UK postcode first (if the field is on the page); on phones, share the PNG natively */
+function openWa(){window.open('https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(waText()),'_blank','noopener')}
+$$('.go-wa',root).forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();
+  var pcEl=$('.cfg-pc'),msg=$('.cfg-pc-msg');
+  if(pcEl&&!UK_PC.test(pcVal())){pcEl.setAttribute('aria-invalid','true');if(msg)msg.hidden=false;pcEl.focus();return}
+  track('whatsapp_click',{product:st.product,ref:refCode(),postcode_given:!!pcVal()});
+  var canFile=!!(navigator.canShare&&window.File);
+  if(!canFile){makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')});openWa();return}
+  makePng(function(b){
+    var f=new File([b],'my-design-'+refCode()+'.png',{type:'image/png'}),data={files:[f],text:waText()};
+    if(navigator.canShare(data)){navigator.share(data).catch(function(){})}
+    else{saveBlob(b,'my-design-'+refCode()+'.png');openWa()}
+  });
+})});
+if($('.cfg-pc'))$('.cfg-pc').addEventListener('input',function(){var m=$('.cfg-pc-msg');if(m)m.hidden=true;this.removeAttribute('aria-invalid')});
 
 /* start: ?product=bifold etc. */
 var q=new URLSearchParams(location.search).get('product');if(q&&PRODUCTS[q]){st.product=q;st.w=PRODUCTS[q].w;st.h=PRODUCTS[q].h;if(PRODUCTS[q].mat)st.material=PRODUCTS[q].mat}

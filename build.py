@@ -826,6 +826,9 @@ def build_design():
    </div>
    <div class="wz-pane" data-step="7"><h2>Review your design</h2><p class="hint">Check your selections, then send them to us for a free quote.</p>
     <table class="spec"></table>
+    <label class="cfg-pc-lbl" for="cfg-pc">Your postcode <small>(so we can quote you)</small></label>
+    <input id="cfg-pc" class="cfg-pc" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. IG1 2ER" maxlength="9">
+    <p class="cfg-pc-msg" hidden>Please enter a valid UK postcode, e.g. IG1 2ER.</p>
     <div class="wz-acts"><a class="btn btn-wa go-wa" href="https://wa.me/{WHATSAPP}" rel="noopener">{ic("wa")}Send this design on WhatsApp</a><button class="btn btn-outline go-dl" type="button">{ic("dl")}Download design image</button></div>
     <div class="nextbox">{ic("shield")}<div><b>What happens next?</b><p>We review your design, confirm the measurements at a free survey and send you a clear, no-obligation quote. No prices are shown online because everything is made to measure.</p></div></div>
    </div>
