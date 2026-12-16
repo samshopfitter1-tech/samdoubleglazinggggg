@@ -397,7 +397,7 @@ TOWNS = [
   {"slug": "romford", "name": "Romford", "region": "east-london",
    "places": ["Romford town centre", "Gidea Park", "Collier Row", "Harold Wood", "Harold Hill", "Hornchurch", "Upminster", "Elm Park", "Rush Green", "Chadwell Heath"],
    "postcodes": ["RM1", "RM2", "RM3", "RM5", "RM7", "RM11", "RM12", "RM14"],
-   "lead": "Romford is a short drive from our Ilford base, so we cover Romford and the rest of Havering for new windows and doors, misted glass replacement and repairs.",
+   "lead": "Need a door or window repair in Romford? We fix dropped doors, faulty locks and worn hinges, replace misted glass and fit new windows and doors. For high-level glass replacement in Romford, send a photo taken from a safe spot at ground level so we can assess access before quoting.",
    "homes": "Most homes around Romford, Collier Row and Harold Wood are 1930s semis and post-war houses, many still on their first or second set of double glazing. Older glazing like this often has misted units, dropped doors and worn hinges, which we can usually repair without replacing the whole window. Gidea Park also has older Edwardian and garden-suburb homes in a conservation area, where we can advise on styles that suit the house."},
   {"slug": "barking-dagenham", "name": "Barking & Dagenham", "region": "east-london",
    "places": ["Barking", "Dagenham", "Becontree", "Chadwell Heath", "Barking Riverside", "Upney", "Marks Gate", "Castle Point"],
