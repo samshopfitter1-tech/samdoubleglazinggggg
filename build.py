@@ -605,6 +605,7 @@ def build_home():
     services = f'''<section id="services" class="sec"><div class="wrap">
  <div class="ctitle"><h2>Our Services</h2><p>Professional installation, replacement and repairs for your home or business.</p></div>
  <div class="pgrid">{cards}</div>
+ <div class="center" style="margin:1.2rem 0"><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></div>
  <div class="center"><a class="btn btn-outline-red" href="{R}services/">View All Services {ic("arrow")}</a></div>
 </div></section>'''
     banner = f'''<section class="sec-tight"><div class="wrap"><div class="cfg-banner rv">
@@ -768,6 +769,7 @@ def build_service(s):
     repair_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "window-door-repairs", "window-hinge-repair", "door-lock-repair", "emergency-glass-replacement"}
     glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
     repair = s["slug"] in repair_slugs
+    prices_link = f'<p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p>' if repair else ""
     guarantee_heading = "Repair Guarantee" if repair else "10-Year Frame Guarantee"
     guarantee_text = ("Replacement glass – 10 years" if s["slug"] in glass_slugs else "Guarantee on the parts fitted, confirmed in your written quote") if repair else "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years."
     guarantee_items = (f"<li>{guarantee_text}</li>" if repair else "<li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li>")
@@ -787,7 +789,7 @@ def build_service(s):
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  <h2>What we offer</h2><ul class="ticks">{offer}</ul>
+  {prices_link}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
   <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>{fensa_note}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{emerg}
   <h2>Questions</h2>{faq_html(faqs, R)}
@@ -856,7 +858,7 @@ def build_ilford():
   <h2>Local double glazing, from people who live and work here</h2>
   <p>Ilford has every kind of home, from Victorian and Edwardian terraces around Seven Kings and Goodmayes to 1930s semis in Gants Hill and Newbury Park, and newer flats near the town centre. We supply, fit and repair uPVC and aluminium windows and doors to suit each of them, and we often just replace the sealed glass unit when the frame is still in good condition.</p>
   <h2>What we do in Ilford</h2><ul class="ticks">{svc}</ul>
-  <h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we measure the unit, make a new one to size and fit it into your existing frame, which costs far less than a new window. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
+  <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we measure the unit, make a new one to size and fit it into your existing frame, which costs far less than a new window. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
   <h2>Our guarantee</h2><p>Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We are fully insured, and every quote is free with no obligation.</p>
   <h2>Places we cover around Ilford</h2><p>{", ".join(places)} — and the rest of <a href="{R}areas/east-london/">East London</a> and <a href="{R}areas/">all of London</a>.</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
@@ -901,7 +903,7 @@ def build_towns():
  <div class="prose">
   <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{esc(t["homes"])}</p>
   <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
-  <h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
+  <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
   {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}
   <h2>Landlords and letting agents</h2><p>We price from photos with no call-out charge, can deal with tenants directly, and send before and after photos when the job is done. Read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
   <h2>Places we cover</h2><p>{", ".join(t["places"])} — and the rest of <a href="{R}areas/{region["slug"]}/">{region["name"]}</a>.</p>
@@ -934,7 +936,7 @@ def build_dagenham_repairs():
 <section><div class="wrap two"><div class="prose">
  <h2>Repair your windows and doors instead of replacing them</h2>
  <p>A window that catches on the frame, lets in a draught or has condensation between the panes may only need a replacement component. We assess the frame and hardware first so you can make an informed decision about repair or replacement.</p>
- <h2>Double glazing repair services in Dagenham</h2>
+ <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Double glazing repair services in Dagenham</h2>
  <ul class="ticks"><li><a href="{R}services/misted-glass-replacement/">Misted and blown double glazing</a> — replace failed sealed units in sound frames.</li>
  <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass replacement</a> — made-to-measure glass units.</li>
  <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
@@ -965,7 +967,7 @@ def build_loughton_repairs():
 <section><div class="wrap two"><div class="prose">
  <h2>Keep your existing frames where possible</h2>
  <p>Replacing a failed sealed glass unit or worn window hardware can restore a serviceable window without a full installation. We check the condition of the frame, identify the fault and explain the repair options before work begins.</p>
- <h2>Double glazing repair services in Loughton</h2>
+ <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Double glazing repair services in Loughton</h2>
  <ul class="ticks"><li><a href="{R}services/misted-glass-replacement/">Misted and blown double glazing</a> — replace failed sealed units in sound frames.</li>
  <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass replacement</a> — made-to-measure glass units.</li>
  <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
@@ -996,7 +998,7 @@ def build_chigwell_repairs():
 <section><div class="wrap two"><div class="prose">
  <h2>Repair failed glass and hardware without unnecessary replacement</h2>
  <p>A misted sealed unit does not automatically mean the frame needs replacing. Equally, a stiff handle may be caused by a faulty mechanism or poor alignment. We assess the condition of the window or door and explain which parts need attention before you commit to the repair.</p>
- <h2>Double glazing repair services in Chigwell</h2>
+ <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Double glazing repair services in Chigwell</h2>
  <ul class="ticks"><li><a href="{R}services/misted-glass-replacement/">Misted and blown double glazing</a> — replace failed sealed units in sound frames.</li>
  <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass replacement</a> — made-to-measure glass units.</li>
  <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
@@ -1137,13 +1139,49 @@ def build_cookies():
     page("cookie-policy/", f"Cookie Policy | {BRAND}", f"How the {BRAND} website uses cookies, and how to accept, reject or manage them.", body,
          schema=[crumbs_schema([("Home", ""), ("Cookie policy", "cookie-policy/")])], priority="0.2")
 
+REPAIR_PAYMENTS = """<p>Free quotations. No call-out charge. The final price depends on size, glass type, parts and access.</p>
+<p><strong>Repairs up to and including £250:</strong> No deposit. Pay in full on completion.</p>
+<p><strong>Repairs over £250:</strong> A 50% deposit is required upfront. The remaining 50% is due on completion.</p>
+<p>The threshold applies to the total repair quote, including all windows and doors in the job.</p>"""
+
+def build_prices():
+    path = "repair-prices/"
+    R = "../"
+    cr = [("Home", ""), ("Repair prices", path)]
+    rates = [
+        ("Small standard double-glazed unit", "£90"),
+        ("Small toughened double-glazed unit", "£140"),
+        ("Window hinges (one pair)", "£120"),
+        ("Window handle", "£60"),
+        ("Window locking mechanism", "£150"),
+        ("Door gearbox", "£190"),
+    ]
+    rows = "".join(f'<tr><th scope="row" style="padding:1rem 0;text-align:left;font-weight:500;border-bottom:1px solid #dbe3eb">{label}</th><td style="padding:1rem 0 1rem .3rem;text-align:right;white-space:nowrap;font-weight:700;border-bottom:1px solid #dbe3eb">From {price}</td></tr>' for label, price in rates)
+    title = "Window & Door Repair Prices in London"
+    body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+<h1>{esc(title)}</h1><p class="lead">Supply and fitting prices for homes across London. Free quotes and no call-out charge.</p></div></section>
+<section><div class="wrap two"><div class="prose">
+<h2>How much will my repair cost?</h2>
+<p>These starting prices are for one straightforward repair with easy access. Glass prices are per small sealed unit in an existing frame.</p>
+<table style="width:100%;border-collapse:collapse" aria-label="Repair prices including supply and fitting"><tbody>{rows}</tbody></table>
+<h2>Georgian bars, leaded or patterned glass</h2>
+<p>We quote these designs individually. Send a photo of the whole window and a close-up of the pattern so we can match it.</p>
+<h2>Quotes and payment</h2>{REPAIR_PAYMENTS}
+<a class="link" href="../terms/">Read our terms and conditions</a>
+</div><aside class="side"><div class="box navy"><h3>Get a free repair quote</h3>
+<p>Send your postcode, a photo and any rough measurements you have. Tell us which floor the window is on.</p>
+<a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Sam%2C%20please%20quote%20for%20a%20repair.%20My%20postcode%20is%20____.%20I%27ll%20attach%20a%20photo.">Send a photo on WhatsApp</a>
+<a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
+<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li></ul></div></aside></div></section>"""
+    page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting. Small double-glazed units from £90, hinge pairs from £120 and handles from £60. No call-out charge.", body, schema=[crumbs_schema(cr)])
+
 def build_terms():
     R = "../"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Terms & conditions", "terms/")])}<h1>Terms &amp; conditions</h1><p class="lead">The terms that apply to quotes and work carried out by {LEGAL_NAME}.</p></div></section>
 <section><div class="wrap"><div class="prose">
 <h2>About us</h2><p>{LEGAL_NAME} ("{SHORT_LEGAL}") is registered in England and Wales, company number {COMPANY_NO}, {ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}.</p>
 <h2>Quotes</h2><p>Quotes are free and without obligation. A quote is based on the information and measurements available at the time and is confirmed after a survey. Designs created with our online configurator are a guide only; the final design is confirmed at your free survey.</p>
-<h2>Orders and payment</h2><p><strong>Repairs:</strong> No deposit is required. Payment is due when the repair is complete.</p><p><strong>Other orders:</strong> Your order is confirmed when you accept our written quote and pay the deposit stated on it. The balance is due on completion of the work. Products are made to measure for your property.</p>
+<h2>Orders and payment</h2>{REPAIR_PAYMENTS}<p><strong>Other orders:</strong> Your order is confirmed when you accept our written quote and pay the deposit stated on it. The balance is due on completion of the work. Products are made to measure for your property.</p>
 <h2>Cancellation</h2><p>If you entered the contract at your home or away from our premises, you may have a legal right to cancel within 14 days. Because products are made to measure, if you cancel after manufacture has started at your request we may charge for costs already incurred, as allowed by law.</p>
 <h2>Installation</h2><p>We'll agree a date for installation. Please make sure we have clear access to the work areas. We'll remove the old windows or doors and leave the site tidy.</p>
 <h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms (locks, handles and hinges) – 5 years</li></ul>
@@ -1442,6 +1480,6 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
-    build_home(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_reviews(); build_about()
+    build_home(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
