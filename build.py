@@ -639,7 +639,7 @@ def build_home():
   <a class="link" href="{R}areas/">See all areas {ic("arrow")}</a></div></div>
  <div class="side-cards">
   <a class="consult rv" href="{R}contact/"><span class="cic">{ic("cal")}</span><span><b>Book Your Free Home Survey</b>At a time that works for you — 7 days, 7:30am – 7pm.</span>{ic("arrow")}</a>
-  <div class="guar-mini rv"><h3>10-Year Frame Guarantee</h3><div><b>10</b><span>years<br>Frames</span></div><div><b>5</b><span>years<br>Glass</span></div><div><b>5</b><span>years<br>Locking mechanisms</span></div></div>
+  <div class="guar-mini rv"><h3>10-Year Frame Guarantee</h3><div><b>10</b><span>years<br>Frames</span></div><div><b>10</b><span>years<br>Glass</span></div><div><b>5</b><span>years<br>Locking mechanisms</span></div></div>
   <div class="cta-mini rv"><h3>Ready to upgrade your windows or doors?</h3><div class="btn-row"><a class="btn btn-call" href="tel:{PHONE_TEL}">{ic("phone")}Call Now</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp</a></div></div>
  </div>
 </div></section>'''
@@ -849,7 +849,7 @@ def build_ilford():
     chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in pcs)
     svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
     body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
- <h1>Double glazing in Ilford</h1><p class="lead">{BRAND} is based on {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}. Ilford is our home patch, so we are never far away for new windows and doors, misted glass replacement or a quick repair.</p>
+ <h1>Double glazing in Ilford</h1><p class="lead">Need misted glass replacement in Ilford? If the frame is sound, we can replace just the sealed glass unit. From our base on {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}, we also repair windows and doors and fit new uPVC and aluminium windows and doors across Seven Kings, Goodmayes and Newbury Park.</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two">
  <div class="prose">
@@ -1042,7 +1042,7 @@ def build_about():
   <h2>How we work</h2>
   <ul class="ticks"><li>Free, no-obligation quotes — send photos for a fast quote</li><li>Everything measured and made to order</li><li>Tidy installation, with the old windows and doors taken away</li><li>Repairs where a repair makes more sense than a replacement</li><li>Open 7 days, 7:30am – 7pm</li></ul>
   <h2>Our guarantees</h2>
-  <ul class="ticks"><li><strong>Frames</strong> – 10 years</li><li><strong>Glass</strong> – 5 years</li><li><strong>Locking mechanisms</strong> – 5 years</li><li>Fully insured</li></ul>
+  <ul class="ticks"><li><strong>Frames</strong> – 10 years</li><li><strong>Glass</strong> – 10 years</li><li><strong>Locking mechanisms</strong> – 5 years</li><li>Fully insured</li></ul>
  </div>
  <aside class="side"><div class="box navy"><h3>Talk to us</h3><p>Call or WhatsApp {PHONE_DISPLAY} — open 7 days, 7:30am – 7pm.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a></div></aside>
 </div></section>
@@ -1137,7 +1137,7 @@ def build_terms():
 <section><div class="wrap"><div class="prose">
 <h2>About us</h2><p>{LEGAL_NAME} ("{SHORT_LEGAL}") is registered in England and Wales, company number {COMPANY_NO}, {ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}.</p>
 <h2>Quotes</h2><p>Quotes are free and without obligation. A quote is based on the information and measurements available at the time and is confirmed after a survey. Designs created with our online configurator are a guide only; the final design is confirmed at your free survey.</p>
-<h2>Orders and payment</h2><p>An order is confirmed when you accept our written quote and pay the deposit stated on it. The balance is due on completion of the work. Products are made to measure for your property.</p>
+<h2>Orders and payment</h2><p><strong>Repairs:</strong> No deposit is required. Payment is due when the repair is complete.</p><p><strong>Other orders:</strong> Your order is confirmed when you accept our written quote and pay the deposit stated on it. The balance is due on completion of the work. Products are made to measure for your property.</p>
 <h2>Cancellation</h2><p>If you entered the contract at your home or away from our premises, you may have a legal right to cancel within 14 days. Because products are made to measure, if you cancel after manufacture has started at your request we may charge for costs already incurred, as allowed by law.</p>
 <h2>Installation</h2><p>We'll agree a date for installation. Please make sure we have clear access to the work areas. We'll remove the old windows or doors and leave the site tidy.</p>
 <h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms (locks, handles and hinges) – 5 years</li></ul>
