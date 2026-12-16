@@ -702,6 +702,7 @@ def build_home():
    <h1>Double Glazing London</h1>
    <p class="hero2-kicker">Windows, Doors, Installation &amp; Repairs</p>
    <div class="hero-quote-actions">
+    <a class="hero-design-cta" href="{R}design-your-window/"><b>Design Your Windows &amp; Doors</b><span>Create your design and get a free quote</span></a>
     <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
     <a class="btn btn-wa btn-lg hero2-quote" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a>
    </div>
