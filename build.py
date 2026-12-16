@@ -181,7 +181,7 @@ def footer(R):
   </div>
   <p class="fserve">{ic("pin")}Serving all of London · {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]} · Open 7 days, 7:30am – 7pm</p>
   <div class="fcols">
-   <div><h4>Our services</h4><ul class="two-col">{svc}</ul></div>
+   <div><h4>Our services</h4><ul class="two-col">{svc}<li><a href="{R}repair-prices/">Repair Prices</a></li></ul></div>
    <div><h4>Company</h4><ul>{comp}</ul></div>
    <div><h4>10-Year Frame Guarantee</h4><ul><li>Fully insured</li><li>Free, no-obligation quotes</li><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li></ul></div>
   </div>
@@ -771,7 +771,7 @@ def build_service(s):
     repair = s["slug"] in repair_slugs
     prices_link = f'<p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p>' if repair else ""
     guarantee_heading = "Repair Guarantee" if repair else "10-Year Frame Guarantee"
-    guarantee_text = ("Replacement glass – 10 years" if s["slug"] in glass_slugs else "Guarantee on the parts fitted, confirmed in your written quote") if repair else "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years."
+    guarantee_text = ("Replacement glass – 10 years" if s["slug"] in glass_slugs else "Replacement parts fitted during repairs – 5 years. Replacement glass – 10 years.") if repair else "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years."
     guarantee_items = (f"<li>{guarantee_text}</li>" if repair else "<li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li>")
     service_steps = steps_html()
     if repair:
@@ -948,7 +948,7 @@ def build_dagenham_repairs():
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
  <h2>Questions about repairs</h2>{faq_html(faqs, R)}
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a ten-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Dagenham | Sam Double Glazing", "Window and door repairs in Dagenham RM8, RM9 and RM10. Misted glass, broken hinges and faulty locks repaired. Free quotes from our Ilford-based team.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Dagenham", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Dagenham"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
@@ -979,7 +979,7 @@ def build_loughton_repairs():
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
  <h2>Questions about repairs</h2>{faq_html(faqs, R)}
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a ten-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Loughton | Sam Double Glazing", "Window repairs in Loughton IG10: misted double glazing, faulty hinges, locks and door repairs. Keep sound frames and request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Loughton", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Loughton"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
@@ -1010,7 +1010,7 @@ def build_chigwell_repairs():
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
  <h2>Questions about repairs</h2>{faq_html(faqs, R)}
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. Replacement glass carries a ten-year guarantee; other repair guarantees are confirmed in your written quote.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
+ <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
     page(path, "Window & Double Glazing Repairs Chigwell | Sam Double Glazing", "Window and double glazing repairs in Chigwell IG7. Misted glass, hinges, handles and faulty door locks repaired. Request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Chigwell", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Chigwell"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
@@ -1166,6 +1166,7 @@ def build_prices():
 <table style="width:100%;border-collapse:collapse" aria-label="Repair prices including supply and fitting"><tbody>{rows}</tbody></table>
 <h2>Georgian bars, leaded or patterned glass</h2>
 <p>We quote these designs individually. Send a photo of the whole window and a close-up of the pattern so we can match it.</p>
+<h2>Repair guarantees</h2><p>We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years, including handles, hinges, locks and gearboxes.</p>
 <h2>Quotes and payment</h2>{REPAIR_PAYMENTS}
 <a class="link" href="../terms/">Read our terms and conditions</a>
 </div><aside class="side"><div class="box navy"><h3>Get a free repair quote</h3>
@@ -1185,6 +1186,7 @@ def build_terms():
 <h2>Cancellation</h2><p>If you entered the contract at your home or away from our premises, you may have a legal right to cancel within 14 days. Because products are made to measure, if you cancel after manufacture has started at your request we may charge for costs already incurred, as allowed by law.</p>
 <h2>Installation</h2><p>We'll agree a date for installation. Please make sure we have clear access to the work areas. We'll remove the old windows or doors and leave the site tidy.</p>
 <h2>Guarantees</h2><ul><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms (locks, handles and hinges) – 5 years</li></ul>
+<p>We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years, including handles, hinges, locks and gearboxes.</p>
 <p>Guarantees cover faults in materials and workmanship and don't cover accidental damage, misuse or normal wear. They are in addition to your statutory rights.</p>
 <h2>Website</h2><p>We aim to keep the information on this website accurate but it may change without notice. Photos show examples of our work.</p>
 <h2>Contact</h2><p>Questions about these terms? Contact <a href="mailto:{EMAIL}">{EMAIL}</a> or call {PHONE_DISPLAY}.</p>
