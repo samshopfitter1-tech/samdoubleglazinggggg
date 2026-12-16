@@ -194,13 +194,12 @@ def mbar(R):
     return f'''<div class="mbar" aria-label="Quick contact"><a class="c" href="tel:{PHONE_TEL}">{ic("phone")}Call Now</a><a class="w" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp</a></div>'''
 
 def cookie(R):
-    if not (GA_ID or GTM_ID or META_PIXEL_ID): return ""
     return f'''<div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="ck-t">
  <p id="ck-t"><b>Cookies</b> — we use cookies to see how our site is used and to measure our adverts. <a href="{R}cookie-policy/">Cookie policy</a></p>
  <div class="ck-prefs" hidden>
   <label><input type="checkbox" checked disabled> Necessary <small>always on</small></label>
   <label><input type="checkbox" data-ck="analytics"> Analytics <small>Google Analytics</small></label>
-  <label><input type="checkbox" data-ck="marketing"> Marketing <small>Meta (Facebook &amp; Instagram)</small></label>
+  <label><input type="checkbox" data-ck="marketing"> Marketing <small>Google Ads and Meta (Facebook &amp; Instagram)</small></label>
  </div>
  <div class="btn-row"><button class="btn btn-primary" data-c="all" type="button">Accept all</button><button class="btn btn-outline" data-c="none" type="button">Reject</button><button class="btn btn-link" data-c="manage" type="button">Manage</button><button class="btn btn-primary" data-c="save" type="button" hidden>Save choices</button></div>
 </div>'''
