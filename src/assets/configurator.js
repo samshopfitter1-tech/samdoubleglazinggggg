@@ -362,7 +362,7 @@ function fillForm(){
 function refCode(){var s=summaryText()+'|'+st.w+'x'+st.h,h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'SDG-'+h.toString(36).toUpperCase().slice(0,6)}
 function pcVal(){var el=$('.cfg-pc');return el?el.value.trim().toUpperCase().replace(/\s+/g,' '):''}
 var UK_PC=/^[A-Z]{1,2}[0-9][A-Z0-9]?\s?[0-9][A-Z]{2}$/;
-function waText(){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for this design (ref '+refCode()+'):\n'+rows().map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+'\nPostcode: '+(pcVal()||'(not given)')}
+function waText(img){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for this design (ref '+refCode()+'):\n'+rows().map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+'\nPostcode: '+(pcVal()||'(not given)')+(img?'\nDesign photo: '+img:'')}
 function sync(){
   var wv=$('.in-w'),hv=$('.in-h');if(document.activeElement!==wv)wv.value=st.w;if(document.activeElement!==hv)hv.value=st.h;
   if(st.open.length!==st.panels)st.open=openPattern(st.product,st.panels);
@@ -423,17 +423,30 @@ function saveBlob(blob,name){var a=document.createElement('a');a.download=name;a
 $('.go-dl').addEventListener('click',function(){makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')})});
 
 /* WhatsApp: needs a UK postcode first (if the field is on the page); on phones, share the PNG natively */
-function openWa(){window.open('https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(waText()),'_blank','noopener')}
+function waLink(img){return 'https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(waText(img))}
+/* upload the design PNG (server stores it in Blob and returns a public URL); null if unavailable */
+function uploadDesign(blob){
+  var ctl=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},9000);
+  return fetch('/api/design-image',{method:'POST',headers:{'Content-Type':'image/png'},body:blob,signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(t);return j&&j.url?j.url:null})
+    .catch(function(){clearTimeout(t);return null});
+}
 $$('.go-wa',root).forEach(function(a){a.addEventListener('click',function(e){
   e.preventDefault();
   var pcEl=$('.cfg-pc'),msg=$('.cfg-pc-msg');
   if(pcEl&&!UK_PC.test(pcVal())){pcEl.setAttribute('aria-invalid','true');if(msg)msg.hidden=false;pcEl.focus();return}
   track('whatsapp_click',{product:st.product,ref:refCode(),postcode_given:!!pcVal()});
-  /* Direct: open the company WhatsApp chat with design details, postcode and ref in the text (one tap).
-     The design PNG is saved to the phone at the same time, so the customer can attach it with one tap in the chat.
-     A separate native-share button can be added later if needed (iOS share sheets do not always list WhatsApp). */
-  makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')});
-  openWa();
+  makePng(function(b){
+    uploadDesign(b).then(function(url){
+      if(!url){ /* no link available: send the text, and save the PNG so it can be attached by hand */
+        saveBlob(b,'my-design-'+refCode()+'.png');
+        track('design_upload',{ok:false,ref:refCode()});
+      } else {
+        track('design_upload',{ok:true,ref:refCode()});
+      }
+      location.href=waLink(url||'');
+    });
+  });
 })});
 if($('.cfg-pc'))$('.cfg-pc').addEventListener('input',function(){var m=$('.cfg-pc-msg');if(m)m.hidden=true;this.removeAttribute('aria-invalid')});
 
