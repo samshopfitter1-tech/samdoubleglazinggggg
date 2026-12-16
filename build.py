@@ -566,6 +566,123 @@ OPTIONS = [("window", "New Windows &amp; Doors", "Installation and replacement o
            ("wrench", "Window &amp; Door Repairs", "Faulty hinges, handles and locks, and dropped doors that won't close or lock.", "services/window-door-repairs/")]
 REPAIR_WA = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").parse.quote("Hi Sam, I’d like a repair quote. My postcode is ____. The problem is ____. I’ll attach a photo.")
 
+# Repair guides and the homepage symptom selector
+REPAIR_GUIDES = {
+    "upvc-window-dropped": ("My window has dropped", "A corner catches on the frame", "window", "A replacement pair of window hinges starts at £120. We quote for realignment separately after checking how the window sits."),
+    "window-wont-close": ("My window won’t close", "The sash sticks or leaves a gap", "window", "A pair of window hinges starts at £120. A window locking mechanism starts at £150. We check which part is at fault before recommending a replacement."),
+    "window-handle-spinning": ("My window handle spins", "The handle turns without engaging", "wrench", "A replacement window handle starts at £60. If the internal locking mechanism has failed, replacement starts at £150."),
+    "misted-double-glazing-how-to-fix-it": ("My glass is misted", "There’s moisture between the panes", "glass", "A small standard double-glazed unit starts at £90 and a small toughened unit at £140. We measure first and arrange fitting once the new unit is ready."),
+    "door-lock-repair": ("My door won’t lock", "The key turns or the handle sticks", "door", "A replacement door gearbox starts at £190. If the locking points no longer line up with the frame, an adjustment may be enough. We quote for alignment after checking the door."),
+    "dropped-upvc-door-repair-or-replace": ("My door rubs on the floor", "The bottom corner drags or catches", "door", "Door alignment and hinge work are quoted by photo. A rubbing door does not usually need a new gearbox. If the gearbox has also failed, replacement starts at £190."),
+}
+
+def symptom_links(R):
+    links = []
+    for slug, (label, hint, icon, _) in REPAIR_GUIDES.items():
+        folder = "services" if slug == "door-lock-repair" else "blog"
+        links.append(f'<a class="ocard" href="{R}{folder}/{slug}/"><span class="oic">{ic(icon)}</span><span class="obody"><b>{esc(label)}</b><span>{esc(hint)}</span></span><span class="ogo">{ic("arrow")}</span></a>')
+    return f"""<section class="sec tint" id="repair-help"><div class="wrap">
+    <div class="ctitle"><h2>What's wrong with your window or door?</h2><p>Choose a problem to see likely causes, repair options and costs.</p></div>
+    <div class="opt3">{''.join(links)}</div></div></section>"""
+
+PHOTO_TIPS = {
+    "upvc-window-dropped": "Show the whole window straight on and the corner that catches.",
+    "window-wont-close": "Photograph the gap from indoors and tell us where the window stops closing.",
+    "window-handle-spinning": "Show the handle and the whole opening section. Tell us if it is stuck open or closed.",
+    "misted-double-glazing-how-to-fix-it": "Send a close-up of the mist and a photo of the full window. Include rough dimensions if available.",
+    "door-lock-repair": "Show the handle and, if the door opens normally, the metal strip along the door edge.",
+    "dropped-upvc-door-repair-or-replace": "Show the whole door, the hinge side and the bottom corner that rubs.",
+}
+
+def repair_estimate(slug, R):
+    if slug not in REPAIR_GUIDES:
+        return ""
+    from urllib.parse import quote
+    label, _, _, pricing = REPAIR_GUIDES[slug]
+    msg = quote(f"Hi Sam, {label.lower()}. My postcode is ____. I'll attach a photo. Could you quote for the repair?")
+    return f"""<div class="box" style="margin-bottom:1.5rem">
+    <h2>Repair costs and timing</h2><p>{esc(pricing)}</p>
+    <p>Prices include supply and fitting. No call-out charge. Include your postcode for a free quote and an estimated repair time.</p>
+    <p><strong>Photos to send:</strong> {esc(PHOTO_TIPS[slug])}</p>
+    <div class="btn-row"><a class="btn btn-wa" style="color:#082c24;text-decoration:none;white-space:normal" href="https://wa.me/{WHATSAPP}?text={msg}">Send a photo on WhatsApp</a>
+    <a class="link" href="{R}repair-prices/">All repair prices</a></div></div>"""
+
+REPAIR_QUESTIONS = {
+    "upvc-window-dropped": [
+        ("Do I need a whole new window?", "Often the existing frame can stay. We check the hinges and glass supports before quoting for replacement parts."),
+        ("How long will it take?", "A straightforward adjustment may be completed during the visit. A special hinge size can mean a return visit."),
+        ("What if the corner only catches sometimes?", "Tell us when it catches and send a photo of any rub marks. This helps us check whether the clearance changes across the frame.")],
+    "window-wont-close": [
+        ("Should I force the handle down?", "No. Forcing it can damage the locking mechanism. Tell us if the window is stuck open."),
+        ("Can you fix a draught without replacing the window?", "If the frame is sound, correcting the alignment or replacing a worn seal or hinge may close the gap."),
+        ("Can it be fixed in one visit?", "An adjustment may be possible on the first visit. If a part needs ordering, we will confirm the fitting date with you.")],
+    "window-handle-spinning": [
+        ("Does a spinning handle mean I need a new lock?", "Not always. We check whether the handle or spindle has failed before quoting for a lock."),
+        ("Can you match my existing handle?", "A clear photo helps us check the shape and finish. We confirm the available options before fitting."),
+        ("What guarantee covers a replacement handle?", "A handle fitted as part of a repair has a 5-year guarantee.")],
+    "misted-double-glazing-how-to-fix-it": [
+        ("Will wiping the glass clear the mist?", "Moisture between the sealed panes cannot be wiped away. If it wipes off indoors, it is surface condensation."),
+        ("Will the existing frame stay?", "Yes, if it is sound and suitable for the replacement sealed unit."),
+        ("How soon can you fit the glass?", "The unit is made to measure. Once we know its size and glass type, we can give you a fitting estimate.")],
+    "dropped-upvc-door-repair-or-replace": [
+        ("Does a rubbing door need a new gearbox?", "Rubbing alone does not mean the gearbox has failed. We check how the door sits first."),
+        ("Can you keep the existing glass?", "If the glass is sound, it can often be supported again in the correct position without replacing it."),
+        ("How long does realignment take?", "We can often realign a door during the first visit. If a hinge needs ordering, we will confirm a return date.")],
+}
+
+def guide_questions(slug, R):
+    questions = REPAIR_QUESTIONS.get(slug)
+    return '<h2>Common questions</h2>' + faq_html(questions, R) if questions else ""
+
+def prepare_repair_guides():
+    mist = next(p for p in POSTS if p["slug"] == "misted-double-glazing-how-to-fix-it")
+    mist.update(img="card-misted-glass", alt="Misted glazing before and after the sealed unit was replaced")
+    door = next(p for p in POSTS if p["slug"] == "dropped-upvc-door-repair-or-replace")
+    door.update(title="Dropped uPVC door: repair or replace?", seo_title=f"Dropped uPVC Door Rubbing on the Floor | {BRAND}",
+        h1="Why is my uPVC door rubbing on the floor?", img="work-white-french-door", alt="White uPVC door with glazed side panel",
+        desc="If the bottom corner catches or you need to lift the door to lock it, the door may have dropped. Here’s how we check the alignment.",
+        body="""<h2>Where does the door catch?</h2>
+<p>A door that scrapes at the bottom on the handle side may have dropped on its hinges. If the rubbing began after new flooring was fitted, the clearance under the door may have changed instead.</p>
+<h2>Can the existing door be saved?</h2>
+<p>We check the hinges, the gap around the door and the way the glass is supported. We can often realign the door, reposition the glazing packers or replace a worn hinge while keeping the existing frame.</p>
+<p>If the door sits straight but the key turns without securing it, see our <a href="{R}services/door-lock-repair/">door lock repair guide</a>. Avoid forcing the handle.</p>
+<h2>What should I photograph?</h2><p>Show the whole door, the corner that catches and the hinges. A clear photo helps us identify matching parts before a visit. If the frame is badly distorted, we’ll explain whether replacement makes better sense.</p>
+<p>Is it a window that catches? See <a href="{R}blog/upvc-window-dropped/">how we repair a dropped window</a>.</p>""")
+    def guide(slug, title, desc, image, alt, body):
+        return dict(slug=slug, title=title, h1=title, cat="Repairs", mins=1, desc=desc, img=image, alt=alt, body=body)
+    POSTS[:0] = [
+        guide("upvc-window-dropped", "Has your uPVC window dropped?",
+            "A dipping corner, uneven gap or scrape mark along the sill can mean the opening part of the window has slipped out of alignment.",
+            "card-window-hinge", "Worn uPVC window hinge before and after replacement", """
+<h2>How to spot a dropped window</h2>
+<p>Look at the gap between the opening section, called the sash, and the fixed frame. On a side-opening window, the corner furthest from the hinges can sit lower than the hinge side. The bottom edge may rub and the handle can feel stiff as the locking points miss their keeps.</p>
+<h2>Does it need new hinges?</h2>
+<p>Worn friction stays can let the sash sag. Sometimes the hinges are sound but the glass needs supporting differently inside the sash. We check the hinge tracks, fixings and glazing packers before deciding whether to realign the sash or <a href="{R}services/window-hinge-repair/">fit a matching pair of hinges</a>.</p>
+<h2>Photos that help us quote</h2>
+<p>From indoors, take a straight-on photo of the whole window and a close-up of the corner that catches. Tell us whether it opens from the side or the top. If a hinge looks loose, leave the window alone until it can be checked.</p>
+<p>If the gaps look even, see <a href="{R}blog/window-wont-close/">other reasons a window won’t close</a>.</p>"""),
+        guide("window-wont-close", "Why won’t my uPVC window close?",
+            "Where the window stops moving tells us whether to check the hinges, seals or locking mechanism first.",
+            "work-rosewood-window", "Rosewood uPVC casement window with a top opener", """
+<h2>Does the window reach the frame?</h2>
+<p>If the hinge side stays open, a worn friction stay or an obstruction in the track can prevent the sash pulling in. A folded seal can leave a local gap. If the lower corner scrapes, check the <a href="{R}blog/upvc-window-dropped/">signs of a dropped window</a>.</p>
+<h2>Does the sash close but the handle stop short?</h2>
+<p>The locking points may be out of line with the keeps on the frame. Forcing the handle can damage the gearbox. If the handle turns freely instead, see <a href="{R}blog/window-handle-spinning/">why a window handle spins</a>.</p>
+<h2>What happens on a repair visit?</h2>
+<p>We check how the sash sits, inspect the seals and test the locking points. Where adjustment solves the problem, you can keep the existing hardware. If parts are needed, the visit time depends on the hinge size or lock model.</p>
+<p>Send an indoor photo showing where the gap is widest. If you cannot secure the window, call <a href="tel:{TEL}">{PHONE}</a> to discuss availability.</p>"""),
+        guide("window-handle-spinning", "Why does my window handle spin without opening the window?",
+            "A loose handle and a failed window lock can feel similar. The difference determines which part needs replacing.",
+            "work-white-windows-back-door", "White uPVC windows and a back door", """
+<h2>Is the handle loose or turning freely?</h2>
+<p>If the base moves against the frame, the fixings or handle body may be loose. If the base stays still but the lever turns without resistance, the spindle may no longer engage the gearbox inside the window.</p>
+<h2>Will a new handle solve it?</h2>
+<p>We check the handle and spindle first. If the gearbox has failed, a new handle alone will still turn without moving the locking points. We identify the matching mechanism and test the window after fitting.</p>
+<h2>What to send for a quote</h2>
+<p>Send a close-up of the handle and a wider photo showing the opening section. Tell us if the window is stuck open or closed. There’s no need to remove the handle. A matching replacement can often be fitted on the first visit if the part is available.</p>
+<p>If the handle is stiff rather than loose, see <a href="{R}blog/window-wont-close/">why a window won’t close</a>.</p>""")
+    ]
+
 def build_home():
     R = ""
     slides = HERO_SLIDES
@@ -649,7 +766,7 @@ def build_home():
  <span class="dprev-txt"><b>Design your window or door in 3D</b><span>Choose the style, colour, glass and handles, see it from outside, then send the design with your quote — no need to type it all again.</span>
  <span class="btn btn-primary">{ic("window")}Design Your Window or Door</span></span></a></div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
-    body = hero + options + before_after(R, limit=2, more=True, heading="Our Recent Work") + reviews + tool + trust_row(R) + services + faq_quote + why + areas
+    body = hero + options + symptom_links(R) + before_after(R, limit=2, more=True, heading="Our Recent Work") + reviews + tool + trust_row(R) + services + faq_quote + why + areas
     page("", f"Double Glazing London & Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
          body, schema=[business_schema(), faq_schema([(q, a) for q, a in faqs])], priority="1.0")
@@ -758,6 +875,8 @@ def build_service(s):
     R = "../../"
     cr = [("Home", ""), ("Services", "services/"), (s["short"], path)]
     faqs = [(q, a) for q, a in s["faqs"]]
+    if s["slug"] == "door-lock-repair":
+        faqs.append(("Can you repair the lock in one visit?", "An alignment issue can often be resolved on the first visit. If the gearbox needs replacing, timing depends on the make and availability of the part."))
     offer = "".join(f"<li>{fill(o, R)}</li>" for o in s["offer"])
     ben = "".join(f"<li>{b}</li>" for b in s["benefits"])
     ba = ""
@@ -789,7 +908,7 @@ def build_service(s):
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  {prices_link}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
+  {repair_estimate(s["slug"], R) or prices_link}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
   <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>{fensa_note}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{emerg}
   <h2>Questions</h2>{faq_html(faqs, R)}
@@ -1207,7 +1326,7 @@ def build_blog():
         more = "".join(f'<a class="post-card rv" href="{R2}blog/{o["slug"]}/"><div class="bd"><small>{o["cat"]}</small><h3>{esc(o["title"])}</h3><span class="link">Read {ic("arrow")}</span></div></a>' for o in POSTS if o is not p)
         body = f'''<section class="phero"><div class="wrap phero-grid"><div>{crumbs_html(R2, cr)}<h1>{esc(p["h1"])}</h1><p class="lead">{esc(p["desc"])}</p>
  <div class="article-meta"><span>{p["cat"]}</span><span>{p["mins"]} min read</span><span>By {BRAND}</span></div></div><div class="phero-img">{img(R2, p["img"], p["alt"], eager=True)}</div></div></section>
-<section><div class="wrap two"><article class="prose">{fill(p["body"], R2)}
+<section><div class="wrap two"><article class="prose">{repair_estimate(p["slug"], R2)}{fill(p["body"], R2)}{guide_questions(p["slug"], R2)}
  <p><a class="btn btn-primary" href="{R2}contact/" style="margin-top:1rem;color:#fff">Get a free quote {ic("arrow")}</a></p></article>
  <aside class="side"><div class="box navy"><h3>Need a hand?</h3><p>Send photos on WhatsApp or call {PHONE_DISPLAY}. {HOURS_SHORT}.</p><a class="btn btn-light" href="{R2}contact/">Get a free quote</a></div>
  <div style="display:grid;gap:1rem">{more}</div></aside></div></section>'''
@@ -1482,6 +1601,7 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
+    prepare_repair_guides()
     build_home(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
