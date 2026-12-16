@@ -811,7 +811,7 @@ def build_areas():
  <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in <a href="{R}double-glazing-ilford/">Ilford</a>.</p></div></section>
 <section><div class="wrap areas-grid"><div>{region_cards(R)}</div><div>{london_map(R)}</div></div></section>
 <section><div class="wrap"><h2>Surrounding areas</h2><p class="lead" style="margin-top:.8rem">We also cover nearby Essex and Kent: {", ".join(SURROUNDING)}.</p></div></section>
-<section><div class="wrap"><h2>Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a> · <a href="{R}window-repairs-chigwell/">Window repairs in Chigwell</a></p></div></section>
+<section><div class="wrap"><h2>Windows and doors in Havering</h2><div class="chips"><a href="{R}double-glazing-romford/">Romford</a><a href="{R}double-glazing-hornchurch/">Hornchurch</a><a href="{R}double-glazing-upminster/">Upminster</a></div><h2 style="margin-top:1.6rem">Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a> · <a href="{R}window-repairs-chigwell/">Window repairs in Chigwell</a></p></div></section>
 <section class="tint"><div class="wrap"><p class="kicker">Postcodes</p><h2>Find your postcode</h2><p class="lead" style="margin-top:.8rem">Not listed? We very likely still cover you — just <a href="{R}contact/">ask</a>.</p>{chips}</div></section>
 {cta_band(R)}'''
     page("areas/", f"Areas We Cover — All of London | {BRAND}",
@@ -883,13 +883,19 @@ def build_towns():
         cr = [("Home", ""), ("Areas", "areas/"), (f"Double glazing {t['name']}", path)]
         chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in t["postcodes"])
         svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
-        nearby = " · ".join([f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t])
+        romford = t["slug"] == "romford"
+        title = f"Window and Door Repairs in Romford | {BRAND}" if romford else f"Double Glazing {t['name']} | Windows & Doors | {BRAND}"
+        heading = "Window and door repairs in Romford" if romford else f"Double glazing in {t['name']}"
+        links = [f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t and (not romford or o["slug"] in {"hornchurch", "upminster", "barking-dagenham"})]
+        if romford:
+            links.append("Chadwell Heath")
+        nearby = " · ".join(links)
         faqs = [(f"Do you cover {t['name']}?", f"Yes. We are based in Ilford and cover {t['name']} and nearby areas including {', '.join(t['places'][:5])}, plus postcodes {', '.join(t['postcodes'])}."),
                 (f"Can you replace misted glass in {t['name']} without a new window?", "Usually, yes. If the frame is in good condition we make a new sealed glass unit to size and fit it into your existing frame, which costs far less than a new window."),
                 ("Do you charge for quotes or call-outs?", "No. Quotes are free with no obligation. Send a few photos and rough sizes on WhatsApp or through the quote form and we will price the job."),
                 ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years. We are fully insured.")]
         body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
- <h1>Double glazing in {esc(t["name"])}</h1><p class="lead">{esc(t["lead"])}</p>
+ <h1>{esc(heading)}</h1><p class="lead">{esc(t["lead"])}</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two">
  <div class="prose">
@@ -907,7 +913,7 @@ def build_towns():
  <div class="box"><h3>Based nearby</h3><p style="color:var(--ink-2)">{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p><p style="color:var(--ink-2);margin-top:.6rem">{HOURS_TEXT}</p></div></aside>
 </div></section>
 {cta_band(R)}"""
-        page(path, f"Double Glazing {t['name']} | Windows & Doors | {BRAND}",
+        page(path, title,
              f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in {t['name']} ({', '.join(t['postcodes'][:4])}). Based in Ilford. Free quotes: {PHONE_DISPLAY}.",
              body, schema=[crumbs_schema(cr), faq_schema(faqs),
                            {"@context": "https://schema.org", "@type": "Service", "name": f"Double glazing in {t['name']}", "provider": {"@id": BIZ_ID},
