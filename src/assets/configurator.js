@@ -137,9 +137,10 @@ function draw(s,opt){
         /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
         var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
         R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
-        /* Horizontal arrow showing the direction the sash slides (sliding doors have no hinge). */
-        var acx=px-ov+pww/2+ov,ay=iy+ih*.5,al=Math.min(pww*.5,120),ad=pos<n/2?1:-1;
-        o.push('<path d="M'+(acx-ad*al/2)+' '+ay+' L'+(acx+ad*al/2)+' '+ay+' M'+(acx+ad*al/2-ad*9)+' '+(ay-6)+' L'+(acx+ad*al/2)+' '+ay+' L'+(acx+ad*al/2-ad*9)+' '+(ay+6)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>');
+        /* Large V-shaped arrow (chevron) pointing the direction the sash slides, matching the window/French-door opening marks. */
+        var acx=px-ov+pww/2+ov,ad=pos<n/2?1:-1;
+        var vApexX=acx+ad*pww*.2,vDepth=pww*.2,vH=ih*.3,vY=iy+ih*.5;
+        o.push('<path d="M'+(vApexX-ad*vDepth)+' '+(vY-vH/2)+' L'+vApexX+' '+vY+' L'+(vApexX-ad*vDepth)+' '+(vY+vH/2)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
       }
       return;
     }
