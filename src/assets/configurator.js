@@ -136,9 +136,9 @@ function draw(s,opt){
     if(s.product==='sliding'){
       var ov=isOpen?2:0;R(px-ov,iy,pww+ov*2,ih,frame,'stroke="'+edge+'" stroke-width="1.2" rx="1"');glass(px-ov+S,iy+S,pww+ov*2-2*S,ih-2*S);
       if(isOpen){
-        /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
-        var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
-        R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
+        /* Sliding-door handles sit on the outer side edge of each moving panel, not in the middle. */
+        var sideX=pos<n/2?px+S*.72:px+pww-S*.72;
+        R(sideX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
         /* Sliding movement: horizontal shaft with arrowhead, only on moving panels. */
         var acx=px+pww/2,ad=pos<n/2?1:-1;
         var half=Math.max(0,Math.min(pww*.28,(pww-2*S)*.4)),head=Math.min(half*.6,ih*.055);
