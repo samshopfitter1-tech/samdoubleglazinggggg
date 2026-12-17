@@ -9,6 +9,8 @@ back to text-only WhatsApp + a PNG download.
 """
 import json
 import os
+import re
+import urllib.parse
 import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler
@@ -16,14 +18,22 @@ from http.server import BaseHTTPRequestHandler
 MAX_BYTES = 2 * 1024 * 1024
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 ALLOWED_HOSTS = {"samdoubleglazingltd.co.uk", "www.samdoubleglazingltd.co.uk"}
-ALLOWED_SUFFIX = ".sam-double-glazing.vercel.app"  # preview deployments of this project
+# Only this project's generated preview hostnames, not all team deployments.
+PREVIEW_HOST = re.compile(r"samdoubleglazinggggg-[a-z0-9](?:[a-z0-9-]*[a-z0-9])?-sam-double-glazing\.vercel\.app", re.ASCII)
 
 
 def origin_ok(origin):
     if not origin:
         return False
-    host = origin.split("://", 1)[-1].split("/", 1)[0].lower()
-    return host in ALLOWED_HOSTS or host.endswith(ALLOWED_SUFFIX)
+    try:
+        parsed = urllib.parse.urlsplit(origin)
+        host = parsed.hostname or ""
+        if (parsed.scheme != "https" or parsed.netloc.lower() != host
+                or parsed.path or parsed.query or parsed.fragment):
+            return False
+    except ValueError:
+        return False
+    return host in ALLOWED_HOSTS or PREVIEW_HOST.fullmatch(host) is not None
 
 
 class handler(BaseHTTPRequestHandler):
