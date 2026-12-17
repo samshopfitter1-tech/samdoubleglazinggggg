@@ -439,15 +439,23 @@ $$('.go-wa',root).forEach(function(a){a.addEventListener('click',function(e){
   var pcEl=$('.cfg-pc'),msg=$('.cfg-pc-msg');
   if(pcEl&&!UK_PC.test(pcVal())){pcEl.setAttribute('aria-invalid','true');if(msg)msg.hidden=false;pcEl.focus();return}
   track('whatsapp_click',{product:st.product,ref:refCode(),postcode_given:!!pcVal()});
+  var btn=a,orig=btn.textContent;
+  btn.setAttribute('aria-busy','true');btn.textContent='Preparing your design…';btn.style.pointerEvents='none';
   makePng(function(b){
     uploadDesign(b).then(function(url){
-      if(!url){ /* no link available: send the text, and save the PNG so it can be attached by hand */
+      btn.removeAttribute('aria-busy');
+      if(!url){ /* no link available: say so, save the PNG so it can be attached by hand, then open WhatsApp with the text */
         saveBlob(b,'my-design-'+refCode()+'.png');
         track('design_upload',{ok:false,ref:refCode()});
-      } else {
-        track('design_upload',{ok:true,ref:refCode()});
+        var note=document.createElement('p');note.setAttribute('role','status');note.className='cfg-upload-msg';
+        note.textContent='We could not attach your design photo just now. Your details will still open in WhatsApp, and your design image has been saved to your phone to send with it.';
+        btn.parentNode.insertBefore(note,btn.nextSibling);
+        setTimeout(function(){location.href=waLink('')},2500);
+        btn.textContent=orig;btn.style.pointerEvents='';
+        return;
       }
-      location.href=waLink(url||'');
+      track('design_upload',{ok:true,ref:refCode()});
+      location.href=waLink(url);
     });
   });
 })});
