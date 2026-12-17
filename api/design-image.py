@@ -16,14 +16,16 @@ from http.server import BaseHTTPRequestHandler
 MAX_BYTES = 2 * 1024 * 1024
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 ALLOWED_HOSTS = {"samdoubleglazingltd.co.uk", "www.samdoubleglazingltd.co.uk"}
-ALLOWED_SUFFIX = ".sam-double-glazing.vercel.app"  # preview deployments of this project
+PREVIEW_SUFFIX = "sam-double-glazing.vercel.app"  # preview deployments of this project look like <project>-<hash>-sam-double-glazing.vercel.app
 
 
 def origin_ok(origin):
     if not origin:
         return False
     host = origin.split("://", 1)[-1].split("/", 1)[0].lower()
-    return host in ALLOWED_HOSTS or host.endswith(ALLOWED_SUFFIX)
+    if host in ALLOWED_HOSTS:
+        return True
+    return host == PREVIEW_SUFFIX or host.endswith("-" + PREVIEW_SUFFIX) or host.endswith("." + PREVIEW_SUFFIX)
 
 
 class handler(BaseHTTPRequestHandler):
