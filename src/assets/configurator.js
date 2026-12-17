@@ -171,7 +171,7 @@ function draw(s,opt){
           var midX=px+pww*.5,arrowEnd=side==='Left'?px+S*2:px+pww-S*2,arrowY=by+bh*.5;
           o.push('<path d="M'+midX+' '+arrowY+' L'+arrowEnd+' '+arrowY+' m'+(side==='Left'?7:-7)+' -5 l'+(side==='Left'?-7:7)+' 5 l'+(side==='Left'?7: -7)+' 5" stroke="#5b7489" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
         }
-        if(k===n-1){var mainX=mir?px+S*.55:px+pww-S*.55;handle(mainX,by+bh*.52,true);var pullX=mir?px+pww-S*.55:px+S*.55;handle(pullX,by+bh*.25,true)}
+        if(k===n-1){var mainX=mir?px+S*.55:px+pww-S*.55;handle(mainX,by+bh*.52,true);var pullX=mir?px+pww-S*.55:px+S*.55;handle(pullX,by+bh*.5,true)}
         return;
       }
       /* hinge side */
