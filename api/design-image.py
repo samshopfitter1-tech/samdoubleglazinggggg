@@ -9,23 +9,32 @@ back to text-only WhatsApp + a PNG download.
 """
 import json
 import os
+import re
+import urllib.parse
 import urllib.request
+import urllib.error
 import uuid
 from http.server import BaseHTTPRequestHandler
 
 MAX_BYTES = 2 * 1024 * 1024
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 ALLOWED_HOSTS = {"samdoubleglazingltd.co.uk", "www.samdoubleglazingltd.co.uk"}
-PREVIEW_SUFFIX = "sam-double-glazing.vercel.app"  # preview deployments of this project look like <project>-<hash>-sam-double-glazing.vercel.app
+# Only this project's generated preview hostnames, not all team deployments.
+PREVIEW_HOST = re.compile(r"samdoubleglazinggggg-[a-z0-9](?:[a-z0-9-]*[a-z0-9])?-sam-double-glazing\.vercel\.app", re.ASCII)
 
 
 def origin_ok(origin):
     if not origin:
         return False
-    host = origin.split("://", 1)[-1].split("/", 1)[0].lower()
-    if host in ALLOWED_HOSTS:
-        return True
-    return host == PREVIEW_SUFFIX or host.endswith("-" + PREVIEW_SUFFIX) or host.endswith("." + PREVIEW_SUFFIX)
+    try:
+        parsed = urllib.parse.urlsplit(origin)
+        host = parsed.hostname or ""
+        if (parsed.scheme != "https" or parsed.netloc.lower() != host
+                or parsed.path or parsed.query or parsed.fragment):
+            return False
+    except ValueError:
+        return False
+    return host in ALLOWED_HOSTS or PREVIEW_HOST.fullmatch(host) is not None
 
 
 class handler(BaseHTTPRequestHandler):
@@ -80,5 +89,9 @@ class handler(BaseHTTPRequestHandler):
             with urllib.request.urlopen(req, timeout=15) as r:
                 res = json.loads(r.read().decode())
             return self._send(200, {"url": res["url"]}, origin)
-        except Exception:
+        except urllib.error.HTTPError as exc:
+            print(f"Blob upstream HTTP status: {exc.code}", flush=True)
+            return self._send(502, {"error": "upload failed"}, origin)
+        except Exception as exc:
+            print(f"Blob upload exception type: {type(exc).__name__}", flush=True)
             return self._send(502, {"error": "upload failed"}, origin)
