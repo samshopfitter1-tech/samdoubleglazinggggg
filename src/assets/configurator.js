@@ -10,7 +10,7 @@ var PRODUCTS={
   windows:{name:'Window',full:'Casement window',svc:{uPVC:'uPVC Windows',Aluminium:'Aluminium Windows'},w:1200,h:1200,dir:'Outward'},
   french:{name:'French doors',full:'French doors',svc:{uPVC:'French Doors',Aluminium:'French Doors'},w:1500,h:2100,dir:'Outward'},
   bifold:{name:'Bi-fold doors',full:'Bi-fold doors',svc:{uPVC:'Bi-fold Doors',Aluminium:'Bi-fold Doors'},w:2400,h:2100,dir:'Outward',mat:'Aluminium'},
-  sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Outward'}
+  sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Sliding'}
 };
 var st={toplightLayout:'Full width',frenchToplight:'Fixed',product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
 var started=false;function track(n,p){if(window.sdgTrack)window.sdgTrack(n,p||{})}
@@ -137,6 +137,9 @@ function draw(s,opt){
         /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
         var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
         R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
+        /* Horizontal arrow showing the direction the sash slides (sliding doors have no hinge). */
+        var acx=px-ov+pww/2+ov,ay=iy+ih*.5,al=Math.min(pww*.5,120),ad=pos<n/2?-1:1;
+        o.push('<path d="M'+(acx-ad*al/2)+' '+ay+' L'+(acx+ad*al/2)+' '+ay+' M'+(acx+ad*al/2-ad*9)+' '+(ay-6)+' L'+(acx+ad*al/2)+' '+ay+' L'+(acx+ad*al/2-ad*9)+' '+(ay+6)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>');
       }
       return;
     }
