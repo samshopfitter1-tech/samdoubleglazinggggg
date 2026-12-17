@@ -12,6 +12,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
+import urllib.error
 import uuid
 from http.server import BaseHTTPRequestHandler
 
@@ -88,5 +89,9 @@ class handler(BaseHTTPRequestHandler):
             with urllib.request.urlopen(req, timeout=15) as r:
                 res = json.loads(r.read().decode())
             return self._send(200, {"url": res["url"]}, origin)
-        except Exception:
+        except urllib.error.HTTPError as exc:
+            print(f"Blob upstream HTTP status: {exc.code}", flush=True)
+            return self._send(502, {"error": "upload failed"}, origin)
+        except Exception as exc:
+            print(f"Blob upload exception type: {type(exc).__name__}", flush=True)
             return self._send(502, {"error": "upload failed"}, origin)
