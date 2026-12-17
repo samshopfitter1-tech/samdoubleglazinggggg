@@ -457,7 +457,7 @@ def design_tool(R, full=False):
    <a class="btn btn-primary go-quote" href="{R}contact/">Get a quote for this design {ic("arrow")}</a>
    <a class="btn btn-wa go-wa" href="https://wa.me/{WHATSAPP}" rel="noopener">{ic("wa")}Send this design on WhatsApp</a>
    <button class="btn btn-outline go-dl" type="button">{ic("dl")}Download design image</button>
-   <small>Final design confirmed at your free survey.</small>
+   <small>Designs sent 7:30am–10pm get an estimate within 1 hour. Later ones are answered by 8am. Final design confirmed at your free survey.</small>
   </div>
  </div>
 </div>'''
