@@ -50,8 +50,12 @@ function draw(s,opt){
   function handle(x,y,vert){var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
   function vmark(x,y,ww,hh,hinge){if(PLAIN)return; /* dashed opening lines point to the hinge side */
     var dash=s.dir==='Inward'?'2 0':'6 5',a=hinge==='left'?x:x+ww,b=hinge==='left'?x+ww:x;
-    if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
-    if(s.product==='windows'&&s.style==='Tilt & Turn')o.push('<path d="M'+x+' '+y+' L'+(x+ww/2)+' '+(y+hh)+' L'+(x+ww)+' '+y+'" stroke="#5b7489" stroke-width="1.2" fill="none" stroke-dasharray="6 5" opacity=".6"/>');
+    var tt=s.product==='windows'&&s.style==='Tilt & Turn';
+    /* Tilt & Turn: tilt triangle in the top band, turn V on the hinge side in the lower band, so the two marks never cross. */
+    if(tt){
+      o.push('<path d="M'+x+' '+y+' L'+(x+ww/2)+' '+(y+hh*.42)+' L'+(x+ww)+' '+y+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="6 5" opacity=".75"/>');
+      o.push('<path d="M'+b+' '+(y+hh*.42)+' L'+a+' '+(y+hh*.71)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
+    }else if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
     if(s.product==='windows'&&s.style==='Push Opening')o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-dasharray="6 5" opacity=".75"/>');
   }
   function tmark(x,y,ww,hh){if(PLAIN)return;o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.3" fill="none" stroke-dasharray="'+(s.dir==='Inward'?'2 0':'6 5')+'" opacity=".8"/>')}
