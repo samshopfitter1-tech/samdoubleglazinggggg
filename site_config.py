@@ -22,7 +22,7 @@ HOURS_SHORT = "Open 7 days, 7:30am – 7pm"
 FORM_ACTION = "https://formsubmit.co/" + FORM_EMAIL
 
 # Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Empty = no analytics, no cookie banner.
-GA_ID = ""
+GA_ID = "G-VZ3L6B2RSS"
 # Google Search Console HTML-tag verification code (content="..." value). Empty = not added.
 GSC_VERIFY = ""
 
