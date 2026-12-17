@@ -137,10 +137,11 @@ function draw(s,opt){
         /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
         var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
         R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
-        /* Large V-shaped arrow (chevron) pointing the direction the sash slides, matching the window/French-door opening marks. */
-        var acx=px-ov+pww/2+ov,ad=pos<n/2?1:-1;
-        var vApexX=acx+ad*pww*.2,vDepth=pww*.2,vH=ih*.3,vY=iy+ih*.5;
-        o.push('<path d="M'+(vApexX-ad*vDepth)+' '+(vY-vH/2)+' L'+vApexX+' '+vY+' L'+(vApexX-ad*vDepth)+' '+(vY+vH/2)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
+        /* Sliding movement: horizontal shaft with arrowhead, only on moving panels. */
+        var acx=px+pww/2,ad=pos<n/2?1:-1;
+        var half=Math.max(0,Math.min(pww*.28,(pww-2*S)*.4)),head=Math.min(half*.6,ih*.055);
+        var ax=acx+ad*half,ay=iy+ih*.5;
+        if(half>0)o.push('<path d="M'+(acx-ad*half)+' '+ay+' L'+ax+' '+ay+' M'+(ax-ad*head)+' '+(ay-head*.65)+' L'+ax+' '+ay+' L'+(ax-ad*head)+' '+(ay+head*.65)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
       }
       return;
     }
