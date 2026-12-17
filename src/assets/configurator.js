@@ -138,7 +138,7 @@ function draw(s,opt){
         var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
         R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
         /* Horizontal arrow showing the direction the sash slides (sliding doors have no hinge). */
-        var acx=px-ov+pww/2+ov,ay=iy+ih*.5,al=Math.min(pww*.5,120),ad=pos<n/2?-1:1;
+        var acx=px-ov+pww/2+ov,ay=iy+ih*.5,al=Math.min(pww*.5,120),ad=pos<n/2?1:-1;
         o.push('<path d="M'+(acx-ad*al/2)+' '+ay+' L'+(acx+ad*al/2)+' '+ay+' M'+(acx+ad*al/2-ad*9)+' '+(ay-6)+' L'+(acx+ad*al/2)+' '+ay+' L'+(acx+ad*al/2-ad*9)+' '+(ay+6)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>');
       }
       return;
