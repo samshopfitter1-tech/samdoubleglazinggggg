@@ -47,7 +47,7 @@ function draw(s,opt){
     if(s.bars==='Yes'){var b=Math.max(2,S*.35),cols=Math.max(2,Math.round(ww/(hh>ww*1.6?ww/2:70))),rows=Math.max(2,Math.round(hh/(ww/cols)));cols=Math.min(cols,4);rows=Math.min(rows,6);
       for(var i=1;i<cols;i++)R(x+ww*i/cols-b/2,y,b,hh,frame);for(var j=1;j<rows;j++)R(x,y+hh*j/rows-b/2,ww,b,frame)}
   }
-  function handle(x,y,vert){if(PLAIN)return;var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
+  function handle(x,y,vert){var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
   function vmark(x,y,ww,hh,hinge){if(PLAIN)return; /* dashed opening lines point to the hinge side */
     var dash=s.dir==='Inward'?'2 0':'6 5',a=hinge==='left'?x:x+ww,b=hinge==='left'?x+ww:x;
     if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
@@ -138,7 +138,7 @@ function draw(s,opt){
       if(isOpen){
         /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
         var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
-        if(!PLAIN)R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
+        R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
         /* Sliding movement: horizontal shaft with arrowhead, only on moving panels. */
         var acx=px+pww/2,ad=pos<n/2?1:-1;
         var half=Math.max(0,Math.min(pww*.28,(pww-2*S)*.4)),head=Math.min(half*.6,ih*.055);
@@ -379,12 +379,12 @@ function sync(){
   if(st.fan&&(!casN||st.fan.length!==st.panels||st.h<winRules().fanFrom))st.fan=null;
   if(st.pw&&st.pw.length!==st.panels)st.pw=null;
   if(!casN)st.open=st.open.map(function(v){return v==='top'?true:v});
-  view.innerHTML=draw(st,{plain:st.step<=4});
+  view.innerHTML=draw(st,{plain:st.step<=3});
   renderProducts();renderSugs();renderLayout();setPressed();renderSpec();fillForm();
 }
 function go(n){
   st.step=Math.max(1,Math.min(8,n));
-  view.innerHTML=draw(st,{plain:st.step<=4});
+  view.innerHTML=draw(st,{plain:st.step<=3});
   panes.forEach(function(p){p.hidden=+p.dataset.step!==st.step});
   steps.forEach(function(b,i){var li=b.parentNode;li.className=i+1<st.step?'done':i+1===st.step?'cur':'';b.setAttribute('aria-current',i+1===st.step?'step':'false')});
   $('.wz-n').textContent=st.step;$('.pct').textContent=Math.round(st.step/8*100)+'% complete';$('.bar i').style.width=(st.step/8*100)+'%';
