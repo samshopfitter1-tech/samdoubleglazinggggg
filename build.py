@@ -449,7 +449,7 @@ def design_tool(R, full=False):
  </div>
  <div class="cfg-ctl">
   <h2 class="cfg-title">Design Your Window &amp; Door</h2>
-  <p class="cfg-sub">Shown from the outside (external view). Choose a style, colour, glass and handles — your design updates instantly. Then send it to us for a free quote.</p>
+  <p class="cfg-sub"><b>Designing is completely free. No registration needed.</b> Choose a style, colour, glass and handles, and your design updates instantly. Send it to us and get a free estimate within 1 hour (7:30am–10pm). <a href="{R}contact/">In a hurry? Send a quick enquiry</a></p>
   <div class="cfg-step"><span class="n">1</span><div><b>Choose style</b><div class="opts">{st}</div></div></div>
   <div class="cfg-step"><span class="n">2</span><div><b>Select colour <em class="cn">White</em></b><div class="opts sws">{co}</div></div></div>
   <div class="cfg-step"><span class="n">3</span><div><b>Add glass &amp; handles</b><div class="opts">{gl}</div><div class="opts sws" style="margin-top:.6rem">{ha}<span class="hn">Chrome handles</span></div></div></div>

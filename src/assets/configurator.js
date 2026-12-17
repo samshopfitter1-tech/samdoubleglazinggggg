@@ -464,5 +464,6 @@ if($('.cfg-pc'))$('.cfg-pc').addEventListener('input',function(){var m=$('.cfg-p
 /* start: ?product=bifold etc. */
 var q=new URLSearchParams(location.search).get('product');if(q&&PRODUCTS[q]){st.product=q;st.w=PRODUCTS[q].w;st.h=PRODUCTS[q].h;if(PRODUCTS[q].mat)st.material=PRODUCTS[q].mat}
 applySug(suggestions()[0]);
+track('configurator_visit',{product:st.product});
 sync();go(1);
 })();
