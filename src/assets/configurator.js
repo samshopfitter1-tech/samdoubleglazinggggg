@@ -27,6 +27,7 @@ function draw(s,opt){
   var col=(opt.view||s.view)==='in'?s.in:s.out,wood=col.indexOf('wood:')===0,base=col.replace('wood:',''),edge=shade(base,base==='#f7f7f5'||base==='#efe6cf'?-.25:-.35),hi=shade(base,.15);
   var frame=wood?'url(#wd'+id+')':base,hc=HANDLES[s.handle]||'#c9ccd1';
   var OBS=s.glass==='Stippolyte'||s.glass==='Satin'||s.glass==='Obscure',GF=s.glass==='Satin'?'url(#sa'+id+')':OBS?'url(#sb'+id+')':'url(#gl'+id+')';
+  var PLAIN=!!opt.plain&&(s.product==='windows'||s.product==='sliding');
   var MAX=opt.size||340,W=s.w,H=s.h,sc=Math.min(MAX/W,MAX/H),w=W*sc,h=H*sc,P=14,isDoor=s.product!=='windows';
   var F=Math.max(7,Math.min(16,70*sc)),S=Math.max(5,Math.min(12,55*sc));
   var o=[],X=P,Y=P;
@@ -46,14 +47,14 @@ function draw(s,opt){
     if(s.bars==='Yes'){var b=Math.max(2,S*.35),cols=Math.max(2,Math.round(ww/(hh>ww*1.6?ww/2:70))),rows=Math.max(2,Math.round(hh/(ww/cols)));cols=Math.min(cols,4);rows=Math.min(rows,6);
       for(var i=1;i<cols;i++)R(x+ww*i/cols-b/2,y,b,hh,frame);for(var j=1;j<rows;j++)R(x,y+hh*j/rows-b/2,ww,b,frame)}
   }
-  function handle(x,y,vert){var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
-  function vmark(x,y,ww,hh,hinge){ /* dashed opening lines point to the hinge side */
+  function handle(x,y,vert){if(PLAIN)return;var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
+  function vmark(x,y,ww,hh,hinge){if(PLAIN)return; /* dashed opening lines point to the hinge side */
     var dash=s.dir==='Inward'?'2 0':'6 5',a=hinge==='left'?x:x+ww,b=hinge==='left'?x+ww:x;
     if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
     if(s.product==='windows'&&s.style==='Tilt & Turn')o.push('<path d="M'+x+' '+y+' L'+(x+ww/2)+' '+(y+hh)+' L'+(x+ww)+' '+y+'" stroke="#5b7489" stroke-width="1.2" fill="none" stroke-dasharray="6 5" opacity=".6"/>');
     if(s.product==='windows'&&s.style==='Push Opening')o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-dasharray="6 5" opacity=".75"/>');
   }
-  function tmark(x,y,ww,hh){o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.3" fill="none" stroke-dasharray="'+(s.dir==='Inward'?'2 0':'6 5')+'" opacity=".8"/>')}
+  function tmark(x,y,ww,hh){if(PLAIN)return;o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.3" fill="none" stroke-dasharray="'+(s.dir==='Inward'?'2 0':'6 5')+'" opacity=".8"/>')}
   function hbar(x,y){var L=Math.max(12,Math.min(26,150*sc));R(x-L/2,y-2.5,L,5,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}
   /* outer frame */
   R(X,Y,w,h,frame,'stroke="'+edge+'" stroke-width="1.5" rx="2"');
@@ -103,13 +104,11 @@ function draw(s,opt){
     /* horns on the upper sash stiles, just below its meeting rail */
     var hy=up.y+up.h,hl=Math.max(6,mr*1.3),hw=Math.max(4,S*.75);
     [ix,ix+iw-hw].forEach(function(x){o.push('<path d="M'+x+' '+hy+' h'+hw+' v'+(hl*.55)+' q0 '+(hl*.45)+' -'+(hw/2)+' '+(hl*.45)+' q-'+(hw/2)+' 0 -'+(hw/2)+' -'+(hl*.45)+'z" fill="'+frame+'" stroke="'+edge+'" stroke-width=".9"/>')});
-    if(!outV){
-      /* fitch catch on the meeting rail and two lifts on the lower sash bottom rail */
-      handle(ix+iw*.5,lo.y+mr*.15,false);
-      [ix+iw*.25,ix+iw*.75].forEach(function(x){R(x-6,lo.y+lo.h-S*1.05,12,4,hc,'rx="2" stroke="rgba(0,0,0,.25)"')});
-    }
+    /* fitch catch on the meeting rail (both views); two lifts on the lower sash bottom rail (inside only) */
+    handle(ix+iw*.5,lo.y+mr*.15,false);
+    if(!outV){[ix+iw*.25,ix+iw*.75].forEach(function(x){R(x-6,lo.y+lo.h-S*1.05,12,4,hc,'rx="2" stroke="rgba(0,0,0,.25)"')})}
     var ax=ix+iw+F*.5,ay=iy+ih*.5;
-    o.push('<path d="M'+ax+' '+(ay-16)+' l-4 6 m4 -6 l4 6 M'+ax+' '+(ay-16)+' V'+(ay+16)+' l-4 -6 m4 6 l4 -6" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>');
+    if(!PLAIN)o.push('<path d="M'+ax+' '+(ay-16)+' l-4 6 m4 -6 l4 6 M'+ax+' '+(ay-16)+' V'+(ay+16)+' l-4 -6 m4 6 l4 -6" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>');
   }else if(s.product==='windows'&&s.style==='Bay Window'){
     /* Three-part bay: fixed centre, two outward-angled side casements. */
     var side=iw*.22,mid=iw-side*2,depth=Math.min(ih*.12,iw*.055),top=iy,bottom=iy+ih;
@@ -123,9 +122,12 @@ function draw(s,opt){
     o.push('<rect x="'+(midX+S)+'" y="'+(top+S)+'" width="'+(mid-2*S)+'" height="'+(ih-2*S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
     o.push('<polygon points="'+(rightX+S)+','+(top+S)+' '+(rightX+side-S)+','+(top+depth+S)+' '+(rightX+side-S)+','+(bottom-depth-S)+' '+(rightX+S)+','+(bottom-S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
     /* Opening indicators point from each outer sash towards its centre hinge. */
-    o.push('<path d="M'+(ix+S)+' '+(top+depth+S)+' L'+(ix+side-S)+' '+(top+ih*.5)+' L'+(ix+S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
-    o.push('<path d="M'+(rightX+side-S)+' '+(top+depth+S)+' L'+(rightX+S)+' '+(top+ih*.5)+' L'+(rightX+side-S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
-    handle(ix+S*1.15,top+ih*.5,true);handle(rightX+side-S*1.15,top+ih*.5,true);
+    /* side casements: V apex on the outer (hinge) edge, handle on the inner (meeting) edge */
+    if(!PLAIN){
+      o.push('<path d="M'+(ix+side-S)+' '+(top+depth+S)+' L'+(ix+S)+' '+(top+ih*.5)+' L'+(ix+side-S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
+      o.push('<path d="M'+(rightX+S)+' '+(top+depth+S)+' L'+(rightX+side-S)+' '+(top+ih*.5)+' L'+(rightX+S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
+    }
+    handle(ix+side-S*1.15,top+ih*.5,true);handle(rightX+S*1.15,top+ih*.5,true);
   }else order.forEach(function(k,pos){
     var wd=iw*pw[k],x=cx,isOpen=s.open[k],last=pos===n-1;cx+=wd;
     var gap=pos<n-1?Math.max(2,F*.35):0;
@@ -136,12 +138,12 @@ function draw(s,opt){
       if(isOpen){
         /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
         var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
-        R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
+        if(!PLAIN)R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
         /* Sliding movement: horizontal shaft with arrowhead, only on moving panels. */
         var acx=px+pww/2,ad=pos<n/2?1:-1;
         var half=Math.max(0,Math.min(pww*.28,(pww-2*S)*.4)),head=Math.min(half*.6,ih*.055);
         var ax=acx+ad*half,ay=iy+ih*.5;
-        if(half>0)o.push('<path d="M'+(acx-ad*half)+' '+ay+' L'+ax+' '+ay+' M'+(ax-ad*head)+' '+(ay-head*.65)+' L'+ax+' '+ay+' L'+(ax-ad*head)+' '+(ay+head*.65)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
+        if(half>0&&!PLAIN)o.push('<path d="M'+(acx-ad*half)+' '+ay+' L'+ax+' '+ay+' M'+(ax-ad*head)+' '+(ay-head*.65)+' L'+ax+' '+ay+' L'+(ax-ad*head)+' '+(ay+head*.65)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
       }
       return;
     }
@@ -377,11 +379,12 @@ function sync(){
   if(st.fan&&(!casN||st.fan.length!==st.panels||st.h<winRules().fanFrom))st.fan=null;
   if(st.pw&&st.pw.length!==st.panels)st.pw=null;
   if(!casN)st.open=st.open.map(function(v){return v==='top'?true:v});
-  view.innerHTML=draw(st);
+  view.innerHTML=draw(st,{plain:st.step<=4});
   renderProducts();renderSugs();renderLayout();setPressed();renderSpec();fillForm();
 }
 function go(n){
   st.step=Math.max(1,Math.min(8,n));
+  view.innerHTML=draw(st,{plain:st.step<=4});
   panes.forEach(function(p){p.hidden=+p.dataset.step!==st.step});
   steps.forEach(function(b,i){var li=b.parentNode;li.className=i+1<st.step?'done':i+1===st.step?'cur':'';b.setAttribute('aria-current',i+1===st.step?'step':'false')});
   $('.wz-n').textContent=st.step;$('.pct').textContent=Math.round(st.step/8*100)+'% complete';$('.bar i').style.width=(st.step/8*100)+'%';
