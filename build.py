@@ -227,6 +227,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{R}assets/site.css?v=hero-mobile-20261209">
 {schemas}
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body{(' class="%s"' % body_class) if body_class else ""}>
 {header(R, path)}
