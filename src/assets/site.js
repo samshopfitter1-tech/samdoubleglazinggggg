@@ -331,6 +331,9 @@ $$('form.qform').forEach(function(form){
         if(ok){st.classList.add('ok');st.innerHTML='<span class="ty-txt">✓ '+(hasPhotos?'Photos sent — all done.':'All sent.')+'</span>';try{localStorage.removeItem(DK)}catch(err){}}
         else{st.classList.add('warn');st.innerHTML='<span class="ty-txt">This is taking longer than usual. If you don\'t hear from us, please <a class="ty-wa" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText())+'" rel="noopener">send your details on WhatsApp</a>.</span>'}};
       var slow=setTimeout(function(){finish(false)},180000);
+      /* FormSubmit replies slowly (often ~1 min) and the frame rarely reports back, although the enquiry arrives.
+         Show "All sent" after a short wait instead (longer when photos are uploading). */
+      setTimeout(function(){finish(true)},hasPhotos?20000:5000);
       fr.addEventListener('load',function(){var h='';try{h=fr.contentWindow.location.href}catch(err){h='x'}if(h&&h!=='about:blank')finish(true)});
       form.target=fname;
       HTMLFormElement.prototype.submit.call(form);
