@@ -252,7 +252,7 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
         FORM_HIDDEN = ""
     else:
         FORM_ATTRS = f'action="{FORM_ACTION}"'
-        FORM_HIDDEN = '<input type="hidden" name="_subject" value="New quote request — samdoubleglazingltd.co.uk"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="">'
+        FORM_HIDDEN = '<input type="hidden" name="_subject" value="New quote request — samdoubleglazingltd.co.uk"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="">' + f'<input type="hidden" name="_autoresponse" value="{esc(AUTORESPONSE)}">'
 
     prods = [("uPVC Windows", "upvc-windows"), ("Aluminium Windows", "aluminium-windows"), ("French Doors", "french-doors"), ("Patio Doors", "patio-doors"),
              ("Bi-fold Doors", "bifold-doors"), ("Aluminium Sliding Doors", "aluminium-sliding-doors"), ("Front / back door", "new-windows-doors"),

@@ -20,6 +20,13 @@ HOURS_SHORT = "Open 7 days, 7:30am – 7pm"
 # Quote form: FormSubmit emails every enquiry (and photos as attachments) to FORM_EMAIL.
 # The first test submission sends an activation email to FORM_EMAIL — click the link in it once.
 FORM_ACTION = "https://formsubmit.co/" + FORM_EMAIL
+# Instant automatic reply emailed to the customer (only when they fill in the optional email field).
+AUTORESPONSE = ("Thank you for your enquiry to Sam Double Glazing – we've received your details. "
+                "To help us price the job quickly, please send a few photos of the windows or doors "
+                "(and rough sizes if you have them) on WhatsApp to 07399 331633. "
+                "We aim to send you an estimate within the hour during our opening hours (7 days a week, 7:30am–7pm). "
+                "Urgent, such as broken glass? Call us on 07399 331633. "
+                "Sam, Sam Double Glazing Ltd")
 
 # Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Empty = no analytics, no cookie banner.
 GA_ID = "G-VZ3L6B2RSS"
