@@ -302,6 +302,15 @@ $$('form.qform').forEach(function(form){
       inputs.forEach(function(inp){try{inp.value=''}catch(e){}});
       out.forEach(function(f,i){if(!inputs[i])return;try{var dt=new DataTransfer();dt.items.add(f);inputs[i].files=dt.files}catch(err){}});
       fillAttribution(form);save(true);
+      /* copy of the enquiry (text only, no photos) to Sam's lead dashboard; fire-and-forget, never blocks the real send */
+      try{var lp=new URLSearchParams(),need=(form.querySelector('input[name=need]:checked')||{}).value||'';
+        lp.append('name',form.name?form.name.value:'');lp.append('phone',form.phone?form.phone.value:'');
+        lp.append('email',form.email?form.email.value:'');lp.append('postcode',form.postcode?form.postcode.value:'');
+        lp.append('service',[need,form.product?form.product.value:''].filter(Boolean).join(' – '));
+        var lm=[];[['description',''],['width_mm','Width mm: '],['height_mm','Height mm: '],['colour','Colour: '],['handles','Handles: '],['design_details','Spec: ']].forEach(function(p){if(form[p[0]]&&form[p[0]].value)lm.push(p[1]+form[p[0]].value)});
+        if(out.length)lm.push(out.length+' photo(s) sent with the email');lm.push('Page: '+location.pathname);
+        lp.append('message',lm.join(' | '));
+        if(!(navigator.sendBeacon&&navigator.sendBeacon('https://sam-double-glazing-ai-agent.onrender.com/enquiry',lp)))fetch('https://sam-double-glazing-ai-agent.onrender.com/enquiry',{method:'POST',body:lp,mode:'no-cors',keepalive:true}).catch(function(){})}catch(err){}
       try{sessionStorage.setItem('sdg-lead',(form.querySelector('input[name=need]:checked')||{}).value||'quote')}catch(err){}
       /* send in the background (hidden frame) and thank the customer straight away */
       var hasPhotos=out.length>0,fr=d.createElement('iframe'),fname='sdg-send-'+Date.now(),done=false;
