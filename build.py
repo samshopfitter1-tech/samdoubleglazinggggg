@@ -702,6 +702,7 @@ def build_home():
   <div class="hero2-txt">
    <h1>Double Glazing London</h1>
    <p class="hero2-kicker">Windows, Doors, Installation &amp; Repairs</p>
+   <ul class="hero-trust"><li>{ic("star")}<b>5.0</b>&nbsp;Google</li><li>{ic("shield")}10-yr <span class="ht-x">glass </span>guarantee</li><li>{ic("check")}Fully insured</li></ul>
    <div class="hero-quote-actions">
     <a class="hero-design-cta" href="{R}design-your-window/"><b>Design Your Windows &amp; Doors</b><span>Create your design and get a free quote</span></a>
     <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
@@ -711,6 +712,7 @@ def build_home():
   <div class="hero2-dots" role="group" aria-label="Photos">{dots}</div>
  </div>
 </section>
+<div class="urgent-bar"><div class="wrap urgent-in"><a class="urgent-txt" href="{R}services/emergency-glass-replacement/">{ic("alert")}<span><b>Broken glass?</b> Same-day board-up</span></a><a class="urgent-call" href="tel:{PHONE_TEL}">{ic("phone")}Call now</a></div></div>
 <section class="hero-details"><div class="wrap hero-details-in">
  <p class="hero-details-copy">We supply and fit uPVC and aluminium windows and doors, replace misted glass and repair faulty hinges, handles and locks across London.</p>
  <div class="hero-details-actions">
