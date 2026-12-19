@@ -1402,3 +1402,10 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
  .ck-prefs label{padding:.4rem .55rem;font-size:.8rem}
 }
 .ck-prefs[hidden]{display:none}
+
+/* misted glass landing page: Google rating + speed list */
+.g-rating{display:inline-flex;align-items:center;gap:.45rem;margin:.6rem 0 .2rem;padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.9rem;text-decoration:none}
+.g-rating svg{width:18px;height:18px}.g-rating .st{color:#f5b301;letter-spacing:1px}.g-rating span:last-child{color:var(--mute)}
+.speed{list-style:none;margin:1rem 0 1.3rem;padding:0;display:grid;gap:.45rem}
+.speed li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;color:var(--ink-2)}
+.speed li svg{flex:0 0 18px;width:18px;height:18px;margin-top:.15rem;color:#1a8f4a}.speed b{color:var(--ink)}

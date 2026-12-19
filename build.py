@@ -225,7 +225,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=hero-mobile-20261209">
+<link rel="stylesheet" href="{R}assets/site.css?v=misted-lp-20261219">
 {schemas}
 <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -889,6 +889,20 @@ def build_service(s):
     emerg = ""
     if s.get("emergency"):
         emerg = f'''<div class="box navy rv" style="margin-top:2rem"><h3>{ic("alert")} Emergency glass replacement</h3><p>Broken window or door glass? We're available <strong style="color:#fff">7 days a week, 7:30am – 7pm</strong>. Call now and we'll make it safe and secure, and arrange the replacement glass.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>'''
+    # Misted glass is the Google Ads landing page: Google rating, speed promise, real glass reviews, late-hours note.
+    rating_bar = speed_box = glass_reviews = ""
+    if s["slug"] == "misted-glass-replacement":
+        g_url = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
+        rating_bar = (f'<a class="g-rating" href="{g_url}" target="_blank" rel="noopener">{GOOGLE_G}<span class="st" aria-hidden="true">★★★★★</span>'
+                      f'<b>{GOOGLE_RATING} on Google</b><span>· {GOOGLE_REVIEW_COUNT} reviews</span></a>') if GOOGLE_RATING else ""
+        speed_box = ('<ul class="speed">'
+                     f'<li>{ic("check")}<span><b>Free survey, usually the next day</b> – or a price from your photos</span></li>'
+                     f'<li>{ic("check")}<span><b>New units made to measure</b>, fitted in a single visit</span></li>'
+                     f'<li>{ic("check")}<span><b>WhatsApp photos any time</b> – late messages answered by 8am</span></li></ul>')
+        gr = [r for r in GOOGLE_GLASS_REVIEWS if r.get("text")]
+        if gr:
+            cards = "".join(f'<figure class="quote-card rv">{stars(5)}<blockquote>“{esc(r["text"])}”</blockquote><footer><b>{esc(r["name"])}</b><span>Google review</span></footer></figure>' for r in gr)
+            glass_reviews = f'<h2>What customers say about our glass work</h2><div class="quotes">{cards}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a></p>'
     repair_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "window-door-repairs", "window-hinge-repair", "door-lock-repair", "emergency-glass-replacement"}
     glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
     repair = s["slug"] in repair_slugs
@@ -903,10 +917,10 @@ def build_service(s):
     side = f'''<aside class="side">
  <div class="box navy"><h3>Free, no-obligation quote</h3><p>Send photos and rough sizes and we'll get back to you.</p><a class="btn btn-light" href="{R}contact/?service={s['slug']}">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
  <div class="box"><h3>{guarantee_heading}</h3><ul class="ticks prose" style="margin:0">{guarantee_items}<li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
- <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p>{'<p style="color:var(--ink-2);margin-top:.4rem">WhatsApp photos any time – late messages are answered by 8am.</p>' if speed_box else ""}<a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div>
 </aside>'''
     body = f'''<section class="phero"><div class="wrap phero-grid">
- <div>{crumbs_html(R, cr)}<h1>{esc(s["name"])}</h1><p class="lead">{s["intro"]}</p>
+ <div>{crumbs_html(R, cr)}<h1>{esc(s["name"])}</h1>{rating_bar}<p class="lead">{s["intro"]}</p>{speed_box}
   <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service={s['slug']}">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div>
  <div class="phero-img">{img(R, s["img"], s["alt"], eager=True)}</div>
 </div></section>
@@ -914,7 +928,7 @@ def build_service(s):
  <div class="prose">
   {repair_estimate(s["slug"], R) or prices_link}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
   <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>{fensa_note}
-  {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{emerg}
+  {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}
   <h2>Questions</h2>{faq_html(faqs, R)}
  </div>
  {side}

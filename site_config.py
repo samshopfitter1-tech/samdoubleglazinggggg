@@ -88,3 +88,13 @@ GBP_AREAS = ["Ilford", "Redbridge", "Barking", "Dagenham", "Romford", "Havering"
 # Outside London, shown on the Areas page
 SURROUNDING = ["Chigwell", "Loughton", "Buckhurst Hill", "Epping", "Brentwood", "Shenfield", "Billericay", "Basildon", "Chelmsford",
                "Grays", "Thurrock", "Tilbury", "Dartford", "Gravesend", "Chatham"]
+
+# Google rating shown on the misted glass (Google Ads) landing page. Update when the review count changes.
+GOOGLE_RATING = "5.0"
+GOOGLE_REVIEW_COUNT = 21
+# Real Google reviews about glass work, shown on the misted glass page (first name + initial only).
+GOOGLE_GLASS_REVIEWS = [
+    {"name": "Uğur C.", "text": "We changed 10 glasses. Sam was quite fast. It looks so good now thanks to him. Price was also good."},
+    {"name": "Nicholas S.", "text": "Turned up quickly, did the job at the price quoted (very reasonable) and solved the issue. Great service"},
+    {"name": "Ali A.", "text": "Sam done broken glass replacement at our property really great job and reasonable price. Will highly recommend."},
+]
