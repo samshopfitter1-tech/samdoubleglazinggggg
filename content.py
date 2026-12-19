@@ -131,7 +131,7 @@ SERVICES = [
   },
   {
     "slug": "misted-glass-replacement", "group": "Glass & repairs", "name": "Misted Double Glazing Repair in London", "short": "Misted glass replacement", "tag": "Clear glass again — no new window needed",
-    "icon": "glass", "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the glass was replaced",
+    "icon": "glass", "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the sealed glass units were replaced",
     "title": "Misted Double Glazing Repair London | Free Quote | Sam",
     "desc": "Misted double glazing repair in Ilford, East London and nearby Essex. Replace foggy or blown glass without changing sound frames. Free quote: 07399 331633.",
     "intro": "Are your double glazed windows cloudy, foggy or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair in Ilford, East London and nearby Essex, including Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",

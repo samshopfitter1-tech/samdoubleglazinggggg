@@ -1,12 +1,36 @@
 {
   "items": [
     {
-      "title": "Misted glass replaced",
-      "area": "Ilford",
-      "description": "Steamed-up double glazing swapped for a new sealed unit — same frame, clear view again.",
+      "title": "Misted top and bottom panes replaced",
+      "area": "",
+      "description": "Both cloudy sealed units in this white uPVC window replaced – the frame stayed, the view came back.",
       "service": "misted-glass-replacement",
-      "before": "/images/ba-misted-glass-2-before.webp",
-      "after": "/images/ba-misted-glass-2-after.webp"
+      "before": "/images/ba-misted-glass-3-before.webp",
+      "after": "/images/ba-misted-glass-3-after.webp"
+    },
+    {
+      "title": "Misted top pane replaced, obscure glass kept",
+      "area": "",
+      "description": "Only the failed clear unit was swapped; the frosted bottom pane was still sound, so we left it.",
+      "service": "misted-glass-replacement",
+      "before": "/images/ba-misted-glass-4-before.webp",
+      "after": "/images/ba-misted-glass-4-after.webp"
+    },
+    {
+      "title": "Four misted panes in one window",
+      "area": "",
+      "description": "Every cloudy unit in this four-pane window made to measure and fitted in one visit.",
+      "service": "misted-glass-replacement",
+      "before": "/images/ba-misted-glass-5-before.webp",
+      "after": "/images/ba-misted-glass-5-after.webp"
+    },
+    {
+      "title": "Fogged bedroom window cleared",
+      "area": "",
+      "description": "Two misted units replaced in the existing frame, no new window needed.",
+      "service": "misted-glass-replacement",
+      "before": "/images/ba-misted-glass-6-before.webp",
+      "after": "/images/ba-misted-glass-6-after.webp"
     },
     {
       "title": "Old opening fitted with new French doors",
@@ -18,14 +42,6 @@
       ],
       "before": "/images/ba-french-doors-before.webp",
       "after": "/images/ba-french-doors-after.webp"
-    },
-    {
-      "title": "Misted glass replaced",
-      "area": "",
-      "description": "Cloudy sealed unit replaced in the existing white uPVC frame.",
-      "service": "misted-glass-replacement",
-      "before": "/images/ba-misted-glass-before.webp",
-      "after": "/images/ba-misted-glass-after.webp"
     },
     {
       "title": "Broken glass replaced",
