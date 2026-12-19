@@ -506,7 +506,7 @@ HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows", "Whi
 BOROUGHS = ["Redbridge", "Newham", "Barking & Dagenham", "Waltham Forest", "Havering", "Hackney", "Tower Hamlets", "Croydon", "Lewisham", "Greenwich", "Ealing", "Barnet"]
 
 def trust_row(R):
-    items = [("award", "Quality<br>Workmanship"), ("shield", "Fully<br>Insured"), ("users", "Local London<br>Team"), ("cal", "Free<br>Quotation"), ("star", "10-Year Frame<br>Guarantee")]
+    items = [("award", "300+ Glass Units<br>Replaced"), ("shield", "Fully<br>Insured"), ("users", "Local London<br>Team"), ("cal", "Free<br>Quotation"), ("star", "10-Year Frame<br>Guarantee")]
     return '<div class="trow"><div class="wrap"><ul>' + "".join(f"<li>{ic(i)}<span>{t}</span></li>" for i, t in items) + "</ul></div></div>"
 
 def cfg_art():
@@ -562,7 +562,7 @@ def before_after(R, service=None, heading="Before &amp; After", wrap=True, limit
     return f'<section class="ba-sec"><div class="wrap">{inner}</div></section>' if wrap else inner
 
 OPTIONS = [("window", "New Windows &amp; Doors", "Installation and replacement of uPVC and aluminium windows, French, patio and bi-fold doors.", "services/new-windows-doors/"),
-           ("glass", "Misted Glass Replacement", "Misted or broken double glazing replaced in your existing frame — no new window needed.", "services/misted-glass-replacement/"),
+           ("glass", "Misted Glass Replacement", "Misted or broken units replaced in your existing frame. Small units (about 300×300mm) from £100, bigger ones priced by size.", "services/misted-glass-replacement/"),
            ("wrench", "Window &amp; Door Repairs", "Faulty hinges, handles and locks, and dropped doors that won't close or lock.", "services/window-door-repairs/")]
 REPAIR_WA = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").parse.quote("Hi Sam, I’d like a repair quote. My postcode is ____. The problem is ____. I’ll attach a photo.")
 
