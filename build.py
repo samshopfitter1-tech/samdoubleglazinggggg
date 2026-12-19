@@ -571,7 +571,7 @@ REPAIR_GUIDES = {
     "upvc-window-dropped": ("My window has dropped", "A corner catches on the frame", "window", "A replacement pair of window hinges starts at £120. We quote for realignment separately after checking how the window sits."),
     "window-wont-close": ("My window won’t close", "The sash sticks or leaves a gap", "window", "A pair of window hinges starts at £120. A window locking mechanism starts at £150. We check which part is at fault before recommending a replacement."),
     "window-handle-spinning": ("My window handle spins", "The handle turns without engaging", "wrench", "A replacement window handle starts at £60. If the internal locking mechanism has failed, replacement starts at £150."),
-    "misted-double-glazing-how-to-fix-it": ("My glass is misted", "There’s moisture between the panes", "glass", "A small standard double-glazed unit starts at £90 and a small toughened unit at £140. We measure first and arrange fitting once the new unit is ready."),
+    "misted-double-glazing-how-to-fix-it": ("My glass is misted", "There’s moisture between the panes", "glass", "A small standard double-glazed unit starts at £100 and a small toughened unit at £140. We measure first and arrange fitting once the new unit is ready."),
     "door-lock-repair": ("My door won’t lock", "The key turns or the handle sticks", "door", "A replacement door gearbox starts at £190. If the locking points no longer line up with the frame, an adjustment may be enough. We quote for alignment after checking the door."),
     "dropped-upvc-door-repair-or-replace": ("My door rubs on the floor", "The bottom corner drags or catches", "door", "Door alignment and hinge work are quoted by photo. A rubbing door does not usually need a new gearbox. If the gearbox has also failed, replacement starts at £190."),
 }
@@ -1294,7 +1294,7 @@ def build_prices():
     R = "../"
     cr = [("Home", ""), ("Repair prices", path)]
     rates = [
-        ("Small standard double-glazed unit", "£90"),
+        ("Small standard double-glazed unit", "£100"),
         ("Small toughened double-glazed unit", "£140"),
         ("Window hinges (one pair)", "£120"),
         ("Window handle", "£60"),
@@ -1319,7 +1319,7 @@ def build_prices():
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Sam%2C%20please%20quote%20for%20a%20repair.%20My%20postcode%20is%20____.%20I%27ll%20attach%20a%20photo.">Send a photo on WhatsApp</a>
 <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
 <div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li></ul></div></aside></div></section>"""
-    page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting. Small double-glazed units from £90, hinge pairs from £120 and handles from £60. No call-out charge.", body, schema=[crumbs_schema(cr)])
+    page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting. Small double-glazed units from £100, hinge pairs from £120 and handles from £60. No call-out charge.", body, schema=[crumbs_schema(cr)])
 
 def build_terms():
     R = "../"
