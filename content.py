@@ -201,17 +201,18 @@ SERVICES = [
     ],
   },
   {
-    "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Emergency Glass Replacement", "short": "Emergency glass replacement", "tag": "Broken glass measured today, fitted next day",
+    "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Broken Glass Replacement & Emergency Board-Up", "short": "Emergency glass replacement", "tag": "Boarded up today, measured today, fitted next day",
     "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after", "emergency": True,
-    "title": "Emergency Glass Replacement London | Broken Window Glass | Sam Double Glazing Ltd",
-    "desc": "Broken or smashed double glazing? Measured the same day and new glass fitted the next day across London. Open 7 days, 7:30am–7pm. Call 07399 331633.",
-    "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call us and we'll come out to measure the same day, then fit the new sealed glass unit the next day in most cases.",
+    "title": "Broken Window Glass Replacement & Board-Up London | Sam Double Glazing Ltd",
+    "desc": "Broken or smashed window or door glass? Same-day board-up, measured the same day and new glass fitted the next day across London. Open 7 days, 7:30am–7pm. Call 07399 331633.",
+    "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call or WhatsApp a photo. We can board it up the same day so your home is safe and secure, measure the glass the same day, and fit the new sealed unit the next day in most cases.",
     "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
-    "benefits": ["Open 7 days a week, 7:30am – 7pm", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
+    "benefits": ["Open 7 days a week, 7:30am – 7pm", "Same-day board-up to keep your home secure", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
     "faqs": [
       ("How quickly can you replace broken glass?", "We usually measure the same day you call and fit a standard double glazed unit the next day. Toughened safety glass takes about 3–4 days to make, and a next-day option is available for an extra charge."),
       ("Do I need toughened glass?", "Building rules require safety glass in some places, such as glass in and next to doors and low-level glass near the floor. We'll tell you which type your window or door needs when we measure."),
       ("Can I claim on my insurance?", "Many home insurance policies cover accidental glass breakage. We can give you a written quote and invoice to send to your insurer."),
+      ("Can you board up a broken window today?", "Yes. If the glass can't be replaced straight away, we board the opening up the same day so your home is safe and secure until the new glass is fitted."),
     ],
   },
 ]

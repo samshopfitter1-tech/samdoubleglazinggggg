@@ -891,11 +891,17 @@ def build_service(s):
         emerg = f'''<div class="box navy rv" style="margin-top:2rem"><h3>{ic("alert")} Emergency glass replacement</h3><p>Broken window or door glass? We're available <strong style="color:#fff">7 days a week, 7:30am – 7pm</strong>. Call now and we'll make it safe and secure, and arrange the replacement glass.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>'''
     # Misted glass is the Google Ads landing page: Google rating, speed promise, real glass reviews, late-hours note.
     rating_bar = speed_box = glass_reviews = ""
-    if s["slug"] == "misted-glass-replacement":
+    if s["slug"] in ("misted-glass-replacement", "emergency-glass-replacement"):
         g_url = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
         rating_bar = (f'<a class="g-rating" href="{g_url}" target="_blank" rel="noopener">{GOOGLE_G}<span class="st" aria-hidden="true">★★★★★</span>'
                       f'<b>{GOOGLE_RATING} on Google</b><span>· {GOOGLE_REVIEW_COUNT} reviews</span></a>') if GOOGLE_RATING else ""
-        speed_box = ('<ul class="speed">'
+        if s["slug"] == "emergency-glass-replacement":
+            speed_box = ('<ul class="speed">'
+                         f'<li>{ic("check")}<span><b>Same-day board-up</b> – we make your home safe and secure today</span></li>'
+                         f'<li>{ic("check")}<span><b>Measured the same day</b>, new glass fitted the next day</span></li>'
+                         f'<li>{ic("check")}<span><b>WhatsApp a photo for a price</b> – {PHONE_DISPLAY}</span></li></ul>')
+        else:
+            speed_box = ('<ul class="speed">'
                      f'<li>{ic("check")}<span><b>Free survey, usually the next day</b> – or a price from your photos</span></li>'
                      f'<li>{ic("check")}<span><b>New units made to measure</b>, fitted in a single visit</span></li>'
                      f'<li>{ic("check")}<span><b>WhatsApp photos any time</b> – late messages answered by 8am</span></li></ul>')
