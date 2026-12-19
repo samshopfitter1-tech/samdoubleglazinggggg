@@ -10,7 +10,7 @@ var PRODUCTS={
   windows:{name:'Window',full:'Casement window',svc:{uPVC:'uPVC Windows',Aluminium:'Aluminium Windows'},w:1200,h:1200,dir:'Outward'},
   french:{name:'French doors',full:'French doors',svc:{uPVC:'French Doors',Aluminium:'French Doors'},w:1500,h:2100,dir:'Outward'},
   bifold:{name:'Bi-fold doors',full:'Bi-fold doors',svc:{uPVC:'Bi-fold Doors',Aluminium:'Bi-fold Doors'},w:2400,h:2100,dir:'Outward',mat:'Aluminium'},
-  sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Outward'}
+  sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Sliding'}
 };
 var st={toplightLayout:'Full width',frenchToplight:'Fixed',product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
 var started=false;function track(n,p){if(window.sdgTrack)window.sdgTrack(n,p||{})}
@@ -27,6 +27,7 @@ function draw(s,opt){
   var col=(opt.view||s.view)==='in'?s.in:s.out,wood=col.indexOf('wood:')===0,base=col.replace('wood:',''),edge=shade(base,base==='#f7f7f5'||base==='#efe6cf'?-.25:-.35),hi=shade(base,.15);
   var frame=wood?'url(#wd'+id+')':base,hc=HANDLES[s.handle]||'#c9ccd1';
   var OBS=s.glass==='Stippolyte'||s.glass==='Satin'||s.glass==='Obscure',GF=s.glass==='Satin'?'url(#sa'+id+')':OBS?'url(#sb'+id+')':'url(#gl'+id+')';
+  var PLAIN=!!opt.plain&&(s.product==='windows'||s.product==='sliding');
   var MAX=opt.size||340,W=s.w,H=s.h,sc=Math.min(MAX/W,MAX/H),w=W*sc,h=H*sc,P=14,isDoor=s.product!=='windows';
   var F=Math.max(7,Math.min(16,70*sc)),S=Math.max(5,Math.min(12,55*sc));
   var o=[],X=P,Y=P;
@@ -47,13 +48,17 @@ function draw(s,opt){
       for(var i=1;i<cols;i++)R(x+ww*i/cols-b/2,y,b,hh,frame);for(var j=1;j<rows;j++)R(x,y+hh*j/rows-b/2,ww,b,frame)}
   }
   function handle(x,y,vert){var L=Math.max(14,Math.min(30,180*sc));if(vert){R(x-2.5,y-L/2,5,L,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}else{o.push('<rect x="'+(x-3)+'" y="'+(y-7)+'" width="6" height="14" rx="3" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>');o.push('<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+L*.7+'" rx="2" fill="'+hc+'" stroke="rgba(0,0,0,.25)"/>')}}
-  function vmark(x,y,ww,hh,hinge){ /* dashed opening lines point to the hinge side */
+  function vmark(x,y,ww,hh,hinge){if(PLAIN)return; /* dashed opening lines point to the hinge side */
     var dash=s.dir==='Inward'?'2 0':'6 5',a=hinge==='left'?x:x+ww,b=hinge==='left'?x+ww:x;
-    if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
-    if(s.product==='windows'&&s.style==='Tilt & Turn')o.push('<path d="M'+x+' '+y+' L'+(x+ww/2)+' '+(y+hh)+' L'+(x+ww)+' '+y+'" stroke="#5b7489" stroke-width="1.2" fill="none" stroke-dasharray="6 5" opacity=".6"/>');
+    var tt=s.product==='windows'&&s.style==='Tilt & Turn';
+    /* Tilt & Turn: tilt triangle in the top band, turn V on the hinge side in the lower band, so the two marks never cross. */
+    if(tt){
+      o.push('<path d="M'+x+' '+y+' L'+(x+ww/2)+' '+(y+hh*.42)+' L'+(x+ww)+' '+y+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="6 5" opacity=".75"/>');
+      o.push('<path d="M'+b+' '+(y+hh*.42)+' L'+a+' '+(y+hh*.71)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
+    }else if(!(s.product==='windows'&&s.style==='Push Opening'))o.push('<path d="M'+b+' '+y+' L'+a+' '+(y+hh/2)+' L'+b+' '+(y+hh)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="1.2" fill="none" stroke-dasharray="'+dash+'" opacity=".75"/>');
     if(s.product==='windows'&&s.style==='Push Opening')o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-dasharray="6 5" opacity=".75"/>');
   }
-  function tmark(x,y,ww,hh){o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.3" fill="none" stroke-dasharray="'+(s.dir==='Inward'?'2 0':'6 5')+'" opacity=".8"/>')}
+  function tmark(x,y,ww,hh){if(PLAIN)return;o.push('<path d="M'+x+' '+(y+hh)+' L'+(x+ww/2)+' '+y+' L'+(x+ww)+' '+(y+hh)+'" stroke="#5b7489" stroke-width="1.3" fill="none" stroke-dasharray="'+(s.dir==='Inward'?'2 0':'6 5')+'" opacity=".8"/>')}
   function hbar(x,y){var L=Math.max(12,Math.min(26,150*sc));R(x-L/2,y-2.5,L,5,hc,'rx="2.5" stroke="rgba(0,0,0,.25)"')}
   /* outer frame */
   R(X,Y,w,h,frame,'stroke="'+edge+'" stroke-width="1.5" rx="2"');
@@ -103,13 +108,11 @@ function draw(s,opt){
     /* horns on the upper sash stiles, just below its meeting rail */
     var hy=up.y+up.h,hl=Math.max(6,mr*1.3),hw=Math.max(4,S*.75);
     [ix,ix+iw-hw].forEach(function(x){o.push('<path d="M'+x+' '+hy+' h'+hw+' v'+(hl*.55)+' q0 '+(hl*.45)+' -'+(hw/2)+' '+(hl*.45)+' q-'+(hw/2)+' 0 -'+(hw/2)+' -'+(hl*.45)+'z" fill="'+frame+'" stroke="'+edge+'" stroke-width=".9"/>')});
-    if(!outV){
-      /* fitch catch on the meeting rail and two lifts on the lower sash bottom rail */
-      handle(ix+iw*.5,lo.y+mr*.15,false);
-      [ix+iw*.25,ix+iw*.75].forEach(function(x){R(x-6,lo.y+lo.h-S*1.05,12,4,hc,'rx="2" stroke="rgba(0,0,0,.25)"')});
-    }
+    /* fitch catch on the meeting rail (both views); two lifts on the lower sash bottom rail (inside only) */
+    handle(ix+iw*.5,lo.y+mr*.15,false);
+    if(!outV){[ix+iw*.25,ix+iw*.75].forEach(function(x){R(x-6,lo.y+lo.h-S*1.05,12,4,hc,'rx="2" stroke="rgba(0,0,0,.25)"')})}
     var ax=ix+iw+F*.5,ay=iy+ih*.5;
-    o.push('<path d="M'+ax+' '+(ay-16)+' l-4 6 m4 -6 l4 6 M'+ax+' '+(ay-16)+' V'+(ay+16)+' l-4 -6 m4 6 l4 -6" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>');
+    if(!PLAIN)o.push('<path d="M'+ax+' '+(ay-16)+' l-4 6 m4 -6 l4 6 M'+ax+' '+(ay-16)+' V'+(ay+16)+' l-4 -6 m4 6 l4 -6" stroke="#5b7489" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>');
   }else if(s.product==='windows'&&s.style==='Bay Window'){
     /* Three-part bay: fixed centre, two outward-angled side casements. */
     var side=iw*.22,mid=iw-side*2,depth=Math.min(ih*.12,iw*.055),top=iy,bottom=iy+ih;
@@ -123,9 +126,12 @@ function draw(s,opt){
     o.push('<rect x="'+(midX+S)+'" y="'+(top+S)+'" width="'+(mid-2*S)+'" height="'+(ih-2*S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
     o.push('<polygon points="'+(rightX+S)+','+(top+S)+' '+(rightX+side-S)+','+(top+depth+S)+' '+(rightX+side-S)+','+(bottom-depth-S)+' '+(rightX+S)+','+(bottom-S)+'" fill="'+GF+'" stroke="'+edge+'"/>');
     /* Opening indicators point from each outer sash towards its centre hinge. */
-    o.push('<path d="M'+(ix+S)+' '+(top+depth+S)+' L'+(ix+side-S)+' '+(top+ih*.5)+' L'+(ix+S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
-    o.push('<path d="M'+(rightX+side-S)+' '+(top+depth+S)+' L'+(rightX+S)+' '+(top+ih*.5)+' L'+(rightX+side-S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
-    handle(ix+S*1.15,top+ih*.5,true);handle(rightX+side-S*1.15,top+ih*.5,true);
+    /* side casements: V apex on the outer (hinge) edge, handle on the inner (meeting) edge */
+    if(!PLAIN){
+      o.push('<path d="M'+(ix+side-S)+' '+(top+depth+S)+' L'+(ix+S)+' '+(top+ih*.5)+' L'+(ix+side-S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
+      o.push('<path d="M'+(rightX+S)+' '+(top+depth+S)+' L'+(rightX+side-S)+' '+(top+ih*.5)+' L'+(rightX+S)+' '+(bottom-depth-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none"/>');
+    }
+    handle(ix+side-S*1.15,top+ih*.5,true);handle(rightX+S*1.15,top+ih*.5,true);
   }else order.forEach(function(k,pos){
     var wd=iw*pw[k],x=cx,isOpen=s.open[k],last=pos===n-1;cx+=wd;
     var gap=pos<n-1?Math.max(2,F*.35):0;
@@ -134,9 +140,14 @@ function draw(s,opt){
     if(s.product==='sliding'){
       var ov=isOpen?2:0;R(px-ov,iy,pww+ov*2,ih,frame,'stroke="'+edge+'" stroke-width="1.2" rx="1"');glass(px-ov+S,iy+S,pww+ov*2-2*S,ih-2*S);
       if(isOpen){
-        /* Sliding-door handles sit on the meeting stile, not at the outer frame corner. */
-        var meetingX=pos<n/2?px+pww-S*.72:px+S*.72;
-        R(meetingX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
+        /* Sliding-door handles sit on the outer side edge of each moving panel, not in the middle. */
+        var sideX=pos<n/2?px+S*.72:px+pww-S*.72;
+        R(sideX-2.5,iy+ih*.42,5,Math.max(24,ih*.16),hc,'rx="2.5" stroke="rgba(0,0,0,.25)"');
+        /* Sliding movement: horizontal shaft with arrowhead, only on moving panels. */
+        var acx=px+pww/2,ad=pos<n/2?1:-1;
+        var half=Math.max(0,Math.min(pww*.28,(pww-2*S)*.4)),head=Math.min(half*.6,ih*.055);
+        var ax=acx+ad*half,ay=iy+ih*.5;
+        if(half>0&&!PLAIN)o.push('<path d="M'+(acx-ad*half)+' '+ay+' L'+ax+' '+ay+' M'+(ax-ad*head)+' '+(ay-head*.65)+' L'+ax+' '+ay+' L'+(ax-ad*head)+' '+(ay+head*.65)+'" stroke="'+(OBS?'#7a8794':'#5b7489')+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>');
       }
       return;
     }
@@ -157,7 +168,7 @@ function draw(s,opt){
           if(mir)masterHinge=masterHinge==='left'?'right':'left';
           vmark(px+S,by+S,pww-2*S,bh-2*S,masterHinge);
           var mhx=masterHinge==='left'?px+pww-S*.55:px+S*.55;
-          handle(mhx,by+bh*.52,true);
+          /* bi-fold: handles on the side edges only (not in the middle) */
         }else{
           var side=s.bifoldMode==='330'?s.foldSide:(s.masterSide==='Right'?'Left':'Right');
           if(mir)side=side==='Left'?'Right':'Left';
@@ -165,8 +176,8 @@ function draw(s,opt){
           o.push('<path d="M'+(side==='Left'?px+pww-S:px+S)+' '+(by+S)+' L'+hingeX+' '+(by+bh*.5)+' L'+(side==='Left'?px+pww-S:px+S)+' '+(by+bh-S)+'" stroke="#5b7489" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>');
           var midX=px+pww*.5,arrowEnd=side==='Left'?px+S*2:px+pww-S*2,arrowY=by+bh*.5;
           o.push('<path d="M'+midX+' '+arrowY+' L'+arrowEnd+' '+arrowY+' m'+(side==='Left'?7:-7)+' -5 l'+(side==='Left'?-7:7)+' 5 l'+(side==='Left'?7: -7)+' 5" stroke="#5b7489" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
-          if(s.bifoldMode==='330'||k!==masterIndex)handle(side==='Left'?px+pww-S*.55:px+S*.55,by+bh*.52,true);
         }
+        if(k===n-1){var mainX=mir?px+S*.55:px+pww-S*.55;handle(mainX,by+bh*.52,true);var pullX=mir?px+pww-S*.55:px+S*.55;handle(pullX,by+bh*.5,true)}
         return;
       }
       /* hinge side */
@@ -174,7 +185,7 @@ function draw(s,opt){
       if(s.product==='french'){hinge=(k===0||(n===4&&k===1))?'left':'right'}
       else if(s.product==='bifold'){hinge=s.hand==='Left'?'right':'left'}
       else if(n===1){hinge=s.hand==='Left'?'right':'left'}
-      else hinge=k<n/2?'right':'left';
+      else hinge=(s.product==='windows')?(k<n/2?'left':'right'):(k<n/2?'right':'left');
       if(mir)hinge=hinge==='left'?'right':'left';
       var showH=s.product!=='bifold'||(s.hand==='Right'?k===n-1:k===0);
       if(isOpen==='top'){tmark(px+S,by+S,pww-2*S,bh-2*S);hbar(px+pww/2,by+bh-S*.55);return}
@@ -359,7 +370,10 @@ function fillForm(){
   var setSel=function(sel,txt){if(!sel||!txt)return;Array.prototype.forEach.call(sel.options,function(o){if(txt.toLowerCase().indexOf(o.text.toLowerCase())===0)sel.value=o.value})};
   setSel(f.colour,COLOURS[st.out]);setSel(f.handles,st.handle);
 }
-function waText(){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for this design:\n'+rows().map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+'\nPostcode: '}
+function refCode(){var s=summaryText()+'|'+st.w+'x'+st.h,h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'SDG-'+h.toString(36).toUpperCase().slice(0,6)}
+function pcVal(){var el=$('.cfg-pc');return el?el.value.trim().toUpperCase().replace(/\s+/g,' '):''}
+var UK_PC=/^[A-Z]{1,2}[0-9][A-Z0-9]?\s?[0-9][A-Z]{2}$/;
+function waText(img){return 'Hi Sam Double Glazing Ltd, I\'d like a free quote for this design (ref '+refCode()+'):\n'+rows().map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+'\nPostcode: '+(pcVal()||'(not given)')+(img?'\nDesign photo: '+img:'')}
 function sync(){
   var wv=$('.in-w'),hv=$('.in-h');if(document.activeElement!==wv)wv.value=st.w;if(document.activeElement!==hv)hv.value=st.h;
   if(st.open.length!==st.panels)st.open=openPattern(st.product,st.panels);
@@ -369,12 +383,12 @@ function sync(){
   if(st.fan&&(!casN||st.fan.length!==st.panels||st.h<winRules().fanFrom))st.fan=null;
   if(st.pw&&st.pw.length!==st.panels)st.pw=null;
   if(!casN)st.open=st.open.map(function(v){return v==='top'?true:v});
-  view.innerHTML=draw(st);
+  view.innerHTML=draw(st,{plain:st.step<=3});
   renderProducts();renderSugs();renderLayout();setPressed();renderSpec();fillForm();
-  $('.go-wa').href='https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(waText());
 }
 function go(n){
   st.step=Math.max(1,Math.min(8,n));
+  view.innerHTML=draw(st,{plain:st.step<=3});
   panes.forEach(function(p){p.hidden=+p.dataset.step!==st.step});
   steps.forEach(function(b,i){var li=b.parentNode;li.className=i+1<st.step?'done':i+1===st.step?'cur':'';b.setAttribute('aria-current',i+1===st.step?'step':'false')});
   $('.wz-n').textContent=st.step;$('.pct').textContent=Math.round(st.step/8*100)+'% complete';$('.bar i').style.width=(st.step/8*100)+'%';
@@ -405,19 +419,60 @@ function loop(t){if(!spin)return;if(!t0)t0=t;set(Math.sin((t-t0)/900)*42);raf=re
 sb.addEventListener('click',function(){if(spin){stop();return}spin=true;t0=0;sb.setAttribute('aria-pressed','true');raf=requestAnimationFrame(loop)});
 
 /* download image */
-$('.go-dl').addEventListener('click',function(){
+/* design image as PNG blob (shared by download and WhatsApp share) */
+function makePng(cb){
   var svg=view.querySelector('svg'),vb=svg.viewBox.baseVal,W=1000,H=1400,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
   c.fillStyle='#F4F6F8';c.fillRect(0,0,W,H);var im=new Image();
   im.onload=function(){var sc=Math.min(760/vb.width,700/vb.height),dw=vb.width*sc,dh=vb.height*sc;c.drawImage(im,(W-dw)/2,60+(700-dh)/2,dw,dh);
     c.fillStyle='#10294B';c.fillRect(0,820,W,580);c.fillStyle='#fff';c.font='700 40px Poppins, sans-serif';c.fillText('Sam Double Glazing Ltd — my design',60,895);
     c.font='400 26px Poppins, sans-serif';rows().forEach(function(r,i){c.fillStyle='#9fb0c4';c.fillText(r[0],60,950+i*42);c.fillStyle='#fff';c.fillText(r[1],330,950+i*42)});
+    c.fillStyle='#9fb0c4';c.font='400 24px Poppins, sans-serif';c.fillText('Ref '+refCode(),60,1300);
     c.fillStyle='#ff8a90';c.font='600 26px Poppins, sans-serif';c.fillText('07399 331633 · samdoubleglazingltd.co.uk · Final design confirmed at your free survey',60,1360);
-    var a=document.createElement('a');a.download='my-window-door-design.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
+    cv.toBlob(cb,'image/png')};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg).replace('<svg ','<svg width="'+vb.width+'" height="'+vb.height+'" '));
-});
+}
+function saveBlob(blob,name){var a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('.go-dl').addEventListener('click',function(){makePng(function(b){saveBlob(b,'my-design-'+refCode()+'.png')})});
+
+/* WhatsApp: needs a UK postcode first (if the field is on the page); on phones, share the PNG natively */
+function waLink(img){return 'https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(waText(img))}
+/* upload the design PNG (server stores it in Blob and returns a public URL); null if unavailable */
+function uploadDesign(blob){
+  var ctl=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},9000);
+  return fetch('/api/design-image',{method:'POST',headers:{'Content-Type':'image/png'},body:blob,signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(t);return j&&j.url?j.url:null})
+    .catch(function(){clearTimeout(t);return null});
+}
+$$('.go-wa',root).forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();
+  var pcEl=$('.cfg-pc'),msg=$('.cfg-pc-msg');
+  if(pcEl&&!UK_PC.test(pcVal())){pcEl.setAttribute('aria-invalid','true');if(msg)msg.hidden=false;pcEl.focus();return}
+  track('whatsapp_click',{product:st.product,ref:refCode(),postcode_given:!!pcVal()});
+  var btn=a,orig=btn.textContent;
+  btn.setAttribute('aria-busy','true');btn.textContent='Preparing your design…';btn.style.pointerEvents='none';
+  makePng(function(b){
+    uploadDesign(b).then(function(url){
+      btn.removeAttribute('aria-busy');
+      if(!url){ /* no link available: say so, save the PNG so it can be attached by hand, then open WhatsApp with the text */
+        saveBlob(b,'my-design-'+refCode()+'.png');
+        track('design_upload',{ok:false,ref:refCode()});
+        var note=document.createElement('p');note.setAttribute('role','status');note.className='cfg-upload-msg';
+        note.textContent='We could not attach your design photo just now. Your details will still open in WhatsApp, and your design image has been saved to your phone to send with it.';
+        btn.parentNode.insertBefore(note,btn.nextSibling);
+        setTimeout(function(){location.href=waLink('')},2500);
+        btn.textContent=orig;btn.style.pointerEvents='';
+        return;
+      }
+      track('design_upload',{ok:true,ref:refCode()});
+      location.href=waLink(url);
+    });
+  });
+})});
+if($('.cfg-pc'))$('.cfg-pc').addEventListener('input',function(){var m=$('.cfg-pc-msg');if(m)m.hidden=true;this.removeAttribute('aria-invalid')});
 
 /* start: ?product=bifold etc. */
 var q=new URLSearchParams(location.search).get('product');if(q&&PRODUCTS[q]){st.product=q;st.w=PRODUCTS[q].w;st.h=PRODUCTS[q].h;if(PRODUCTS[q].mat)st.material=PRODUCTS[q].mat}
 applySug(suggestions()[0]);
+track('configurator_visit',{product:st.product});
 sync();go(1);
 })();

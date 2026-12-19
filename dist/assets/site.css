@@ -663,6 +663,11 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 .svc-card .go svg{width:1.05rem;height:1.05rem}
 .svc-card:hover .go{background:var(--red);border-color:var(--red);color:#fff}
 .cfg-go .btn{min-height:3rem}
+.cfg-pc-lbl{display:block;font-weight:600;margin:1rem 0 .35rem}
+.cfg-pc-lbl small{font-weight:400;color:var(--mute)}
+.cfg-pc{width:min(100%,16rem);min-height:2.8rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;text-transform:uppercase}
+.cfg-pc[aria-invalid=true]{border-color:#c0392b}
+.cfg-pc-msg{color:#c0392b;font-size:.85rem;margin:.4rem 0 0}
 .cfg-go small{flex-basis:100%}
 .site-foot .brand .bn{color:#fff}
 .site-foot .brand .bn em{color:#ff5d65}
@@ -1381,3 +1386,26 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 
 /* Keep the complete French door installation visible in its service card. */
 .pim.pim-portrait img{object-fit:contain}
+
+/* ===== draft: hero design CTA + compact mobile cookie strip ===== */
+.hero-design-cta{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start;padding:.8rem 1.1rem;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;width:100%;max-width:340px;box-sizing:border-box}
+.hero-design-cta b{font-size:1.05rem;line-height:1.25}
+.hero-design-cta span{font-size:.82rem;opacity:.92;line-height:1.3}
+.hero-design-cta:hover{filter:brightness(1.08)}
+@media (max-width:760px){
+ .cookie{left:.5rem;right:.5rem;max-width:none;padding:.65rem .8rem;border-radius:12px;font-size:.8rem}
+ .cookie p{font-size:.78rem;line-height:1.35;margin:0}
+ .cookie .btn-row{margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:nowrap;align-items:center}
+ .cookie .btn{flex:1 1 0;min-height:2.3rem;padding:.3rem .4rem;font-size:.8rem;white-space:nowrap}
+ .cookie .btn-link{flex:0 0 auto}
+ .ck-prefs{gap:.35rem;margin-top:.5rem}
+ .ck-prefs label{padding:.4rem .55rem;font-size:.8rem}
+}
+.ck-prefs[hidden]{display:none}
+
+/* misted glass landing page: Google rating + speed list */
+.g-rating{display:inline-flex;align-items:center;gap:.45rem;margin:.6rem 0 .2rem;padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.9rem;text-decoration:none}
+.g-rating svg{width:18px;height:18px}.g-rating .st{color:#f5b301;letter-spacing:1px}.g-rating span:last-child{color:var(--mute)}
+.speed{list-style:none;margin:1rem 0 1.3rem;padding:0;display:grid;gap:.45rem}
+.speed li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;color:var(--ink-2)}
+.speed li svg{flex:0 0 18px;width:18px;height:18px;margin-top:.15rem;color:#1a8f4a}.speed b{color:var(--ink)}

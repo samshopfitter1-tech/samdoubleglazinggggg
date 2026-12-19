@@ -153,9 +153,9 @@ SERVICES = [
     "desc": "Replace broken or cracked double glazed glass in Ilford, East London and nearby Essex without replacing sound frames. Free quotes: 07399 331633.",
     "intro": "We replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
     "offer": ["Broken and cracked glass units replaced", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
-    "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 7:30am – 7pm"],
+    "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 7am – 10pm"],
     "faqs": [
-      ("My glass is broken — how quickly can you help?", "Call us on <a href=\"tel:{TEL}\">{PHONE}</a> — we're open 7 days, 7:30am to 7pm. We'll make the window or door safe and secure and arrange the new glass unit."),
+      ("My glass is broken — how quickly can you help?", "Call us on <a href=\"tel:{TEL}\">{PHONE}</a> — we're open 7 days, 7am to 10pm. We'll make the window or door safe and secure and arrange the new glass unit."),
       ("Do doors need safety glass?", "Glass in and around doors, and low-level glass, usually needs to be toughened or laminated safety glass. We'll always fit the right type."),
     ],
   },
@@ -204,10 +204,10 @@ SERVICES = [
     "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Broken Glass Replacement & Emergency Board-Up", "short": "Emergency glass replacement", "tag": "Boarded up today, measured today, fitted next day",
     "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after", "emergency": True,
     "title": "Broken Window Glass Replacement & Board-Up London | Sam Double Glazing Ltd",
-    "desc": "Broken or smashed window or door glass? Same-day board-up, measured the same day and new glass fitted the next day across London. Open 7 days, 7:30am–7pm. Call 07399 331633.",
+    "desc": "Broken or smashed window or door glass? Same-day board-up, measured the same day and new glass fitted the next day across London. Open 7 days, 7am–10pm. Call 07399 331633.",
     "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call or WhatsApp a photo. We can board it up the same day so your home is safe and secure, measure the glass the same day, and fit the new sealed unit the next day in most cases.",
     "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
-    "benefits": ["Open 7 days a week, 7:30am – 7pm", "Same-day board-up to keep your home secure", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
+    "benefits": ["Open 7 days a week, 7am – 10pm", "Same-day board-up to keep your home secure", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
     "faqs": [
       ("How quickly can you replace broken glass?", "We usually measure the same day you call and fit a standard double glazed unit the next day. Toughened safety glass takes about 3–4 days to make, and a next-day option is available for an extra charge."),
       ("Do I need toughened glass?", "Building rules require safety glass in some places, such as glass in and next to doors and low-level glass near the floor. We'll tell you which type your window or door needs when we measure."),
@@ -255,7 +255,7 @@ HOME_FAQS = [
   ("How long does fitting take?", "We'll confirm the fitting time with your quote. As a general guide, a single window takes a few hours and a typical house is often done in one to two days. Repairs, such as replacing a misted glass unit, are usually finished in one visit."),
   ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We're also fully insured."),
   ("Which areas do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
-  ("My glass is broken — can you help quickly?", "Yes — we're open 7 days a week, 7:30am to 7pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> and we'll make it safe and arrange the new glass."),
+  ("My glass is broken — can you help quickly?", "Yes — we're open 7 days a week, 7am to 10pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> and we'll make it safe and arrange the new glass."),
 ]
 
 POSTS = [

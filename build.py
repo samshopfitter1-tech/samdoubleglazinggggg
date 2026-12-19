@@ -101,7 +101,7 @@ def business_schema():
       "address": {"@type": "PostalAddress", "streetAddress": ADDRESS["street"], "addressLocality": ADDRESS["town"],
                   "addressRegion": "London", "postalCode": ADDRESS["postcode"], "addressCountry": ADDRESS["country"]},
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:30", "closes": "19:00"}],
+         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "22:00"}],
       "areaServed": [{"@type": "City", "name": "London"}] + [{"@type": "Place", "name": r["name"]} for r in REGIONS]
                     + [{"@type": "AdministrativeArea", "name": n} for n in ("Essex", "Kent")]
                     + [{"@type": "City", "name": n} for n in GBP_AREAS],
@@ -179,7 +179,7 @@ def footer(R):
    <a href="https://wa.me/{WHATSAPP}">{ic("wa")}<span>WhatsApp<b>Chat with us</b></span></a>
    <a href="mailto:{EMAIL}">{ic("mail")}<span>Email<b>{EMAIL}</b></span></a>
   </div>
-  <p class="fserve">{ic("pin")}Serving all of London · {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]} · Open 7 days, 7:30am – 7pm</p>
+  <p class="fserve">{ic("pin")}Serving all of London · {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]} · Open 7 days, 7am – 10pm</p>
   <div class="fcols">
    <div><h4>Our services</h4><ul class="two-col">{svc}<li><a href="{R}repair-prices/">Repair Prices</a></li></ul></div>
    <div><h4>Company</h4><ul>{comp}</ul></div>
@@ -450,7 +450,7 @@ def design_tool(R, full=False):
  </div>
  <div class="cfg-ctl">
   <h2 class="cfg-title">Design Your Window &amp; Door</h2>
-  <p class="cfg-sub"><b>Designing is completely free. No registration needed.</b> Choose a style, colour, glass and handles, and your design updates instantly. Send it to us and get a free estimate within 1 hour (7:30am–10pm). <a href="{R}contact/">In a hurry? Send a quick enquiry</a></p>
+  <p class="cfg-sub"><b>Designing is completely free. No registration needed.</b> Choose a style, colour, glass and handles, and your design updates instantly. Send it to us and get a free estimate within 1 hour (7am–10pm). <a href="{R}contact/">In a hurry? Send a quick enquiry</a></p>
   <div class="cfg-step"><span class="n">1</span><div><b>Choose style</b><div class="opts">{st}</div></div></div>
   <div class="cfg-step"><span class="n">2</span><div><b>Select colour <em class="cn">White</em></b><div class="opts sws">{co}</div></div></div>
   <div class="cfg-step"><span class="n">3</span><div><b>Add glass &amp; handles</b><div class="opts">{gl}</div><div class="opts sws" style="margin-top:.6rem">{ha}<span class="hn">Chrome handles</span></div></div></div>
@@ -458,7 +458,7 @@ def design_tool(R, full=False):
    <a class="btn btn-primary go-quote" href="{R}contact/">Get a quote for this design {ic("arrow")}</a>
    <a class="btn btn-wa go-wa" href="https://wa.me/{WHATSAPP}" rel="noopener">{ic("wa")}Send this design on WhatsApp</a>
    <button class="btn btn-outline go-dl" type="button">{ic("dl")}Download design image</button>
-   <small>Designs sent 7:30am–10pm get an estimate within 1 hour. Later ones are answered by 8am. Final design confirmed at your free survey.</small>
+   <small>Designs sent 7am–10pm get an estimate within 1 hour. Later ones are answered by 8am. Final design confirmed at your free survey.</small>
   </div>
  </div>
 </div>'''
@@ -757,7 +757,7 @@ def build_home():
   <ul class="achecks">{"".join(f"<li>{ic('check')}{b}</li>" for b in BOROUGHS)}<li>{ic('check')}…and the rest of London</li></ul>
   <a class="link" href="{R}areas/">See all areas {ic("arrow")}</a></div></div>
  <div class="side-cards">
-  <a class="consult rv" href="{R}contact/"><span class="cic">{ic("cal")}</span><span><b>Book Your Free Home Survey</b>At a time that works for you — 7 days, 7:30am – 7pm.</span>{ic("arrow")}</a>
+  <a class="consult rv" href="{R}contact/"><span class="cic">{ic("cal")}</span><span><b>Book Your Free Home Survey</b>At a time that works for you — 7 days, 7am – 10pm.</span>{ic("arrow")}</a>
   <div class="guar-mini rv"><h3>10-Year Frame Guarantee</h3><div><b>10</b><span>years<br>Frames</span></div><div><b>10</b><span>years<br>Glass</span></div><div><b>5</b><span>years<br>Locking mechanisms</span></div></div>
   <div class="cta-mini rv"><h3>Ready to upgrade your windows or doors?</h3><div class="btn-row"><a class="btn btn-call" href="tel:{PHONE_TEL}">{ic("phone")}Call Now</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp</a></div></div>
  </div>
@@ -888,7 +888,7 @@ def build_service(s):
         ba = f'''<h2>Misted glass — before and after</h2><div class="ba rv">{img(R, "misted-before", "Misted double glazed unit before repair")}<div class="after">{img(R, "misted-after", "Clear new sealed glass unit after repair")}</div><span class="tag" style="left:.8rem">Before</span><span class="tag" style="right:.8rem">After</span><span class="handle"></span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>'''
     emerg = ""
     if s.get("emergency"):
-        emerg = f'''<div class="box navy rv" style="margin-top:2rem"><h3>{ic("alert")} Emergency glass replacement</h3><p>Broken window or door glass? We're available <strong style="color:#fff">7 days a week, 7:30am – 7pm</strong>. Call now and we'll make it safe and secure, and arrange the replacement glass.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>'''
+        emerg = f'''<div class="box navy rv" style="margin-top:2rem"><h3>{ic("alert")} Emergency glass replacement</h3><p>Broken window or door glass? We're available <strong style="color:#fff">7 days a week, 7am – 10pm</strong>. Call now and we'll make it safe and secure, and arrange the replacement glass.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>'''
     # Misted glass is the Google Ads landing page: Google rating, speed promise, real glass reviews, late-hours note.
     rating_bar = speed_box = glass_reviews = ""
     if s["slug"] in ("misted-glass-replacement", "emergency-glass-replacement"):
@@ -979,7 +979,7 @@ def build_areas():
   <h2>Other areas</h2><p>{others}</p>
  </div>
  <aside class="side"><div class="box navy"><h3>Free quote in {r["name"]}</h3><p>Send photos and rough sizes — we'll reply during opening hours.</p><a class="btn btn-light" href="{R2}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><p style="color:var(--ink-2);margin-top:.6rem">Glass replacement and repairs 7 days a week, 7:30am – 7pm.</p></div></aside>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><p style="color:var(--ink-2);margin-top:.6rem">Glass replacement and repairs 7 days a week, 7am – 10pm.</p></div></aside>
 </div></section>
 {cta_band(R2)}'''
         page(path, f"Double Glazing {r['name']} | {BRAND}",
@@ -1191,11 +1191,11 @@ def build_about():
   <p>{BRAND} is based on {ADDRESS["street"]} in {ADDRESS["town"]} and works right across London — North, East, South, West and Central — on everything from a single misted glass unit to new windows, French doors, bi-folds, conservatories and roof lanterns.</p>
   <p>You deal with the same people from start to finish: we measure, supply and fit your windows and doors with our own team, and look after you afterwards.</p>
   <h2>How we work</h2>
-  <ul class="ticks"><li>Free, no-obligation quotes — send photos for a fast quote</li><li>Everything measured and made to order</li><li>Tidy installation, with the old windows and doors taken away</li><li>Repairs where a repair makes more sense than a replacement</li><li>Open 7 days, 7:30am – 7pm</li></ul>
+  <ul class="ticks"><li>Free, no-obligation quotes — send photos for a fast quote</li><li>Everything measured and made to order</li><li>Tidy installation, with the old windows and doors taken away</li><li>Repairs where a repair makes more sense than a replacement</li><li>Open 7 days, 7am – 10pm</li></ul>
   <h2>Our guarantees</h2>
   <ul class="ticks"><li><strong>Frames</strong> – 10 years</li><li><strong>Glass</strong> – 10 years</li><li><strong>Locking mechanisms</strong> – 5 years</li><li>Fully insured</li></ul>
  </div>
- <aside class="side"><div class="box navy"><h3>Talk to us</h3><p>Call or WhatsApp {PHONE_DISPLAY} — open 7 days, 7:30am – 7pm.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a></div></aside>
+ <aside class="side"><div class="box navy"><h3>Talk to us</h3><p>Call or WhatsApp {PHONE_DISPLAY} — open 7 days, 7am – 10pm.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a></div></aside>
 </div></section>
 {cta_band(R)}'''
     page("about/", f"About Us | {BRAND} — Windows & Doors London",
@@ -1212,13 +1212,13 @@ def build_contact():
  <div><p class="kicker">Find us</p><h2>Contact details</h2>
   <table class="hours" style="margin-top:1.4rem"><tr><td>Phone / WhatsApp</td><td><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></td></tr><tr><td>Email</td><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr><tr><td>Address</td><td>{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</td></tr></table>
   <h3 style="margin:2rem 0 .6rem">Opening hours</h3>
-  <table class="hours">{"".join(f"<tr><td>{d}</td><td>7:30am – 7pm</td></tr>" for d in ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"])}</table>
+  <table class="hours">{"".join(f"<tr><td>{d}</td><td>7am – 10pm</td></tr>" for d in ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"])}</table>
 </div>
  <div class="map-embed"><iframe src="https://www.google.com/maps?q={q}&output=embed" title="Map showing {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></section>
 <section class="tint"><div class="wrap two"><div><p class="kicker">FAQ</p><h2>Common questions</h2></div>{faq_html(HOME_FAQS, R)}</div></section>'''
     page("contact/", f"Get a Free Quote & Contact | {BRAND} London",
-         f"Free quotes for windows, doors, double glazing and repairs across London. Call or WhatsApp {PHONE_DISPLAY}, email {EMAIL}. Open 7 days, 7:30am–7pm.",
+         f"Free quotes for windows, doors, double glazing and repairs across London. Call or WhatsApp {PHONE_DISPLAY}, email {EMAIL}. Open 7 days, 7am–10pm.",
          body, schema=[crumbs_schema([("Home", ""), ("Get a quote", "contact/")]), business_schema(), faq_schema(HOME_FAQS)], priority="0.9")
 
 def build_thanks():

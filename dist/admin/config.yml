@@ -7,7 +7,7 @@ backend:
     update: "Update {{collection}} via admin"
 media_folder: "src/images/uploads"
 public_folder: "/images/uploads"
-site_url: https://samdoubleglazingltd.co.uk
+site_url: https://www.samdoubleglazingltd.co.uk
 locale: en
 collections:
   - name: content

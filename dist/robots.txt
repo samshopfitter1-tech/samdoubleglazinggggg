@@ -3,4 +3,4 @@ Allow: /
 Disallow: /thank-you/
 Disallow: /admin/
 
-Sitemap: https://samdoubleglazingltd.co.uk/sitemap.xml
+Sitemap: https://www.samdoubleglazingltd.co.uk/sitemap.xml

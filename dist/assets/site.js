@@ -302,6 +302,15 @@ $$('form.qform').forEach(function(form){
       inputs.forEach(function(inp){try{inp.value=''}catch(e){}});
       out.forEach(function(f,i){if(!inputs[i])return;try{var dt=new DataTransfer();dt.items.add(f);inputs[i].files=dt.files}catch(err){}});
       fillAttribution(form);save(true);
+      /* copy of the enquiry (text only, no photos) to Sam's lead dashboard; fire-and-forget, never blocks the real send */
+      try{var lp=new URLSearchParams(),need=(form.querySelector('input[name=need]:checked')||{}).value||'';
+        lp.append('name',form.name?form.name.value:'');lp.append('phone',form.phone?form.phone.value:'');
+        lp.append('email',form.email?form.email.value:'');lp.append('postcode',form.postcode?form.postcode.value:'');
+        lp.append('service',[need,form.product?form.product.value:''].filter(Boolean).join(' – '));
+        var lm=[];[['description',''],['width_mm','Width mm: '],['height_mm','Height mm: '],['colour','Colour: '],['handles','Handles: '],['design_details','Spec: ']].forEach(function(p){if(form[p[0]]&&form[p[0]].value)lm.push(p[1]+form[p[0]].value)});
+        if(out.length)lm.push(out.length+' photo(s) sent with the email');lm.push('Page: '+location.pathname);
+        lp.append('message',lm.join(' | '));
+        if(!(navigator.sendBeacon&&navigator.sendBeacon('https://sam-double-glazing-ai-agent.onrender.com/enquiry',lp)))fetch('https://sam-double-glazing-ai-agent.onrender.com/enquiry',{method:'POST',body:lp,mode:'no-cors',keepalive:true}).catch(function(){})}catch(err){}
       try{sessionStorage.setItem('sdg-lead',(form.querySelector('input[name=need]:checked')||{}).value||'quote')}catch(err){}
       /* send in the background (hidden frame) and thank the customer straight away */
       var hasPhotos=out.length>0,fr=d.createElement('iframe'),fname='sdg-send-'+Date.now(),done=false;
@@ -322,6 +331,9 @@ $$('form.qform').forEach(function(form){
         if(ok){st.classList.add('ok');st.innerHTML='<span class="ty-txt">✓ '+(hasPhotos?'Photos sent — all done.':'All sent.')+'</span>';try{localStorage.removeItem(DK)}catch(err){}}
         else{st.classList.add('warn');st.innerHTML='<span class="ty-txt">This is taking longer than usual. If you don\'t hear from us, please <a class="ty-wa" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText())+'" rel="noopener">send your details on WhatsApp</a>.</span>'}};
       var slow=setTimeout(function(){finish(false)},180000);
+      /* FormSubmit replies slowly (often ~1 min) and the frame rarely reports back, although the enquiry arrives.
+         Show "All sent" after a short wait instead (longer when photos are uploading). */
+      setTimeout(function(){finish(true)},hasPhotos?20000:5000);
       fr.addEventListener('load',function(){var h='';try{h=fr.contentWindow.location.href}catch(err){h='x'}if(h&&h!=='about:blank')finish(true)});
       form.target=fname;
       HTMLFormElement.prototype.submit.call(form);
@@ -373,6 +385,9 @@ window.sdgTrack=track;
 d.addEventListener('click',function(e){
   var a=e.target.closest('a,button');if(!a)return;
   var h=a.getAttribute('href')||'',where=a.closest('header,.navbar,.mbar,footer,.trust,.cfg,.hero,.quote-sec,.cta-band,.box')||{};var loc=(where.className||'').toString().split(' ')[0]||'page';
+  if((h.indexOf('https://wa.me/')===0||h.indexOf('https://api.whatsapp.com/')===0||h.indexOf('whatsapp:')===0||a.classList.contains('go-wa'))&&loaded.ads&&(getConsent()||{}).marketing)gtag('event','conversion',{'send_to':'AW-18607697661/GnPHCKS50s0dEP3d66hF'});
+  /* Google Ads "Click to call" conversion (phone number clicks) */
+  if(h.indexOf('tel:')===0&&loaded.ads&&(getConsent()||{}).marketing)gtag('event','conversion',{'send_to':'AW-18607697661/cfVvCKqvw88dEP3d66hF','value':1.0,'currency':'GBP'});
   if(a.classList.contains('go-wa')){track('send_design_whatsapp',{location:'configurator'});track('design_complete',{action:'whatsapp'});return}
   if(a.classList.contains('go-quote')){track('design_complete',{action:'quote'});return}
   if(a.classList.contains('go-dl')){track('design_complete',{action:'download'});return}
@@ -382,22 +397,27 @@ d.addEventListener('click',function(e){
 },true);
 $$('.cfg').forEach(function(c){var started=false;c.addEventListener('click',function(e){if(!started&&e.target.closest('[data-k]')){started=true;track('configurator_start',{style:(c.querySelector('[data-k=style][aria-pressed=true]')||{}).textContent||''})}})});
 /* quote enquiries: counted once on the thank-you page after a real submission */
-if(d.body.classList.contains('thanks')){var lead=null;try{lead=sessionStorage.getItem('sdg-lead');sessionStorage.removeItem('sdg-lead')}catch(e){}if(lead)track('generate_lead',{form:'quote',product:lead})}
+if(d.body.classList.contains('thanks')){var lead=null;try{lead=sessionStorage.getItem('sdg-lead');sessionStorage.removeItem('sdg-lead')}catch(e){}if(lead){track('generate_lead',{form:'quote',product:lead});window.__sdgLeadConv=true}}
 
 /* ---------- cookie banner: Accept / Reject / Manage ---------- */
 var GA=de.getAttribute('data-ga'),GTM=de.getAttribute('data-gtm'),PIX=de.getAttribute('data-pixel');
 var KEY='sdg-consent-v1';
 function getConsent(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function setConsent(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+var ADS='AW-18607697661';
 var loaded={};
+function loadGoogleTag(id){if(loaded.google)return;loaded.google=1;var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+id;d.head.appendChild(g);gtag('js',new Date())}
 function applyConsent(c){
   gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'});
   if(c.analytics&&GTM&&!loaded.gtm){loaded.gtm=1;dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM;d.head.appendChild(s)}
-  if(c.analytics&&GA&&!loaded.ga){loaded.ga=1;window.__sdgGA=true;var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA;d.head.appendChild(g);gtag('js',new Date());gtag('config',GA)}
+  if(c.analytics&&GA&&!loaded.ga){loaded.ga=1;window.__sdgGA=true;loadGoogleTag(GA);gtag('config',GA)}
+  if(c.marketing&&!loaded.ads){loaded.ads=1;loadGoogleTag(ADS);gtag('config',ADS)}
+  /* Google Ads "Website quote form" conversion, sent once on the thank-you page after a real enquiry */
+  if(c.marketing&&loaded.ads&&window.__sdgLeadConv){window.__sdgLeadConv=false;gtag('event','conversion',{'send_to':'AW-18607697661/DEtRCK2vw88dEP3d66hF'})}
   if(c.marketing&&PIX&&!loaded.px){loaded.px=1;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,d,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX);fbq('track','PageView')}
 }
 var cb=$('#cookie');
-if(cb&&(GA||GTM||PIX)){
+if(cb&&(GA||GTM||PIX||ADS)){
   var prefs=$('.ck-prefs',cb),boxA=$('[data-ck=analytics]',cb),boxM=$('[data-ck=marketing]',cb);
   var show=function(manage){cb.classList.add('show');prefs.hidden=!manage;$('[data-c=save]',cb).hidden=!manage;$('[data-c=manage]',cb).hidden=!!manage;var c=getConsent()||{};boxA.checked=!!c.analytics;boxM.checked=!!c.marketing};
   var done=function(c){c.time=new Date().toISOString();setConsent(c);cb.classList.remove('show');applyConsent(c)};
@@ -412,9 +432,13 @@ if(cb&&(GA||GTM||PIX)){
 /* ---------- homepage cover video: silent loop, still image while loading and for reduced motion ---------- */
 (function(){var v=document.querySelector('.hero2-video');if(!v)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var s=document.createElement('source');s.src=v.dataset.src;s.type='video/mp4';v.appendChild(s);
-  v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){v.remove()},true);
-  v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});
+  function startCover(){
+    var s=document.createElement('source');s.src=v.dataset.src;s.type='video/mp4';v.appendChild(s);
+    v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){v.remove()},true);
+    v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  function afterLoad(){requestAnimationFrame(function(){requestAnimationFrame(startCover);});}
+  if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
 })();
 
 /* ---------- header height -> anchor offset, so jumped-to headings sit fully below the fixed header ---------- */
