@@ -430,6 +430,51 @@ TOWNS = [
    "postcodes": ["SE13", "SE6", "SE4", "SE23", "SE26"],
    "lead": "Looking for aluminium sliding doors in Lewisham? Sam Double Glazing Ltd supplies and fits slim-frame aluminium sliding patio doors, uPVC windows, French doors and other double glazing across Lewisham and South London. Send us your drawings, approximate opening dimensions and postcode for a free initial quote.",
    "homes": "For a rear extension or kitchen renovation, aluminium sliding doors can maximise the glazed area without requiring swing space. We discuss panel configurations, frame colours, glazing, locking and threshold details with you or your builder before manufacture. For existing windows and doors in Lewisham, we also assess misted sealed units, worn hinges and faulty locks to see whether repairs are suitable instead of full replacement. We serve Lewisham from our Ilford base, not from a separate local showroom."},
+  {"slug": "stratford-newham", "name": "Stratford & Newham", "region": "east-london",
+   "places": ["Stratford", "Forest Gate", "Manor Park", "East Ham", "West Ham", "Plaistow", "Canning Town", "Upton Park", "Beckton"],
+   "postcodes": ["E15", "E7", "E12", "E6", "E13", "E16", "E20"],
+   "lead": "Need misted glass replaced or a window or door repaired in Stratford or anywhere in Newham? We are a short drive away in Ilford, so we can measure quickly, replace failed glass units in your existing frames and fix hinges, handles and locks. Send a photo and your postcode for a free quote.",
+   "homes": "Newham has a real mix: Victorian terraces in Forest Gate, Manor Park and East Ham, and newer flats around Stratford, the Olympic Park, Canning Town and Beckton. In the older houses we mostly replace misted sealed units and repair back doors that have dropped. In the newer blocks the usual jobs are worn window hinges, restrictors and handles, and toughened glass in balcony and patio doors. Many homes here are rented, so we often work with landlords and letting agents."},
+  {"slug": "bethnal-green-tower-hamlets", "name": "Bethnal Green & Tower Hamlets", "region": "east-london",
+   "places": ["Bethnal Green", "Bow", "Mile End", "Stepney", "Whitechapel", "Poplar", "Limehouse", "Wapping", "Isle of Dogs", "Canary Wharf"],
+   "postcodes": ["E2", "E3", "E1", "E14", "E1W"],
+   "lead": "Looking for misted glass replacement or window repairs in Bethnal Green, Bow or elsewhere in Tower Hamlets? We replace foggy and broken double glazed units without changing the frame, and repair hinges, handles and locks on uPVC windows and doors. Send a photo for a free quote.",
+   "homes": "Tower Hamlets is mostly flats: converted Victorian houses around Bethnal Green and Bow, council and housing association blocks, and modern developments in Wapping, Limehouse and the Isle of Dogs. Upper-floor windows are usually done from inside, so a photo taken from inside and a note of which floor you are on helps us plan the job. Typical work here is misted units, toughened glass for doors and low-level panes, and window hinges that no longer hold the sash."},
+]
+
+
+POSTS += [
+  {
+    "slug": "misted-glass-replacement-cost-london", "cat": "Prices",
+    "title": "How much does misted glass replacement cost in London?", "seo_title": "Misted Glass Replacement Cost London (2026) | Sam Double Glazing Ltd",
+    "h1": "How much does it cost to replace misted double glazing in London?",
+    "desc": "Misted double glazing replacement prices in London: small standard units from £100 fitted, small toughened units from £140, bigger units priced by size. What affects the price and how long it takes.",
+    "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the sealed glass units were replaced", "mins": 3,
+    "body": """
+<p><strong>Short answer:</strong> with us, a small standard double glazed unit (about 300 × 300mm) starts at <strong>£100 fitted</strong>, and a small toughened unit starts at <strong>£140</strong>. Bigger units are priced by size. Send a photo on WhatsApp and we will give you a price, usually within the hour.</p>
+
+<h2>Why it is cheaper than a new window</h2>
+<p>When double glazing mists up between the panes, the seal on the glass unit has failed. The frame is usually fine. We make a new sealed unit to the exact size and fit it into your existing frame, so you only pay for the glass, not a whole new window.</p>
+
+<h2>What changes the price</h2>
+<ul>
+<li><strong>Size:</strong> the bigger the pane, the more the unit costs.</li>
+<li><strong>Toughened glass:</strong> doors, panes near the floor and glass next to doors must be toughened safety glass, which costs more.</li>
+<li><strong>Obscure or patterned glass:</strong> for bathrooms and front doors.</li>
+<li><strong>Number of units:</strong> doing several at once in one visit works out better value per unit.</li>
+<li><strong>Access:</strong> upper-floor panes that can only be reached from outside may need extra planning.</li>
+</ul>
+
+<h2>How long it takes</h2>
+<p>We measure, the units are made to size, then we come back and fit them. Toughened glass usually takes 3–4 days to make, with a faster option on request. Fitting itself is usually done in one visit.</p>
+
+<h2>Is it worth replacing just the glass?</h2>
+<p>If the frame opens, closes and locks properly, yes — new glass clears the view and keeps the room warmer, for a fraction of the cost of a new window. If the frame itself is damaged or rotten, we will tell you honestly and quote for a new window instead.</p>
+
+<h2>Guarantee</h2>
+<p>Replacement glass is guaranteed for 10 years. See our <a href="{R}repair-prices/">repair prices</a> or <a href="{R}services/misted-glass-replacement/">misted glass replacement</a> page, or <a href="{R}contact/">get a free quote</a>.</p>
+"""
+  },
 ]
 
 # ---------------------------------------------------------------- extra advice posts (questions people ask AI and Google)

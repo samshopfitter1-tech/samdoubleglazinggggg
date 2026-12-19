@@ -1438,3 +1438,13 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
  .urgent-call{white-space:nowrap}
 }
 @media (max-width:560px){.urgent-txt svg{display:none}.urgent-txt{font-size:.82rem;white-space:nowrap}}
+
+/* Refer a friend */
+.refer-box{display:flex;align-items:center;gap:1.2rem 1.6rem;background:#fff;border:1px solid var(--line,#e3e8ef);border-top:4px solid var(--red);border-radius:14px;padding:1.4rem 1.6rem;box-shadow:0 12px 30px -22px rgba(19,40,79,.45)}
+.refer-box h2{font-size:clamp(1.2rem,2vw,1.5rem);margin:0 0 .35rem}
+.refer-box p{margin:0;color:var(--ink-2)}
+.refer-ic{flex:none;width:3rem;height:3rem;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.refer-ic svg{width:1.5rem;height:1.5rem}
+.refer-box .btn{flex:none;white-space:nowrap}
+@media (max-width:700px){.refer-box{flex-direction:column;align-items:flex-start;padding:1.2rem}.refer-box .btn{width:100%;justify-content:center}}
+.sec-sm{padding-block:clamp(1.5rem,4vw,2.5rem)}

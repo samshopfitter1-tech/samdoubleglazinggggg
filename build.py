@@ -166,7 +166,7 @@ def header(R, path):
 
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
-    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
+    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
     soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
@@ -1018,7 +1018,8 @@ def build_ilford():
 
 TOWN_PLACE = {"Ilford": "double-glazing-ilford/", "Romford": "double-glazing-romford/", "Barking": "double-glazing-barking-dagenham/",
               "Dagenham": "double-glazing-barking-dagenham/", "Walthamstow": "double-glazing-walthamstow/",
-              "Woodford": "double-glazing-woodford-wanstead/", "Wanstead": "double-glazing-woodford-wanstead/"}
+              "Woodford": "double-glazing-woodford-wanstead/", "Wanstead": "double-glazing-woodford-wanstead/",
+              "Stratford": "double-glazing-stratford-newham/", "Bethnal Green": "double-glazing-bethnal-green-tower-hamlets/"}
 def place_link(R, p):
     return f'<a href="{R}{TOWN_PLACE[p]}">{p}</a>' if p in TOWN_PLACE else p
 
@@ -1170,11 +1171,62 @@ def build_work():
          "Photos of uPVC and aluminium windows, French doors, bi-folds and roof glazing installed by Sam Double Glazing Ltd across London.",
          body, schema=[crumbs_schema([("Home", ""), ("Recent work", "our-work/")])])
 
+def refer_box(R):
+    return f'''<section class="sec-sm"><div class="wrap narrow"><div class="refer-box">
+ <span class="refer-ic">{ic("users")}</span>
+ <div><h2>Recommend us, get £20</h2><p>Know someone with misted glass, a dropped door or windows to replace? Tell them to mention your name when they contact us. When their job is done and paid for, we send you £20 as a thank you.</p></div>
+ <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text={__import__("urllib.parse").parse.quote("Hi Sam, I'd like to recommend a friend. Their name and number: ____")}">{ic("wa")}Send us their details</a>
+</div></div></section>'''
+
+def build_landlords():
+    R = "../"
+    path = "landlords-letting-agents/"
+    cr = [("Home", ""), ("Landlords and letting agents", path)]
+    faqs = [("Do you charge a call-out fee?", "No. Quotes and call-outs are free. Send photos of the problem and we can usually price it straight away."),
+            ("Can you invoice the agency rather than the tenant?", "Yes. We invoice the landlord or agency directly. Weekly or monthly payment is fine for letting agents."),
+            ("How quickly can you deal with broken glass?", "We can board up the same day, measure the same day and usually fit standard glass units the next day. Toughened glass usually takes 3–4 days."),
+            ("Are you insured?", "Yes, we hold public liability insurance."),
+            ("Can you provide FENSA certificates?", "For full window and door replacement that we supply and install, FENSA certification is provided through our FENSA-registered partner. Repairs and glass replacement do not need a certificate.")]
+    body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Window and door repairs for landlords and letting agents</h1>
+ <p class="lead">Misted glass, broken panes, dropped doors, faulty locks and hinges, sorted quickly across London. Free quotes from photos, no call-out charge, and invoices sent straight to you.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div></div></section>
+<section><div class="wrap two">
+ <div class="prose">
+  <h2>Why agents use us</h2>
+  <ul class="ticks">
+   <li>Priced from photos, so you get a figure before anyone visits</li>
+   <li>No call-out charge</li>
+   <li>We can arrange access with your tenant directly</li>
+   <li>Before and after photos sent when the job is done</li>
+   <li>Invoices to the agency or landlord, with weekly or monthly payment for agents</li>
+   <li>Open 7 days, 7am to 10pm</li>
+   <li>Public liability insured</li>
+  </ul>
+  <h2>Typical rental jobs</h2>
+  <ul class="ticks">
+   <li><a href="{R}services/misted-glass-replacement/">Misted glass units</a> replaced in the existing frame</li>
+   <li><a href="{R}services/emergency-glass-replacement/">Broken glass</a>: same-day board-up, standard units usually fitted next day</li>
+   <li><a href="{R}services/window-door-repairs/">Hinges, handles, locks and dropped doors</a></li>
+   <li><a href="{R}services/new-windows-doors/">New windows and doors</a> when a repair is not worth it</li>
+  </ul>
+  <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
+  <h2>Questions</h2>{faq_html(faqs, R)}
+ </div>
+ <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo and the tenant's contact details, and we will take it from there.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p></div></aside>
+</div></section>
+{cta_band(R)}'''
+    page(path, f"Window & Door Repairs for Landlords and Letting Agents | {BRAND}",
+         "Window, door and glass repairs for landlords and letting agents across London. Priced from photos, no call-out charge, invoices to the agency, weekly or monthly payment.",
+         body, schema=[crumbs_schema(cr), faq_schema(faqs)], priority="0.8")
+
 def build_reviews():
     R = "../"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Reviews", "reviews/")])}
  <h1>Customer reviews</h1><p class="lead">See what customers across London say about {BRAND} on Google, MyBuilder and MyJobQuote.</p></div></section>
 {reviews_block(R)}
+{refer_box(R)}
 {cta_band(R)}'''
     page("reviews/", f"Customer Reviews | {BRAND}",
          "Read customer reviews of Sam Double Glazing Ltd on Google, MyBuilder and MyJobQuote. Windows, doors and glazing across London.",
@@ -1231,7 +1283,8 @@ def build_thanks():
  <p class="lead" style="margin:1.2rem auto">We'll look at your details and photos and get back to you with a quote. We reply during opening hours: {HOURS_TEXT}.</p>
  <p class="lead" style="margin:0 auto 2rem">If it's urgent — for example broken glass — please call us on <a href="tel:{PHONE_TEL}"><strong>{PHONE_DISPLAY}</strong></a>.</p>
  <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="{R}">Back to the homepage</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a></div>
-</div></section>'''
+</div></section>
+{refer_box(R)}'''
     page("thank-you/", f"Thank you | {BRAND}", "Thanks for your enquiry.", body, noindex=True, body_class="thanks")
 
 def build_privacy():
@@ -1628,6 +1681,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_reviews(); build_about()
+    build_home(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
