@@ -506,7 +506,7 @@ def region_cards(R):
 
 # ================================================================ PAGES
 HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows-clean", "White uPVC window with a top opener fitted by Sam Double Glazing Ltd"),
-            ("Aluminium Windows", "services/aluminium-windows/", "ba-garage-conversion-after", "Anthracite grey glazed door and window"),
+            ("Aluminium Windows", "services/aluminium-windows/", "aluminium-window-green", "Green aluminium window fitted by Sam Double Glazing Ltd"),
             ("French Doors", "services/french-doors/", "hero-french-doors-clean", "Anthracite grey uPVC French doors with side panels fitted by Sam Double Glazing Ltd"),
             ("Bi-fold Doors", "services/bifold-doors/", "illus-bifold-doors", "Illustration of bi-fold doors partly folded"),
             ("Sliding Patio Doors", "services/patio-doors/", "illus-patio-doors", "Illustration of a sliding patio door partly open"),
@@ -730,7 +730,7 @@ def build_home():
  </div>
 </div></section>'''
     options = f'''<section class="opts-sec" id="options"><div class="wrap"><div class="opt3">{"".join(f'<a class="ocard rv" href="{R}{u}"><span class="oic">{ic(i)}</span><span class="obody"><b>{t}</b><span>{d}</span></span><span class="ogo">{ic("arrow")}</span></a>' for i, t, d, u in OPTIONS)}</div></div></section>'''
-    cards = "".join(f'''<a class="pcard rv" href="{R}{u}"><span class="pim{' pim-portrait' if im in ('card-french-doors-retouched', 'hero-french-doors-clean') else ''}">{img(R, im, alt)}</span><span class="plb"><b>{esc(n)}</b><i>{ic("arrow")}</i></span></a>''' for n, u, im, alt in HOME_SVC)
+    cards = "".join(f'''<a class="pcard rv" href="{R}{u}"><span class="pim{' pim-portrait' if im in ('card-french-doors-retouched', 'hero-french-doors-clean', 'aluminium-window-green') else ''}">{img(R, im, alt)}</span><span class="plb"><b>{esc(n)}</b><i>{ic("arrow")}</i></span></a>''' for n, u, im, alt in HOME_SVC)
     services = f'''<section id="services" class="sec"><div class="wrap">
  <div class="ctitle"><h2>Our Services</h2><p>Professional installation, replacement and repairs for your home or business.</p></div>
  <div class="pgrid">{cards}</div>

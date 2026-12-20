@@ -32,7 +32,7 @@ SERVICES = [
   },
   {
     "slug": "aluminium-windows", "group": "Windows", "name": "Aluminium Windows", "short": "Aluminium windows", "tag": "Slim frames, more glass, a modern look",
-    "icon": "window", "img": "ba-garage-conversion-after", "alt": "Anthracite grey glazed door and window fitted in a garage conversion",
+    "icon": "window", "img": "aluminium-window-green", "alt": "Green aluminium window fitted in a brick opening by Sam Double Glazing Ltd",
     "title": "Aluminium Windows London | Sam Double Glazing Ltd",
     "desc": "Aluminium windows supplied and fitted across London — slim, strong frames with more glass and a modern finish. Free quotes on 07399 331633.",
     "intro": "Aluminium windows have slimmer, stronger frames than uPVC, so you get more glass, more light and a clean modern look — ideal for extensions, modern homes and flats.",
