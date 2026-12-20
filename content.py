@@ -219,7 +219,7 @@ SERVICES = [
   },
   {
     "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Broken Glass Replacement & Emergency Board-Up", "short": "Emergency glass replacement", "tag": "Boarded up today, measured today, fitted next day",
-    "icon": "glass", "img": "card-broken-glass-bathroom", "alt": "Smashed patterned bathroom window glass before and new obscure glass fitted after", "emergency": True,
+    "icon": "glass", "img": "emergency-board-up-door", "alt": "Sliding door with broken glass made safe and secure with a timber emergency board-up", "emergency": True,
     "title": "Broken Window Glass Replacement & Board-Up London | Sam Double Glazing Ltd",
     "desc": "Broken or smashed window or door glass? Same-day board-up, measured the same day and new glass fitted the next day across London. Open 7 days, 7am–10pm. Call 07399 331633.",
     "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call or WhatsApp a photo. We can board it up the same day so your home is safe and secure, measure the glass the same day, and fit the new sealed unit the next day in most cases.",
