@@ -91,7 +91,7 @@ def phero_cls(name):
     p = os.path.join(SRC, "images", name + ".webp")
     if not os.path.exists(p): return "phero-img"
     w, h = Image.open(p).size
-    return "phero-img tall" if h > w else "phero-img"
+    return "phero-img tall" if (h > w or "before-after" in name) else "phero-img"
 
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
