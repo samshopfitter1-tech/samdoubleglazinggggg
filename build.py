@@ -1407,7 +1407,7 @@ def build_blog():
     cards = "".join(f'<a class="post-card rv" href="{R}blog/{p["slug"]}/"><div class="im">{img(R, p["img"], p["alt"])}</div><div class="bd"><small>{p["cat"]} · {p["mins"]} min read</small><h3>{esc(p["title"])}</h3><p>{esc(p["desc"])}</p><span class="link">Read article {ic("arrow")}</span></div></a>' for p in POSTS)
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Blog", "blog/")])}<h1>Advice &amp; guides</h1><p class="lead">Plain-English advice on windows, doors, glass and repairs from the {BRAND} team.</p></div></section>
 <section><div class="wrap"><div class="posts">{cards}</div></div></section>{cta_band(R)}'''
-    page("blog/", f"Window & Door Advice Blog | {BRAND}", "Practical advice on misted double glazing, dropped doors, FENSA certificates, EPC C rules for landlords, garden doors and roof windows.",
+    page("blog/", f"Window & Door Advice Blog | {BRAND}", "Practical advice on misted double glazing, dropped doors, FENSA certificates, EPC C rules for landlords, and garden doors.",
          body, schema=[crumbs_schema([("Home", ""), ("Blog", "blog/")])])
     for p in POSTS:
         path = f"blog/{p['slug']}/"; R2 = "../../"

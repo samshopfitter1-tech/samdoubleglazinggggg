@@ -449,45 +449,6 @@ POSTS = [
 <p>Send us a photo of the opening and rough measurements, tell us how you use the room, and we'll recommend the best option with a free quote.</p>
 """
   },
-  {
-    "slug": "adding-a-roof-window-to-your-loft", "cat": "Skylights",
-    "title": "Adding a roof window to your loft: what to know", "seo_title": "Adding a Roof Window to Your Loft: What to Know",
-    "h1": "Adding a roof window to your loft: what to know before you start",
-    "desc": "Thinking of adding a roof window or skylight to your loft? Planning rules, Building Regulations, sizing and positioning explained in plain English.",
-    "img": "card-roof-lanterns", "alt": "White roof lantern fitted on a flat roof", "mins": 5,
-    "body": """
-<p>A roof window can turn a dark loft into a bright, usable room. Because it sits in the slope of the roof, it lets in far more daylight than a wall window of the same size. Here's what to think about before you go ahead.</p>
-
-<h2>Do you need planning permission?</h2>
-<p>In many cases, no. Roof windows on houses are often allowed under "permitted development", as long as they don't stick out too far from the roof slope and side-facing ones use obscure glass and are high enough or non-opening.</p>
-<p>The rules are different for <strong>flats and maisonettes</strong>, <strong>listed buildings</strong> and homes in <strong>conservation areas</strong>, and some London streets have extra restrictions. If any of these apply, check with your local council before you order.</p>
-
-<h2>What about Building Regulations?</h2>
-<p>Cutting a new opening in the roof changes the structure, so the roof timbers around the window need to be supported properly. New windows also need to meet the energy-efficiency rules. If the loft is being converted into a bedroom, there are fire-escape requirements too — some roof windows are designed to double as an escape window.</p>
-<p>We'll explain what applies to your roof when we quote.</p>
-
-<h2>Choosing the size and position</h2>
-<ul>
-<li><strong>Height:</strong> place the window so you can see out comfortably when standing, and reach the handle easily.</li>
-<li><strong>Width:</strong> sizes are usually chosen to fit between the roof rafters, which avoids extra structural work.</li>
-<li><strong>Two smaller or one large?</strong> Two windows side by side often spread light more evenly than one big one.</li>
-<li><strong>Which side of the roof:</strong> south-facing windows give the most sunlight but can get warm in summer — blinds help.</li>
-</ul>
-
-<h2>Opening styles</h2>
-<ul>
-<li><strong>Centre-pivot:</strong> the most common type, easy to clean from inside.</li>
-<li><strong>Top-hung:</strong> opens outward from the top, giving a clearer view out.</li>
-<li><strong>Fixed:</strong> for light only, in places you can't reach.</li>
-</ul>
-
-<h2>Replacing an old roof window</h2>
-<p>If an existing roof window leaks, has misted glass or is hard to open, it can often be replaced with a modern one of the same size, which keeps the work simple.</p>
-
-<h2>Get a quote</h2>
-<p>Send us a photo of the roof and the room, plus a rough idea of size, and we'll give you a free quote.</p>
-"""
-  },
 ]
 
 # ---------------------------------------------------------------- town pages (local search and AI answers)

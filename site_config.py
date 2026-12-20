@@ -57,6 +57,7 @@ FEATURED_REVIEWS = []
 # Old site URLs -> new pages, so Google rankings carry over.
 # Example: "services.html": "services/", "contact-us.html": "contact/"
 REDIRECTS = {
+    "blog/adding-a-roof-window-to-your-loft/": "services/roof-lanterns/",  # post removed 20 Dec 2026: pitched roof windows are not a service
 }
 
 TAGLINE = "Windows • Doors • Double Glazing"
