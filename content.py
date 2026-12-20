@@ -18,7 +18,7 @@ SERVICES = [
   },
   {
     "slug": "upvc-windows", "group": "Windows", "name": "uPVC Windows", "short": "uPVC windows", "tag": "Warm, low-maintenance and made to measure",
-    "icon": "window", "img": "card-upvc-windows", "alt": "White uPVC windows and back door fitted by Sam Double Glazing Ltd",
+    "icon": "window", "img": "card-upvc-windows-clean", "alt": "White uPVC casement window with a top opener fitted by Sam Double Glazing Ltd",
     "title": "uPVC Windows London | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC windows supplied and fitted across London. Warmer, quieter, more secure homes. Free quotes — call or WhatsApp 07399 331633.",
     "intro": "Made-to-measure uPVC double glazed windows, supplied and fitted by our own team across London — warmer, quieter and more secure rooms with no painting ever again.",
@@ -32,7 +32,7 @@ SERVICES = [
   },
   {
     "slug": "aluminium-windows", "group": "Windows", "name": "Aluminium Windows", "short": "Aluminium windows", "tag": "Slim frames, more glass, a modern look",
-    "icon": "window", "img": "card-aluminium-windows", "alt": "Slim dark grey aluminium window frame",
+    "icon": "window", "img": "ba-garage-conversion-after", "alt": "Anthracite grey glazed door and window fitted in a garage conversion",
     "title": "Aluminium Windows London | Sam Double Glazing Ltd",
     "desc": "Aluminium windows supplied and fitted across London — slim, strong frames with more glass and a modern finish. Free quotes on 07399 331633.",
     "intro": "Aluminium windows have slimmer, stronger frames than uPVC, so you get more glass, more light and a clean modern look — ideal for extensions, modern homes and flats.",
@@ -45,7 +45,7 @@ SERVICES = [
   },
   {
     "slug": "french-doors", "group": "Doors", "name": "French Doors", "short": "French doors", "tag": "A classic pair of doors to the garden",
-    "icon": "door", "img": "card-french-doors", "alt": "White uPVC French door with side panel fitted by Sam Double Glazing Ltd",
+    "icon": "door", "img": "card-french-doors-retouched", "alt": "White uPVC French doors fitted by Sam Double Glazing Ltd",
     "title": "French Doors London | Sam Double Glazing Ltd",
     "desc": "uPVC and aluminium French doors supplied and fitted across London, with optional side panels. Free, no-obligation quotes — 07399 331633.",
     "intro": "French doors are a pair of doors that open from the middle — a classic, affordable way to open a kitchen or living room up to the garden.",
@@ -58,10 +58,10 @@ SERVICES = [
   },
   {
     "slug": "patio-doors", "group": "Doors", "name": "Patio Doors", "short": "Patio doors", "tag": "Big glass panels that slide open",
-    "icon": "bifold", "img": "card-french-doors", "alt": "White uPVC French patio doors with side panel fitted by Sam Double Glazing Ltd",
+    "icon": "bifold", "img": "hero-french-doors-clean", "alt": "Anthracite grey French doors with side panels opening onto a garden",
     "title": "Patio Doors London | uPVC Sliding Doors | Sam Double Glazing",
     "desc": "uPVC sliding patio doors supplied, fitted and replaced in London and Essex. Based in Ilford. Free quotes for new patio doors and repairs.",
-    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. The pictured installation is a white uPVC French door with a side panel. Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can assess whether an old door can be repaired instead.",
+    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. The pictured installation is a pair of anthracite grey French doors with side panels. Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can assess whether an old door can be repaired instead.",
     "offer": ["uPVC sliding patio doors", "Two, three and four panel layouts", "Smooth-running sliding tracks", "Secure multi-point locking", "White, grey and woodgrain finishes", "Replacement of old, stiff patio doors"],
     "benefits": ["Lots of daylight and a clear view", "No swing space needed", "Warm double glazed panels", "Good value for wide openings"],
     "faqs": [
@@ -148,7 +148,7 @@ SERVICES = [
   },
   {
     "slug": "double-glazed-glass-replacement", "group": "Glass & repairs", "name": "Double Glazed Glass Replacement", "short": "Glass replacement", "tag": "Broken, cracked or old glass units replaced",
-    "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after",
+    "icon": "glass", "img": "card-misted-glass-panes", "alt": "Four misted window panes before and the same window clear after the glass units were replaced",
     "title": "Double Glazed Glass Replacement London | Sam Double Glazing",
     "desc": "Replace broken or cracked double glazed glass in Ilford, East London and nearby Essex without replacing sound frames. Free quotes: 07399 331633.",
     "intro": "We replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
@@ -188,7 +188,7 @@ SERVICES = [
   },
   {
     "slug": "door-lock-repair", "group": "Glass & repairs", "name": "Door Lock & Mechanism Repair", "short": "Door lock repair", "tag": "uPVC doors that won't lock or open",
-    "icon": "door", "img": "work-white-french-door", "alt": "White uPVC door with side panel",
+    "icon": "door", "img": "work-rosewood-french-doors", "alt": "Rosewood uPVC French doors with handles and locks",
     "title": "uPVC Door Lock Repair London | Multi-Point Mechanisms | Sam Double Glazing Ltd",
     "desc": "uPVC and composite door locks, multi-point mechanisms (gearboxes), handles and cylinders repaired and replaced across London. Free quotes: 07399 331633.",
     "intro": "When a uPVC door won't lock, the handle goes floppy or you have to lift it hard, the problem is usually the multi-point mechanism or a door that has dropped. We find the cause, fix the door's alignment and replace only the parts that have failed.",
@@ -218,7 +218,7 @@ SERVICES = [
   },
   {
     "slug": "front-doors", "group": "Doors", "name": "uPVC & Composite Front Doors", "short": "Front doors", "tag": "Secure, warm entrance doors made to measure", "menu": False,
-    "icon": "door", "img": "ba-front-door-after", "alt": "New front door fitted by Sam Double Glazing Ltd",
+    "icon": "door", "img": "card-front-door-ba", "alt": "Old blue front door before and new white uPVC front door after",
     "title": "uPVC & Composite Front Doors London | Supplied & Fitted | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC and composite front and back doors supplied and fitted across London, with multi-point locking. Free quotes: 07399 331633.",
     "intro": "A new front door makes a home warmer, quieter and harder to break into. We measure, supply and fit made-to-measure uPVC and composite front and back doors across London, and take the old door and frame away.",
@@ -246,7 +246,7 @@ SERVICES = [
   },
   {
     "slug": "window-handle-lock-repair", "group": "Glass & repairs", "name": "Window Handle & Lock Repair", "short": "Window handle & lock repair", "tag": "Broken handles, lost keys and windows stuck shut", "menu": False, "repair": True,
-    "icon": "key", "img": "work-white-windows-back-door", "alt": "White uPVC windows and a half-glazed back door",
+    "icon": "key", "img": "ba-misted-glass-3-after", "alt": "White uPVC window with opening sashes and handles",
     "title": "Window Handle & Lock Repair London | uPVC Window Locks | Sam Double Glazing Ltd",
     "desc": "Broken, loose or jammed window handles and locking mechanisms repaired and replaced across London. Windows stuck shut or open, lost keys. Free quotes: 07399 331633.",
     "intro": "If a window handle spins, snaps off, will not turn or leaves the window stuck shut, the handle or the locking mechanism inside the window has failed. We replace the handle, the mechanism or both, and leave the window opening, closing and locking as it should.",
@@ -260,7 +260,7 @@ SERVICES = [
   },
   {
     "slug": "draughty-window-seal-replacement", "group": "Glass & repairs", "name": "Draughty Window & Door Seal Replacement", "short": "Draughty windows & seals", "tag": "Worn rubber seals and gaps fixed", "menu": False, "repair": True,
-    "icon": "leaf", "img": "card-upvc-windows", "alt": "White uPVC windows and back door fitted by Sam Double Glazing Ltd",
+    "icon": "leaf", "img": "work-rosewood-window", "alt": "Rosewood uPVC casement window closed tight in its frame",
     "title": "Draughty Windows & Door Seal Replacement London | Sam Double Glazing Ltd",
     "desc": "Draughty uPVC and aluminium windows and doors fixed across London: worn rubber seals replaced, hinges and locks adjusted so they close tight. Free quotes: 07399 331633.",
     "intro": "Feeling a draught or hearing wind whistle through a closed window or door? The rubber seals have usually flattened or shrunk with age, or the window no longer pulls tight against the frame. We replace the seals and adjust the hinges and locks so it closes firmly again.",
@@ -274,7 +274,7 @@ SERVICES = [
   },
   {
     "slug": "toughened-safety-glass", "group": "Glass & repairs", "name": "Toughened & Safety Glass", "short": "Toughened & safety glass", "tag": "Safety glass for doors, low windows and side panels", "menu": False, "repair": True, "glass": True,
-    "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after",
+    "icon": "glass", "img": "ba-french-doors-after", "alt": "Glazed anthracite French doors, where toughened safety glass is required",
     "title": "Toughened & Safety Glass London | Double Glazed Units | Sam Double Glazing Ltd",
     "desc": "Toughened and laminated safety glass double glazed units made to measure and fitted across London, for doors, side panels and low-level windows. Free quotes: 07399 331633.",
     "intro": "Glass in doors, next to doors and close to the floor has to be safety glass. We measure, supply and fit toughened and laminated double glazed units into your existing frames, and tell you plainly which type each opening needs.",
@@ -288,7 +288,7 @@ SERVICES = [
   },
   {
     "slug": "cat-flap-in-glass", "group": "Glass & repairs", "name": "Cat Flap in Glass Doors & Windows", "short": "Cat flap in glass", "tag": "A new glass unit made with the hole in it", "menu": False, "repair": True, "glass": True,
-    "icon": "glass", "img": "work-back-door-windows", "alt": "New white uPVC back door and windows fitted on a rear wall",
+    "icon": "glass", "img": "card-back-door", "alt": "White uPVC back door with a glazed upper panel",
     "title": "Cat Flap in Glass Doors & Windows London | Double Glazed Units | Sam Double Glazing Ltd",
     "desc": "Cat flaps fitted in double glazed doors and windows across London. We make a new toughened glass unit with the hole in it and fit it into your existing frame. Free quotes: 07399 331633.",
     "intro": "You cannot cut a hole in a double glazed unit that is already in the door. To fit a cat flap in glass, we measure the existing unit, have a new toughened unit made with the hole in the right place, and fit it into your door or window with the flap.",
@@ -302,7 +302,7 @@ SERVICES = [
   },
   {
     "slug": "door-panel-replacement", "group": "Glass & repairs", "name": "uPVC Door Panel Replacement", "short": "Door panel replacement", "tag": "A new panel in your existing door", "menu": False, "repair": True,
-    "icon": "door", "img": "work-white-french-door", "alt": "White uPVC door with side panel",
+    "icon": "door", "img": "ba-front-door-after", "alt": "White uPVC panel front door",
     "title": "uPVC Door Panel Replacement London | New Door Panels Fitted | Sam Double Glazing Ltd",
     "desc": "Cracked, faded, damaged or dated uPVC door panels replaced across London. A new panel fitted into your existing door and frame. Free quotes: 07399 331633.",
     "intro": "If the frame and locks on your uPVC door are still good, there is no need to replace the whole door. We take out the cracked, faded or kicked-in panel and fit a new one into the same door, which changes the look of the door for much less than a new one.",
@@ -404,7 +404,7 @@ POSTS = [
     "title": "Bifold vs sliding vs French doors: which suits your home?", "seo_title": "Bifold vs Sliding vs French Doors: Which to Choose?",
     "h1": "Bifold vs sliding vs French doors: which suits your London home?",
     "desc": "Bifold, sliding or French doors? A plain-English comparison of light, space, security and cost to help you choose the right garden doors.",
-    "img": "card-french-doors", "alt": "White uPVC French door with side panel", "mins": 5,
+    "img": "card-new-windows-doors", "alt": "Anthracite grey French doors with side panels", "mins": 5,
     "body": """
 <p>If you're opening up a kitchen, living room or extension to the garden, the big question is which type of door to choose. Here's a straightforward comparison of the three most popular options.</p>
 
@@ -599,7 +599,7 @@ POSTS += [
     "title": "Do I need a FENSA certificate for new windows?", "seo_title": "Do I Need a FENSA Certificate for New Windows? | Sam Double Glazing Ltd",
     "h1": "Do I need a FENSA certificate for new windows and doors?",
     "desc": "When a FENSA (or similar) certificate is needed, when it isn't, and what happens with repairs, glass replacement and extensions. Plain-English guide for London homeowners.",
-    "img": "card-upvc-windows", "alt": "White uPVC windows and back door", "mins": 4,
+    "img": "card-upvc-windows-clean", "alt": "White uPVC window with a top opener", "mins": 4,
     "body": """
 <p><strong>Short answer:</strong> in England, if you replace a whole window or external door, the work must meet Building Regulations. The easiest way to prove it is a certificate from a registered installer scheme such as FENSA. Repairs and replacing just the glass in an existing frame do not normally need one.</p>
 

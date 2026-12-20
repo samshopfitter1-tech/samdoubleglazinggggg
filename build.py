@@ -423,9 +423,9 @@ def trust_strip(R):
     lis = "".join(f"<li>{ic(i)}<span>{t}</span></li>" for i, t in items)
     return f'''<div class="trust"><div class="trust-in"><ul>{lis}</ul><a class="trust-call" href="tel:{PHONE_TEL}">{ic("phone")}<span>Call Now<b>{PHONE_DISPLAY}</b></span></a></div></div>'''
 
-HOME_CARDS = [("Windows", "services/upvc-windows/", "card-upvc-windows", "White uPVC windows and back door"),
+HOME_CARDS = [("Windows", "services/upvc-windows/", "card-upvc-windows-clean", "White uPVC window with a top opener"),
               ("Doors", "services/#doors", "card-new-windows-doors", "Anthracite grey French doors with side panel"),
-              ("French Doors", "services/french-doors/", "card-french-doors", "White uPVC French door with side panel"),
+              ("French Doors", "services/french-doors/", "card-french-doors-retouched", "White uPVC French doors"),
               ("Patio Doors", "services/patio-doors/", "illus-patio-doors", "Illustration of a sliding patio door partly open"),
               ("Roof Lanterns", "services/roof-lanterns/", "card-roof-lanterns", "White roof lantern"),
               ("Bi-fold Doors", "services/bifold-doors/", "illus-bifold-doors", "Illustration of bi-fold doors partly folded")]
@@ -498,8 +498,8 @@ def region_cards(R):
     return '<div class="region-list">' + ilf + "".join(f'<a class="region rv{" wide" if r["slug"] == "central-london" else ""}" href="{R}areas/{r["slug"]}/"><b>{r["name"]}</b><span>{", ".join(r["places"][:4])} and more</span></a>' for r in REGIONS) + "</div>"
 
 # ================================================================ PAGES
-HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows", "White uPVC windows and back door fitted by Sam Double Glazing Ltd"),
-            ("Aluminium Windows", "services/aluminium-windows/", "card-aluminium-windows", "Slim dark grey aluminium window frame"),
+HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows-clean", "White uPVC window with a top opener fitted by Sam Double Glazing Ltd"),
+            ("Aluminium Windows", "services/aluminium-windows/", "ba-garage-conversion-after", "Anthracite grey glazed door and window"),
             ("French Doors", "services/french-doors/", "card-french-doors-retouched", "White uPVC French double doors fitted by Sam Double Glazing Ltd"),
             ("Bi-fold Doors", "services/bifold-doors/", "illus-bifold-doors", "Illustration of bi-fold doors partly folded"),
             ("Sliding Patio Doors", "services/patio-doors/", "illus-patio-doors", "Illustration of a sliding patio door partly open"),
@@ -641,7 +641,7 @@ def prepare_repair_guides():
     mist.update(img="card-misted-glass", alt="Misted glazing before and after the sealed unit was replaced")
     door = next(p for p in POSTS if p["slug"] == "dropped-upvc-door-repair-or-replace")
     door.update(title="Dropped uPVC door: repair or replace?", seo_title=f"Dropped uPVC Door Rubbing on the Floor | {BRAND}",
-        h1="Why is my uPVC door rubbing on the floor?", img="work-white-french-door", alt="White uPVC door with glazed side panel",
+        h1="Why is my uPVC door rubbing on the floor?", img="ba-front-door-before", alt="uPVC front door",
         desc="If the bottom corner catches or you need to lift the door to lock it, the door may have dropped. Here’s how we check the alignment.",
         body="""<h2>Where does the door catch?</h2>
 <p>A door that scrapes at the bottom on the handle side may have dropped on its hinges. If the rubbing began after new flooring was fitted, the clearance under the door may have changed instead.</p>
@@ -665,7 +665,7 @@ def prepare_repair_guides():
 <p>If the gaps look even, see <a href="{R}blog/window-wont-close/">other reasons a window won’t close</a>.</p>"""),
         guide("window-wont-close", "Why won’t my uPVC window close?",
             "Where the window stops moving tells us whether to check the hinges, seals or locking mechanism first.",
-            "work-rosewood-window", "Rosewood uPVC casement window with a top opener", """
+            "card-window-hinge-top", "Worn top window hinge before and new hinge after", """
 <h2>Does the window reach the frame?</h2>
 <p>If the hinge side stays open, a worn friction stay or an obstruction in the track can prevent the sash pulling in. A folded seal can leave a local gap. If the lower corner scrapes, check the <a href="{R}blog/upvc-window-dropped/">signs of a dropped window</a>.</p>
 <h2>Does the sash close but the handle stop short?</h2>
@@ -675,7 +675,7 @@ def prepare_repair_guides():
 <p>Send an indoor photo showing where the gap is widest. If you cannot secure the window, call <a href="tel:{TEL}">{PHONE}</a> to discuss availability.</p>"""),
         guide("window-handle-spinning", "Why does my window handle spin without opening the window?",
             "A loose handle and a failed window lock can feel similar. The difference determines which part needs replacing.",
-            "work-white-windows-back-door", "White uPVC windows and a back door", """
+            "ba-misted-glass-5-after", "White uPVC window with opening sashes", """
 <h2>Is the handle loose or turning freely?</h2>
 <p>If the base moves against the frame, the fixings or handle body may be loose. If the base stays still but the lever turns without resistance, the spindle may no longer engage the gearbox inside the window.</p>
 <h2>Will a new handle solve it?</h2>
