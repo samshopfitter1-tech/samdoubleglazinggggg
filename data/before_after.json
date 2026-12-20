@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "title": "Shattered toughened window glass replaced",
+      "area": "",
+      "description": "A top-opening window with shattered toughened glass, fitted with a new clear toughened double glazed unit in the existing frame.",
+      "service": "toughened-safety-glass",
+      "before": "/images/ba-toughened-window-before.webp",
+      "after": "/images/ba-toughened-window-after.webp"
+    },
+    {
       "title": "Broken bathroom glass replaced",
       "area": "",
       "description": "Smashed patterned glass replaced with a new obscure double glazed unit in the existing frame.",
