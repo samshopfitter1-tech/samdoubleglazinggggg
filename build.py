@@ -946,10 +946,17 @@ def build_service(s):
  <div class="box"><h3>{guarantee_heading}</h3><ul class="ticks prose" style="margin:0">{guarantee_items}<li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p>{'<p style="color:var(--ink-2);margin-top:.4rem">WhatsApp photos any time – late messages are answered by 8am.</p>' if speed_box else ""}<a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div>
 </aside>'''
+    if v and v.get("hero"):
+        video_html = video_html.replace(video_html, "") if False else ""
+        hero_media = (f'<div class="phero-img tall"><video autoplay muted loop playsinline preload="metadata" '
+                      f'poster="{R}images/{v["poster"]}.webp" width="540" height="960" aria-label="{esc(v["title"])}">'
+                      f'<source src="{R}{v["src"]}" type="video/mp4"></video></div>')
+    else:
+        hero_media = f'<div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>'
     body = f'''<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(s["name"])}</h1>{rating_bar}<p class="lead">{s["intro"]}</p>{speed_box}
   <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service={s['slug']}">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div>
- <div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>
+ {hero_media}
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
