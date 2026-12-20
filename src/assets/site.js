@@ -388,6 +388,11 @@ function track(name,params){
   if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg})}catch(e){}}
 }
 window.sdgTrack=track;
+/* owner opt-out (set with ?notrack=1, cleared with ?notrack=0): this device's visits are not counted anywhere */
+var NOTRACK=false;try{NOTRACK=!!localStorage.getItem('sdg-notrack')}catch(e){}
+(function(){var q=null;try{q=new URLSearchParams(location.search).get('notrack')}catch(e){}if(q!=='1'&&q!=='0')return;
+  var n=d.createElement('div');n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#10294B;color:#fff;padding:10px 16px;border-radius:8px;font:600 14px/1.3 Poppins,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:92vw;text-align:center';
+  n.textContent=q==='1'?'Visits from this device are no longer counted.':'Visits from this device are counted again.';d.body.appendChild(n);setTimeout(function(){n.remove()},6000)})();
 /* visitor still on the page, with the tab visible, after 30 seconds */
 setTimeout(function(){if(d.visibilityState==='visible')track('stayed_30s',{})},30000);
 d.addEventListener('click',function(e){
@@ -418,6 +423,7 @@ function loadGoogleTag(id){if(loaded.google)return;loaded.google=1;var g=d.creat
 function applyConsent(c){
   gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'});
   if(c.analytics&&GTM&&!loaded.gtm){loaded.gtm=1;dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM;d.head.appendChild(s)}
+  if(NOTRACK)return;
   if(c.analytics&&GA&&!loaded.ga){loaded.ga=1;window.__sdgGA=true;loadGoogleTag(GA);gtag('config',GA)}
   if(c.marketing&&!loaded.ads){loaded.ads=1;loadGoogleTag(ADS);gtag('config',ADS)}
   /* Google Ads "Website quote form" conversion, sent once on the thank-you page after a real enquiry */
