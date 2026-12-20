@@ -180,6 +180,7 @@ SERVICES = [
   {
     "slug": "window-door-repairs", "group": "Glass & repairs", "name": "Window & Door Repairs", "short": "Window & door repairs", "tag": "Hinges, locks, handles and dropped doors",
     "icon": "wrench", "img": "card-window-hinge", "alt": "Rusted window hinge before and new hinge after",
+    "figure": {"img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side", "title": "Dropped doors that rub on the floor", "caption": "Illustration. When a uPVC door drops, the bottom corner on the lock side starts to drag on the sill and the locks stop lining up. We realign and re-pack the door so it closes and locks freely again."},
     "title": "Window & Door Repairs East London | Sam Double Glazing",
     "desc": "uPVC window and door repairs in Ilford, East London and nearby Essex. Hinges, locks, handles and draughts fixed. Free quotes: 07399 331633.",
     "intro": "Based in Ilford, we repair uPVC and aluminium windows and doors across London and nearby Essex, including Dagenham, Loughton and Chigwell. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, and adjust dropped doors.",
@@ -206,7 +207,7 @@ SERVICES = [
   },
   {
     "slug": "door-lock-repair", "group": "Glass & repairs", "name": "Door Lock & Mechanism Repair", "short": "Door lock repair", "tag": "uPVC doors that won't lock or open",
-    "icon": "door", "img": "work-rosewood-french-doors", "alt": "Rosewood uPVC French doors with handles and locks",
+    "icon": "door", "img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side, so the locks no longer line up",
     "title": "uPVC Door Lock Repair London | Multi-Point Mechanisms | Sam Double Glazing Ltd",
     "desc": "uPVC and composite door locks, multi-point mechanisms (gearboxes), handles and cylinders repaired and replaced across London. Free quotes: 07399 331633.",
     "intro": "When a uPVC door won't lock, the handle goes floppy or you have to lift it hard, the problem is usually the multi-point mechanism or a door that has dropped. We find the cause, fix the door's alignment and replace only the parts that have failed.",
