@@ -86,6 +86,13 @@ def img(R, name, alt, cls="", eager=False, sizes=None):
         srcset = f' srcset="{R}images/{name}-800.webp 800w, {R}images/{name}.webp {w}w" sizes="{sizes or "(max-width: 760px) 100vw, 1200px"}"'
     return f'<img src="{R}images/{name}.webp"{srcset} alt="{esc(alt)}" width="{w}" height="{h}" {load}{(" class=%s" % cls) if cls else ""}>'
 
+def phero_cls(name):
+    from PIL import Image
+    p = os.path.join(SRC, "images", name + ".webp")
+    if not os.path.exists(p): return "phero-img"
+    w, h = Image.open(p).size
+    return "phero-img tall" if h > w else "phero-img"
+
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
@@ -932,7 +939,7 @@ def build_service(s):
     body = f'''<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(s["name"])}</h1>{rating_bar}<p class="lead">{s["intro"]}</p>{speed_box}
   <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service={s['slug']}">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div>
- <div class="phero-img">{img(R, s["img"], s["alt"], eager=True)}</div>
+ <div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
@@ -1439,7 +1446,7 @@ def build_blog():
         cr = [("Home", ""), ("Blog", "blog/"), (p["title"], path)]
         more = "".join(f'<a class="post-card rv" href="{R2}blog/{o["slug"]}/"><div class="bd"><small>{o["cat"]}</small><h3>{esc(o["title"])}</h3><span class="link">Read {ic("arrow")}</span></div></a>' for o in POSTS if o is not p)
         body = f'''<section class="phero"><div class="wrap phero-grid"><div>{crumbs_html(R2, cr)}<h1>{esc(p["h1"])}</h1><p class="lead">{esc(p["desc"])}</p>
- <div class="article-meta"><span>{p["cat"]}</span><span>{p["mins"]} min read</span><span>By {BRAND}</span></div></div><div class="phero-img">{img(R2, p["img"], p["alt"], eager=True)}</div></div></section>
+ <div class="article-meta"><span>{p["cat"]}</span><span>{p["mins"]} min read</span><span>By {BRAND}</span></div></div><div class="{phero_cls(p["img"])}">{img(R2, p["img"], p["alt"], eager=True)}</div></div></section>
 <section><div class="wrap two"><article class="prose">{repair_estimate(p["slug"], R2)}{fill(p["body"], R2)}{guide_questions(p["slug"], R2)}
  <p><a class="btn btn-primary" href="{R2}contact/" style="margin-top:1rem;color:#fff">Get a free quote {ic("arrow")}</a></p></article>
  <aside class="side"><div class="box navy"><h3>Need a hand?</h3><p>Send photos on WhatsApp or call {PHONE_DISPLAY}. {HOURS_SHORT}.</p><a class="btn btn-light" href="{R2}contact/">Get a free quote</a></div>
