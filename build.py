@@ -431,7 +431,7 @@ def trust_strip(R):
     return f'''<div class="trust"><div class="trust-in"><ul>{lis}</ul><a class="trust-call" href="tel:{PHONE_TEL}">{ic("phone")}<span>Call Now<b>{PHONE_DISPLAY}</b></span></a></div></div>'''
 
 HOME_CARDS = [("Windows", "services/upvc-windows/", "card-upvc-windows-clean", "White uPVC window with a top opener"),
-              ("Doors", "services/#doors", "card-new-windows-doors", "Anthracite grey French doors with side panel"),
+              ("Doors", "services/#doors", "card-french-doors-retouched", "White uPVC French doors fitted by Sam Double Glazing Ltd"),
               ("French Doors", "services/french-doors/", "card-french-doors-retouched", "White uPVC French doors"),
               ("Patio Doors", "services/patio-doors/", "illus-patio-doors", "Illustration of a sliding patio door partly open"),
               ("Roof Lanterns", "services/roof-lanterns/", "card-roof-lanterns", "White roof lantern"),

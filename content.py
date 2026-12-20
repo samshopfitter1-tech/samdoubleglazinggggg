@@ -3,7 +3,7 @@
 SERVICES = [
   {
     "slug": "new-windows-doors", "group": "New installations", "name": "New Windows & Doors", "short": "New windows & doors", "tag": "Installation and replacement across London",
-    "icon": "window", "img": "card-new-windows-doors", "alt": "Anthracite grey French doors with side panel fitted by Sam Double Glazing Ltd",
+    "icon": "window", "img": "card-french-doors-retouched", "alt": "White uPVC French doors fitted by Sam Double Glazing Ltd",
     "title": "New Windows & Doors London | Sam Double Glazing Ltd",
     "desc": "New uPVC and aluminium windows and doors installed and replaced across London — French, patio, bi-fold and sliding doors. Free quotes: 07399 331633.",
     "intro": "We install and replace uPVC and aluminium windows and doors across London — measured, supplied and fitted by our own team, with the old frames taken away.",
