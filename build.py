@@ -226,7 +226,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=misted-lp-20261219">
+<link rel="stylesheet" href="{R}assets/site.css?v=contact-wa-20261220">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -565,6 +565,7 @@ def before_after(R, service=None, heading="Before &amp; After", wrap=True, limit
 OPTIONS = [("window", "New Windows &amp; Doors", "Installation and replacement of uPVC and aluminium windows, French, patio and bi-fold doors.", "services/new-windows-doors/"),
            ("glass", "Misted Glass Replacement", "Misted or broken units replaced in your existing frame. Small units (about 300×300mm) from £100, bigger ones priced by size.", "services/misted-glass-replacement/"),
            ("wrench", "Window &amp; Door Repairs", "Faulty hinges, handles and locks, and dropped doors that won't close or lock.", "services/window-door-repairs/")]
+QUOTE_WA = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").parse.quote("Hi Sam, I’d like a free quote for windows or doors.")
 REPAIR_WA = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").parse.quote("Hi Sam, I’d like a repair quote. My postcode is ____. The problem is ____. I’ll attach a photo.")
 
 # Repair guides and the homepage symptom selector
@@ -1270,7 +1271,9 @@ def build_contact():
     R = "../"
     q = "+".join(f'{ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}'.split())
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Get a quote", "contact/")])}
- <h1>Get a free quote</h1><p class="lead">Fill in the form with a few photos, or call or WhatsApp <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>. {HOURS_SHORT}.</p></div></section>
+ <h1>Get a free quote</h1><p class="lead"><strong>Send a photo on WhatsApp and get an estimate within 1 hour</strong>, 7am – 10pm, 7 days a week. Messages sent later are answered by 8am.</p>
+ <div class="btn-row contact-wa"><a class="btn btn-wa btn-lg" href="{QUOTE_WA}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a><a class="btn btn-wa btn-lg" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a></div>
+ <p style="margin-top:1rem;color:var(--ink-2)">Prefer to talk or fill in the form? Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or use the quote form below.</p></div></section>
 {quote_section(R, "Tell us about your job", sid="quote").replace('<p class="kicker">Free quote</p>', "")}
 <section><div class="wrap areas-grid" style="align-items:start">
  <div><p class="kicker">Find us</p><h2>Contact details</h2>
