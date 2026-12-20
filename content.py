@@ -404,7 +404,7 @@ POSTS = [
     "title": "Bifold vs sliding vs French doors: which suits your home?", "seo_title": "Bifold vs Sliding vs French Doors: Which to Choose?",
     "h1": "Bifold vs sliding vs French doors: which suits your London home?",
     "desc": "Bifold, sliding or French doors? A plain-English comparison of light, space, security and cost to help you choose the right garden doors.",
-    "img": "card-new-windows-doors", "alt": "Anthracite grey French doors with side panels", "mins": 5,
+    "img": "hero-french-doors-clean", "alt": "Anthracite grey French doors with side panels opening onto a garden", "mins": 5,
     "body": """
 <p>If you're opening up a kitchen, living room or extension to the garden, the big question is which type of door to choose. Here's a straightforward comparison of the three most popular options.</p>
 
