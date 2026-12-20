@@ -380,6 +380,10 @@ function track(name,params){
   dataLayer.push(Object.assign({event:name},params));
   if(window.__sdgGA)gtag('event',name,params);
   if(window.fbq){if(name==='generate_lead')fbq('track','Lead',params);else if(/phone_click|whatsapp_click|send_design_whatsapp|email_click/.test(name))fbq('track','Contact',{method:name})}
+  /* cookieless count of contact-button clicks in Vercel Web Analytics (no cookies, no personal data):
+     recorded as a virtual page, e.g. /click/call/contact or /click/whatsapp/home */
+  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email'}[name];
+  if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/click/'+vk+'/'+pg})}catch(e){}}
 }
 window.sdgTrack=track;
 d.addEventListener('click',function(e){
