@@ -1084,6 +1084,8 @@ def build_dagenham_repairs():
     faqs = [
         ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
         ("Can you repair a uPVC window that will not close?", "We inspect the hinges, locking mechanism and alignment to identify the fault before recommending replacement parts."),
+        ("Do you charge a call-out fee in Dagenham?", "No. There is no call-out charge for Dagenham, Becontree or Chadwell Heath, and the quote is free."),
+        ("Can you board up a broken window in Dagenham today?", "Yes. If the glass cannot be replaced straight away, we board the opening up the same day so the house is secure, then fit the new glass unit."),
         ("How do I get a repair quote in Dagenham?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
     ]
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
@@ -1099,6 +1101,10 @@ def build_dagenham_repairs():
  <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
  <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
  <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
+ <h2>Windows in Dagenham homes</h2>
+ <p>Much of Dagenham is the Becontree estate, built in the 1920s and 1930s, so most houses here are terraced and semi-detached homes that have had their original windows replaced with uPVC double glazing at some point. Where those uPVC windows are 15 years old or more, the seals around the glass units are usually the first thing to fail, which is why misted glass is the repair we are asked about most in RM8, RM9 and RM10.</p>
+ <p>Ground-floor bay windows, back doors onto the garden and upstairs bedroom windows on these houses take standard sealed units, so in most cases we can measure on the first visit and fit the new glass on the next. If a window has been forced or broken, we can board it up the same day.</p>
+ <p>From our base in Ilford, Dagenham is a short drive along the A12 and A124, so a quote visit can usually be booked for the next day.</p>
  <h2>Local coverage</h2><p>We cover Dagenham Heathway, Becontree and surrounding neighbourhoods. For full installations as well as repairs, see our <a href="{R}double-glazing-barking-dagenham/">Barking and Dagenham double glazing services</a>.</p>
  <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Dagenham.</p>
  {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
@@ -1115,6 +1121,8 @@ def build_loughton_repairs():
     faqs = [
         ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
         ("Can you fix a draughty window in Loughton?", "We check the hinges, seals and alignment to identify where the draught comes from and whether an adjustment or replacement part is needed."),
+        ("Do you repair patio doors in Loughton and Debden?", "Yes. We replace worn rollers, faulty locks and handles, and misted or broken glass in sliding and hinged patio doors."),
+        ("Is there a call-out charge in Loughton?", "No. There is no call-out charge for IG10 addresses and the quote is free."),
         ("How do I get a repair quote in Loughton?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
     ]
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
@@ -1130,6 +1138,10 @@ def build_loughton_repairs():
  <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
  <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
  <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
+ <h2>Windows in Loughton homes</h2>
+ <p>Loughton has a wide mix of housing, from Victorian and Edwardian houses near the High Road to the large Debden estate built after the war and newer flats around the town. That means we see everything from uPVC replacement windows to older aluminium frames and timber-effect casements.</p>
+ <p>The most common jobs in IG10 are misted sealed units, window hinges (friction stays) that have worn and stopped the window closing tight, and patio doors whose rollers or locks have failed. On larger detached houses, tall French and patio doors often need toughened safety glass, which takes about 3–4 days to make to size.</p>
+ <p>Loughton is about 20 minutes from our Ilford base, so send your postcode and a few photos and we will tell you whether the repair can be priced from the photos or needs a quick visit first.</p>
  <h2>Local coverage</h2><p>We cover Loughton town centre, Debden and nearby areas around IG10. Whether you have a misted bedroom window, a draughty casement or a sticking door, send us photos and your postcode for a repair quote. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>
  <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Loughton.</p>
  {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
@@ -1146,6 +1158,8 @@ def build_chigwell_repairs():
     faqs = [
         ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
         ("Why does my uPVC door need lifting before it will lock?", "The door may have dropped out of alignment, or its hinges or locking mechanism may be worn. We check the cause before recommending an adjustment or replacement part."),
+        ("Can you replace glass in bi-fold or French doors in Chigwell?", "Yes. Door glass has to be toughened safety glass, which we have made to the exact size, usually in about 3–4 days."),
+        ("Is there a call-out charge in Chigwell?", "No. There is no call-out charge for Chigwell, Grange Hill or Chigwell Row, and the quote is free."),
         ("How do I get a repair quote in Chigwell?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
     ]
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
@@ -1161,6 +1175,10 @@ def build_chigwell_repairs():
  <li><a href="{R}services/window-hinge-repair/">Window hinge repairs</a> — worn friction stays and windows that no longer close properly.</li>
  <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
  <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
+ <h2>Windows in Chigwell homes</h2>
+ <p>Chigwell is mostly larger detached and semi-detached houses, many with wide bay windows, French doors, bi-fold doors and conservatories. Bigger glass panels and heavier doors put more load on hinges, rollers and locking mechanisms, so dropped doors and stiff multi-point locks are common repairs here, alongside misted sealed units.</p>
+ <p>Around Grange Hill and Chigwell Row there are also many 1930s and post-war semi-detached houses with standard uPVC casement windows, where a failed unit or a worn hinge can usually be replaced without touching the frame. Glass in doors and low-level panes must be toughened safety glass, and we will tell you which type you need when we measure.</p>
+ <p>Chigwell is about 15 minutes from our Ilford base along Manor Road, so visits can usually be booked quickly.</p>
  <h2>Local coverage</h2><p>Our repair service covers Chigwell, Grange Hill and Chigwell Row, including IG7 addresses. Send photos showing the whole window or door and the affected part, together with your postcode, to help us assess the job. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>
  <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Chigwell.</p>
  {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
