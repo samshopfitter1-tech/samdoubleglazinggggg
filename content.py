@@ -292,7 +292,7 @@ SERVICES = [
   },
   {
     "slug": "toughened-safety-glass", "group": "Glass & repairs", "name": "Toughened & Safety Glass", "short": "Toughened & safety glass", "tag": "Safety glass for doors, low windows and side panels", "menu": False, "repair": True, "glass": True,
-    "icon": "glass", "img": "ba-french-doors-after", "alt": "Glazed anthracite French doors, where toughened safety glass is required",
+    "icon": "glass", "img": "card-broken-glass-bathroom", "alt": "Broken bathroom window glass before and the new toughened obscure glass unit fitted after",
     "title": "Toughened & Safety Glass London | Double Glazed Units | Sam Double Glazing Ltd",
     "desc": "Toughened and laminated safety glass double glazed units made to measure and fitted across London, for doors, side panels and low-level windows. Free quotes: 07399 331633.",
     "intro": "Glass in doors, next to doors and close to the floor has to be safety glass. We measure, supply and fit toughened and laminated double glazed units into your existing frames, and tell you plainly which type each opening needs.",
