@@ -18,7 +18,7 @@ SERVICES = [
   },
   {
     "slug": "upvc-windows", "group": "Windows", "name": "uPVC Windows", "short": "uPVC windows", "tag": "Warm, low-maintenance and made to measure",
-    "icon": "window", "img": "card-upvc-windows-clean", "alt": "White uPVC casement window with a top opener fitted by Sam Double Glazing Ltd",
+    "icon": "window", "img": "upvc-green-bay-windows-french-doors", "alt": "Green uPVC bay windows with French doors fitted by Sam Double Glazing Ltd",
     "title": "uPVC Windows London | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC windows supplied and fitted across London. Warmer, quieter, more secure homes. Free quotes — call or WhatsApp 07399 331633.",
     "intro": "Made-to-measure uPVC double glazed windows, supplied and fitted by our own team across London — warmer, quieter and more secure rooms with no painting ever again.",
