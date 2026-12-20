@@ -286,20 +286,6 @@ SERVICES = [
     ],
   },
   {
-    "slug": "roof-window-skylight-repair", "group": "Glass & repairs", "name": "Roof Window & Skylight Repair", "short": "Roof window repair", "tag": "Misted, cracked or leaking roof windows", "menu": False, "repair": True, "glass": True,
-    "icon": "skylight", "img": "work-roof-lantern", "alt": "White roof lantern fitted on a flat roof",
-    "title": "Roof Window & Skylight Repair London | Glass Replacement | Sam Double Glazing Ltd",
-    "desc": "Misted, cracked or leaking roof windows and skylights repaired across London. Replacement glass units, seals and handles, and new roof windows fitted. Free quotes: 07399 331633.",
-    "intro": "Roof windows take more weather than any other window in the house, so misted glass, cracked panes and worn seals are common. We replace the glass unit where the frame is sound, repair seals and handles, and fit new roof windows and skylights where a repair is not worth doing.",
-    "offer": ["Misted or cracked roof window glass replaced", "Flat roof skylight and roof lantern glass replaced", "Worn seals replaced to stop draughts and drips", "Handles, hinges and catches repaired", "New roof windows and <a href=\"{R}services/roof-lanterns/\">roof lanterns</a> supplied and fitted", "Toughened or laminated safety glass as the position requires"],
-    "benefits": ["Often no need to replace the whole roof window", "Clear glass and a dry room again", "Safety glass overhead, fitted correctly", "Send a photo from inside the room for a quick price"],
-    "faqs": [
-      ("Can you replace just the glass in a roof window?", "In many cases, yes. It depends on the make and age of the window. Send a photo of the window and, if you can find it, the label with the make and size code, and we will tell you whether the glass can be replaced."),
-      ("My roof window leaks. Is it the glass?", "Not always. Leaks can come from worn seals, from the flashing around the window, or from condensation that looks like a leak. We check where the water is getting in before recommending a repair."),
-      ("Do you fit new roof windows?", "Yes. See our guide to <a href=\"{R}blog/adding-a-roof-window-to-your-loft/\">adding a roof window to your loft</a>."),
-    ],
-  },
-  {
     "slug": "cat-flap-in-glass", "group": "Glass & repairs", "name": "Cat Flap in Glass Doors & Windows", "short": "Cat flap in glass", "tag": "A new glass unit made with the hole in it", "menu": False, "repair": True, "glass": True,
     "icon": "glass", "img": "work-back-door-windows", "alt": "New white uPVC back door and windows fitted on a rear wall",
     "title": "Cat Flap in Glass Doors & Windows London | Double Glazed Units | Sam Double Glazing Ltd",
