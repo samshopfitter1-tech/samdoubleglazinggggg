@@ -265,7 +265,7 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
 
     prods = [("uPVC Windows", "upvc-windows"), ("Aluminium Windows", "aluminium-windows"), ("French Doors", "french-doors"), ("Patio Doors", "patio-doors"),
              ("Bi-fold Doors", "bifold-doors"), ("Aluminium Sliding Doors", "aluminium-sliding-doors"), ("Front / back door", "new-windows-doors"),
-             ("Conservatories", "conservatories"), ("Roof Lanterns", "roof-lanterns"), ("Other / not sure", "")]
+             ("Conservatories", "conservatories"), ("Roof Lanterns", "roof-lanterns"), ("Flat Rooflights", "flat-rooflights"), ("Other / not sure", "")]
     opts = "".join(f'<option value="{esc(n)}" data-slug="{sl}">{esc(n)}</option>' for n, sl in prods)
     needs = [("install", "Installation or replacement", "window"), ("glass", "Misted or broken glass", "glass"), ("repair", "Window or door repair", "wrench"), ("other", "Other / not sure", "chat")]
     nd = "".join(f'<input type="radio" id="{{FID}}n-{k}" name="need" value="{esc(t)}" data-need="{k}"><label for="{{FID}}n-{k}">{ic(icn)}<span>{esc(t)}</span></label>' for k, t, icn in needs)

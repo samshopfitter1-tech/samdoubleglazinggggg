@@ -126,8 +126,24 @@ SERVICES = [
     "offer": ["Aluminium roof lanterns for flat roofs", "Sizes to suit your extension", "Double glazed, energy-efficient glass", "Self-cleaning and solar-control glass options", "Replacement of old or leaking roof lights"],
     "benefits": ["Far more daylight than wall windows", "Makes deep extensions feel open and bright", "Slim, modern frames", "Warm double glazing"],
     "faqs": [
+      ("Do you also fit flat rooflights?", "Yes. If you prefer a lower, frameless look, we also fit <a href=\"{R}services/flat-rooflights/\">flat rooflights with stepped glass units</a>."),
       ("Will a roof lantern make the room too hot?", "Solar-control glass helps keep the room comfortable in summer. We'll recommend the right glass for which way your roof faces."),
       ("Can you replace an existing roof light?", "Yes — we can replace old, leaking or misted roof lights with a modern roof lantern."),
+    ],
+  },
+  {
+    "slug": "flat-rooflights", "group": "Conservatories & roofs", "name": "Flat Rooflights (Stepped Glass Units)", "short": "Flat rooflights", "tag": "Frameless flat glass skylights for flat roofs",
+    "icon": "skylight", "img": "flat-rooflight-stepped-unit", "alt": "Frameless flat rooflight with a stepped double glazed unit fitted on a flat roof",
+    "title": "Flat Rooflights & Frameless Skylights London | Sam Double Glazing",
+    "desc": "Frameless flat rooflights with stepped double glazed units, supplied and fitted on flat roofs across London. Free quote and photo pricing: 07399 331633.",
+    "intro": "A flat rooflight is a sheet of double glazing that sits on a raised upstand on your flat roof. We use a stepped glass unit: the top pane is larger than the one below, so it overhangs the upstand with no frame on top. The result is a clean, frameless look from inside and outside, and as much daylight as possible for an extension, kitchen or landing.",
+    "offer": ["Frameless flat rooflights with stepped double glazed units", "Made to measure for new or existing upstands", "Toughened and laminated safety glass options", "Solar-control and self-cleaning glass options", "Replacement of old domed or framed roof lights with a flat glass unit"],
+    "benefits": ["No frame on top, so it looks clean from below", "Flat glass lets in more light than small domed roof lights", "Rain runs off the overhanging top pane", "Warm double glazing for extensions and kitchens"],
+    "faqs": [
+      ("What is a stepped glass unit?", "It is a double glazed unit where the outer pane is bigger than the inner pane. The inner pane drops into the upstand and the outer pane sits over the top edge, so no frame is needed on top."),
+      ("What is the difference between a flat rooflight and a roof lantern?", "A flat rooflight is a single flat sheet of glass on the roof. A <a href=\"{R}services/roof-lanterns/\">roof lantern</a> is a raised, pyramid-shaped glazed roof. Flat rooflights are lower and more discreet; lanterns give more height and a feature look."),
+      ("Can you fit one on my existing flat roof?", "Usually yes, if there is an existing opening and upstand, or one can be formed. Send photos and rough sizes on WhatsApp and we will tell you what is needed."),
+      ("Do you repair rooflights?", "We supply and fit new flat rooflights. We do not offer repairs on existing rooflights."),
     ],
   },
   {
