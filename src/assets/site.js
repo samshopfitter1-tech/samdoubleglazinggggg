@@ -254,7 +254,7 @@ $$('form.qform').forEach(function(form){
   var waText=function(){var r=(form.querySelector('input[name=need]:checked')||{}).value||'A quote';var t='Hi Sam, my website enquiry may not have sent.\nNeed: '+r;
     [['name','Name'],['postcode','Postcode'],['phone','Phone'],['description','Details'],['product','Product'],['width_mm','Width (mm)'],['height_mm','Height (mm)'],['colour','Colour'],['handles','Handles'],['design_details','Specification']].forEach(function(p){if(form[p[0]]&&form[p[0]].value)t+='\n'+p[1]+': '+form[p[0]].value});
     return t+(files.length?'\nI\'ll attach my photos here.':'')};
-  var showFail=function(){fail.hidden=false;$('.wa-fallback',fail).href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText());fail.scrollIntoView({behavior:'smooth',block:'center'})};
+  var showFail=function(){track('form_send_fail',{form:'quote'});fail.hidden=false;$('.wa-fallback',fail).href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText());fail.scrollIntoView({behavior:'smooth',block:'center'})};
   if(!$('body.thanks')){
     var dr=null;try{dr=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}
     if(dr&&Date.now()-dr.t<3*864e5&&!qs.get('design')){
@@ -288,13 +288,14 @@ $$('form.qform').forEach(function(form){
   var check=function(el){var r=rules[el.name];if(!r)return true;var ok=r(el.value,el);el.closest('.fld').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);return ok};
   Object.keys(rules).forEach(function(n){var el=form.elements[n];if(!el)return;el.addEventListener('blur',function(){if(el.value||el.type==='checkbox')check(el)});el.addEventListener('input',function(){if(el.closest('.fld').classList.contains('bad'))check(el)});el.addEventListener('change',function(){if(el.closest('.fld').classList.contains('bad'))check(el)})});
 
-  var sending=false;
+  var sending=false,begun=false;
+  form.addEventListener('input',function(){if(!begun){begun=true;track('form_start',{form:'quote'})}});
   form.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;
     var needOk=!!form.querySelector('input[name=need]:checked');$('.need',form).classList.toggle('bad',!needOk);
     var bad=Object.keys(rules).map(function(n){return form.elements[n]&&!check(form.elements[n])?form.elements[n]:null}).filter(Boolean);
     if(!needOk)bad.unshift($('input[name=need]',form));
-    if(bad.length){var bd=bad[0].closest('details');if(bd)bd.open=true;bad[0].focus();bad[0].scrollIntoView({block:'center'});return}
+    if(bad.length){track('form_error',{field:bad[0].name||'field'});var bd=bad[0].closest('details');if(bd)bd.open=true;bad[0].focus();bad[0].scrollIntoView({block:'center'});return}
     if(navigator.onLine===false){save(false);showFail();return}
     sending=true;var btn=$('button[type=submit]',form);btn.disabled=true;btn.querySelector('span').textContent='Sending…';
     Promise.all(files.map(shrink)).then(function(out){
@@ -380,12 +381,15 @@ function track(name,params){
   dataLayer.push(Object.assign({event:name},params));
   if(window.__sdgGA)gtag('event',name,params);
   if(window.fbq){if(name==='generate_lead')fbq('track','Lead',params);else if(/phone_click|whatsapp_click|send_design_whatsapp|email_click/.test(name))fbq('track','Contact',{method:name})}
-  /* cookieless count of contact-button clicks in Vercel Web Analytics (no cookies, no personal data):
-     recorded as a virtual page, e.g. /click/call/contact or /click/whatsapp/home */
-  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email'}[name];
-  if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/click/'+vk+'/'+pg})}catch(e){}}
+  /* cookieless counts in Vercel Web Analytics (no cookies, no personal data): each action is recorded
+     as a virtual page, e.g. /event/call/contact, /event/whatsapp/home, /event/form-error-phone/contact */
+  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',configurator_start:'configurator-start',stayed_30s:'stayed-30s'}[name];
+  if(name==='form_error')vk='form-error-'+String(params.field||'field').replace(/[^a-z0-9]/gi,'');
+  if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg})}catch(e){}}
 }
 window.sdgTrack=track;
+/* visitor still on the page, with the tab visible, after 30 seconds */
+setTimeout(function(){if(d.visibilityState==='visible')track('stayed_30s',{})},30000);
 d.addEventListener('click',function(e){
   var a=e.target.closest('a,button');if(!a)return;
   var h=a.getAttribute('href')||'',where=a.closest('header,.navbar,.mbar,footer,.trust,.cfg,.hero,.quote-sec,.cta-band,.box')||{};var loc=(where.className||'').toString().split(' ')[0]||'page';
