@@ -682,7 +682,7 @@ def prepare_repair_guides():
 <p>Send an indoor photo showing where the gap is widest. If you cannot secure the window, call <a href="tel:{TEL}">{PHONE}</a> to discuss availability.</p>"""),
         guide("window-handle-spinning", "Why does my window handle spin without opening the window?",
             "A loose handle and a failed window lock can feel similar. The difference determines which part needs replacing.",
-            "ba-misted-glass-5-after", "White uPVC window with opening sashes", """
+            "illus-window-handle-spinning", "Illustration of a window handle spinning round without opening the window", """
 <h2>Is the handle loose or turning freely?</h2>
 <p>If the base moves against the frame, the fixings or handle body may be loose. If the base stays still but the lever turns without resistance, the spindle may no longer engage the gearbox inside the window.</p>
 <h2>Will a new handle solve it?</h2>
