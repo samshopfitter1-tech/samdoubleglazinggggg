@@ -136,7 +136,7 @@ SERVICES = [
     "desc": "Misted double glazing repair in Ilford, East London and nearby Essex. Replace foggy or blown glass without changing sound frames. Free quote: 07399 331633.",
     "intro": "Are your double glazed windows cloudy, foggy or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair in Ilford, East London and nearby Essex, including Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
-    "benefits": ["300+ glass units replaced across London", "Small units (about 300×300mm) from £100", "Much cheaper than a new window", "Usually done in a single visit once the unit is made", "Glass – 10 years guarantee"],
+    "benefits": ["300+ glass units replaced across London", "Window units from £80 to £250 fitted, depending on size", "Much cheaper than a new window", "Usually done in a single visit once the unit is made", "Glass – 10 years guarantee"],
     "faqs": [
       ("Why is my double glazing misty between the panes?", "The seal around the unit has failed and moist air has got in. Wiping won't help — the unit needs replacing. Our <a href=\"{R}blog/misted-double-glazing-how-to-fix-it/\">misted glass guide</a> explains more."),
       ("Do I need a whole new window?", "Usually not. If the frame is sound, we just replace the sealed glass unit."),
@@ -563,10 +563,10 @@ POSTS += [
     "slug": "misted-glass-replacement-cost-london", "cat": "Prices",
     "title": "How much does misted glass replacement cost in London?", "seo_title": "Misted Glass Replacement Cost London (2026) | Sam Double Glazing Ltd",
     "h1": "How much does it cost to replace misted double glazing in London?",
-    "desc": "Misted double glazing replacement prices in London: small standard units from £100 fitted, small toughened units from £140, bigger units priced by size. What affects the price and how long it takes.",
+    "desc": "Misted double glazing replacement prices in London: window units from £80 to £250 fitted depending on size, small toughened units from £140. What affects the price and how long it takes.",
     "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the sealed glass units were replaced", "mins": 3,
     "body": """
-<p><strong>Short answer:</strong> with us, a small standard double glazed unit (about 300 × 300mm) starts at <strong>£100 fitted</strong>, and a small toughened unit starts at <strong>£140</strong>. Bigger units are priced by size. Send a photo on WhatsApp and we will give you a price, usually within the hour.</p>
+<p><strong>Short answer:</strong> with us, a double glazed window unit costs from <strong>£80 to £250 fitted</strong>, depending on size, and a small toughened unit starts at <strong>£140</strong>. The final price also depends on the type of glass, access and location. Send a photo on WhatsApp and we will give you a price, usually within the hour.</p>
 
 <h2>Why it is cheaper than a new window</h2>
 <p>When double glazing mists up between the panes, the seal on the glass unit has failed. The frame is usually fine. We make a new sealed unit to the exact size and fit it into your existing frame, so you only pay for the glass, not a whole new window.</p>
