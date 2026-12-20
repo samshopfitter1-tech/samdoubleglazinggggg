@@ -207,7 +207,8 @@ SERVICES = [
   },
   {
     "slug": "door-lock-repair", "group": "Glass & repairs", "name": "Door Lock & Mechanism Repair", "short": "Door lock repair", "tag": "uPVC doors that won't lock or open",
-    "icon": "door", "img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side, so the locks no longer line up",
+    "icon": "door", "img": "door-handle-spinning-poster", "alt": "uPVC door handle spinning loosely because the lock mechanism has failed",
+    "video": {"src": "videos/door-handle-spinning.mp4", "poster": "door-handle-spinning-poster", "title": "A uPVC door handle that spins without locking", "duration": "PT4S", "caption": "Video from one of our call-outs: the handle turns freely but the door will not lock or open properly. This usually means the gearbox or the handle spindle has failed, and we replace it."},
     "title": "uPVC Door Lock Repair London | Multi-Point Mechanisms | Sam Double Glazing Ltd",
     "desc": "uPVC and composite door locks, multi-point mechanisms (gearboxes), handles and cylinders repaired and replaced across London. Free quotes: 07399 331633.",
     "intro": "When a uPVC door won't lock, the handle goes floppy or you have to lift it hard, the problem is usually the multi-point mechanism or a door that has dropped. We find the cause, fix the door's alignment and replace only the parts that have failed.",

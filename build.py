@@ -969,7 +969,7 @@ def build_service(s):
     if v:
         schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["caption"],
                        "thumbnailUrl": DOMAIN + "/images/" + v["poster"] + ".webp", "contentUrl": DOMAIN + "/" + v["src"],
-                       "uploadDate": "2026-12-20", "duration": "PT13S"})
+                       "uploadDate": "2026-12-20", "duration": v.get("duration", "PT13S")})
     page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9")
 
 def build_areas():
