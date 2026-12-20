@@ -1455,3 +1455,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 @media(max-width:560px){.contact-wa{flex-direction:column;align-items:stretch}.contact-wa .btn{width:100%;white-space:normal;justify-content:center;text-align:center;padding-inline:1rem}}
 
 .svc-video{margin:1rem 0 2rem;max-width:380px}.svc-video video{width:100%;height:auto;border-radius:16px;background:#000;display:block}.svc-video figcaption{font-size:.92rem;color:var(--ink-2);margin-top:.6rem}
+.svc-fig{margin:1rem 0 2rem}.svc-fig img{width:100%;height:auto;border-radius:16px;display:block}.svc-fig figcaption{font-size:.92rem;color:var(--ink-2);margin-top:.6rem}

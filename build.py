@@ -932,6 +932,10 @@ def build_service(s):
         service_steps = service_steps.replace("Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.", guarantee_text)
     fensa_note = f'<p>FENSA certification available through our registered partner, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>' if s["slug"] == "new-windows-doors" else ""
     video_html = ""
+    fg = s.get("figure")
+    if fg:
+        video_html += (f'<h2>{esc(fg["title"])}</h2><figure class="svc-fig rv">{img(R, fg["img"], fg["alt"])}'
+                       f'<figcaption>{esc(fg["caption"])}</figcaption></figure>')
     v = s.get("video")
     if v:
         video_html = (f'<h2>{esc(v["title"])}</h2><figure class="svc-video rv"><video controls muted loop playsinline preload="none" '

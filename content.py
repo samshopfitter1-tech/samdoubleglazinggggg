@@ -166,6 +166,7 @@ SERVICES = [
   {
     "slug": "double-glazed-glass-replacement", "group": "Glass & repairs", "name": "Double Glazed Glass Replacement", "short": "Glass replacement", "tag": "Broken, cracked or old glass units replaced",
     "icon": "glass", "img": "card-misted-glass-panes", "alt": "Four misted window panes before and the same window clear after the glass units were replaced",
+    "figure": {"img": "frosted-glass-unit-fitted", "alt": "New frosted (obscure) double glazed unit fitted in a white uPVC window", "title": "Frosted and obscure glass", "caption": "A new frosted double glazed unit we fitted for privacy. We supply clear, frosted and patterned obscure glass, with toughened safety glass where it is needed."},
     "title": "Double Glazed Glass Replacement London | Sam Double Glazing",
     "desc": "Replace broken or cracked double glazed glass in Ilford, East London and nearby Essex without replacing sound frames. Free quotes: 07399 331633.",
     "intro": "We replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
