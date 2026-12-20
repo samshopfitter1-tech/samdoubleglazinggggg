@@ -202,7 +202,7 @@ SERVICES = [
   },
   {
     "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Broken Glass Replacement & Emergency Board-Up", "short": "Emergency glass replacement", "tag": "Boarded up today, measured today, fitted next day",
-    "icon": "glass", "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after", "emergency": True,
+    "icon": "glass", "img": "card-broken-glass-bathroom", "alt": "Smashed patterned bathroom window glass before and new obscure glass fitted after", "emergency": True,
     "title": "Broken Window Glass Replacement & Board-Up London | Sam Double Glazing Ltd",
     "desc": "Broken or smashed window or door glass? Same-day board-up, measured the same day and new glass fitted the next day across London. Open 7 days, 7am–10pm. Call 07399 331633.",
     "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call or WhatsApp a photo. We can board it up the same day so your home is safe and secure, measure the glass the same day, and fit the new sealed unit the next day in most cases.",
@@ -704,7 +704,7 @@ POSTS += [
     "title": "Broken window glass: what to do in the first hour", "seo_title": "Broken Window Glass? What to Do in the First Hour | Sam Double Glazing Ltd",
     "h1": "Broken or cracked window glass: what to do in the first hour",
     "desc": "A practical checklist for broken or cracked window and door glass at home: staying safe, making the house secure, insurance, and how quickly the glass can be replaced.",
-    "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after", "mins": 4,
+    "img": "card-broken-glass-bathroom", "alt": "Smashed patterned bathroom window glass before and new obscure glass fitted after", "mins": 4,
     "body": """
 <p><strong>Short answer:</strong> keep people and pets away from the glass, take photos, and make the opening safe. In a double glazed window the sealed glass unit can usually be replaced without changing the frame, and the house can be boarded up the same day if the new glass can't go in straight away.</p>
 
