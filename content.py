@@ -36,14 +36,13 @@ SERVICES = [
     "title": "Tilt and Turn Windows London | uPVC & Aluminium | Sam Double Glazing",
     "desc": "Tilt and turn windows supplied and fitted across London in uPVC and aluminium. Safe ventilation, easy cleaning from inside, fire escape options. Free quotes — 07399 331633.",
     "intro": "A tilt and turn window opens two ways from one handle. Turn the handle halfway and the top tilts in a little for safe, secure ventilation. Turn it fully and the whole window swings inwards like a door, so you can clean the outside of the glass from inside. They are popular for flats, upstairs rooms, loft conversions and anywhere you can't easily reach the outside of the window.",
-    "offer": ["uPVC and aluminium tilt and turn windows, made to measure", "Replacement of old casement windows with tilt and turn", "Large opening sizes, including fire escape (egress) windows where needed", "Child-safe restrictors and lockable handles", "White, anthracite grey, black and woodgrain finishes", "Repairs and new hinges for existing tilt and turn windows"],
+    "offer": ["uPVC and aluminium tilt and turn windows, made to measure", "Replacement of old casement windows with tilt and turn", "Large opening sizes, including fire escape (egress) windows where needed", "Child-safe restrictors and lockable handles", "White, anthracite grey, black and woodgrain finishes"],
     "benefits": ["Clean the outside glass safely from inside", "Ventilate in tilt position without leaving the window wide open", "Strong multi-point locking all round the sash", "Ideal for flats and upstairs rooms"],
     "energy": True,
     "faqs": [
       ("What is a tilt and turn window?", "A window that opens inwards in two ways with one handle: tilted at the top for ventilation, or turned fully open like a door for cleaning or escape."),
       ("Are tilt and turn windows good for flats?", "Yes. Because they open inwards, you can clean both sides of the glass from inside, which is ideal above ground floor."),
       ("Can a tilt and turn window be a fire escape window?", "Yes, when it is sized correctly. We can supply tilt and turn windows with a large clear opening for bedrooms and loft rooms that need an escape window."),
-      ("Can you repair my existing tilt and turn window?", "Yes. Stiff handles, worn hinges and sashes that won't close properly can usually be fixed. See our <a href=\"{R}services/window-hinge-repair/\">window hinge repair</a> page or send us a photo."),
     ],
   },
   {
@@ -213,7 +212,7 @@ SERVICES = [
     "title": "Window Hinge Repair London | uPVC Hinges Replaced | Sam Double Glazing Ltd",
     "desc": "uPVC and aluminium window hinges repaired and replaced across London. Windows that sag, stick, won't close or won't lock fixed in one visit. Free quotes: 07399 331633.",
     "intro": "If a window drops, sticks, won't close properly or swings open in the wind, the hinges are usually worn out. We replace the hinges and set the window back in line, so it opens, closes and locks properly again.",
-    "offer": ["Friction stay hinges replaced on casement windows", "Easy-clean and egress (fire escape) hinges", "Tilt &amp; turn window hinges and corner gear", "Sagging sashes lifted and re-packed", "Restrictors fitted on upper-floor windows", "Locking checked and adjusted after the repair"],
+    "offer": ["Friction stay hinges replaced on casement windows", "Easy-clean and egress (fire escape) hinges", "Sagging sashes lifted and re-packed", "Restrictors fitted on upper-floor windows", "Locking checked and adjusted after the repair"],
     "benefits": ["Usually done in one visit", "Far cheaper than a new window", "Window closes, seals and locks properly again", "Send a photo or short video for a quick price"],
     "faqs": [
       ("How do I know if my window hinges need replacing?", "Common signs are a window that drops when you open it, rubs on the frame, won't stay open, won't close flush or only locks if you push hard. Rust or cracks on the metal hinge arms are another sign."),
