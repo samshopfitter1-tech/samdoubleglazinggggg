@@ -133,10 +133,11 @@ MOB_EXTRA = [("Reviews", "reviews/"), ("Areas we cover", "areas/"), ("Blog", "bl
 def header(R, path):
     cur = lambda p: ' aria-current="page"' if path == p else ""
     groups = {}
-    for s_ in SERVICES: groups.setdefault(s_["group"], []).append(s_)
+    for s_ in SERVICES:
+        if s_.get("menu", True): groups.setdefault(s_["group"], []).append(s_)
     dd = "".join(f'<div class="ddg"><span>{g}</span>' + "".join(f'<a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a>' for x in items) + "</div>" for g, items in groups.items()) + f'<a class="ddall" href="{R}services/"><b>All services</b> {ic("arrow")}</a>'
     links = "".join(f'<a href="{R}{p}"{cur(p)}>{esc(n)}</a>' for n, p in NAV)
-    mob_sub = "".join(f'<a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a>' for s in SERVICES)
+    mob_sub = "".join(f'<a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a>' for s in SERVICES if s.get("menu", True))
     mob = "".join(f'<a href="{R}{p}">{esc(n)}</a>' for n, p in [("Home", "")] + NAV + MOB_EXTRA)
     home_cur = ' aria-current="page"' if path == "" else ""
     svc_cur = ' class="on"' if path.startswith("services/") else ""
@@ -913,10 +914,10 @@ def build_service(s):
             glass_reviews = f'<h2>What customers say about our glass work</h2><div class="quotes">{cards}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a></p>'
     repair_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "window-door-repairs", "window-hinge-repair", "door-lock-repair", "emergency-glass-replacement"}
     glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
-    repair = s["slug"] in repair_slugs
+    repair = s["slug"] in repair_slugs or bool(s.get("repair"))
     prices_link = f'<p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p>' if repair else ""
     guarantee_heading = "Repair Guarantee" if repair else "10-Year Frame Guarantee"
-    guarantee_text = ("Replacement glass – 10 years" if s["slug"] in glass_slugs else "Replacement parts fitted during repairs – 5 years. Replacement glass – 10 years.") if repair else "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years."
+    guarantee_text = ("Replacement glass – 10 years" if (s["slug"] in glass_slugs or s.get("glass")) else "Replacement parts fitted during repairs – 5 years. Replacement glass – 10 years.") if repair else "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years."
     guarantee_items = (f"<li>{guarantee_text}</li>" if repair else "<li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li>")
     service_steps = steps_html()
     if repair:
@@ -958,7 +959,7 @@ def build_areas():
  <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in <a href="{R}double-glazing-ilford/">Ilford</a>.</p></div></section>
 <section><div class="wrap areas-grid"><div>{region_cards(R)}</div><div>{london_map(R)}</div></div></section>
 <section><div class="wrap"><h2>Surrounding areas</h2><p class="lead" style="margin-top:.8rem">We also cover nearby Essex and Kent: {", ".join(SURROUNDING)}.</p></div></section>
-<section><div class="wrap"><h2>Windows and doors in Havering</h2><div class="chips"><a href="{R}double-glazing-romford/">Romford</a><a href="{R}double-glazing-hornchurch/">Hornchurch</a><a href="{R}double-glazing-upminster/">Upminster</a></div><h2 style="margin-top:1.6rem">Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a> · <a href="{R}window-repairs-chigwell/">Window repairs in Chigwell</a></p></div></section>
+<section><div class="wrap"><h2>Windows and doors in Havering</h2><div class="chips"><a href="{R}double-glazing-romford/">Romford</a><a href="{R}double-glazing-hornchurch/">Hornchurch</a><a href="{R}double-glazing-upminster/">Upminster</a></div><h2 style="margin-top:1.6rem">Local double glazing pages</h2><div class="chips"><a href="{R}double-glazing-ilford/">Ilford</a>{"".join(f'<a href="{R}double-glazing-{t["slug"]}/">{t["name"]}</a>' for t in TOWNS)}</div><h2 style="margin-top:1.6rem">Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a> · <a href="{R}window-repairs-chigwell/">Window repairs in Chigwell</a></p></div></section>
 <section class="tint"><div class="wrap"><p class="kicker">Postcodes</p><h2>Find your postcode</h2><p class="lead" style="margin-top:.8rem">Not listed? We very likely still cover you — just <a href="{R}contact/">ask</a>.</p>{chips}</div></section>
 {cta_band(R)}'''
     page("areas/", f"Areas We Cover — All of London | {BRAND}",
@@ -1019,7 +1020,13 @@ def build_ilford():
 TOWN_PLACE = {"Ilford": "double-glazing-ilford/", "Romford": "double-glazing-romford/", "Barking": "double-glazing-barking-dagenham/",
               "Dagenham": "double-glazing-barking-dagenham/", "Walthamstow": "double-glazing-walthamstow/",
               "Woodford": "double-glazing-woodford-wanstead/", "Wanstead": "double-glazing-woodford-wanstead/",
-              "Stratford": "double-glazing-stratford-newham/", "Bethnal Green": "double-glazing-bethnal-green-tower-hamlets/"}
+              "Stratford": "double-glazing-stratford-newham/", "Bethnal Green": "double-glazing-bethnal-green-tower-hamlets/",
+              "East Ham": "double-glazing-east-ham-manor-park/", "Manor Park": "double-glazing-east-ham-manor-park/",
+              "Leyton": "double-glazing-leyton-leytonstone/", "Leytonstone": "double-glazing-leyton-leytonstone/",
+              "Chadwell Heath": "double-glazing-chadwell-heath-goodmayes/", "Goodmayes": "double-glazing-chadwell-heath-goodmayes/", "Seven Kings": "double-glazing-chadwell-heath-goodmayes/",
+              "Gants Hill": "double-glazing-gants-hill-barkingside/", "Barkingside": "double-glazing-gants-hill-barkingside/",
+              "Chingford": "double-glazing-chingford/", "Enfield": "double-glazing-enfield/", "Bexleyheath": "double-glazing-dartford-bexleyheath/",
+              "Hornchurch": "double-glazing-hornchurch/", "Upminster": "double-glazing-upminster/", "Lewisham": "double-glazing-lewisham/"}
 def place_link(R, p):
     return f'<a href="{R}{TOWN_PLACE[p]}">{p}</a>' if p in TOWN_PLACE else p
 
@@ -1027,14 +1034,17 @@ def build_towns():
     R = "../"
     for t in TOWNS:
         path = f"double-glazing-{t['slug']}/"
-        region = next(r for r in REGIONS if r["slug"] == t["region"])
+        region = next((r for r in REGIONS if r["slug"] == t.get("region")), None)
+        region_tail = f' — and the rest of <a href="{R}areas/{region["slug"]}/">{region["name"]}</a>.' if region else f' — and the surrounding area. See <a href="{R}areas/">all the areas we cover</a>.'
+        homes_html = t["homes"] if t.get("homes_html") else esc(t["homes"])
         cr = [("Home", ""), ("Areas", "areas/"), (f"Double glazing {t['name']}", path)]
         chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in t["postcodes"])
         svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
         romford = t["slug"] == "romford"
         title = f"Window and Door Repairs in Romford | {BRAND}" if romford else f"Double Glazing {t['name']} | Windows & Doors | {BRAND}"
         heading = "Window and door repairs in Romford" if romford else f"Double glazing in {t['name']}"
-        links = [f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t and (not romford or o["slug"] in {"hornchurch", "upminster", "barking-dagenham"})]
+        near = set(t["near"]) if t.get("near") else None
+        links = [f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t and ((o["slug"] in near) if near else (not romford or o["slug"] in {"hornchurch", "upminster", "barking-dagenham"}))]
         if romford:
             links.append("Chadwell Heath")
         nearby = " · ".join(links)
@@ -1047,12 +1057,12 @@ def build_towns():
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two">
  <div class="prose">
-  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{esc(t["homes"])}</p>
+  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{homes_html}</p>
   <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
   <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
   {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}
   <h2>Landlords and letting agents</h2><p>We price from photos with no call-out charge, can deal with tenants directly, and send before and after photos when the job is done. Read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
-  <h2>Places we cover</h2><p>{", ".join(t["places"])} — and the rest of <a href="{R}areas/{region["slug"]}/">{region["name"]}</a>.</p>
+  <h2>Places we cover</h2><p>{", ".join(t["places"])}{region_tail}</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
   <h2>Questions</h2>{faq_html(faqs, R)}
   <h2>Nearby</h2><p>{nearby}</p>
