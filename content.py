@@ -218,7 +218,7 @@ SERVICES = [
   },
   {
     "slug": "front-doors", "group": "Doors", "name": "uPVC & Composite Front Doors", "short": "Front doors", "tag": "Secure, warm entrance doors made to measure", "menu": False,
-    "icon": "door", "img": "card-front-door-ba", "alt": "Old blue front door before and new white uPVC front door after",
+    "icon": "door", "img": "front-door-before-after-full", "alt": "Before and after: old blue timber front door replaced with a new white uPVC front door",
     "title": "uPVC & Composite Front Doors London | Supplied & Fitted | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC and composite front and back doors supplied and fitted across London, with multi-point locking. Free quotes: 07399 331633.",
     "intro": "A new front door makes a home warmer, quieter and harder to break into. We measure, supply and fit made-to-measure uPVC and composite front and back doors across London, and take the old door and frame away.",
