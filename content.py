@@ -45,7 +45,7 @@ SERVICES = [
   },
   {
     "slug": "french-doors", "group": "Doors", "name": "French Doors", "short": "French doors", "tag": "A classic pair of doors to the garden",
-    "icon": "door", "img": "card-french-doors-retouched", "alt": "White uPVC French doors fitted by Sam Double Glazing Ltd",
+    "icon": "door", "img": "hero-french-doors-clean", "alt": "Anthracite grey uPVC French doors with side panels fitted by Sam Double Glazing Ltd",
     "title": "French Doors London | Sam Double Glazing Ltd",
     "desc": "uPVC and aluminium French doors supplied and fitted across London, with optional side panels. Free, no-obligation quotes — 07399 331633.",
     "intro": "French doors are a pair of doors that open from the middle — a classic, affordable way to open a kitchen or living room up to the garden.",
