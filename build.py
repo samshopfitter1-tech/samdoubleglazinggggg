@@ -648,7 +648,7 @@ def prepare_repair_guides():
     mist.update(img="card-misted-glass", alt="Misted glazing before and after the sealed unit was replaced")
     door = next(p for p in POSTS if p["slug"] == "dropped-upvc-door-repair-or-replace")
     door.update(title="Dropped uPVC door: repair or replace?", seo_title=f"Dropped uPVC Door Rubbing on the Floor | {BRAND}",
-        h1="Why is my uPVC door rubbing on the floor?", img="ba-front-door-before", alt="uPVC front door",
+        h1="Why is my uPVC door rubbing on the floor?", img="illus-upvc-door-rubbing-sill", alt="Illustration: a dropped white uPVC front door rubbing on the sill at the lock side",
         desc="If the bottom corner catches or you need to lift the door to lock it, the door may have dropped. Here’s how we check the alignment.",
         body="""<h2>Where does the door catch?</h2>
 <p>A door that scrapes at the bottom on the handle side may have dropped on its hinges. If the rubbing began after new flooring was fitted, the clearance under the door may have changed instead.</p>
