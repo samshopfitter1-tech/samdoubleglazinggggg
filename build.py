@@ -1315,7 +1315,8 @@ def build_privacy():
 <p>We use your information to take steps at your request before entering into a contract (giving you a quote) and to perform that contract. We rely on your consent, given on the quote form, to reply to your enquiry, and on legitimate interests for keeping business records. Where the law requires us to keep records (for example for tax), we rely on legal obligation.</p>
 <h2>Who we share it with</h2>
 <ul>
-<li><strong>Netlify</strong> — hosts this website and securely stores quote-form enquiries and photos so we can reply to you.</li>
+<li><strong>Vercel</strong> — hosts this website.</li>
+<li><strong>FormSubmit</strong> — passes quote-form enquiries and photos to our business email so we can reply to you.</li>
 <li><strong>Google</strong> — the contact page shows an embedded Google Map, which Google may use to set cookies when it loads.</li>
 <li><strong>Website hosting</strong> — our website host processes basic technical data (such as IP addresses) to deliver the site.</li>
 <li>Suppliers and manufacturers only where needed to make or fit your windows or doors (for example, delivery address).</li>
