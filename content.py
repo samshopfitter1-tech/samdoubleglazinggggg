@@ -697,3 +697,47 @@ POSTS += [
 """
   },
 ]
+
+POSTS += [
+  {
+    "slug": "broken-window-glass-what-to-do", "cat": "Emergencies",
+    "title": "Broken window glass: what to do in the first hour", "seo_title": "Broken Window Glass? What to Do in the First Hour | Sam Double Glazing Ltd",
+    "h1": "Broken or cracked window glass: what to do in the first hour",
+    "desc": "A practical checklist for broken or cracked window and door glass at home: staying safe, making the house secure, insurance, and how quickly the glass can be replaced.",
+    "img": "card-broken-glass", "alt": "Cracked window glass before and replaced glass after", "mins": 4,
+    "body": """
+<p><strong>Short answer:</strong> keep people and pets away from the glass, take photos, and make the opening safe. In a double glazed window the sealed glass unit can usually be replaced without changing the frame, and the house can be boarded up the same day if the new glass can't go in straight away.</p>
+
+<h2>1. Keep everyone safe</h2>
+<ul>
+<li>Keep children and pets out of the room until the glass is dealt with.</li>
+<li>Don't try to pull loose shards out of the frame. Broken glass can drop without warning.</li>
+<li>If you have to clear glass from the floor, wear thick gloves and shoes, and use a dustpan rather than your hands.</li>
+<li>If the pane is cracked but still in one piece, leave the window shut and don't lean on it.</li>
+</ul>
+
+<h2>2. Take photos</h2>
+<p>Before anything is moved, photograph the whole window or door and a close-up of the damage. You will need these for your insurer, and they also let a glazier price the job and bring the right materials first time.</p>
+
+<h2>3. Make the house secure</h2>
+<p>If only one pane of a double glazed unit is cracked, the window is usually still weather-tight and you can wait for the replacement. If the glass is missing or badly shattered, the opening needs boarding up so the house is secure overnight. We can <a href="{R}services/emergency-glass-replacement/">board it up the same day</a>.</p>
+
+<h2>4. If it was a break-in</h2>
+<p>Report it to the police first and keep the crime reference number. Your insurer will ask for it. Don't clean up more than you need to for safety until the police say it's fine.</p>
+
+<h2>5. Check your insurance</h2>
+<p>Many home insurance policies cover accidental glass breakage, sometimes as part of buildings cover. Check your policy and the excess before you claim. We can give you a written quote and an invoice to send to your insurer.</p>
+
+<h2>6. Getting the glass replaced</h2>
+<ul>
+<li><strong>Standard double glazed units</strong> are made to measure. We usually measure the same day you call and fit the new unit the next day.</li>
+<li><strong>Toughened safety glass</strong> is needed in and next to doors and in low-level glass near the floor. It is made to the exact size and takes about 3–4 days, with a faster option for an extra charge.</li>
+<li><strong>Obscure glass</strong> for bathrooms and front doors can be matched to what you have.</li>
+</ul>
+<p>In most cases the frame is fine and only the glass needs replacing, so you don't need a new window. See <a href="{R}services/double-glazed-glass-replacement/">double glazed glass replacement</a> and our <a href="{R}repair-prices/">repair prices</a>.</p>
+
+<h2>Need help now?</h2>
+<p>We are open 7 days a week, 7am to 10pm, and there is no call-out charge. Send a photo on WhatsApp or call {PHONE} for a free quote.</p>
+"""
+  },
+]
