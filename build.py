@@ -931,6 +931,12 @@ def build_service(s):
     if repair:
         service_steps = service_steps.replace("Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.", guarantee_text)
     fensa_note = f'<p>FENSA certification available through our registered partner, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>' if s["slug"] == "new-windows-doors" else ""
+    video_html = ""
+    v = s.get("video")
+    if v:
+        video_html = (f'<h2>{esc(v["title"])}</h2><figure class="svc-video rv"><video controls muted loop playsinline preload="none" '
+                      f'poster="{R}images/{v["poster"]}.webp" width="540" height="960"><source src="{R}{v["src"]}" type="video/mp4"></video>'
+                      f'<figcaption>{esc(v["caption"])}</figcaption></figure>')
     side = f'''<aside class="side">
  <div class="box navy"><h3>Free, no-obligation quote</h3><p>Send photos and rough sizes and we'll get back to you.</p><a class="btn btn-light" href="{R}contact/?service={s['slug']}">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
  <div class="box"><h3>{guarantee_heading}</h3><ul class="ticks prose" style="margin:0">{guarantee_items}<li>Fully insured</li><li>Free, no-obligation quotes</li></ul></div>
@@ -943,7 +949,7 @@ def build_service(s):
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  {repair_estimate(s["slug"], R) or prices_link}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
+  {repair_estimate(s["slug"], R) or prices_link}{video_html}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
   <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>{fensa_note}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}
   <h2>Questions</h2>{faq_html(faqs, R)}
@@ -956,6 +962,10 @@ def build_service(s):
     schema = [crumbs_schema(cr), faq_schema(faqs),
               {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"],
                "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}]
+    if v:
+        schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["caption"],
+                       "thumbnailUrl": DOMAIN + "/images/" + v["poster"] + ".webp", "contentUrl": DOMAIN + "/" + v["src"],
+                       "uploadDate": "2026-12-20", "duration": "PT13S"})
     page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9")
 
 def build_areas():

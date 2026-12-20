@@ -119,6 +119,7 @@ SERVICES = [
   {
     "slug": "roof-lanterns", "group": "Conservatories & roofs", "name": "Roof Lanterns", "short": "Roof lanterns", "tag": "Daylight for flat roofs and extensions",
     "icon": "skylight", "img": "card-roof-lanterns", "alt": "White roof lantern fitted on a flat roof",
+    "video": {"src": "videos/roof-lantern-flat-roof.mp4", "poster": "roof-lantern-video-poster", "title": "Roof lantern we fitted on a flat-roof extension", "caption": "A walk around one of our recent installs: a pyramid roof lantern on a flat-roof extension in London, with LED strip lighting around the inside."},
     "title": "Roof Lanterns London | Sam Double Glazing Ltd",
     "desc": "Roof lanterns supplied and fitted across London for flat-roof extensions, kitchens and orangeries. Free, no-obligation quotes — 07399 331633.",
     "intro": "A roof lantern is a glazed roof light that sits on a flat roof, flooding the room below with daylight — ideal for kitchen extensions and orangeries.",
