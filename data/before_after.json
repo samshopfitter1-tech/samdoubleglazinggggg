@@ -96,6 +96,16 @@
       "service": "window-door-repairs",
       "before": "/images/ba-window-hinge-top-before.webp",
       "after": "/images/ba-window-hinge-top-after.webp"
+    },
+    {
+      "before": "/images/ba-garage-to-window-before.webp",
+      "after": "/images/ba-garage-to-window-after.webp",
+      "title": "Garage door bricked up with a new window",
+      "area": "",
+      "description": "Up-and-over garage door taken out, wall built up and a new white uPVC window fitted.",
+      "service": [
+        "new-windows-doors"
+      ]
     }
   ]
 }
