@@ -32,7 +32,8 @@ SERVICES = [
   },
   {
     "slug": "tilt-and-turn-windows", "group": "Windows", "name": "Tilt and Turn Windows", "short": "Tilt and turn windows", "tag": "Tilt in for air, turn in to clean",
-    "icon": "window", "img": "card-upvc-windows-clean", "alt": "White uPVC window fitted by Sam Double Glazing Ltd",
+    "icon": "window", "img": "tilt-and-turn-poster", "alt": "White uPVC tilt and turn window opened inwards on one of our jobs",
+    "video": {"hero": True, "src": "videos/tilt-and-turn-window.mp4", "poster": "tilt-and-turn-poster", "duration": "PT20S", "title": "Tilt and turn window on one of our jobs", "caption": "One of our installs: the window tilts in at the top for air, then turns fully inwards for cleaning."},
     "title": "Tilt and Turn Windows London | uPVC & Aluminium | Sam Double Glazing",
     "desc": "Tilt and turn windows supplied and fitted across London in uPVC and aluminium. Safe ventilation, easy cleaning from inside, fire escape options. Free quotes — 07399 331633.",
     "intro": "A tilt and turn window opens two ways from one handle. Turn the handle halfway and the top tilts in a little for safe, secure ventilation. Turn it fully and the whole window swings inwards like a door, so you can clean the outside of the glass from inside. They are popular for flats, upstairs rooms, loft conversions and anywhere you can't easily reach the outside of the window.",
