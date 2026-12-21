@@ -62,6 +62,104 @@
       "category": "Doors",
       "area": "",
       "alt": "Anthracite grey door and large window fitted where a garage door was"
+    },
+    {
+      "image": "/images/work-white-french-doors-side-panels.webp",
+      "title": "White uPVC French doors with side panels",
+      "category": "French doors",
+      "area": "",
+      "alt": "White uPVC French doors with Georgian bars and matching glazed side panels"
+    },
+    {
+      "image": "/images/work-white-french-doors-fitted.webp",
+      "title": "White uPVC French doors",
+      "category": "French doors",
+      "area": "",
+      "alt": "Pair of white uPVC French doors fitted between two fixed side lights"
+    },
+    {
+      "image": "/images/work-french-doors-brick-extension.webp",
+      "title": "White uPVC French doors in a brick extension",
+      "category": "French doors",
+      "area": "",
+      "alt": "White uPVC French doors installed in a brick rear wall"
+    },
+    {
+      "image": "/images/work-white-windows-stone-wall.webp",
+      "title": "Replacement white uPVC windows",
+      "category": "Windows",
+      "area": "",
+      "alt": "New white uPVC casement windows fitted above a stone-clad wall"
+    },
+    {
+      "image": "/images/work-white-window-georgian-bars.webp",
+      "title": "White uPVC window with Georgian bars",
+      "category": "Windows",
+      "area": "",
+      "alt": "White uPVC window with Georgian bars and top openers"
+    },
+    {
+      "image": "/images/work-misted-glass-georgian-dartford.webp",
+      "title": "Misted glass replaced in Georgian windows",
+      "category": "Glass & repairs",
+      "area": "Dartford",
+      "alt": "Clear new double glazed units in white Georgian-bar windows after misted glass replacement"
+    },
+    {
+      "image": "/images/work-leaded-bay-window-ealing.webp",
+      "title": "Leaded double glazed bay window",
+      "category": "Windows",
+      "area": "Ealing",
+      "alt": "White uPVC bay window with leaded double glazed units"
+    },
+    {
+      "image": "/images/work-leaded-bay-window-corner.webp",
+      "title": "Leaded bay window",
+      "category": "Windows",
+      "area": "",
+      "alt": "White uPVC bay window with leaded top lights, seen from inside"
+    },
+    {
+      "image": "/images/work-leaded-windows-garden.webp",
+      "title": "Leaded double glazed windows",
+      "category": "Windows",
+      "area": "",
+      "alt": "White uPVC windows with leaded double glazing overlooking a garden"
+    },
+    {
+      "image": "/images/work-grey-window-interior.webp",
+      "title": "Grey uPVC window",
+      "category": "Windows",
+      "area": "",
+      "alt": "Grey uPVC window with a top-hung opener, viewed from inside"
+    },
+    {
+      "image": "/images/work-window-top-opener.webp",
+      "title": "Window opener and hinges",
+      "category": "Glass & repairs",
+      "area": "",
+      "alt": "White uPVC window open on new hinges"
+    },
+    {
+      "image": "/images/work-sash-style-window.webp",
+      "title": "Sash-style double glazed window",
+      "category": "Windows",
+      "area": "",
+      "alt": "White sash-style double glazed window fitted in a bay"
+    },
+    {
+      "image": "/images/work-obscure-glass-bathroom.webp",
+      "title": "Obscure glass bathroom window",
+      "category": "Glass & repairs",
+      "area": "",
+      "alt": "Decorative obscure double glazed unit in a bathroom window"
+    },
+    {
+      "image": "/images/work-frosted-glass-window.webp",
+      "title": "Frosted glass window units",
+      "category": "Glass & repairs",
+      "area": "",
+      "alt": "Frosted double glazed units in a white uPVC bathroom window"
     }
   ]
 }
