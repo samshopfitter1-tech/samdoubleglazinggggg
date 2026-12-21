@@ -259,7 +259,7 @@ SERVICES = [
     "title": "uPVC & Composite Front Doors London | Supplied & Fitted | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC and composite front and back doors supplied and fitted across London, with multi-point locking. Free quotes: 07399 331633.",
     "intro": "A new front door makes a home warmer, quieter and harder to break into. We measure, supply and fit made-to-measure uPVC and composite front and back doors across London, and take the old door and frame away.",
-    "offer": ["Composite front doors with a solid, timber-look finish", "uPVC front and back doors", "Side panels and top lights made to match", "Multi-point locking with an anti-snap cylinder option", "Clear, obscure or decorative glass", "Letterboxes, knockers, spy holes and door chains", "Old door and frame removed and taken away"],
+    "offer": ["<a href=\"{R}door-styles/\">Browse our door panel styles</a> — over 50 designs with model codes", "Composite front doors with a solid, timber-look finish", "uPVC front and back doors", "Side panels and top lights made to match", "Multi-point locking with an anti-snap cylinder option", "Clear, obscure or decorative glass", "Letterboxes, knockers, spy holes and door chains", "Old door and frame removed and taken away"],
     "benefits": ["Fewer draughts and a warmer hallway", "Multi-point locking on every door", "Made to measure, so it fits older openings properly", "10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years"],
     "faqs": [
       ("What is the difference between a uPVC and a composite door?", "A uPVC door is lighter and usually costs less. A composite door is thicker and heavier, with a solid core and a timber-look skin, so it feels more like a traditional wooden door. Both are fitted with multi-point locking. We'll show you both and you choose."),
@@ -343,7 +343,7 @@ SERVICES = [
     "title": "uPVC Door Panel Replacement London | New Door Panels Fitted | Sam Double Glazing Ltd",
     "desc": "Cracked, faded, damaged or dated uPVC door panels replaced across London. A new panel fitted into your existing door and frame. Free quotes: 07399 331633.",
     "intro": "If the frame and locks on your uPVC door are still good, there is no need to replace the whole door. We take out the cracked, faded or kicked-in panel and fit a new one into the same door, which changes the look of the door for much less than a new one.",
-    "offer": ["Damaged, cracked or faded door panels replaced", "Plain, moulded and part-glazed panel designs", "Panels with a cat flap", "Break-in damage made secure and repaired", "Glazed sections replaced with toughened glass", "Lock and hinges checked at the same visit"],
+    "offer": ["<a href=\"{R}door-styles/\">Browse our door panel styles</a> — over 50 designs with model codes", "Damaged, cracked or faded door panels replaced", "Plain, moulded and part-glazed panel designs", "Panels with a cat flap", "Break-in damage made secure and repaired", "Glazed sections replaced with toughened glass", "Lock and hinges checked at the same visit"],
     "benefits": ["Much cheaper than a new door", "The door looks new from the street", "Frame, hinges and locks stay as they are", "Send a photo and the panel size for a quick price"],
     "faqs": [
       ("Can any uPVC door have its panel replaced?", "Most can. The panel is held in by beads, the same way glass is. We measure the panel size and thickness and order a new one to fit."),

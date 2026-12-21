@@ -1424,6 +1424,32 @@ REPAIR_PAYMENTS = """<p>Free quotations. No call-out charge. The final price dep
 <p><strong>Repairs over £250:</strong> A 50% deposit is required upfront. The remaining 50% is due on completion.</p>
 <p>The threshold applies to the total repair quote, including all windows and doors in the job.</p>"""
 
+def build_door_styles():
+    import urllib.parse as _u
+    path = "door-styles/"; R = "../"
+    cr = [("Home", ""), ("Door styles", path)]
+    items = load_json("door_styles.json", {}).get("items") or []
+    cards = ""
+    for d in items:
+        wa = "https://wa.me/" + WHATSAPP + "?text=" + _u.quote(f"Hi Sam, I'd like a quote for door panel style {d['name']}. My postcode is ____.")
+        alt = f"uPVC door panel style {d['name']}" + (f" ({d['detail']})" if d['detail'] else "")
+        cards += (f'<figure class="dstyle rv"><div class="dsi">{img(R, d["img"], alt)}</div><figcaption><b>{esc(d["name"])}</b>'
+                  f'{("<span>" + esc(d["detail"]) + "</span>") if d["detail"] else ""}'
+                  f'<a class="btn btn-wa btn-sm" href="{wa}" target="_blank" rel="noopener">{ic("wa")}Quote this style</a></figcaption></figure>')
+    body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>uPVC Front Door &amp; Door Panel Styles</h1>
+ <p class="lead">Browse {len(items)} uPVC front door and door panel designs we supply and fit across London — classic white panel doors, half-glazed and arched designs, decorative leaded and bevelled glass, and woodgrain, black and grey finishes. Every style comes with a model code: tap <b>Quote this style</b> to send it to us on WhatsApp and we'll price it for your door.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service=front-doors">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+<section><div class="wrap"><div class="dstyles">{cards}</div>
+<div class="prose" style="margin-top:2rem"><h2>Choosing a door panel</h2>
+<p>We fit new uPVC front and back doors complete, or replace just the door panel in your existing door frame. Standard panels are 28mm thick and foam-filled for warmth. Sizes vary from door to door, so we always measure before ordering and confirm the model code with you.</p>
+<p>Designs marked <b>Model to confirm</b> are in our range but the model code still needs checking — quote the number shown (for example "Model to confirm 3") and we'll match it.</p>
+<p>See also our <a href="{R}services/front-doors/">uPVC &amp; composite front doors</a> and <a href="{R}services/door-panel-replacement/">door panel replacement</a> pages.</p></div></div></section>
+{cta_band(R, "front-doors")}'''
+    page(path, f"uPVC Front Door & Door Panel Styles London | {BRAND}",
+         f"Browse {len(items)} uPVC front door and door panel designs supplied and fitted across London. White, woodgrain, black and grey, with decorative glass. Quote any style on WhatsApp.",
+         body, schema=[crumbs_schema(cr)], priority="0.8")
+
 def build_prices():
     path = "repair-prices/"
     R = "../"
@@ -1766,6 +1792,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
