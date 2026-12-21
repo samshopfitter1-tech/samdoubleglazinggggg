@@ -1,20 +1,26 @@
 {
   "items": [
     {
-      "title": "Shattered toughened window glass replaced",
+      "title": "Shattered window glass replaced",
       "area": "",
-      "description": "A top-opening window with shattered toughened glass, fitted with a new clear toughened double glazed unit in the existing frame.",
-      "service": "toughened-safety-glass",
+      "description": "A top-opening window with shattered glass, measured the same day and fitted with a new clear toughened double glazed unit in the existing frame.",
+      "service": [
+        "toughened-safety-glass",
+        "emergency-glass-replacement"
+      ],
       "before": "/images/ba-toughened-window-before.webp",
       "after": "/images/ba-toughened-window-after.webp"
     },
     {
-      "title": "Shattered window glass replaced",
+      "title": "Old wooden front door replaced",
       "area": "",
-      "description": "A smashed top-opening window measured the same day and fitted with a new clear toughened double glazed unit in the existing frame.",
-      "service": "emergency-glass-replacement",
-      "before": "/images/ba-toughened-window-before.webp",
-      "after": "/images/ba-toughened-window-after.webp"
+      "description": "An old blue timber front door replaced with a new white uPVC door, frame and sill.",
+      "service": [
+        "new-windows-doors",
+        "front-doors"
+      ],
+      "before": "/images/ba-front-door-blue-before.webp",
+      "after": "/images/ba-front-door-blue-after.webp"
     },
     {
       "title": "Misted top and bottom panes replaced",
@@ -66,14 +72,6 @@
       "service": "double-glazed-glass-replacement",
       "before": "/images/ba-broken-glass-before.webp",
       "after": "/images/ba-broken-glass-after.webp"
-    },
-    {
-      "title": "Old front door replaced",
-      "area": "",
-      "description": "Worn painted front door replaced with a new white uPVC door.",
-      "service": "new-windows-doors",
-      "before": "/images/ba-front-door-before.webp",
-      "after": "/images/ba-front-door-after.webp"
     },
     {
       "title": "Garage door replaced",
