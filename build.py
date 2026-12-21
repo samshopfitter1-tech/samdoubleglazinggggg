@@ -240,7 +240,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <body{(' class="%s"' % body_class) if body_class else ""}>
 {header(R, path)}
 <main id="main">
-{"" if "g-ratings" in body else "<div class=\"rate-strip\"><div class=\"wrap\">" + rating_badges() + "</div></div>"}
+{"<div class=\"rate-strip\"><div class=\"wrap\">" + rating_badges() + "</div></div>"}
 {fill(body, R)}
 </main>
 {footer(R)}
@@ -941,7 +941,7 @@ def build_service(s):
         if gr:
             cards = "".join(f'<figure class="quote-card rv">{stars(5)}<blockquote>“{esc(r["text"])}”</blockquote><footer><b>{esc(r["name"])}</b><span>Google review</span></footer></figure>' for r in gr)
             glass_reviews = f'<h2>What customers say about our glass work</h2><div class="quotes">{cards}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a></p>'
-    rating_bar = rating_badges()
+    rating_bar = ""
     repair_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "window-door-repairs", "window-hinge-repair", "door-lock-repair", "emergency-glass-replacement"}
     glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
     repair = s["slug"] in repair_slugs or bool(s.get("repair"))
