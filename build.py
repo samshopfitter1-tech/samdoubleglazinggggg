@@ -506,7 +506,7 @@ def region_cards(R):
     return '<div class="region-list">' + ilf + "".join(f'<a class="region rv{" wide" if r["slug"] == "central-london" else ""}" href="{R}areas/{r["slug"]}/"><b>{r["name"]}</b><span>{", ".join(r["places"][:4])} and more</span></a>' for r in REGIONS) + "</div>"
 
 # ================================================================ PAGES
-HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "card-upvc-windows-clean", "White uPVC window with a top opener fitted by Sam Double Glazing Ltd"),
+HOME_SVC = [("uPVC Windows", "services/upvc-windows/", "upvc-green-bay-windows-french-doors", "Green uPVC bay windows with French doors fitted by Sam Double Glazing Ltd"),
             ("Aluminium Windows", "services/aluminium-windows/", "aluminium-window-green", "Green aluminium window fitted by Sam Double Glazing Ltd"),
             ("French Doors", "services/french-doors/", "hero-french-doors-clean", "Anthracite grey uPVC French doors with side panels fitted by Sam Double Glazing Ltd"),
             ("Bi-fold Doors", "services/bifold-doors/", "illus-bifold-doors", "Illustration of bi-fold doors partly folded"),
