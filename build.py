@@ -915,8 +915,7 @@ def build_service(s):
     rating_bar = speed_box = glass_reviews = ""
     if s["slug"] in ("misted-glass-replacement", "emergency-glass-replacement"):
         g_url = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
-        rating_bar = (f'<a class="g-rating" href="{g_url}" target="_blank" rel="noopener">{GOOGLE_G}<span class="st" aria-hidden="true">★★★★★</span>'
-                      f'<b>{GOOGLE_RATING} on Google</b><span>· {GOOGLE_REVIEW_COUNT} reviews</span></a>') if GOOGLE_RATING else ""
+        pass
         if s["slug"] == "emergency-glass-replacement":
             speed_box = ('<ul class="speed">'
                          f'<li>{ic("check")}<span><b>Same-day board-up</b> – we make your home safe and secure today</span></li>'
@@ -931,6 +930,14 @@ def build_service(s):
         if gr:
             cards = "".join(f'<figure class="quote-card rv">{stars(5)}<blockquote>“{esc(r["text"])}”</blockquote><footer><b>{esc(r["name"])}</b><span>Google review</span></footer></figure>' for r in gr)
             glass_reviews = f'<h2>What customers say about our glass work</h2><div class="quotes">{cards}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a></p>'
+    _g = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
+    _mjq = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "myjobquote"), "")
+    _gp = f'{GOOGLE_G}<span class="st" aria-hidden="true">★★★★★</span><b>5-star reviews on Google</b>'
+    _mp = '<span class="st" aria-hidden="true">★★★★★</span><b>5-star reviews on MyJobQuote</b>'
+    rating_bar = ('<div class="g-ratings">'
+                  + (f'<a class="g-rating" href="{_g}" target="_blank" rel="noopener">{_gp}</a>' if _g else f'<span class="g-rating">{_gp}</span>')
+                  + (f'<a class="g-rating" href="{_mjq}" target="_blank" rel="noopener">{_mp}</a>' if _mjq else f'<span class="g-rating">{_mp}</span>')
+                  + '</div>')
     repair_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "window-door-repairs", "window-hinge-repair", "door-lock-repair", "emergency-glass-replacement"}
     glass_slugs = {"misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement"}
     repair = s["slug"] in repair_slugs or bool(s.get("repair"))

@@ -1464,3 +1464,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .sw-nav{display:flex;justify-content:center;gap:.8rem;margin-top:.6rem}
 .sw-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#e2e7ee);background:#fff;color:#10294B;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px -10px rgba(16,41,75,.5)}
 @media(max-width:860px){.bagrid.swipe>.bacard{flex:0 0 86%;scroll-snap-align:center}}
+.g-ratings{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 .2rem}.g-ratings .g-rating{margin:0}
