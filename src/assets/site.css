@@ -1458,3 +1458,9 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .svc-fig{margin:1rem 0 2rem}.svc-fig img{width:100%;height:auto;border-radius:16px;display:block}.svc-fig figcaption{font-size:.92rem;color:var(--ink-2);margin-top:.6rem}
 .phero-img.tall video{width:auto;max-width:100%;height:auto;max-height:640px;border-radius:18px;display:block;background:#000}
 @media (max-width:860px){.phero-img.tall video{max-height:520px}}
+.bagrid.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.1rem;padding:0 4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:none}
+.bagrid.swipe::-webkit-scrollbar{display:none}
+.bagrid.swipe>.bacard{flex:0 0 calc((100% - 2.2rem)/3);scroll-snap-align:start}
+.sw-nav{display:flex;justify-content:center;gap:.8rem;margin-top:.6rem}
+.sw-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#e2e7ee);background:#fff;color:#10294B;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px -10px rgba(16,41,75,.5)}
+@media(max-width:860px){.bagrid.swipe>.bacard{flex:0 0 86%;scroll-snap-align:center}}

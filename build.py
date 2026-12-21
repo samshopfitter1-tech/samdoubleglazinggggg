@@ -553,7 +553,7 @@ def ba_items(service=None):
         out.append({"ratio": f"{_w}/{_h}", "b": b, "a": a, "title": it.get("title") or "Before and after", "area": it.get("area", ""), "desc": it.get("description", "")})
     return out
 
-def ba_cards(R, items):
+def ba_cards(R, items, swipe=False):
     cards = ""
     for it in items:
         cap = esc(it["title"]) + (f' — {esc(it["area"])}' if it["area"] else "")
@@ -561,12 +561,23 @@ def ba_cards(R, items):
  <button type="button" class="bai zoom" style="aspect-ratio:{it['ratio']}" aria-label="Enlarge before photo: {cap}">{img(R, it["b"], "Before: " + it["title"] + (", " + it["area"] if it["area"] else ""))}<em class="ba-lbl ba-b">Before</em><i class="zi">{ic("zoom")}</i></button>
  <button type="button" class="bai zoom" style="aspect-ratio:{it['ratio']}" aria-label="Enlarge after photo: {cap}">{img(R, it["a"], "After: " + it["title"] + (", " + it["area"] if it["area"] else ""))}<em class="ba-lbl ba-a">After</em><i class="zi">{ic("zoom")}</i></button>
 </div><figcaption><b>{cap}</b>{("<span>" + esc(it["desc"]) + "</span>") if it["desc"] else ""}</figcaption></figure>'''
+    if swipe:
+        nav = ('<div class="sw-nav"><button type="button" class="sw-btn" data-dir="-1" aria-label="Previous job">&#8249;</button>'
+               '<button type="button" class="sw-btn" data-dir="1" aria-label="Next job">&#8250;</button></div>')
+        js = """<script>(function(){var g=document.currentScript.previousElementSibling.previousElementSibling;if(!g)return;var paused=false,t;
+function step(d){var c=g.querySelector('.bacard');if(!c)return;var w=c.getBoundingClientRect().width+parseFloat(getComputedStyle(g).columnGap||16);
+var end=g.scrollLeft+g.clientWidth>=g.scrollWidth-5;if(d>0&&end){g.scrollTo({left:0,behavior:'smooth'})}else{g.scrollBy({left:d*w,behavior:'smooth'})}}
+function go(){clearInterval(t);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){if(!paused&&!document.hidden)step(1)},4500)}
+['mouseenter','touchstart','focusin'].forEach(function(e){g.addEventListener(e,function(){paused=true},{passive:true})});
+['mouseleave','touchend','focusout'].forEach(function(e){g.addEventListener(e,function(){setTimeout(function(){paused=false},3000)},{passive:true})});
+g.parentNode.querySelectorAll('.sw-btn').forEach(function(bt){bt.addEventListener('click',function(){step(+bt.dataset.dir);go()})});go()})();</script>"""
+        return f'<div class="bagrid swipe">{cards}</div>{nav}{js}'
     return f'<div class="bagrid">{cards}</div>'
 
 def before_after(R, service=None, heading="Before &amp; After", wrap=True, limit=None, more=False):
     items = ba_items(service)[:limit]
     if not items: return ""
-    inner = f'''<div class="ctitle"><h2>{heading}</h2><p>Real jobs, photographed before and after. Tap a photo to enlarge it.</p></div>{ba_cards(R, items)}{f'<p class="center" style="margin-top:1.4rem"><a class="link" href="{R}our-work/">See more before &amp; after jobs {ic("arrow")}</a></p>' if more else ""}'''
+    inner = f'''<div class="ctitle"><h2>{heading}</h2><p>Real jobs, photographed before and after. Tap a photo to enlarge it.</p></div>{ba_cards(R, items, swipe=more)}{f'<p class="center" style="margin-top:1.4rem"><a class="link" href="{R}our-work/">See more before &amp; after jobs {ic("arrow")}</a></p>' if more else ""}'''
     return f'<section class="ba-sec"><div class="wrap">{inner}</div></section>' if wrap else inner
 
 OPTIONS = [("window", "New Windows &amp; Doors", "Installation and replacement of uPVC and aluminium windows, French, patio and bi-fold doors.", "services/new-windows-doors/"),
@@ -778,7 +789,7 @@ def build_home():
  <span class="dprev-txt"><b>Design your window or door in 3D</b><span>Choose the style, colour, glass and handles, see it from outside, then send the design with your quote — no need to type it all again.</span>
  <span class="btn btn-primary">{ic("window")}Design Your Window or Door</span></span></a></div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
-    body = hero + options + symptom_links(R) + before_after(R, limit=2, more=True, heading="Our Recent Work") + reviews + tool + trust_row(R) + services + faq_quote + why + areas
+    body = hero + options + symptom_links(R) + before_after(R, limit=None, more=True, heading="Our Recent Work") + reviews + tool + trust_row(R) + services + faq_quote + why + areas
     page("", f"Double Glazing London & Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
          body, schema=[business_schema(), faq_schema([(q, a) for q, a in faqs])], priority="1.0")
