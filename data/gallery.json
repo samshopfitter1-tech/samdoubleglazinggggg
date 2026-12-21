@@ -128,10 +128,10 @@
     },
     {
       "image": "/images/work-grey-window-interior.webp",
-      "title": "Grey uPVC window",
+      "title": "White uPVC window",
       "category": "Windows",
       "area": "",
-      "alt": "Grey uPVC window with a top-hung opener, viewed from inside"
+      "alt": "White uPVC window with a top-hung opener, viewed from inside"
     },
     {
       "image": "/images/work-window-top-opener.webp",
@@ -146,20 +146,6 @@
       "category": "Windows",
       "area": "",
       "alt": "White sash-style double glazed window fitted in a bay"
-    },
-    {
-      "image": "/images/work-obscure-glass-bathroom.webp",
-      "title": "Obscure glass bathroom window",
-      "category": "Glass & repairs",
-      "area": "",
-      "alt": "Decorative obscure double glazed unit in a bathroom window"
-    },
-    {
-      "image": "/images/work-frosted-glass-window.webp",
-      "title": "Frosted glass window units",
-      "category": "Glass & repairs",
-      "area": "",
-      "alt": "Frosted double glazed units in a white uPVC bathroom window"
     }
   ]
 }
