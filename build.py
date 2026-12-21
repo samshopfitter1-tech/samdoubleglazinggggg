@@ -723,7 +723,7 @@ def build_home():
   <div class="hero2-txt">
    <h1>Double Glazing London</h1>
    <p class="hero2-kicker">Windows, Doors, Installation &amp; Repairs</p>
-   <ul class="hero-trust"><li>{ic("star")}<b>5.0</b>&nbsp;Google</li><li>{ic("shield")}10-yr <span class="ht-x">glass </span>guarantee</li><li>{ic("check")}Fully insured</li></ul>
+   <ul class="hero-trust"><li>{ic("shield")}10-yr <span class="ht-x">glass </span>guarantee</li><li>{ic("check")}Fully insured</li></ul>
    <div class="hero-quote-actions">
     <a class="hero-design-cta" href="{R}design-your-window/"><b>Design Your Windows &amp; Doors</b><span>Create your design and get a free quote</span></a>
     <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
