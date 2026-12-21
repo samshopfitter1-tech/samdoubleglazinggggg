@@ -297,7 +297,7 @@ SERVICES = [
   },
   {
     "slug": "draughty-window-seal-replacement", "group": "Glass & repairs", "name": "Draughty Window & Door Seal Replacement", "short": "Draughty windows & seals", "tag": "Worn rubber seals and gaps fixed", "menu": False, "repair": True,
-    "icon": "leaf", "img": "work-rosewood-window", "alt": "Rosewood uPVC casement window closed tight in its frame",
+    "icon": "leaf", "img": "illus-worn-window-seal", "alt": "Illustration: a worn, cracked rubber seal coming loose from a white uPVC window",
     "title": "Draughty Windows & Door Seal Replacement London | Sam Double Glazing Ltd",
     "desc": "Draughty uPVC and aluminium windows and doors fixed across London: worn rubber seals replaced, hinges and locks adjusted so they close tight. Free quotes: 07399 331633.",
     "intro": "Feeling a draught or hearing wind whistle through a closed window or door? The rubber seals have usually flattened or shrunk with age, or the window no longer pulls tight against the frame. We replace the seals and adjust the hinges and locks so it closes firmly again.",
