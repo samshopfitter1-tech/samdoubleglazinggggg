@@ -92,14 +92,40 @@ SERVICES = [
   {
     "slug": "bifold-doors", "group": "Doors", "name": "Bi-fold Doors", "short": "Bi-fold doors", "tag": "Open the whole wall to the garden",
     "icon": "bifold", "img": "illus-bifold-doors", "alt": "Charcoal aluminium bi-fold doors folded open onto a garden patio",
-    "title": "Bifold Doors London | Sam Double Glazing Ltd",
-    "desc": "Aluminium bi-fold doors supplied and fitted across London. Fold the whole wall open to the garden. Free quotes — 07399 331633.",
+    "h1": "Aluminium Bifold Doors",
+    "title": "Aluminium Bifold Doors London & Essex | Supplied & Fitted | Sam Double Glazing",
+    "desc": "Aluminium bifold doors supplied and fitted across London and Essex. 2 to 6 panel layouts, made to measure, 10-year frame guarantee. Free quotes: 07399 331633.",
+    "extra": """
+<h2>Bifold door sizes and panel layouts</h2>
+<p>Bifold doors are made to measure, so the layout starts from the width of your opening. We keep each panel between about 600 mm and 1,000 mm wide: narrower than that and the doors look busy, wider and each leaf gets heavy to fold. As a rough guide:</p>
+<ul class="ticks">
+ <li><strong>Around 1.8 m wide:</strong> 2 or 3 panels</li>
+ <li><strong>Around 2.4 m wide:</strong> 3 panels</li>
+ <li><strong>Around 3 m wide:</strong> 3 or 4 panels</li>
+ <li><strong>Around 3.6 m wide:</strong> 4 or 5 panels</li>
+ <li><strong>Around 4.8 m wide:</strong> 5 or 6 panels</li>
+</ul>
+<p>With three panels you have two choices. All three can fold together to one side, which clears the whole opening. Or two can fold while the third works as an independent everyday door (a traffic door), hinged on the left or the right. You also choose whether the doors fold inwards or outwards and which side they stack on. We confirm the final layout at the free survey.</p>
+<p>Want to see it first? Build your doors in our <a href="{R}design-your-window/">3D configurator</a>, pick the number of panels and the colour, and send the design to us.</p>
+<h2>Bifold doors or sliding doors?</h2>
+<p>Bifolds open almost the full width, so the room and the garden become one space in summer. The trade-off is more frame: every panel has its own uprights, so there is a little less glass when the doors are shut. <a href="{R}services/aluminium-sliding-doors/">Aluminium sliding doors</a> are the opposite. They have larger panes and a clearer view when closed, but one panel always stays in the opening. If the doors will be open on most warm days, choose bifolds. If you mainly want the view and the light all year, choose sliders. Our <a href="{R}blog/bifold-vs-sliding-vs-french-doors/">bifold, sliding and French doors guide</a> compares all three.</p>
+<h2>How much do bifold doors cost?</h2>
+<p>The price depends on the width and height of the opening, the number of panels, the colour, the glass and the threshold. Because every set is made to order, we give a fixed written price after measuring. For a quick estimate, send the opening size, your postcode and a photo on WhatsApp, or send a design from the configurator: designs sent between 7am and 10pm get an estimate within an hour.</p>
+<h2>From survey to fitting</h2>
+<p>We survey free of charge, usually the next day. If the doors are going into a new extension, we work with your builder to agree the opening size and threshold before anything is manufactured. The doors are then made to measure, and we confirm the lead time with your quote. Our own team fits them and clears away afterwards. Frames are guaranteed for 10 years, glass for 10 years and locking mechanisms for 5 years.</p>
+<h2>Bifold doors across London and Essex</h2>
+<p>From our base in Ilford we fit bifold doors across <a href="{R}areas/east-london/">East London</a> and the rest of <a href="{R}areas/">London</a>, and into Essex, including <a href="{R}double-glazing-romford/">Romford</a>, <a href="{R}double-glazing-hornchurch/">Hornchurch</a>, <a href="{R}double-glazing-upminster/">Upminster</a>, <a href="{R}double-glazing-brentwood/">Brentwood</a>, <a href="{R}double-glazing-chelmsford/">Chelmsford</a>, Loughton and Chigwell.</p>
+""",
     "intro": "Bi-fold doors fold back like a concertina so you can open almost the whole width of the room to the garden — perfect for kitchens, extensions and summer.",
     "offer": ["Aluminium bi-fold doors", "2 to 6 panel layouts", "Fold inward or outward, to the left or right", "A 'traffic door' for everyday use", "Low threshold options", "Colours including black, anthracite grey and white"],
     "benefits": ["Opens the full width of the opening", "Brings the garden into the room", "Secure locking on every panel", "Warm double glazed panels"],
     "faqs": [
       ("What is a traffic door?", "A single panel that opens on its own, like a normal door, so you don't have to fold the whole set back for everyday use."),
       ("How many panels do I need?", "It depends on the width of the opening — we keep each panel a sensible width so the doors look right and run smoothly, and we'll recommend a layout with your quote."),
+      ("Are bifold doors better than sliding doors?", "Neither is better for every home. Bifolds open almost the full width of the opening. Sliding doors have bigger panes and slimmer sightlines when closed. See our <a href=\"{R}blog/bifold-vs-sliding-vs-french-doors/\">comparison guide</a>."),
+      ("Do you fit uPVC bifold doors?", "We supply bifold doors in aluminium only. Aluminium is stronger, so the frames can be slimmer and the panels stay square as they fold."),
+      ("Can you fit bifold doors in a new extension?", "Yes. We agree the opening size and threshold with your builder first, then measure once the opening is formed, before the doors are made."),
+      ("What guarantee comes with bifold doors?", "Frames 10 years, glass 10 years and locking mechanisms 5 years. We are fully insured."),
     ],
   },
   {
@@ -163,9 +189,14 @@ SERVICES = [
     ],
   },
   {
-    "slug": "misted-glass-replacement", "group": "Glass & repairs", "name": "Misted Double Glazing Repair in London", "short": "Misted glass replacement", "tag": "Clear glass again — no new window needed",
+    "slug": "misted-glass-replacement", "group": "Glass & repairs", "name": "Misted Double Glazing Repair in London", "h1": "Misted & Blown Double Glazing Repairs in London", "short": "Misted glass replacement", "tag": "Clear glass again — no new window needed",
     "icon": "glass", "img": "card-misted-glass", "alt": "Misted window before and the same window clear after the sealed glass units were replaced",
-    "title": "Misted Double Glazing Repair London | Free Quote | Sam",
+    "title": "Misted & Blown Double Glazing Repairs London | Free Quote",
+    "extra": """
+<h2>How much does a misted or blown unit cost to replace?</h2>
+<p><strong>Double glazed window units cost from £80 to £250 fitted, depending on size.</strong> Toughened safety glass, patterned glass and door-sized units cost more. Quotes are free, there is no call-out charge, and the new glass is guaranteed for 10 years. See the <a href="{R}repair-prices/">repair price guide</a> for the full list.</p>
+<p>In Ilford? Read <a href="{R}misted-double-glazing-repairs-ilford/">misted double glazing repairs in Ilford</a>.</p>
+""",
     "desc": "Misted double glazing repair in Ilford, East London and nearby Essex. Replace foggy or blown glass without changing sound frames. Free quote: 07399 331633.",
     "intro": "Are your double glazed windows cloudy, foggy or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair in Ilford, East London and nearby Essex, including Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
@@ -173,7 +204,8 @@ SERVICES = [
     "faqs": [
       ("Why is my double glazing misty between the panes?", "The seal around the unit has failed and moist air has got in. Wiping won't help — the unit needs replacing. Our <a href=\"{R}blog/misted-double-glazing-how-to-fix-it/\">misted glass guide</a> explains more."),
       ("Do I need a whole new window?", "Usually not. If the frame is sound, we just replace the sealed glass unit."),
-      ("How much does misted double glazing repair cost?", "The price depends on the glass size, thickness, safety glass requirements and access. Send photos, approximate sizes and your postcode for a free tailored quote before booking."),
+      ("How much does misted double glazing repair cost?", "As a guide, a double glazed window unit costs from £80 to £250 fitted, depending on size. Thickness, safety glass and access also affect the price. Send photos, approximate sizes and your postcode for a free quote before booking."),
+      ("What is a blown double glazed unit?", "It is the same thing as a misted unit. The edge seal has failed, damp air has got between the panes and the unit no longer insulates as it should. The cure is a new sealed unit in the existing frame."),
       ("Can you remove condensation from between the glass panes?", "Condensation between panes usually means the sealed unit has failed. We replace the failed unit rather than just cleaning the glass. Condensation on the room-facing surface may instead be a ventilation issue."),
       ("How long does glass replacement take?", "We confirm the lead time when quoting. Once the made-to-measure sealed unit is ready, fitting can usually be completed in one visit."),
       ("Do you repair other window faults?", "Yes. We also provide <a href=\"{R}services/window-door-repairs/\">window and door repairs</a>, including faulty hinges and locking mechanisms. We assess whether repair or replacement is appropriate."),
@@ -185,7 +217,7 @@ SERVICES = [
     "figure": {"img": "frosted-glass-unit-fitted", "alt": "New frosted (obscure) double glazed unit fitted in a white uPVC window", "title": "Frosted and obscure glass", "caption": "A new frosted double glazed unit we fitted for privacy. We supply clear, frosted and patterned obscure glass, with toughened safety glass where it is needed."},
     "title": "Double Glazed Glass Replacement London | Sam Double Glazing",
     "desc": "Replace broken or cracked double glazed glass in Ilford, East London and nearby Essex without replacing sound frames. Free quotes: 07399 331633.",
-    "intro": "We replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
+    "intro": "Our glaziers replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
     "offer": ["Broken and cracked glass units replaced", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
     "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 7am – 10pm"],
     "faqs": [
@@ -194,17 +226,29 @@ SERVICES = [
     ],
   },
   {
-    "slug": "window-door-repairs", "group": "Glass & repairs", "name": "Window & Door Repairs", "short": "Window & door repairs", "tag": "Hinges, locks, handles and dropped doors",
+    "slug": "window-door-repairs", "group": "Glass & repairs", "name": "Window & Door Repairs", "h1": "Double Glazing Repairs", "short": "Window & door repairs", "tag": "Hinges, locks, handles and dropped doors",
     "icon": "wrench", "img": "card-window-hinge", "alt": "Rusted window hinge before and new hinge after",
     "figure": {"img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side", "title": "Dropped doors that rub on the floor", "caption": "Illustration. When a uPVC door drops, the bottom corner on the lock side starts to drag on the sill and the locks stop lining up. We realign and re-pack the door so it closes and locks freely again."},
-    "title": "Window & Door Repairs East London | Sam Double Glazing",
-    "desc": "uPVC window and door repairs in Ilford, East London and nearby Essex. Hinges, locks, handles and draughts fixed. Free quotes: 07399 331633.",
-    "intro": "Based in Ilford, we repair uPVC and aluminium windows and doors across London and nearby Essex, including Dagenham, Loughton and Chigwell. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, and adjust dropped doors.",
+    "title": "Double Glazing Repairs East London | Window & Door Repairs | Sam Double Glazing",
+    "desc": "Double glazing repairs in Ilford, East London and nearby Essex: uPVC window and door hinges, locks, handles and misted glass fixed. Free quotes: 07399 331633.",
+    "intro": "Based in Ilford, we carry out double glazing repairs on uPVC and aluminium windows and doors across London and nearby Essex, including Dagenham, Loughton and Chigwell. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, adjust dropped doors and change misted glass units.",
+    "extra": """
+<h2>uPVC window repairs</h2>
+<p>A window that drops, sticks or will not pull in tight usually needs <a href="{R}services/window-hinge-repair/">new hinges</a>. A handle that spins or will not turn points to the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a>. A whistle or a draught from a closed window is normally a <a href="{R}services/draughty-window-seal-replacement/">worn seal</a>. And mist between the panes means the glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>, with the frame left in place.</p>
+<h2>uPVC door repairs</h2>
+<p>Doors that catch on the sill, need lifting to lock or have a floppy handle are covered on our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a> page. For gearboxes, cylinders and multi-point locks, see <a href="{R}services/door-lock-repair/">door lock repair and replacement</a>. Sliding doors have their own page: <a href="{R}services/patio-door-repair/">patio door repair</a>.</p>
+<h2>Double glazing repair costs</h2>
+<p>Typical fitted prices for glass units, hinges, handles and lock mechanisms are listed on our <a href="{R}repair-prices/">repair price guide</a>. Quotes are free and there is no call-out charge. Send a photo and your postcode and we will give you a fixed price before any work starts.</p>
+<h2>Local double glazing repairs</h2>
+<p><a href="{R}double-glazing-repairs-ilford/">Double glazing repairs in Ilford</a> · <a href="{R}double-glazing-repairs-romford/">Double glazing repairs in Romford</a> · <a href="{R}window-repairs-dagenham/">Dagenham</a> · <a href="{R}window-repairs-loughton/">Loughton</a> · <a href="{R}window-repairs-chigwell/">Chigwell</a></p>
+""",
     "offer": ["<strong>Hinges</strong> — stiff, sagging or broken hinges replaced", "<strong>Locks and handles</strong> — faulty multi-point locks and snapped handles", "<strong>Dropped uPVC doors</strong> — adjusted and re-packed so they close and lock", "<strong>Patio and sliding doors</strong> — rollers and tracks repaired", "<strong>Draughty frames</strong> — seals and gaskets replaced"],
     "benefits": ["Usually far cheaper than replacing", "Security restored", "Draughts and leaks stopped", "Send a photo for a quick price"],
     "faqs": [
       ("My uPVC door has dropped and won't lock — do I need a new one?", "Usually not. A dropped door can normally be adjusted and re-packed so it closes and locks properly again."),
       ("Can you repair windows you didn't fit?", "Yes — we repair most uPVC and aluminium windows and doors, whoever fitted them."),
+      ("Is it worth repairing 20 or 25-year-old double glazing?", "Usually, yes. If the frames are still straight and solid, new glass units, hinges and locks give the windows many more years for much less than replacing them. If the frames themselves have failed, we will tell you and quote for new ones."),
+      ("How much do double glazing repairs cost?", "It depends on the part. Typical fitted prices are on our <a href=\"{R}repair-prices/\">repair price guide</a>, and every quote is free with no call-out charge."),
     ],
   },
   {
@@ -222,10 +266,11 @@ SERVICES = [
     ],
   },
   {
-    "slug": "door-lock-repair", "group": "Glass & repairs", "name": "Door Lock & Mechanism Repair", "short": "Door lock repair", "tag": "uPVC doors that won't lock or open",
+    "slug": "door-lock-repair", "group": "Glass & repairs", "name": "Door Lock & Mechanism Repair", "h1": "uPVC Door Lock Repair & Replacement", "short": "Door lock repair", "tag": "uPVC doors that won't lock or open",
     "icon": "door", "img": "door-handle-spinning-poster", "alt": "uPVC door handle spinning loosely because the lock mechanism has failed",
     "video": {"hero": True, "src": "videos/door-handle-spinning.mp4", "poster": "door-handle-spinning-poster", "title": "A uPVC door handle that spins without locking", "duration": "PT4S", "caption": "Video from one of our call-outs: the handle turns freely but the door will not lock or open properly. This usually means the gearbox or the handle spindle has failed, and we replace it."},
-    "title": "uPVC Door Lock Repair London | Multi-Point Mechanisms | Sam Double Glazing Ltd",
+    "title": "uPVC Door Lock Repair & Replacement London | Multi-Point Locks | Sam Double Glazing",
+    "extra": """<p>Door catching on the sill, draughty or damaged as well? See all our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a>.</p>""",
     "desc": "uPVC and composite door locks, multi-point mechanisms (gearboxes), handles and cylinders repaired and replaced across London. Free quotes: 07399 331633.",
     "intro": "When a uPVC door won't lock, the handle goes floppy or you have to lift it hard, the problem is usually the multi-point mechanism or a door that has dropped. We find the cause, fix the door's alignment and replace only the parts that have failed.",
     "offer": ["Multi-point locking mechanisms (gearboxes) replaced", "Floppy or snapped handles replaced", "Euro cylinders replaced, including anti-snap cylinders", "Dropped doors adjusted so the lock lines up again", "Hinges and keeps adjusted or replaced", "uPVC, composite, French and patio doors"],
@@ -237,12 +282,58 @@ SERVICES = [
     ],
   },
   {
-    "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Broken Glass Replacement & Emergency Board-Up", "short": "Emergency glass replacement", "tag": "Boarded up today, measured today, fitted next day",
+    "slug": "upvc-door-repairs", "group": "Glass & repairs", "name": "uPVC Door Repairs", "short": "uPVC door repairs", "tag": "Dropped doors, locks, handles and hinges fixed", "repair": True,
+    "icon": "door", "img": "ba-front-door-blue-after", "alt": "White uPVC front door fitted by Sam Double Glazing Ltd",
+    "figure": {"img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side", "title": "The most common fault: a dropped door", "caption": "Illustration. When a uPVC door drops, the bottom corner on the lock side drags on the sill and the locking points stop lining up with the frame."},
+    "h1": "uPVC Door Repairs in London & East London",
+    "title": "uPVC Door Repairs London | Locks, Hinges & Dropped Doors | Sam Double Glazing",
+    "desc": "uPVC and composite door repairs in London: dropped doors, failed multi-point locks, handles, hinges and panels fixed. Open 7 days. Call 07399 331633.",
+    "intro": "A uPVC door that catches, will not lock or lets in a draught can nearly always be repaired. From our base in Ilford we fix front doors, back doors and French doors across East London and the rest of London, replacing only the parts that have failed.",
+    "offer": ["<strong>Dropped doors</strong> realigned and re-packed (toe and heeled) so they close without lifting", "<strong>Multi-point locks and gearboxes</strong> <a href=\"{R}services/door-lock-repair/\">repaired or replaced</a>",
+              "<strong>Cylinders</strong> replaced, with an anti-snap option", "<strong>Handles</strong> that are floppy, stiff or snapped replaced", "<strong>Hinges</strong> adjusted or replaced",
+              "<strong>Door panels</strong> that are cracked, faded or kicked in <a href=\"{R}services/door-panel-replacement/\">replaced</a>", "<strong>Seals</strong> replaced to stop draughts and rattles",
+              "<strong>Door glass</strong> that is misted or broken replaced with toughened units"],
+    "benefits": ["Far cheaper than a new door when the frame is sound", "The door locks properly again, so the house is secure", "We fix the cause, not just the symptom", "Parts fitted during repairs guaranteed for 5 years, glass for 10 years", "Free quote from a photo and no call-out charge"],
+    "extra": """
+<h2>What is wrong with your uPVC door?</h2>
+<p>Most faults show up as one of a handful of symptoms. Here is what each one usually means.</p>
+<ul class="ticks">
+ <li><strong>It catches on the sill or frame.</strong> The door has dropped on the lock side. The glass or panel inside a uPVC door acts as its brace, and when the packers holding it slip, the door sags. We re-pack it diagonally (called toe and heeling) and adjust the hinges.</li>
+ <li><strong>You have to lift the door or the handle hard to lock it.</strong> The hooks and bolts no longer line up with the keeps in the frame, again usually because the door has dropped. Forcing it is what breaks the gearbox, so get it adjusted early.</li>
+ <li><strong>The handle is floppy or does not spring back.</strong> Either the springs in the handle have gone or the gearbox behind it has failed.</li>
+ <li><strong>The key will not turn, or turns without locking.</strong> The cylinder or the gearbox has failed. If the door is stuck shut, do not force it: call us.</li>
+ <li><strong>There is a draught or a rattle when it is shut.</strong> The seals have flattened or the door is not pulling in tight against the frame.</li>
+ <li><strong>It sticks in hot weather.</strong> uPVC expands in the sun, dark colours most of all. A small adjustment gives it the clearance it needs.</li>
+</ul>
+<h2>Repair or a new door?</h2>
+<p>If the frame is straight and the door itself is not warped or split, a repair is the sensible choice: the parts that wear out (lock, handles, hinges, seals, panel and glass) can all be replaced on their own. A new door makes sense when the frame is damaged, the door has bowed, or parts for an old lock are no longer made. In that case we can show you <a href="{R}services/front-doors/">new uPVC and composite doors</a>. We will always tell you which it is before you spend anything.</p>
+<h2>How a uPVC door repair works</h2>
+<p>Send a photo of the whole door, a close-up of the metal strip on its edge, and a line about what it does. Many repairs can be priced from that. Adjustments, handles and cylinders are normally done in one visit. If a gearbox or hinge has to be ordered, we confirm the return date with you. Door glass has to be toughened, which takes about 3 to 4 days to make.</p>
+<p>We are open 7 days a week, 7am to 10pm. Repairs up to £250 need no deposit and are paid for on completion. Typical prices are on our <a href="{R}repair-prices/">repair price guide</a>.</p>
+<h2>uPVC door repairs near you</h2>
+<p>We cover all of London, with most of our door repairs in East London and nearby Essex: <a href="{R}double-glazing-repairs-ilford/">Ilford</a>, <a href="{R}double-glazing-repairs-romford/">Romford</a>, <a href="{R}window-repairs-dagenham/">Dagenham</a>, <a href="{R}double-glazing-barking-dagenham/">Barking</a>, <a href="{R}double-glazing-walthamstow/">Walthamstow</a>, <a href="{R}double-glazing-hornchurch/">Hornchurch</a>, <a href="{R}window-repairs-loughton/">Loughton</a> and <a href="{R}window-repairs-chigwell/">Chigwell</a>. For sliding doors see <a href="{R}services/patio-door-repair/">patio door repair</a>.</p>
+""",
+    "faqs": [
+      ("Why has my uPVC door dropped?", "The glass or panel in the door holds it square. Over the years the packers under it settle or slip, and the hinges wear, so the lock side sinks a few millimetres. Re-packing the door and adjusting the hinges lifts it back."),
+      ("My uPVC door will not lock. Is it the lock or the door?", "Often both. A dropped door stops the locking points lining up, and forcing the handle then damages the gearbox. We realign the door first and replace the mechanism only if it has failed."),
+      ("How much does a uPVC door repair cost?", "It depends on what has failed. Typical fitted prices are on our <a href=\"{R}repair-prices/\">repair price guide</a>. Quotes are free and there is no call-out charge."),
+      ("Can a uPVC door be adjusted without new parts?", "Yes, very often. If nothing is broken, realigning the door and adjusting the hinges and keeps is all it needs."),
+      ("Do you repair composite doors too?", "Yes. We repair locks, handles, cylinders and hinges on composite doors as well as uPVC doors."),
+      ("How quickly can you repair my door?", "We are open 7 days a week, 7am to 10pm. Adjustments, handles and cylinders are normally done in one visit. If a part has to be ordered, we confirm the return date with you."),
+    ],
+  },
+  {
+    "slug": "emergency-glass-replacement", "group": "Glass & repairs", "name": "Broken Glass Replacement & Emergency Board-Up", "h1": "Emergency Glazier: Broken Glass Replacement & Board-Up", "short": "Emergency glass replacement", "tag": "Boarded up today, measured today, fitted next day",
     "icon": "glass", "img": "emergency-board-up-door", "alt": "Sliding door with broken glass made safe and secure with a timber emergency board-up", "emergency": True,
     "video": {"src": "videos/broken-door-glass-replaced-v2.mp4", "poster": "broken-door-glass-video-poster", "duration": "PT34S", "title": "Broken back door glass replaced", "caption": "One of our jobs from start to finish: the broken back door glass, the new sealed unit being fitted (sped up), and the finished door."},
-    "title": "Broken Window Glass Replacement & Board-Up London | Sam Double Glazing Ltd",
-    "desc": "Broken or smashed window or door glass? Same-day board-up, measured the same day and new glass fitted the next day across London. Open 7 days, 7am–10pm. Call 07399 331633.",
-    "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call or WhatsApp a photo. We can board it up the same day so your home is safe and secure, measure the glass the same day, and fit the new sealed unit the next day in most cases.",
+    "title": "Emergency Glazier London | Broken Glass & Same-Day Board-Up | Sam Double Glazing",
+    "desc": "Emergency glazier for broken window and door glass in London. Same-day board-up, measured same day, glass fitted next day. Open 7 days 7am–10pm: 07399 331633.",
+    "intro": "Broken window or door glass after a break-in, an accident or storm damage? Call our emergency glaziers or WhatsApp a photo. We can board it up the same day so your home is safe and secure, measure the glass the same day, and fit the new sealed unit the next day in most cases.",
+    "extra": """
+<h2>Emergency glazier hours</h2>
+<p>Our glaziers answer the phone and attend from 7am to 10pm, seven days a week. We are not a 24-hour service. If glass breaks overnight, WhatsApp a photo and your postcode: late messages are answered by 8am.</p>
+<p>In East London? See our local page: <a href="{R}emergency-glazier-east-london/">emergency glazier in East London</a>, covering Ilford, Romford, Barking, Dagenham and Walthamstow.</p>
+""",
     "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
     "benefits": ["No call-out charge and a free quote", "Open 7 days a week, 7am – 10pm", "Same-day board-up to keep your home secure", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
     "faqs": [
@@ -251,6 +342,7 @@ SERVICES = [
       ("Do I need toughened glass?", "Building rules require safety glass in some places, such as glass in and next to doors and low-level glass near the floor. We'll tell you which type your window or door needs when we measure."),
       ("Can I claim on my insurance?", "Many home insurance policies cover accidental glass breakage. We can give you a written quote and invoice to send to your insurer."),
       ("Can you board up a broken window today?", "Yes. If the glass can't be replaced straight away, we board the opening up the same day so your home is safe and secure until the new glass is fitted."),
+      ("Are you a 24-hour emergency glazier?", "No. We are open 7 days a week from 7am to 10pm. WhatsApp messages sent overnight are answered by 8am."),
     ],
   },
   {
@@ -324,10 +416,19 @@ SERVICES = [
     ],
   },
   {
-    "slug": "cat-flap-in-glass", "group": "Glass & repairs", "name": "Cat Flap in Glass Doors & Windows", "short": "Cat flap in glass", "tag": "A new glass unit made with the hole in it", "menu": False, "repair": True, "glass": True,
+    "slug": "cat-flap-in-glass", "group": "Glass & repairs", "name": "Cat Flap in Glass Doors & Windows", "h1": "Cat Flap Fitter London: Cat Flaps in Glass Doors & Windows", "short": "Cat flap in glass", "tag": "A new glass unit made with the hole in it", "menu": False, "repair": True, "glass": True,
     "icon": "glass", "img": "card-back-door", "alt": "White uPVC back door with a glazed upper panel",
-    "title": "Cat Flap in Glass Doors & Windows London | Double Glazed Units | Sam Double Glazing Ltd",
-    "desc": "Cat flaps fitted in double glazed doors and windows across London. We make a new toughened glass unit with the hole in it and fit it into your existing frame. Free quotes: 07399 331633.",
+    "title": "Cat Flap Fitter London | Cat Flaps in Glass Doors & Windows",
+    "desc": "Cat flap fitter for glass doors, patio doors and double glazed windows across London. New toughened unit made with the hole, fitted in 3–4 days. 07399 331633.",
+    "extra": """
+<h2>How a cat flap is fitted in double glazing</h2>
+<p>We are glaziers, so the cat flap goes in the right way. First we measure the glass unit in your door or window and agree where the flap will sit. A new toughened double glazed unit is then made with the hole already cut and sealed, which takes about 3 to 4 days. On the day, the old unit comes out, the new one goes in with the flap fixed in place, and the old glass is taken away. Fitting takes around an hour.</p>
+<h2>Choosing the flap</h2>
+<p>Tell us the make and model before the glass is ordered. Every flap needs its own size of hole, and some need a separate glass-mounting adaptor. Microchip flaps, which open only for your own cat, are a popular choice. The hole cannot be changed once the glass is made, so pick a model you are happy to keep.</p>
+<h2>Cat flap in glass door cost</h2>
+<p>The cost is mainly the new toughened unit, so it depends on the size of the glass. Send a photo of the door, the rough glass size and your postcode and we will give you a fixed price before anything is ordered. Quotes are free and there is no call-out charge.</p>
+<p>In Ilford or East London? See our local page: <a href="{R}cat-flap-fitter-east-london/">cat flap fitter in Ilford and East London</a>.</p>
+""",
     "intro": "You cannot cut a hole in a double glazed unit that is already in the door. To fit a cat flap in glass, we measure the existing unit, have a new toughened unit made with the hole in the right place, and fit it into your door or window with the flap.",
     "offer": ["Cat flaps in glazed uPVC and aluminium back doors", "Cat flaps in French doors, patio doors and low windows", "New toughened double glazed unit made with the hole", "Fitted with the cat flap you choose, including microchip flaps", "Or a cat flap in a solid <a href=\"{R}services/door-panel-replacement/\">uPVC door panel</a>", "Old unit taken away"],
     "benefits": ["No need for a new door", "Toughened safety glass, as required in doors", "The frame and locks are left untouched", "Glass guaranteed for 10 years"],
@@ -335,6 +436,8 @@ SERVICES = [
       ("Can you cut a hole in my existing glass?", "No. Double glazed units are sealed, and toughened glass cannot be cut at all once it is made. A new unit is made to size with the hole already in it."),
       ("How long does it take?", "We measure first, then the toughened unit usually takes about 3–4 days to make. Fitting takes around an hour."),
       ("Do I buy the cat flap or do you?", "Either. Tell us which flap you want before we order the glass, because each make needs a different size of hole."),
+      ("Does a cat flap in a glass door affect home insurance?", "Policies differ, so check with your insurer, as some ask to be told about changes to an outside door. We replace only the glass unit, in toughened safety glass, and leave the door's frame and locks as they were."),
+      ("Can a cat flap go in a patio door or a window?", "Yes. It can go in a sliding patio door, a French door or a low window, as long as the flap clears the frame and, on a sliding door, the fixed panel behind it."),
     ],
   },
   {
@@ -495,7 +598,7 @@ TOWNS = [
   {"slug": "romford", "name": "Romford", "region": "east-london",
    "places": ["Romford town centre", "Gidea Park", "Collier Row", "Harold Wood", "Harold Hill", "Hornchurch", "Upminster", "Elm Park", "Rush Green", "Chadwell Heath"],
    "postcodes": ["RM1", "RM2", "RM3", "RM5", "RM7", "RM11", "RM12", "RM14"],
-   "lead": "Need a door or window repair in Romford? We fix dropped doors, faulty locks and worn hinges, replace misted glass and fit new windows and doors. For high-level glass replacement in Romford, send a photo taken from a safe spot at ground level so we can assess access before quoting.",
+   "lead": "Looking for double glazing in Romford? We supply and fit uPVC and aluminium windows and doors, replace misted glass and carry out repairs across Romford, Collier Row, Gidea Park and Harold Wood from our base in Ilford. For high-level glass replacement in Romford, send a photo taken from a safe spot at ground level so we can assess access before quoting.",
    "homes": "Most homes around Romford, Collier Row and Harold Wood are 1930s semis and post-war houses, many still on their first or second set of double glazing. Older glazing like this often has misted units, dropped doors and worn hinges, which we can usually repair without replacing the whole window. Gidea Park also has older Edwardian and garden-suburb homes in a conservation area, where we can advise on styles that suit the house."},
   {"slug": "barking-dagenham", "name": "Barking & Dagenham", "region": "east-london",
    "places": ["Barking", "Dagenham", "Becontree", "Chadwell Heath", "Barking Riverside", "Upney", "Marks Gate", "Castle Point"],

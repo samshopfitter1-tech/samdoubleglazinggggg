@@ -3,6 +3,7 @@
 import json, os, re, shutil, html, math, datetime
 from site_config import *
 from content import SERVICES, REGIONS, GALLERY, HOME_WORK, HOME_FAQS, POSTS, TOWNS
+from landing import LANDINGS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
@@ -172,6 +173,11 @@ def header(R, path):
  <p style="margin-top:1.2rem;color:var(--mute);font-size:.9rem">{HOURS_SHORT} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </nav>'''
 
+LOCAL_LINKS = [("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
+               ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
+               ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
+               ("Window Repairs Loughton", "window-repairs-loughton/"), ("Window Repairs Chigwell", "window-repairs-chigwell/")]
+
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
     comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
@@ -190,6 +196,7 @@ def footer(R):
   <p class="fserve">{ic("pin")}Serving all of London · {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]} · Open 7 days, 7am – 10pm</p>
   <div class="fcols">
    <div><h4>Our services</h4><ul class="two-col">{svc}<li><a href="{R}repair-prices/">Repair Prices</a></li></ul></div>
+   <div><h4>Local repairs</h4><ul>{"".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in LOCAL_LINKS)}</ul></div>
    <div><h4>Company</h4><ul>{comp}</ul></div>
    <div><h4>10-Year Frame Guarantee</h4><ul><li>Fully insured</li><li>Free, no-obligation quotes</li><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li></ul></div>
   </div>
@@ -212,7 +219,14 @@ def cookie(R):
  <div class="btn-row"><button class="btn btn-primary" data-c="all" type="button">Accept all</button><button class="btn btn-outline" data-c="none" type="button">Reject</button><button class="btn btn-link" data-c="manage" type="button">Manage</button><button class="btn btn-primary" data-c="save" type="button" hidden>Save choices</button></div>
 </div>'''
 
+def fit_title(t, n=60):
+    """Google shows about 60 characters of a title: drop trailing ' | ' parts (brand last) until it fits."""
+    parts = t.split(" | ")
+    while len(" | ".join(parts)) > n and len(parts) > 1: parts.pop()
+    return " | ".join(parts)
+
 def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0.7", body_class="", scripts=()):
+    title = fit_title(title)
     depth = path.count("/")
     R = "../" * depth
     canon = DOMAIN + "/" + path
@@ -233,7 +247,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=contact-wa-20261220">
+<link rel="stylesheet" href="{R}assets/site.css?v=local-pages-20261222">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -778,6 +792,7 @@ def build_home():
  <div class="area-card rv"><div class="amap"><span class="apin">{ic("pin")}<b>All of London<small>&amp; surrounding areas</small></b></span></div>
   <div class="abody"><h2>{ic("pin")}Areas We Cover</h2><p><b>All London boroughs</b>, from our base in Ilford — North, East, South, West and Central London.</p>
   <ul class="achecks">{"".join(f"<li>{ic('check')}{b}</li>" for b in BOROUGHS)}<li>{ic('check')}…and the rest of London</li></ul>
+  <p style="font-size:.92rem;margin:.2rem 0 .8rem"><b>Local pages:</b> <a href="{R}double-glazing-ilford/">Ilford</a> · <a href="{R}double-glazing-romford/">Romford</a> · <a href="{R}double-glazing-barking-dagenham/">Barking &amp; Dagenham</a> · <a href="{R}double-glazing-walthamstow/">Walthamstow</a> · <a href="{R}double-glazing-repairs-ilford/">Repairs in Ilford</a> · <a href="{R}double-glazing-repairs-romford/">Repairs in Romford</a> · <a href="{R}emergency-glazier-east-london/">Emergency glazier</a></p>
   <a class="link" href="{R}areas/">See all areas {ic("arrow")}</a></div></div>
  <div class="side-cards">
   <a class="consult rv" href="{R}contact/"><span class="cic">{ic("cal")}</span><span><b>Book Your Free Home Survey</b>At a time that works for you — 7 days, 7am – 10pm.</span>{ic("arrow")}</a>
@@ -907,6 +922,35 @@ def rating_badges(extra_cls=""):
             + (f'<a class="g-rating" href="{_mjq}" target="_blank" rel="noopener">{_mp}</a>' if _mjq else f'<span class="g-rating">{_mp}</span>')
             + '</div>')
 
+# Keyword-bearing H2s per service: (what we offer, why, questions)
+SVC_H2 = {
+ "new-windows-doors": ("New windows and doors we install", "Why replace your windows and doors?", "New window and door questions"),
+ "upvc-windows": ("uPVC windows we supply and fit", "Why choose uPVC windows?", "uPVC window questions"),
+ "tilt-and-turn-windows": ("Tilt and turn windows we supply and fit", "Why choose tilt and turn windows?", "Tilt and turn window questions"),
+ "aluminium-windows": ("Aluminium windows we supply and fit", "Why choose aluminium windows?", "Aluminium window questions"),
+ "french-doors": ("French doors we supply and fit", "Why choose French doors?", "French door questions"),
+ "patio-doors": ("uPVC patio doors we supply and fit", "Why choose sliding patio doors?", "Patio door questions"),
+ "bifold-doors": ("Aluminium bifold doors we supply and fit", "Why choose bifold doors?", "Bifold door questions"),
+ "aluminium-sliding-doors": ("Aluminium sliding doors we supply and fit", "Why choose aluminium sliding doors?", "Aluminium sliding door questions"),
+ "conservatories": ("Conservatories and conservatory glass we supply and fit", "Why add a conservatory?", "Conservatory questions"),
+ "roof-lanterns": ("Roof lanterns we supply and fit", "Why choose a roof lantern?", "Roof lantern questions"),
+ "flat-rooflights": ("Flat rooflights we supply and fit", "Why choose a flat rooflight?", "Flat rooflight questions"),
+ "misted-glass-replacement": ("Misted and blown double glazing repairs we carry out", "Why replace the glass unit and keep the frame?", "Misted double glazing questions"),
+ "double-glazed-glass-replacement": ("Double glazed glass replacement we carry out", "Why replace the glass and not the window?", "Glass replacement questions"),
+ "window-door-repairs": ("Double glazing repairs we carry out", "Why repair instead of replace?", "Double glazing repair questions"),
+ "window-hinge-repair": ("uPVC window hinge repairs we carry out", "Why replace worn window hinges?", "Window hinge repair questions"),
+ "door-lock-repair": ("uPVC door lock repairs and replacements we carry out", "Why repair the lock and keep the door?", "Door lock repair questions"),
+ "emergency-glass-replacement": ("Emergency glazing we carry out", "Why call our emergency glaziers?", "Emergency glazier questions"),
+ "front-doors": ("uPVC and composite front doors we supply and fit", "Why fit a new front door?", "Front door questions"),
+ "patio-door-repair": ("Patio and sliding door repairs we carry out", "Why repair a sliding patio door?", "Patio door repair questions"),
+ "window-handle-lock-repair": ("Window handle and lock repairs we carry out", "Why repair the handle or lock?", "Window handle and lock questions"),
+ "draughty-window-seal-replacement": ("Draughty window and seal repairs we carry out", "Why replace worn window seals?", "Draughty window questions"),
+ "toughened-safety-glass": ("Toughened and safety glass we supply and fit", "Why toughened safety glass?", "Toughened glass questions"),
+ "cat-flap-in-glass": ("Cat flaps in glass doors and windows we fit", "Why have a glazier fit your cat flap?", "Cat flap in glass questions"),
+ "door-panel-replacement": ("uPVC door panel replacements we carry out", "Why replace the panel and keep the door?", "Door panel replacement questions"),
+ "upvc-door-repairs": ("uPVC door repairs we carry out", "Why repair your uPVC door?", "uPVC door repair questions"),
+}
+
 def build_service(s):
     path = f"services/{s['slug']}/"
     R = "../../"
@@ -914,6 +958,7 @@ def build_service(s):
     faqs = [(q, a) for q, a in s["faqs"]]
     if s["slug"] == "door-lock-repair":
         faqs.append(("Can you repair the lock in one visit?", "An alignment issue can often be resolved on the first visit. If the gearbox needs replacing, timing depends on the make and availability of the part."))
+    h2_offer, h2_why, h2_faq = SVC_H2.get(s["slug"]) or (f'{s["short"]}: what we offer', f'Why choose us for {s["short"].lower()}?', f'{s["short"]} questions')
     offer = "".join(f"<li>{fill(o, R)}</li>" for o in s["offer"])
     ben = "".join(f"<li>{b}</li>" for b in s["benefits"])
     ba = ""
@@ -976,16 +1021,16 @@ def build_service(s):
     else:
         hero_media = f'<div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>'
     body = f'''<section class="phero"><div class="wrap phero-grid">
- <div>{crumbs_html(R, cr)}<h1>{esc(s["name"])}</h1>{rating_bar}<p class="lead">{s["intro"]}</p>{speed_box}
+ <div>{crumbs_html(R, cr)}<h1>{esc(s.get("h1") or s["name"])}</h1>{rating_bar}<p class="lead">{s["intro"]}</p>{speed_box}
   <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service={s['slug']}">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div>
  {hero_media}
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  {repair_estimate(s["slug"], R) or prices_link}{video_html}<h2>What we offer</h2><ul class="ticks">{offer}</ul>
-  <h2>Why it's worth it</h2><ul class="ticks">{ben}</ul>{fensa_note}
+  {repair_estimate(s["slug"], R) or prices_link}{video_html}<h2>{h2_offer}</h2><ul class="ticks">{offer}</ul>
+  <h2>{h2_why}</h2><ul class="ticks">{ben}</ul>{fensa_note}{s.get("extra", "")}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}
-  <h2>Questions</h2>{faq_html(faqs, R)}
+  <h2>{h2_faq}</h2>{faq_html(faqs, R)}
  </div>
  {side}
 </div></section>
@@ -1010,7 +1055,7 @@ def build_areas():
  <h1>Areas we cover</h1><p class="lead">We supply, fit and repair windows and doors across <strong>all of London</strong> — North, East, South, West and Central — from our base in <a href="{R}double-glazing-ilford/">Ilford</a>.</p></div></section>
 <section><div class="wrap areas-grid"><div>{region_cards(R)}</div><div>{london_map(R)}</div></div></section>
 <section><div class="wrap"><h2>Surrounding areas</h2><p class="lead" style="margin-top:.8rem">We also cover nearby Essex and Kent: {", ".join(SURROUNDING)}.</p></div></section>
-<section><div class="wrap"><h2>Windows and doors in Havering</h2><div class="chips"><a href="{R}double-glazing-romford/">Romford</a><a href="{R}double-glazing-hornchurch/">Hornchurch</a><a href="{R}double-glazing-upminster/">Upminster</a></div><h2 style="margin-top:1.6rem">Local double glazing pages</h2><div class="chips"><a href="{R}double-glazing-ilford/">Ilford</a>{"".join(f'<a href="{R}double-glazing-{t["slug"]}/">{t["name"]}</a>' for t in TOWNS)}</div><h2 style="margin-top:1.6rem">Local window repair services</h2><p><a href="{R}window-repairs-dagenham/">Window repairs in Dagenham</a> · <a href="{R}window-repairs-loughton/">Window repairs in Loughton</a> · <a href="{R}window-repairs-chigwell/">Window repairs in Chigwell</a></p></div></section>
+<section><div class="wrap"><h2>Windows and doors in Havering</h2><div class="chips"><a href="{R}double-glazing-romford/">Romford</a><a href="{R}double-glazing-hornchurch/">Hornchurch</a><a href="{R}double-glazing-upminster/">Upminster</a></div><h2 style="margin-top:1.6rem">Local double glazing pages</h2><div class="chips"><a href="{R}double-glazing-ilford/">Ilford</a>{"".join(f'<a href="{R}double-glazing-{t["slug"]}/">{t["name"]}</a>' for t in TOWNS)}</div><h2 style="margin-top:1.6rem">Local window repair services</h2><p>{" · ".join(f'<a href="{R}{p}">{n}</a>' for n, p in LOCAL_LINKS)}</p></div></section>
 <section class="tint"><div class="wrap"><p class="kicker">Postcodes</p><h2>Find your postcode</h2><p class="lead" style="margin-top:.8rem">Not listed? We very likely still cover you — just <a href="{R}contact/">ask</a>.</p>{chips}</div></section>
 {cta_band(R)}'''
     page("areas/", f"Areas We Cover — All of London | {BRAND}",
@@ -1037,7 +1082,7 @@ def build_areas():
 </div></section>
 {cta_band(R2)}'''
         page(path, f"Double Glazing {r['name']} | {BRAND}",
-             f"uPVC and aluminium windows, doors, double glazing, glass replacement and repairs in {r['name']} — {', '.join(r['places'][:4])}. Free quotes: {PHONE_DISPLAY}.",
+             f"Double glazing, windows, doors, glass replacement and repairs in {r['name']}: {', '.join(r['places'][:3])} and nearby. Free quotes: {PHONE_DISPLAY}.",
              body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": f"Windows and doors in {r['name']}", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": r["name"]}}], priority="0.8")
 
 def build_ilford():
@@ -1046,27 +1091,69 @@ def build_ilford():
     places = ["Ilford town centre", "Seven Kings", "Goodmayes", "Newbury Park", "Gants Hill", "Barkingside", "Cranbrook", "Loxford", "Clementswood", "Redbridge", "Clayhall", "Hainault", "Chadwell Heath", "Wanstead"]
     pcs = ["IG1", "IG2", "IG3", "IG4", "IG5", "IG6", "IG7", "IG8", "IG11", "RM6", "E11", "E12"]
     chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in pcs)
-    svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
-    body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
- <h1>Double glazing in Ilford</h1><p class="lead">Need misted glass replacement in Ilford? If the frame is sound, we can replace just the sealed glass unit. From our base on {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}, we also repair windows and doors and fit new uPVC and aluminium windows and doors across Seven Kings, Goodmayes and Newbury Park.</p>
- <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
+    install = [("uPVC windows", "upvc-windows", "casement and bay windows in white, anthracite grey, black and woodgrain finishes"),
+               ("Aluminium windows", "aluminium-windows", "slim frames with more glass"),
+               ("Tilt and turn windows", "tilt-and-turn-windows", "tilt in for air, turn in to clean, useful in flats"),
+               ("French doors", "french-doors", "with side panels where the opening is wide"),
+               ("Patio doors", "patio-doors", "uPVC sliding doors"),
+               ("Aluminium bifold doors", "bifold-doors", "2 to 6 panels"),
+               ("Aluminium sliding doors", "aluminium-sliding-doors", "large panes for extensions"),
+               ("uPVC and composite front doors", "front-doors", "with multi-point locking"),
+               ("Roof lanterns", "roof-lanterns", "for flat-roof extensions"),
+               ("Flat rooflights", "flat-rooflights", "frameless glass on a flat roof"),
+               ("Conservatories", "conservatories", "new uPVC conservatories and replacement glass")]
+    inst = "".join(f'<li><a href="{R}services/{sl}/">{n}</a>: {d}</li>' for n, sl, d in install)
+    faqs = [("How much does double glazing cost in Ilford?", "Every window and door is made to measure, so the price depends on the sizes, the style, the colour and the glass. The survey and the written quote are free, and you can send photos and rough sizes on WhatsApp for an estimate first."),
+            ("Is it worth replacing 20 or 25-year-old double glazing?", "Not always. If the frames are still straight and solid, new glass units, hinges and locks often make more sense than new windows, and we will tell you if that is the case. If the frames are warped, discoloured or leaking, replacement is the better long-term buy. See <a href=\"{R}double-glazing-repairs-ilford/\">double glazing repairs in Ilford</a>."),
+            ("How long does it take to fit new windows?", "As a guide, a single window takes a few hours and a typical house is often done in one to two days. We confirm the timing with your quote."),
+            ("Do I need planning permission for new windows in Ilford?", "Replacing windows like for like in a house does not normally need planning permission. Flats, listed buildings and homes in a conservation area can be different, so check with Redbridge Council or your freeholder first. New windows also have to meet Building Regulations: see our <a href=\"{R}blog/do-i-need-a-fensa-certificate/\">FENSA guide</a>."),
+            ("uPVC or aluminium windows?", "uPVC is warm, low-maintenance and usually costs less, which is why most Ilford homes have it. Aluminium has slimmer frames and suits large openings and modern extensions. We fit both and will price both if you are undecided."),
+            ("Can you replace just the misted glass?", "Yes. If the frame is sound we replace only the sealed glass unit. See <a href=\"{R}misted-double-glazing-repairs-ilford/\">misted double glazing repairs in Ilford</a>.")]
+    ba = before_after(R, "new-windows-doors", "Before and after: new windows and doors", wrap=False, limit=3)
+    if ba: ba += f'<p style="font-size:.9rem;color:var(--ink-2)">Examples of our installations. We do not publish customers\' addresses. See more <a href="{R}our-work/">recent work</a>.</p>'
+    g_url = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
+    body = f'''<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}
+ <h1>Double glazing in Ilford</h1><p class="lead">We are a local double glazing company based on {ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}. We supply and fit uPVC and aluminium windows and doors, replace misted and broken glass, and repair windows and doors across Ilford, Seven Kings, Goodmayes, Gants Hill and Newbury Park.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp</a></div></div>
+ <div class="{phero_cls("upvc-green-bay-windows-french-doors")}">{img(R, "upvc-green-bay-windows-french-doors", "Green uPVC bay windows and French doors fitted by Sam Double Glazing Ltd", eager=True)}</div>
+</div></section>
 <section><div class="wrap two">
  <div class="prose">
   <h2>Local double glazing, from people who live and work here</h2>
   <p>Ilford has every kind of home, from Victorian and Edwardian terraces around Seven Kings and Goodmayes to 1930s semis in Gants Hill and Newbury Park, and newer flats near the town centre. We supply, fit and repair uPVC and aluminium windows and doors to suit each of them, and we often just replace the sealed glass unit when the frame is still in good condition.</p>
-  <h2>What we do in Ilford</h2><ul class="ticks">{svc}</ul>
-  <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we measure the unit, make a new one to size and fit it into your existing frame, which costs far less than a new window. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
-  <h2>Our guarantee</h2><p>Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We are fully insured, and every quote is free with no obligation.</p>
+  <p>Terraced houses here usually have a ground-floor bay and tall, narrow openings upstairs, so the windows have to be made to those sizes rather than picked from a standard range. Many 1930s semis have curved or square bays and a glazed front door with side panels. In flats, tilt and turn windows are often the practical choice because they can be cleaned from inside. Whatever the house, we measure every opening ourselves before anything is ordered.</p>
+  <h2>New windows and doors we fit in Ilford</h2><ul class="ticks">{inst}</ul>
+  <p>Not sure what you want yet? Try the <a href="{R}design-your-window/">3D configurator</a> to see styles and colours, or browse our <a href="{R}door-styles/">door styles</a>.</p>
+  <h2>How a new installation works</h2>
+  <ol><li><strong>Free survey.</strong> We visit, usually the next day, measure every opening and talk through styles, colours and glass.</li>
+  <li><strong>Written quote.</strong> A clear price with no obligation.</li>
+  <li><strong>Made to measure.</strong> Your windows and doors are manufactured to the survey sizes. We confirm the lead time with the quote.</li>
+  <li><strong>Fitted by our own team.</strong> Old frames are taken out and removed, the new ones are fitted and sealed, and we clear up before we leave.</li></ol>
+  <h2>FENSA, guarantee and insurance</h2>
+  <p>Replacement windows have to comply with Building Regulations. FENSA certification is available through our registered partner on supply-and-install window replacements, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>
+  <p>New windows and doors carry our guarantee: frames 10 years, glass 10 years and locking mechanisms 5 years. We are fully insured, and every quote is free with no obligation.</p>
+  <h2>Double glazing repairs and glass replacement in Ilford</h2>
+  <p>You may not need new windows at all. Misted double glazing means the seal on the glass unit has failed, and in most cases we make a new unit to size and fit it into your existing frame, which costs far less than a new window. Hinges, handles, locks and dropped doors can be repaired too.</p>
+  <ul class="ticks"><li><a href="{R}double-glazing-repairs-ilford/">Double glazing repairs in Ilford</a>: hinges, handles, locks and dropped doors</li>
+  <li><a href="{R}misted-double-glazing-repairs-ilford/">Misted double glazing repairs in Ilford</a>: blown units replaced, frame kept</li>
+  <li><a href="{R}emergency-glazier-east-london/">Emergency glazier</a>: broken glass boarded up the same day</li>
+  <li><a href="{R}cat-flap-fitter-east-london/">Cat flap fitter</a>: cat flaps in glass doors and windows</li></ul>
+  <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p>
+  {ba}
+  <h2>What customers say</h2><div class="quotes">{review_cards([0, 1])}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a></p>
   <h2>Places we cover around Ilford</h2><p>{", ".join(places)} — and the rest of <a href="{R}areas/east-london/">East London</a> and <a href="{R}areas/">all of London</a>.</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
+  <h2>Double glazing questions from Ilford customers</h2>{faq_html(faqs, R)}
  </div>
  <aside class="side"><div class="box navy"><h3>Free quote in Ilford</h3><p>Send a few photos and rough sizes — we'll reply during opening hours.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
- <div class="box"><h3>Find us</h3><p style="color:var(--ink-2)">{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p><p style="color:var(--ink-2);margin-top:.6rem">{HOURS_TEXT}</p></div></aside>
+ <div class="box"><h3>Find us</h3><p style="color:var(--ink-2)">{ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p><p style="color:var(--ink-2);margin-top:.6rem">{HOURS_TEXT}</p></div>
+ <div class="box"><h3>Our guarantee</h3><ul class="ticks prose" style="margin:0"><li>Frames – 10 years</li><li>Glass – 10 years</li><li>Locking mechanisms – 5 years</li><li>Fully insured</li></ul></div></aside>
 </div></section>
-{cta_band(R)}"""
-    page(path, f"Double Glazing Ilford | {BRAND}",
-         f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in Ilford (IG1–IG11). Based on Thornton Road, Ilford. Free quotes: {PHONE_DISPLAY}.",
-         body, schema=[crumbs_schema(cr), {"@context": "https://schema.org", "@type": "Service", "name": "Double glazing in Ilford", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "Ilford"}}], priority="0.9")
+{cta_band(R)}'''
+    page(path, f"Double Glazing Ilford | uPVC & Aluminium Windows & Doors | {BRAND}",
+         f"Double glazing in Ilford from a local firm on Thornton Road: uPVC and aluminium windows and doors, misted glass and repairs. Free quotes: {PHONE_DISPLAY}.",
+         body, schema=[business_schema(), crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Double glazing in Ilford", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "Ilford"}, "url": DOMAIN + "/" + path}], priority="0.9")
 
 TOWN_PLACE = {"Ilford": "double-glazing-ilford/", "Romford": "double-glazing-romford/", "Barking": "double-glazing-barking-dagenham/",
               "Dagenham": "double-glazing-barking-dagenham/", "Walthamstow": "double-glazing-walthamstow/",
@@ -1092,8 +1179,8 @@ def build_towns():
         chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in t["postcodes"])
         svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
         romford = t["slug"] == "romford"
-        title = f"Window and Door Repairs in Romford | {BRAND}" if romford else f"Double Glazing {t['name']} | Windows & Doors | {BRAND}"
-        heading = "Window and door repairs in Romford" if romford else f"Double glazing in {t['name']}"
+        title = f"Double Glazing Romford | Windows, Doors & Repairs | {BRAND}" if romford else f"Double Glazing {t['name']} | Windows & Doors | {BRAND}"
+        heading = f"Double glazing in {t['name']}"
         near = set(t["near"]) if t.get("near") else None
         links = [f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t and ((o["slug"] in near) if near else (not romford or o["slug"] in {"hornchurch", "upminster", "barking-dagenham"}))]
         if romford:
@@ -1111,11 +1198,11 @@ def build_towns():
   <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{homes_html}</p>
   <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
   <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
-  {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}
+  {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}{'<h2>Window and door repairs in Romford</h2><p>Dropped door, faulty lock, worn hinge or misted unit? Repairs now have their own page: <a href="../double-glazing-repairs-romford/">double glazing repairs in Romford</a>. If glass has been broken, see our <a href="../emergency-glazier-east-london/">emergency glazier</a> page.</p>' if romford else ""}
   <h2>Landlords and letting agents</h2><p>We price from photos with no call-out charge, can deal with tenants directly, and send before and after photos when the job is done. Read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
   <h2>Places we cover</h2><p>{", ".join(t["places"])}{region_tail}</p>
   <h2>Postcodes</h2><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
-  <h2>Questions</h2>{faq_html(faqs, R)}
+  <h2>Double glazing questions in {esc(t["name"])}</h2>{faq_html(faqs, R)}
   <h2>Nearby</h2><p>{nearby}</p>
  </div>
  <aside class="side"><div class="box navy"><h3>Free quote in {esc(t["name"])}</h3><p>Send a few photos and rough sizes — we'll reply during opening hours.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
@@ -1123,10 +1210,61 @@ def build_towns():
 </div></section>
 {cta_band(R)}"""
         page(path, title,
-             f"Double glazing, uPVC and aluminium windows and doors, misted glass replacement and repairs in {t['name']} ({', '.join(t['postcodes'][:4])}). Based in Ilford. Free quotes: {PHONE_DISPLAY}.",
+             f"Double glazing, windows, doors and misted glass replacement in {t['name']} ({', '.join(t['postcodes'][:3])}). Ilford-based. Free quotes: {PHONE_DISPLAY}.",
              body, schema=[crumbs_schema(cr), faq_schema(faqs),
                            {"@context": "https://schema.org", "@type": "Service", "name": f"Double glazing in {t['name']}", "provider": {"@id": BIZ_ID},
                             "areaServed": [{"@type": "Place", "name": p} for p in t["places"]]}], priority="0.8")
+
+def review_cards(idx):
+    gr = [GOOGLE_GLASS_REVIEWS[i] for i in idx if i < len(GOOGLE_GLASS_REVIEWS)]
+    return "".join(f'<figure class="quote-card rv">{stars(5)}<blockquote>“{esc(r["text"])}”</blockquote><footer><b>{esc(r["name"])}</b><span>Google review</span></footer></figure>' for r in gr)
+
+def build_landings():
+    """Local landing pages defined in landing.py."""
+    from urllib.parse import quote
+    R = "../"
+    g_url = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
+    for L in LANDINGS:
+        path = L["path"]
+        cr = [("Home", "")] + [(n, p or path) for n, p in L["crumbs"]]
+        wa = f"https://wa.me/{WHATSAPP}?text={quote(L['wa'])}"
+        speed = '<ul class="speed">' + "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in L["speed"]) + "</ul>"
+        call = f'<a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a>'
+        wab = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a>'
+        form = f'<a class="btn btn-outline" href="{R}contact/">Quote form {ic("arrow")}</a>'
+        cap = f'<p style="font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center">{esc(L["img_caption"])}</p>' if L.get("img_caption") else ""
+        ba = ""
+        if L.get("ba"):
+            inner = before_after(R, L["ba"], esc(L.get("ba_h2") or "Before and after: our repair work"), wrap=False, limit=3)
+            if inner: ba = inner + f'<p style="font-size:.9rem;color:var(--ink-2)">{esc(L["ba_note"])} See more <a href="{R}our-work/">recent work</a>.</p>'
+        revs = ""
+        if L.get("reviews"):
+            revs = f'<h2>What customers say</h2><div class="quotes">{review_cards(L["reviews"])}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a> · <a href="{R}reviews/">Reviews page</a></p>'
+        chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in L["postcodes"])
+        related = "".join(f'<li><a href="{R}{p}">{esc(n)}</a></li>' for n, p in L["related"])
+        body = f"""<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}<h1>{esc(L["h1"])}</h1><p class="lead">{esc(L["lead"])}</p>{speed}
+  <div class="btn-row">{call}{wab}{form}</div></div>
+ <div><div class="{"phero-img tall" if L.get("tall") else phero_cls(L["img"])}">{img(R, L["img"], L["alt"], eager=True)}</div>{cap}</div>
+</div></section>
+<section><div class="wrap two">
+ <div class="prose">
+  {L["sections"]}
+  {ba}{revs}
+  <h2>{esc(L["area_h2"])}</h2><p>{L["area_text"]}</p><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
+  <h2>{esc(L["faq_h2"])}</h2>{faq_html(L["faqs"], R)}
+  <h2>Related pages</h2><ul>{related}</ul>
+ </div>
+ <aside class="side">
+  <div class="box navy"><h3>Free quote, no call-out charge</h3><p>Send a photo and your postcode and we will come back with a price.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a></div>
+  <div class="box"><h3>Repair guarantee</h3><ul class="ticks prose" style="margin:0"><li>Replacement glass – 10 years</li><li>Parts fitted during repairs – 5 years</li><li>Public liability insured</li><li>Free, no-obligation quotes</li></ul></div>
+  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><p style="color:var(--ink-2);margin-top:.4rem">WhatsApp photos any time – late messages are answered by 8am.</p><p style="color:var(--ink-2);margin-top:.4rem">{SHORT_LEGAL}, {ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p></div>
+ </aside>
+</div></section>
+{cta_band(R)}"""
+        svc = {"@context": "https://schema.org", "@type": "Service", "name": L["service_name"], "serviceType": L["service_type"], "description": L["desc"],
+               "provider": {"@id": BIZ_ID}, "areaServed": [{"@type": "Place", "name": a} for a in L["areas"]], "url": DOMAIN + "/" + path}
+        page(path, L["title"], L["desc"], body, schema=[business_schema(), crumbs_schema(cr), faq_schema(L["faqs"]), svc], og=L["img"], priority="0.9")
 
 def build_dagenham_repairs():
     path = "window-repairs-dagenham/"; R = "../"
@@ -1290,7 +1428,7 @@ def build_landlords():
    <li><a href="{R}services/new-windows-doors/">New windows and doors</a> when a repair is not worth it</li>
   </ul>
   <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
-  <h2>Questions</h2>{faq_html(faqs, R)}
+  <h2>Window and door repair questions from landlords and agents</h2>{faq_html(faqs, R)}
  </div>
  <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo and the tenant's contact details, and we will take it from there.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p></div></aside>
@@ -1555,7 +1693,7 @@ def build_seo_files():
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
             "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
-            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
@@ -1792,6 +1930,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
