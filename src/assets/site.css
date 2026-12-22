@@ -918,7 +918,8 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 .fcontact b{display:block;color:#fff;font-size:.95rem;overflow-wrap:anywhere}
 .fserve{display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1.1rem 0;border-bottom:3px solid var(--red);color:#dbe3ee;font-size:.92rem}
 .fserve svg{width:1.1rem;height:1.1rem;color:#ff6b73;flex:none}
-.site-foot .fcols{margin-top:2rem;grid-template-columns:2fr 1fr 1fr}
+.site-foot .fcols{margin-top:2rem;grid-template-columns:2fr 1.25fr 1fr 1.1fr}
+@media (max-width:1040px){.site-foot .fcols{grid-template-columns:2fr 1fr 1fr}}
 .fnav{display:none;flex-wrap:wrap;justify-content:center;gap:.4rem 0;margin-top:1.2rem}
 .fnav a{padding:.2rem .8rem;font-size:.88rem;color:#fff!important}
 .fnav a+a{border-left:1px solid rgba(255,255,255,.25)}

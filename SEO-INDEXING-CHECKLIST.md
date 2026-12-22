@@ -41,7 +41,7 @@ Generated from the current source build on 2 December 2026. These are the page t
 ## Search Console actions required
 
 1. Sign in to the Google Search Console property for `samdoubleglazingltd.co.uk` using an owner/admin account.
-2. Open **Sitemaps**, enter `sitemap.xml`, and submit. The full sitemap URL is `https://samdoubleglazingltd.co.uk/sitemap.xml`.
+2. Open **Sitemaps**, enter `sitemap.xml`, and submit. The full sitemap URL is `https://www.samdoubleglazingltd.co.uk/sitemap.xml` (www is the canonical host; the non-www domain redirects to it at Vercel).
 3. Use **URL inspection** for the homepage and key pages (Services, uPVC Windows, Aluminium Windows, French Doors, Bi-fold Doors, Window Repairs, East London, Contact and Reviews). Click **Request indexing** where offered.
 4. Check **Pages / Indexing** and **Page indexing** reports over the following days/weeks. Google controls when snippets and titles are refreshed.
 5. Add the old `.com` domain to the relevant Search Console property and verify it if it is still owned. Domain-level forwarding and DNS must be configured at the registrar/Vercel; it cannot be completed from the static website source alone.
