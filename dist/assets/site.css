@@ -1475,4 +1475,5 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .dstyle figcaption{display:flex;flex-direction:column;gap:.25rem;padding-top:.6rem;text-align:center}
 .dstyle figcaption b{color:#10294B}.dstyle figcaption span{font-size:.85rem;color:var(--ink-2,#4a5664)}
 .btn-sm{padding:.45rem .7rem;font-size:.85rem;margin-top:.35rem;justify-content:center}
+.dhome{text-decoration:none;text-align:center;color:#10294B}.dhome b{padding-top:.5rem;font-size:.95rem}
 @media(max-width:600px){.dstyles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}

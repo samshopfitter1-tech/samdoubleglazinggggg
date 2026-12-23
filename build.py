@@ -135,7 +135,7 @@ def crumbs_html(R, items):
     return f'<nav aria-label="Breadcrumb"><ol class="crumbs">{li}</ol></nav>'
 
 # ---------------------------------------------------------------- page shell
-NAV = [("3D Configurator", "design-your-window/"), ("Recent Work", "our-work/"), ("About Us", "about/"), ("Contact Us", "contact/")]
+NAV = [("3D Configurator", "design-your-window/"), ("Door Styles", "door-styles/"), ("Recent Work", "our-work/"), ("About Us", "about/"), ("Contact Us", "contact/")]
 MOB_EXTRA = [("Reviews", "reviews/"), ("Areas we cover", "areas/"), ("Blog", "blog/")]
 
 def header(R, path):
@@ -809,8 +809,16 @@ def build_home():
  <span class="dprev-art">{cfg_art()}</span>
  <span class="dprev-txt"><b>Design your window or door in 3D</b><span>Choose the style, colour, glass and handles, see it from outside, then send the design with your quote — no need to type it all again.</span>
  <span class="btn btn-primary">{ic("window")}Design Your Window or Door</span></span></a></div></section>'''
+    dpicks = (load_json("door_styles.json", {}).get("items") or [])
+    dpicks = [d for d in dpicks if "confirm" not in d["name"].lower()][::max(1, len(dpicks) // 6)][:6]
+    dcards = "".join(f'<a class="dstyle dhome rv" href="{R}door-styles/"><span class="dsi">{img(R, d["img"], "uPVC front door panel style " + d["name"])}</span><b>{esc(d["name"])}</b></a>' for d in dpicks)
+    doorstyles = f'''<section class="sec" id="door-styles"><div class="wrap">
+ <div class="ctitle"><h2>Front Door Panel Designs</h2><p>Browse over 50 uPVC front door and panel designs, pick one you like and get a price on WhatsApp.</p></div>
+ <div class="dstyles">{dcards}</div>
+ <div class="center" style="margin-top:1.4rem"><a class="btn btn-primary" href="{R}door-styles/">See all door designs {ic("arrow")}</a></div>
+</div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
-    body = hero + options + symptom_links(R) + before_after(R, limit=None, more=True, heading="Our Recent Work") + reviews + tool + trust_row(R) + services + faq_quote + why + areas
+    body = hero + options + symptom_links(R) + before_after(R, limit=None, more=True, heading="Our Recent Work") + reviews + tool + doorstyles + trust_row(R) + services + faq_quote + why + areas
     page("", f"Double Glazing London & Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
          body, schema=[business_schema(), faq_schema([(q, a) for q, a in faqs])], priority="1.0")
