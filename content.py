@@ -332,7 +332,7 @@ SERVICES = [
     "extra": """
 <h2>Emergency glazier hours</h2>
 <p>Our glaziers answer the phone and attend from 7am to 10pm, seven days a week. We are not a 24-hour service. If glass breaks overnight, WhatsApp a photo and your postcode: late messages are answered by 8am.</p>
-<p>In East London? See our local page: <a href="{R}emergency-glazier-east-london/">emergency glazier in East London</a>, covering Ilford, Romford, Barking, Dagenham and Walthamstow.</p>
+<p>In Ilford? See <a href="{R}broken-glass-replacement-ilford/">broken glass replacement in Ilford</a>. In East London? See our local page: <a href="{R}emergency-glazier-east-london/">emergency glazier in East London</a>, covering Ilford, Romford, Barking, Dagenham and Walthamstow.</p>
 """,
     "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
     "benefits": ["No call-out charge and a free quote", "Open 7 days a week, 7am – 10pm", "Same-day board-up to keep your home secure", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],

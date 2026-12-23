@@ -174,7 +174,7 @@ def header(R, path):
 </nav>'''
 
 LOCAL_LINKS = [("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
-               ("Double Glazing Repairs Elm Park", "double-glazing-repairs-elm-park/"), ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
+               ("Double Glazing Repairs Elm Park", "double-glazing-repairs-elm-park/"), ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Broken Glass Replacement Ilford", "broken-glass-replacement-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
                ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
                ("Window Repairs Loughton", "window-repairs-loughton/"), ("Window Repairs Chigwell", "window-repairs-chigwell/")]
 
@@ -1137,6 +1137,7 @@ def build_ilford():
   <p>You may not need new windows at all. Misted double glazing means the seal on the glass unit has failed, and in most cases we make a new unit to size and fit it into your existing frame, which costs far less than a new window. Hinges, handles, locks and dropped doors can be repaired too.</p>
   <ul class="ticks"><li><a href="{R}double-glazing-repairs-ilford/">Double glazing repairs in Ilford</a>: hinges, handles, locks and dropped doors</li>
   <li><a href="{R}misted-double-glazing-repairs-ilford/">Misted double glazing repairs in Ilford</a>: blown units replaced, frame kept</li>
+  <li><a href="{R}broken-glass-replacement-ilford/">Broken glass replacement in Ilford</a>: new glass in your existing frame</li>
   <li><a href="{R}emergency-glazier-east-london/">Emergency glazier</a>: broken glass boarded up the same day</li>
   <li><a href="{R}cat-flap-fitter-east-london/">Cat flap fitter</a>: cat flaps in glass doors and windows</li></ul>
   <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p>

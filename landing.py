@@ -32,7 +32,7 @@ LANDINGS = [
  <li><a href="{R}services/door-lock-repair/">Door locks and multi-point mechanisms</a>: gearboxes, cylinders and handles replaced.</li>
  <li><a href="{R}services/draughty-window-seal-replacement/">Draughty windows and worn seals</a>: new rubber seals and an adjustment so the window closes firmly.</li>
  <li><a href="{R}services/patio-door-repair/">Patio and sliding doors</a>: rollers, tracks and locks.</li>
- <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass</a>, including <a href="{R}services/toughened-safety-glass/">toughened safety glass</a> for doors and low windows.</li>
+ <li><a href="{R}broken-glass-replacement-ilford/">Broken or cracked glass</a>, including <a href="{R}services/toughened-safety-glass/">toughened safety glass</a> for doors and low windows.</li>
 </ul>
 <h2>Repair or replace? How we decide</h2>
 <p>Much of the double glazing in Ilford is now 15 to 30 years old, fitted when the terraces around Seven Kings and Goodmayes and the 1930s semis in Gants Hill, Clayhall and Newbury Park had their original windows changed for uPVC. Frames of that age are usually still sound. What wears out is the glass seal, the hinges and the locking gear, and all of those can be replaced on their own.</p>
@@ -180,6 +180,63 @@ LANDINGS = [
                 ("Double glazed glass replacement", "services/double-glazed-glass-replacement/"), ("What to do in the first hour", "blog/broken-window-glass-what-to-do/")],
   },
 
+  # ------------------------------------------------------------------ Broken glass replacement Ilford
+  {
+    "path": "broken-glass-replacement-ilford/",
+    "crumbs": [("Areas", "areas/"), ("Double glazing Ilford", "double-glazing-ilford/"), ("Broken glass replacement Ilford", None)],
+    "title": "Broken Glass Replacement Ilford | Local Window Glazier",
+    "desc": "Broken window or door glass in Ilford? Local glazier: boarded up and measured the same day, standard glass usually fitted next day. Call 07399 331633.",
+    "h1": "Broken glass replacement in Ilford",
+    "lead": "Cracked or smashed window or door glass in Ilford? We are a local glazier based in IG1. We make the opening safe and measure it the same day, then fit new glass into your existing frame, usually the next day for a standard double glazed unit.",
+    "speed": ["<b>Boarded up and measured the same day</b>",
+              "<b>Standard double glazed units usually fitted the next day</b>",
+              "<b>No call-out charge</b>, and a 10-year guarantee on the new glass"],
+    "img": "ba-toughened-window-before", "alt": "Shattered glass in a top-opening window, before we replaced the unit",
+    "call_first": True,
+    "wa": "Hi Sam, I have broken glass in Ilford. My postcode is ____. It is a window / door. I'll attach a photo.",
+    "service_name": "Broken glass replacement in Ilford", "service_type": "Broken window and door glass replacement",
+    "areas": ["Ilford", "Seven Kings", "Goodmayes", "Gants Hill", "Newbury Park", "Barkingside", "Clayhall", "Cranbrook", "Loxford"],
+    "sections": """
+<h2>Can you replace just the broken glass?</h2>
+<p>Yes, in most cases. If the frame is sound, only the glass unit needs changing. We take out the beads that hold it, remove the broken glass, fit a new made-to-measure unit and put the beads back. The frame, hinges and locks stay where they are. If the frame was damaged as well, for example in a break-in, we show you and price that separately.</p>
+<h2>Which glass do you need?</h2>
+<div style="overflow-x:auto"><table style="width:100%;min-width:520px;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:.7rem .6rem;border-bottom:2px solid var(--line)">Where the glass is</th><th style="text-align:left;padding:.7rem .6rem;border-bottom:2px solid var(--line)">What is usually fitted</th><th style="text-align:left;padding:.7rem .6rem;border-bottom:2px solid var(--line)">How soon</th></tr></thead><tbody>
+<tr><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Bedroom or living room window</td><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Standard clear double glazed unit</td><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Usually the next day</td></tr>
+<tr><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Bathroom or WC window</td><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Obscure (frosted or patterned) unit</td><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">We confirm when we measure, as it depends on the pattern</td></tr>
+<tr><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Door, panel beside a door, or low-level window</td><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">Toughened safety glass</td><td style="padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top">About 3 to 4 days, or next day for 20% extra</td></tr>
+</tbody></table></div>
+<p style="margin-top:1rem">Read more about <a href="{R}services/toughened-safety-glass/">toughened and safety glass</a>.</p>
+<h2>What to do first</h2>
+<ol>
+ <li><strong>Keep people and pets away</strong> and leave loose pieces in the frame.</li>
+ <li><strong>Take a photo</strong> of the whole window or door from a safe distance.</li>
+ <li><strong>Call or WhatsApp us</strong> with the photo and your postcode. Tell us if the house cannot be locked, so we know to bring boarding.</li>
+</ol>
+<p>If it was a break-in, report it to the police and keep the crime reference number for your insurer.</p>
+<h2>What it costs</h2>
+<p>The price depends on the size and type of glass. Our guide price for a standard double glazed window unit is £100 to £250 fitted. Toughened, patterned and door-sized glass costs more. The quote is free and you know the price before we order anything. See the <a href="{R}repair-prices/">repair price guide</a>.</p>
+<h2>Broken, or just misted?</h2>
+<p>If the glass is whole but cloudy between the panes, the seal has failed and nothing is urgent. That is a different job: see <a href="{R}misted-double-glazing-repairs-ilford/">misted double glazing repairs in Ilford</a>. Outside Ilford, see our <a href="{R}emergency-glazier-east-london/">emergency glazier in East London</a> page.</p>
+<h2>Landlords and letting agents</h2>
+<p>We can deal with your tenant directly, price from photos and send before and after pictures with the invoice. More on our page for <a href="{R}landlords-letting-agents/">landlords and letting agents</a>.</p>
+""",
+    "ba": "emergency-glass-replacement", "ba_note": "One of our broken-glass jobs, before and after. We do not publish customers' addresses.",
+    "reviews": [3, 2],
+    "area_h2": "Where we replace broken glass around Ilford",
+    "area_text": "Ilford town centre, Seven Kings, Goodmayes, Gants Hill, Newbury Park, Barkingside, Clayhall, Cranbrook and Loxford. We also cover <a href=\"{R}double-glazing-barking-dagenham/\">Barking and Dagenham</a>, <a href=\"{R}double-glazing-east-ham-manor-park/\">East Ham and Manor Park</a> and <a href=\"{R}double-glazing-woodford-wanstead/\">Woodford and Wanstead</a>.",
+    "postcodes": ["IG1", "IG2", "IG3", "IG4", "IG5", "IG6"],
+    "faq_h2": "Broken glass questions from Ilford",
+    "faqs": [
+      ("Who replaces broken window glass in Ilford?", "Sam Double Glazing Ltd is based in Ilford (IG1) and replaces broken glass in uPVC and aluminium windows and doors. Call or WhatsApp 07399 331633, 7 days a week from 7am to 10pm."),
+      ("How quickly can broken glass be replaced?", "We board up and measure the same day. A standard double glazed unit is usually fitted the next day. Toughened glass takes about 3 to 4 days, or next day for 20% extra."),
+      ("Do I need a whole new window?", "Usually not. If the frame is sound, we replace only the glass unit."),
+      ("Is there a call-out charge?", "No. The visit and the quote are free. You pay only for the work you agree to."),
+      ("Can you come at night?", "We are open from 7am to 10pm, not 24 hours. WhatsApp messages sent overnight are answered by 8am."),
+    ],
+    "related": [("Misted double glazing repairs in Ilford", "misted-double-glazing-repairs-ilford/"), ("Double glazing repairs in Ilford", "double-glazing-repairs-ilford/"),
+                ("Emergency glazier East London", "emergency-glazier-east-london/"), ("What to do in the first hour", "blog/broken-window-glass-what-to-do/")],
+  },
+
   # ------------------------------------------------------------------ 4. Misted double glazing repairs Ilford
   {
     "path": "misted-double-glazing-repairs-ilford/",
@@ -196,6 +253,7 @@ LANDINGS = [
     "service_name": "Misted double glazing repairs in Ilford", "service_type": "Misted and blown double glazed unit replacement",
     "areas": ["Ilford", "Seven Kings", "Goodmayes", "Gants Hill", "Newbury Park", "Barkingside", "Clayhall", "Barking", "Romford", "Woodford"],
     "sections": """
+<p><strong>In short:</strong> misted double glazing cannot be wiped or dried out, but you do not need a new window. If the frame is sound, only the glass unit is replaced. Our guide price is £100 to £250 fitted, with a 10-year guarantee on the glass. Sam Double Glazing Ltd does this work across Ilford from its base in IG1.</p>
 <h2>Why double glazing mists up</h2>
 <p>A double glazed unit is two panes of glass sealed around the edge, with a spacer bar between them that holds a drying agent. Over the years the edge seal breaks down from sun, frost and standing water in the bottom of the frame. Damp air gets in, the drying agent is used up, and moisture starts to show on the inside faces of the glass where you cannot reach it.</p>
 <p>It usually starts as a patch of mist on cold mornings that clears by lunchtime. Later it stays all day and leaves white streaks or water marks. At that point the unit is called "blown". It no longer insulates as well as it did, so the room is colder as well as harder to see out of.</p>
@@ -210,7 +268,7 @@ LANDINGS = [
 <p>Send a photo and rough sizes for an estimate. We then visit to measure exactly, usually the next day, because a sealed unit cannot be trimmed once it is made. Standard units are made quickly; toughened units take about 3 to 4 days. Fitting is done in one visit.</p>
 <h2>Ten-year glass guarantee</h2>
 <p>Every unit we supply and fit is guaranteed for 10 years. We are public liability insured and have replaced more than 300 glass units, so this is everyday work for us and not a sideline.</p>
-<p>Is the glass fine but the window stiff, draughty or hard to lock? See <a href="{R}double-glazing-repairs-ilford/">double glazing repairs in Ilford</a>.</p>
+<p>Is the glass cracked or smashed rather than misted? See <a href="{R}broken-glass-replacement-ilford/">broken glass replacement in Ilford</a>. Is the glass fine but the window stiff, draughty or hard to lock? See <a href="{R}double-glazing-repairs-ilford/">double glazing repairs in Ilford</a>.</p>
 """,
     "ba": "misted-glass-replacement", "ba_h2": "Misted units we have replaced: before and after",
     "ba_note": "Real jobs, photographed before and after. We do not publish customers' addresses.",

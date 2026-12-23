@@ -92,10 +92,11 @@ SURROUNDING = ["Chigwell", "Loughton", "Buckhurst Hill", "Epping", "Brentwood", 
 
 # Google rating shown on the misted glass (Google Ads) landing page. Update when the review count changes.
 GOOGLE_RATING = "5.0"
-GOOGLE_REVIEW_COUNT = 21
+GOOGLE_REVIEW_COUNT = 24
 # Real Google reviews about glass work, shown on the misted glass page (first name + initial only).
 GOOGLE_GLASS_REVIEWS = [
     {"name": "Uğur C.", "text": "We changed 10 glasses. Sam was quite fast. It looks so good now thanks to him. Price was also good."},
     {"name": "Nicholas S.", "text": "Turned up quickly, did the job at the price quoted (very reasonable) and solved the issue. Great service"},
     {"name": "Ali A.", "text": "Sam done broken glass replacement at our property really great job and reasonable price. Will highly recommend."},
+    {"name": "Tashan D.", "text": "I contacted Sam Double Glazing Ltd this morning regarding a broken window glass at my property in East Ham. Sam responded quickly and completed the glass replacement within just two hours of my initial call."},
 ]
