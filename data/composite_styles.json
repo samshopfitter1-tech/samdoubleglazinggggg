@@ -1,0 +1,367 @@
+{
+ "items": [
+  {
+   "img": "composite-door-01",
+   "name": "C-01",
+   "colour": "Red",
+   "detail": "Half glazed, two lower panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-02",
+   "name": "C-02",
+   "colour": "Blue",
+   "detail": "Arched glass, two lower panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-03",
+   "name": "C-03",
+   "colour": "Irish Oak",
+   "detail": "Two tall glass panes",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-04",
+   "name": "C-04",
+   "colour": "White",
+   "detail": "Two angled-top glass panes",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-05",
+   "name": "C-05",
+   "colour": "Red",
+   "detail": "Two arched glass panes",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-06",
+   "name": "C-06",
+   "colour": "Black Brown",
+   "detail": "Solid four panel",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-07",
+   "name": "C-07",
+   "colour": "Golden Oak",
+   "detail": "Half-moon glass, four panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-08",
+   "name": "C-08",
+   "colour": "Blue",
+   "detail": "Split circle glass",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-09",
+   "name": "C-09",
+   "colour": "Duck Egg Blue",
+   "detail": "Half-moon glass, two side panes",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-10",
+   "name": "C-10",
+   "colour": "Black Cherry",
+   "detail": "Two small top panes, four panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-11",
+   "name": "C-11",
+   "colour": "Green",
+   "detail": "Four glass panes",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-12",
+   "name": "C-12",
+   "colour": "Black Brown",
+   "detail": "Solid six panel",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-13",
+   "name": "C-13",
+   "colour": "Chartwell Green",
+   "detail": "Two long panes, lower panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-14",
+   "name": "C-14",
+   "colour": "Blue",
+   "detail": "Three-quarter glazed",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-15",
+   "name": "C-15",
+   "colour": "Chartwell Green",
+   "detail": "Curved top glass, long panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-16",
+   "name": "C-16",
+   "colour": "Black Cherry",
+   "detail": "Two square top panes, long panels",
+   "group": "traditional"
+  },
+  {
+   "img": "composite-door-17",
+   "name": "C-17",
+   "colour": "Silver Grey",
+   "detail": "Solid cottage door",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-18",
+   "name": "C-18",
+   "colour": "Anthracite Grey",
+   "detail": "Cottage door, diamond glass",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-19",
+   "name": "C-19",
+   "colour": "Green",
+   "detail": "Cottage door, half glazed",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-20",
+   "name": "C-20",
+   "colour": "Black",
+   "detail": "Fully glazed",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-21",
+   "name": "C-21",
+   "colour": "Red",
+   "detail": "One long slim pane",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-22",
+   "name": "C-22",
+   "colour": "Irish Oak",
+   "detail": "Two square panes",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-23",
+   "name": "C-23",
+   "colour": "White",
+   "detail": "Three square panes",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-24",
+   "name": "C-24",
+   "colour": "Blue",
+   "detail": "Four square panes",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-25",
+   "name": "C-25",
+   "colour": "Green",
+   "detail": "Three panes, medium centre",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-26",
+   "name": "C-26",
+   "colour": "Golden Oak",
+   "detail": "Three panes, long centre",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-27",
+   "name": "C-27",
+   "colour": "Blue",
+   "detail": "Five panes in a curve",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-28",
+   "name": "C-28",
+   "colour": "Anthracite Grey",
+   "detail": "Single centre pane",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-29",
+   "name": "C-29",
+   "colour": "Red",
+   "detail": "Two offset long panes",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-30",
+   "name": "C-30",
+   "colour": "Duck Egg Blue",
+   "detail": "Four staggered panes",
+   "group": "cottage"
+  },
+  {
+   "img": "composite-door-31",
+   "name": "C-31",
+   "colour": "White",
+   "detail": "Five framed panes in a curve",
+   "group": "modern"
+  },
+  {
+   "img": "composite-door-32",
+   "name": "C-32",
+   "colour": "Anthracite Grey",
+   "detail": "Long framed pane, bar handle",
+   "group": "modern"
+  },
+  {
+   "img": "composite-door-33",
+   "name": "C-33",
+   "colour": "Teak Effect",
+   "detail": "Four framed square panes",
+   "group": "modern"
+  },
+  {
+   "img": "composite-door-34",
+   "name": "C-34",
+   "colour": "Silver Grey",
+   "detail": "Grooved face, long centre pane",
+   "group": "modern"
+  },
+  {
+   "img": "composite-door-35",
+   "name": "C-35",
+   "colour": "White",
+   "detail": "Solid, horizontal grooves",
+   "group": "modern"
+  },
+  {
+   "img": "composite-door-36",
+   "name": "C-36",
+   "colour": "Black",
+   "detail": "Flat face, long centre pane",
+   "group": "modern"
+  },
+  {
+   "img": "composite-door-37",
+   "name": "C-37",
+   "colour": "Chartwell Green",
+   "detail": "Flat face, short centre pane",
+   "group": "modern"
+  }
+ ],
+ "colours": [
+  {
+   "name": "White",
+   "img": "composite-colour-white"
+  },
+  {
+   "name": "Cream",
+   "img": "composite-colour-cream"
+  },
+  {
+   "name": "Duck Egg Blue",
+   "img": "composite-colour-duck-egg-blue"
+  },
+  {
+   "name": "Silver Grey",
+   "img": "composite-colour-silver-grey"
+  },
+  {
+   "name": "Anthracite Grey",
+   "img": "composite-colour-anthracite-grey"
+  },
+  {
+   "name": "Chartwell Green",
+   "img": "composite-colour-chartwell-green"
+  },
+  {
+   "name": "Green",
+   "img": "composite-colour-green"
+  },
+  {
+   "name": "Red",
+   "img": "composite-colour-red"
+  },
+  {
+   "name": "Blue",
+   "img": "composite-colour-blue"
+  },
+  {
+   "name": "Irish Oak",
+   "img": "composite-colour-irish-oak"
+  },
+  {
+   "name": "Golden Oak",
+   "img": "composite-colour-golden-oak"
+  },
+  {
+   "name": "Black Cherry",
+   "img": "composite-colour-black-cherry"
+  },
+  {
+   "name": "Black Brown",
+   "img": "composite-colour-black-brown"
+  },
+  {
+   "name": "Black",
+   "img": "composite-colour-black"
+  },
+  {
+   "name": "Teak Effect",
+   "img": "composite-colour-teak-effect"
+  }
+ ],
+ "examples": [
+  {
+   "img": "composite-example-01",
+   "code": "C-01",
+   "colour": "White"
+  },
+  {
+   "img": "composite-example-02",
+   "code": "C-02",
+   "colour": "Chartwell Green"
+  },
+  {
+   "img": "composite-example-03",
+   "code": "C-07",
+   "colour": "Red"
+  },
+  {
+   "img": "composite-example-04",
+   "code": "C-21",
+   "colour": "Anthracite Grey"
+  },
+  {
+   "img": "composite-example-05",
+   "code": "C-24",
+   "colour": "Black"
+  },
+  {
+   "img": "composite-example-06",
+   "code": "C-25",
+   "colour": "Silver Grey"
+  },
+  {
+   "img": "composite-example-07",
+   "code": "C-01",
+   "colour": "Chartwell Green"
+  },
+  {
+   "img": "composite-example-08",
+   "code": "C-32",
+   "colour": "Black Brown"
+  }
+ ]
+}

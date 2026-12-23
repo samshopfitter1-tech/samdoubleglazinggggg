@@ -247,7 +247,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=door-styles-20261223">
+<link rel="stylesheet" href="{R}assets/site.css?v=composite-20261223">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -815,7 +815,7 @@ def build_home():
     doorstyles = f'''<section class="sec" id="door-styles"><div class="wrap">
  <div class="ctitle"><h2>Front Door Panel Designs</h2><p>Browse over 50 uPVC front door and panel designs, pick one you like and get a price on WhatsApp.</p></div>
  <div class="dstyles">{dcards}</div>
- <div class="center" style="margin-top:1.4rem"><a class="btn btn-primary" href="{R}door-styles/">See all door designs {ic("arrow")}</a></div>
+ <div class="btn-row" style="margin-top:1.4rem;justify-content:center"><a class="btn btn-primary" href="{R}door-styles/">See all door designs {ic("arrow")}</a> <a class="btn btn-outline" href="{R}composite-door-styles/">Composite door styles {ic("arrow")}</a></div>
 </div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
     body = hero + options + symptom_links(R) + before_after(R, limit=None, more=True, heading="Our Recent Work") + reviews + tool + doorstyles + trust_row(R) + services + faq_quote + why + areas
@@ -1138,7 +1138,7 @@ def build_ilford():
   <p>Ilford has every kind of home, from Victorian and Edwardian terraces around Seven Kings and Goodmayes to 1930s semis in Gants Hill and Newbury Park, and newer flats near the town centre. We supply, fit and repair uPVC and aluminium windows and doors to suit each of them, and we often just replace the sealed glass unit when the frame is still in good condition.</p>
   <p>Terraced houses here usually have a ground-floor bay and tall, narrow openings upstairs, so the windows have to be made to those sizes rather than picked from a standard range. Many 1930s semis have curved or square bays and a glazed front door with side panels. In flats, tilt and turn windows are often the practical choice because they can be cleaned from inside. Whatever the house, we measure every opening ourselves before anything is ordered.</p>
   <h2>New windows and doors we fit in Ilford</h2><ul class="ticks">{inst}</ul>
-  <p>Not sure what you want yet? Try the <a href="{R}design-your-window/">3D configurator</a> to see styles and colours, or browse our <a href="{R}door-styles/">door styles</a>.</p>
+  <p>Not sure what you want yet? Try the <a href="{R}design-your-window/">3D configurator</a> to see styles and colours, or browse our <a href="{R}door-styles/">uPVC door styles</a> and <a href="{R}composite-door-styles/">composite door styles</a>.</p>
   <h2>How a new installation works</h2>
   <ol><li><strong>Free survey.</strong> We visit, usually the next day, measure every opening and talk through styles, colours and glass.</li>
   <li><strong>Written quote.</strong> A clear price with no obligation.</li>
@@ -1610,10 +1610,51 @@ def build_door_styles():
 <div class="prose" style="margin-top:2rem"><h2>Choosing a door panel</h2>
 <p>We fit new uPVC front and back doors complete, or replace just the door panel in your existing door frame. Standard panels are 28mm thick and foam-filled for warmth. Sizes vary from door to door, so we always measure before ordering and confirm the model code with you.</p>
 <p>Designs marked <b>Model to confirm</b> are in our range but the model code still needs checking — quote the number shown (for example "Model to confirm 3") and we'll match it.</p>
+<p>Prefer a composite door? Browse our <a href="{R}composite-door-styles/">composite front door styles and colours</a>.</p>
 <p>See also our <a href="{R}services/front-doors/">uPVC &amp; composite front doors</a> and <a href="{R}services/door-panel-replacement/">door panel replacement</a> pages.</p></div></div></section>
 {cta_band(R, "front-doors")}'''
     page(path, f"uPVC Front Door & Door Panel Styles London | {BRAND}",
          f"Browse {len(items)} uPVC front door and door panel designs supplied and fitted across London. White, woodgrain, black and grey, with decorative glass. Quote any style on WhatsApp.",
+         body, schema=[crumbs_schema(cr)], priority="0.8")
+
+def build_composite_styles():
+    import urllib.parse as _u
+    path = "composite-door-styles/"; R = "../"
+    cr = [("Home", ""), ("Composite door styles", path)]
+    data = load_json("composite_styles.json", {})
+    items = data.get("items") or []; colours = data.get("colours") or []; examples = data.get("examples") or []
+    groups = [
+        ("traditional", "Traditional composite doors", "Panelled doors that suit Victorian, Edwardian and 1930s homes, solid or with decorative glass."),
+        ("cottage", "Cottage and glazed composite doors", "Vertical grooved doors, from a plain solid cottage door to slim, square and staggered glass."),
+        ("modern", "Modern composite doors", "Flat and grooved faces, framed glass and long bar handles for a contemporary entrance."),
+    ]
+    def card(d):
+        wa = "https://wa.me/" + WHATSAPP + "?text=" + _u.quote(f"Hi Sam, I'd like a quote for composite door style {d['name']} ({d['detail'].lower()}). Colour: ____. My postcode is ____.")
+        alt = f"{d['colour']} composite front door, style {d['name']}: {d['detail'].lower()}"
+        return (f'<figure class="dstyle rv"><div class="dsi">{img(R, d["img"], alt)}</div><figcaption><b>{esc(d["name"])}</b>'
+                f'<span>{esc(d["detail"])}</span><span>Shown in {esc(d["colour"])}</span>'
+                f'<a class="btn btn-wa btn-sm" href="{wa}" target="_blank" rel="noopener">{ic("wa")}Quote this style</a></figcaption></figure>')
+    sections = ""
+    for key, title, intro in groups:
+        cards = "".join(card(d) for d in items if d["group"] == key)
+        sections += f'<h2 class="dst-h" id="{key}">{esc(title)}</h2><p class="dst-p">{esc(intro)}</p><div class="dstyles">{cards}</div>'
+    sw = "".join(f'<figure class="cswatch">{img(R, c["img"], c["name"] + " composite door colour")}<figcaption>{esc(c["name"])}</figcaption></figure>' for c in colours)
+    ex = "".join(f'<figure class="dphoto rv">{img(R, e["img"], e["colour"] + " composite front door, style " + e["code"])}<figcaption>Style {esc(e["code"])} in {esc(e["colour"])}</figcaption></figure>' for e in examples)
+    body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
+ <h1>Composite Front Doors: Styles &amp; Colours</h1>
+ <p class="lead">Browse {len(items)} composite front door styles and {len(colours)} colours, supplied and fitted across London. Every style can be ordered in a choice of colours and glass. Tap <b>Quote this style</b> to send the code to us on WhatsApp and we'll price it for your home.</p>
+ <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service=front-doors">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div>
+ <p class="dst-jump"><a href="#traditional">Traditional</a><a href="#cottage">Cottage &amp; glazed</a><a href="#modern">Modern</a><a href="#colours">Colours</a></p></div></section>
+<section><div class="wrap">{sections}
+<h2 class="dst-h" id="colours">Composite door colours</h2><p class="dst-p">Colours on screen are a guide, so ask us about a sample before you order. Teak Effect is for the framed-glass modern styles only, and Duck Egg Blue is a door colour only, not a frame colour.</p><div class="cswatches">{sw}</div>
+<h2 class="dst-h">How the styles look on a house</h2><p class="dst-p">Example photos to help you picture a style. These are product photos, not our own installations. See <a href="{R}our-work/">our work</a> for jobs we have fitted.</p><div class="dphotos">{ex}</div>
+<div class="prose" style="margin-top:2rem"><h2>Choosing a composite door</h2>
+<p>A composite door has a thick, solid core and a timber-look skin, so it feels heavier and more like a wooden door than uPVC does. Each one is made to measure and fitted with multi-point locking. Side panels and top lights can be made to match.</p>
+<p>Pick the style first, then the colour, then the glass: clear, obscure or decorative. On many styles the long or square glass can sit in the centre or to one side. We measure the opening ourselves and confirm the style, colour and glass with you before ordering.</p>
+<p>Looking for a lighter, lower-cost door? See our <a href="{R}door-styles/">uPVC front door and panel styles</a>, or read about our <a href="{R}services/front-doors/">front door fitting service</a>.</p></div></div></section>
+{cta_band(R, "front-doors")}'''
+    page(path, f"Composite Front Doors London: Styles & Colours | {BRAND}",
+         f"Browse {len(items)} composite front door styles in {len(colours)} colours, supplied and fitted across London. Traditional, cottage and modern designs. Quote any style on WhatsApp.",
          body, schema=[crumbs_schema(cr)], priority="0.8")
 
 def build_prices():
@@ -1958,6 +1999,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
