@@ -287,4 +287,58 @@ LANDINGS = [
     "related": [("Cat flap fitter London: cat flaps in glass", "services/cat-flap-in-glass/"), ("Toughened and safety glass", "services/toughened-safety-glass/"),
                 ("uPVC door panel replacement", "services/door-panel-replacement/"), ("uPVC door repairs", "services/upvc-door-repairs/")],
   },
+  # ------------------------------------------------------------------ Double glazing repairs Elm Park
+  {
+    "path": "double-glazing-repairs-elm-park/",
+    "crumbs": [("Areas", "areas/"), ("Double glazing Hornchurch", "double-glazing-hornchurch/"), ("Double glazing repairs Elm Park", None)],
+    "title": "Double Glazing Repairs Elm Park RM12 | Windows & Doors",
+    "desc": "Double glazing repairs in Elm Park RM12: misted glass, hinges, locks, handles and dropped uPVC doors. Free quotes, open 7 days. Call 07399 331633.",
+    "h1": "Double glazing repairs in Elm Park",
+    "lead": "Misted window, stiff handle or a back door that will not lock? We repair uPVC and aluminium windows and doors in Elm Park and the rest of RM12. We replace the part that has failed and keep your existing frames wherever they are sound.",
+    "speed": ["<b>Free quote and no call-out charge</b> in Elm Park",
+              "<b>Open 7 days, 7am to 10pm</b>",
+              "<b>Send a photo on WhatsApp</b> and we can often price it without a visit"],
+    "img": "card-misted-glass", "alt": "Misted window glass before, and the clear new sealed unit after",
+    "wa": "Hi Sam, I need a window or door repair in Elm Park. My postcode is ____. The problem is ____. I'll attach a photo.",
+    "service_name": "Double glazing repairs in Elm Park", "service_type": "Double glazing repair",
+    "areas": ["Elm Park", "Hornchurch", "South Hornchurch", "Rainham"],
+    "sections": """
+<h2>Window and door repairs in Elm Park</h2>
+<ul class="ticks">
+ <li><a href="{R}services/misted-glass-replacement/">Misted or blown double glazing</a>: new sealed glass, same frame.</li>
+ <li><a href="{R}services/window-hinge-repair/">Window hinges</a>: windows that drop, stick or leave a gap when shut.</li>
+ <li><a href="{R}services/window-handle-lock-repair/">Handles and window locks</a>: handles that spin, snap or will not turn.</li>
+ <li><a href="{R}services/upvc-door-repairs/">Dropped uPVC doors</a>: doors that rub on the sill or have to be lifted to lock.</li>
+ <li><a href="{R}services/door-lock-repair/">Door locks and gearboxes</a>: multi-point mechanisms, cylinders and handles.</li>
+ <li><a href="{R}services/patio-door-repair/">Patio doors</a>: rollers, tracks and locks.</li>
+ <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass</a>, including toughened safety glass for doors.</li>
+</ul>
+<h2>Homes in Elm Park</h2>
+<p>Much of Elm Park was built from the mid-1930s as a planned garden suburb around the station, with rows of terraced and semi-detached houses. The original windows in homes of that age have mostly been changed for uPVC since, often a few at a time. So one house can have windows of different ages and makes, and it is common for one or two to fail while the rest are fine.</p>
+<p>That is good news for the bill. A misted pane or a worn hinge can be put right on its own, without touching the windows that still work. A photo of the hinge, handle or lock helps us match the right part.</p>
+<h2>How it works</h2>
+<ol>
+ <li><strong>Send a photo.</strong> Show the whole window or door, then a close-up of the problem, and add your postcode.</li>
+ <li><strong>Get a price.</strong> Many repairs can be priced from photos. If we need to measure, the visit is free.</li>
+ <li><strong>We fix it.</strong> Hinges, handles and many locks are done in one visit. Glass is made to measure first, then fitted.</li>
+</ol>
+<p>Typical fitted prices are in our <a href="{R}repair-prices/">repair price guide</a>.</p>
+<h2>Broken glass</h2>
+<p>We measure broken glass the same day and normally fit a standard double glazed unit the next day. Toughened glass takes about 3 to 4 days to make. If the house is not secure, we can board it up the same day. See our <a href="{R}emergency-glazier-east-london/">emergency glazier</a> page.</p>
+""",
+    "ba": "misted-glass-replacement", "ba_h2": "Before and after: misted glass replaced", "ba_note": "Examples of our work across London and Essex, not necessarily in Elm Park.",
+    "area_h2": "Where we cover around Elm Park",
+    "area_text": "Elm Park, <a href=\"{R}double-glazing-hornchurch/\">Hornchurch</a>, South Hornchurch and Rainham. We also cover <a href=\"{R}double-glazing-repairs-romford/\">Romford</a>, <a href=\"{R}double-glazing-upminster/\">Upminster</a> and <a href=\"{R}window-repairs-dagenham/\">Dagenham</a>.",
+    "postcodes": ["RM12", "RM13", "RM11"],
+    "faq_h2": "Questions from Elm Park customers",
+    "faqs": [
+      ("Do you charge to come out to Elm Park?", "No. There is no call-out charge and quotes are free."),
+      ("Can you replace just the misted glass?", "Yes, if the frame is sound. We make a new sealed unit to size and fit it in your existing window. Replacement glass is guaranteed for 10 years."),
+      ("How soon can you visit?", "We are based in Ilford and open 7 days, 7am to 10pm. For most repairs we can visit the next day, and broken glass is measured the same day."),
+      ("Can you repair windows another company fitted?", "Yes. We repair most uPVC and aluminium windows and uPVC doors, whoever fitted them."),
+      ("Do you fit new windows in Elm Park too?", "Yes. See our page for <a href=\"{R}double-glazing-hornchurch/\">double glazing in Hornchurch</a>, which covers Elm Park."),
+    ],
+    "related": [("Double glazing in Hornchurch", "double-glazing-hornchurch/"), ("Double glazing repairs in Romford", "double-glazing-repairs-romford/"),
+                ("Misted glass replacement", "services/misted-glass-replacement/"), ("Repair prices", "repair-prices/")],
+  },
 ]

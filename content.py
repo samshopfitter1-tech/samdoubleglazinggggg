@@ -541,53 +541,55 @@ POSTS = [
   },
   {
     "slug": "bifold-vs-sliding-vs-french-doors", "cat": "Doors",
-    "title": "Bifold vs sliding vs French doors: which suits your home?", "seo_title": "Bifold vs Sliding vs French Doors: Which to Choose?",
-    "h1": "Bifold vs sliding vs French doors: which suits your London home?",
-    "desc": "Bifold, sliding or French doors? A plain-English comparison of light, space, security and cost to help you choose the right garden doors.",
-    "img": "hero-french-doors-clean", "alt": "Anthracite grey French doors with side panels opening onto a garden", "mins": 5,
+    "title": "Bifold vs sliding vs French doors: which suits your home?", "seo_title": "French vs Sliding vs Bifold Doors: Which to Choose?",
+    "h1": "French vs sliding vs bifold doors: which should you choose?",
+    "desc": "French, sliding or bifold doors? A side-by-side comparison of opening width, light, space, security and cost, from a London door fitter.",
+    "img": "hero-french-doors-clean", "alt": "Anthracite grey French doors with side panels opening onto a garden", "mins": 6,
     "body": """
-<p>If you're opening up a kitchen, living room or extension to the garden, the big question is which type of door to choose. Here's a straightforward comparison of the three most popular options.</p>
+<p><strong>The short answer:</strong> choose <strong>French doors</strong> for a small opening or a tight budget, <strong>sliding doors</strong> for the most glass and the best view when they are shut, and <strong>bifold doors</strong> if you want to open almost the whole wall to the garden.</p>
 
-<h2>Bifold doors</h2>
-<p>Bifolds are made of several narrow panels that fold back against each other like a concertina, so you can open almost the whole width of the opening.</p>
-<ul>
-<li><strong>Best for:</strong> wide openings and people who want an indoor–outdoor feel in summer.</li>
-<li><strong>Good to know:</strong> there are more frames across the glass, so the view is a little more broken up when the doors are closed. The folded panels also need space at the side.</li>
-<li><strong>Handy extra:</strong> most bifolds can have a "traffic door" — a single panel that opens on its own for everyday use.</li>
-</ul>
+<h2>French, sliding and bifold doors compared</h2>
+<div style="overflow-x:auto"><table style="width:100%;min-width:560px;border-collapse:collapse" aria-label="French, sliding and bifold doors compared">
+<thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left;padding:.6rem">&nbsp;</th><th style="text-align:left;padding:.6rem">French doors</th><th style="text-align:left;padding:.6rem">Sliding doors</th><th style="text-align:left;padding:.6rem">Bifold doors</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Best for</th><td style="padding:.6rem">Smaller openings, period homes</td><td style="padding:.6rem">Views and light</td><td style="padding:.6rem">Wide openings, entertaining</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">How much opens</th><td style="padding:.6rem">Both doors, but not the side panels</td><td style="padding:.6rem">About half on a two-panel door</td><td style="padding:.6rem">Almost the full width</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">View when closed</th><td style="padding:.6rem">Good, better with side panels</td><td style="padding:.6rem">Best: fewest frames</td><td style="padding:.6rem">More upright frames in view</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Space needed</th><td style="padding:.6rem">Room for the doors to swing</td><td style="padding:.6rem">None</td><td style="padding:.6rem">Room for the folded stack at one side</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Everyday use</th><td style="padding:.6rem">Open one door</td><td style="padding:.6rem">Slide one panel</td><td style="padding:.6rem">Use the traffic door, if the layout has one</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Material we fit</th><td style="padding:.6rem">uPVC or aluminium</td><td style="padding:.6rem">uPVC or aluminium</td><td style="padding:.6rem">Aluminium</td></tr>
+<tr><th style="text-align:left;padding:.6rem">Usual cost</th><td style="padding:.6rem">Often the lowest</td><td style="padding:.6rem">Depends on glass size and material</td><td style="padding:.6rem">Usually the highest for the same width</td></tr>
+</tbody></table></div>
 
-<h2>Sliding patio doors</h2>
-<p>Sliding doors have large glass panels that glide past each other on tracks.</p>
+<h2>Start with the width of your opening</h2>
+<p>Width rules out more options than anything else, so measure it first. As a rough guide:</p>
 <ul>
-<li><strong>Best for:</strong> maximum light and the best view when closed, and rooms where there's no space for doors to swing.</li>
-<li><strong>Good to know:</strong> you can only open part of the width at once — usually half on a two-panel door.</li>
-<li><strong>Handy extra:</strong> modern aluminium sliders have slim frames and smooth running.</li>
+<li><strong>Up to about 1.8m:</strong> French doors usually make the best use of the space. Bifold panels would be narrow and mostly frame.</li>
+<li><strong>About 1.8m to 3m:</strong> all three can work. French doors with side panels, a two-panel slider or a three-panel bifold are all common here.</li>
+<li><strong>Over 3m:</strong> sliding or bifold doors. Choose by whether you care more about the view when shut or the gap when open.</li>
 </ul>
+<p>You can try sizes, colours and layouts for yourself with our <a href="{R}design-your-window/">3D door and window designer</a>.</p>
 
 <h2>French doors</h2>
-<p>French doors are a pair of doors that open from the middle, usually outwards.</p>
-<ul>
-<li><strong>Best for:</strong> smaller openings, period homes and anyone who wants a classic look.</li>
-<li><strong>Good to know:</strong> the doors need clear space to swing open. Adding side panels makes a small opening feel bigger and lets in more light.</li>
-<li><strong>Handy extra:</strong> often the most affordable of the three.</li>
-</ul>
+<p><a href="{R}services/french-doors/">French doors</a> are a pair of doors that open from the middle, usually outwards. They suit smaller openings and older houses, and they are often the most affordable of the three. The doors need clear space to swing, so check for steps, planters and garden furniture. Side panels let in more light and make a small opening feel wider.</p>
 
-<h2>Quick comparison</h2>
-<ul>
-<li><strong>Most light when closed:</strong> sliding doors</li>
-<li><strong>Widest opening:</strong> bifold doors</li>
-<li><strong>Smallest openings:</strong> French doors</li>
-<li><strong>No swing space needed:</strong> sliding doors</li>
-</ul>
+<h2>Sliding doors</h2>
+<p><a href="{R}services/patio-doors/">Sliding patio doors</a> have large panes that glide past each other. With fewer uprights they give the clearest view of the garden all year, and they take up no floor space inside or out. The trade-off is that part of the opening always stays covered by glass. <a href="{R}services/aluminium-sliding-doors/">Aluminium sliding doors</a> can carry bigger panes in slimmer frames than uPVC.</p>
 
-<h2>uPVC or aluminium?</h2>
-<p>uPVC is warm, low maintenance and good value. Aluminium is stronger, so the frames can be slimmer and the glass bigger — which is why it's popular for bifolds and large sliders. Both come in a range of colours.</p>
+<h2>Bifold doors</h2>
+<p><a href="{R}services/bifold-doors/">Bifold doors</a> fold back on themselves like a concertina, so almost the whole width opens. They come into their own in summer and in kitchen extensions. When they are shut, every panel has its own frame, so the view is more broken up. An odd number of panels usually gives you a traffic door, a single panel you can use every day without folding the rest.</p>
 
-<h2>Security</h2>
-<p>All three types can be fitted with multi-point locking and toughened or laminated safety glass. We'll explain the locking on any door we quote for.</p>
+<h2>Which lets in the most light?</h2>
+<p>For the same opening, sliding doors normally have the most glass because there are fewer frames. Bifolds have the least when closed. For most of a British year the doors are shut, so it is worth thinking about how the room looks in January as well as July.</p>
+
+<h2>Security and safety glass</h2>
+<p>All three can be fitted with multi-point locking. Glass in doors has to be safety glass, so we use toughened or laminated units. We explain the locking on every door we quote for.</p>
+
+<h2>Do you need permission?</h2>
+<p>Swapping existing doors for new ones of a similar size does not normally need planning permission, but conservation areas, flats and listed buildings can be different, so check with your council. Replacement doors that are mostly glass do need to meet building regulations, and we can provide <a href="{R}blog/do-i-need-a-fensa-certificate/">FENSA certification</a> through our registered partner. Making an opening wider is structural work and needs building control.</p>
 
 <h2>Still not sure?</h2>
-<p>Send us a photo of the opening and rough measurements, tell us how you use the room, and we'll recommend the best option with a free quote.</p>
+<p>Send us a photo of the opening with a rough width and height, and tell us how you use the room. We will recommend one and give you a free quote.</p>
 """
   },
 ]
@@ -614,7 +616,24 @@ TOWNS = [
    "places": ["Woodford", "Woodford Green", "South Woodford", "Woodford Bridge", "Wanstead", "Snaresbrook", "Aldersbrook"],
    "postcodes": ["E18", "E11", "IG8"],
    "lead": "Woodford and Wanstead are only minutes from our Ilford base, so we are close by for new windows and doors, glass replacement and repairs.",
-   "homes": "Homes here range from large Edwardian and 1930s houses to modern flats. Bigger homes often want aluminium bifold or sliding doors to the garden and slim aluminium windows, while older double glazing in the area often just needs new sealed glass units or hinge repairs. Parts of Wanstead and Woodford are conservation areas, so we can advise on window styles that suit the street."},
+   "homes": "Homes here range from large Edwardian and 1930s houses to modern flats. Bigger homes often want aluminium bifold or sliding doors to the garden and slim aluminium windows, while older double glazing in the area often just needs new sealed glass units or hinge repairs. Parts of Wanstead and Woodford are conservation areas, so we can advise on window styles that suit the street.",
+   "title": "Double Glazing Wanstead & Woodford | Windows & Doors",
+   "extra": """
+<h2>Double glazing in Wanstead</h2>
+<p>We cover the whole of Wanstead, from the High Street and Snaresbrook to the Aldersbrook estate, along with South Woodford and Woodford Green. Many of the houses are Edwardian or from between the wars, with bay windows at the front and wide garden openings at the back. Bay windows need each section measured separately, so we always survey before anything is made.</p>
+<p>If your house is in a conservation area, check with Redbridge Council before you change the style, colour or material of the front windows. Replacing only the glass, or repairing the hinges and locks, keeps the look of the window as it is.</p>
+<h2>Repairs in Wanstead and Woodford</h2>
+<ul class="ticks">
+ <li><a href="{R}services/misted-glass-replacement/">Misted double glazing</a>: a new sealed unit in your existing frame, guaranteed for 10 years.</li>
+ <li><a href="{R}services/window-hinge-repair/">Window hinges</a> that have dropped or will not pull the window in tight.</li>
+ <li><a href="{R}services/upvc-door-repairs/">uPVC doors</a> that catch on the sill or have to be lifted to lock.</li>
+ <li><a href="{R}services/emergency-glass-replacement/">Broken glass</a>: measured the same day, with standard units normally fitted the next day.</li>
+</ul>
+<h2>New garden doors and extensions</h2>
+<p>Planning a rear extension? We supply and fit <a href="{R}services/bifold-doors/">bifold</a>, <a href="{R}services/aluminium-sliding-doors/">sliding</a> and <a href="{R}services/french-doors/">French doors</a>, and work from your builder's opening sizes. Our guide to <a href="{R}blog/bifold-vs-sliding-vs-french-doors/">French, sliding and bifold doors</a> compares them side by side.</p>
+""",
+   "extra_faqs": [("Can I change the windows in a Wanstead conservation area?", "Often, but the style may matter. Check with Redbridge Council before changing the design, colour or material of front windows. Repairs and like-for-like glass replacement keep the existing look."),
+                  ("How quickly can you visit Wanstead or Woodford?", "We are based nearby in Ilford and open 7 days, 7am to 10pm. We can usually visit the next day, and broken glass is measured the same day.")]},
   {"slug": "hornchurch", "name": "Hornchurch", "region": "east-london",
    "places": ["Hornchurch", "Emerson Park", "Elm Park", "Ardleigh Green", "South Hornchurch"],
    "postcodes": ["RM11", "RM12", "RM13"],

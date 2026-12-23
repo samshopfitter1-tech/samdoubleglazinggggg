@@ -174,7 +174,7 @@ def header(R, path):
 </nav>'''
 
 LOCAL_LINKS = [("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
-               ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
+               ("Double Glazing Repairs Elm Park", "double-glazing-repairs-elm-park/"), ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
                ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
                ("Window Repairs Loughton", "window-repairs-loughton/"), ("Window Repairs Chigwell", "window-repairs-chigwell/")]
 
@@ -1164,7 +1164,7 @@ TOWN_PLACE = {"Ilford": "double-glazing-ilford/", "Romford": "double-glazing-rom
               "Chadwell Heath": "double-glazing-chadwell-heath-goodmayes/", "Goodmayes": "double-glazing-chadwell-heath-goodmayes/", "Seven Kings": "double-glazing-chadwell-heath-goodmayes/",
               "Gants Hill": "double-glazing-gants-hill-barkingside/", "Barkingside": "double-glazing-gants-hill-barkingside/",
               "Chingford": "double-glazing-chingford/", "Enfield": "double-glazing-enfield/", "Bexleyheath": "double-glazing-dartford-bexleyheath/",
-              "Hornchurch": "double-glazing-hornchurch/", "Upminster": "double-glazing-upminster/", "Lewisham": "double-glazing-lewisham/"}
+              "Hornchurch": "double-glazing-hornchurch/", "Elm Park": "double-glazing-repairs-elm-park/", "Upminster": "double-glazing-upminster/", "Lewisham": "double-glazing-lewisham/"}
 def place_link(R, p):
     return f'<a href="{R}{TOWN_PLACE[p]}">{p}</a>' if p in TOWN_PLACE else p
 
@@ -1179,7 +1179,7 @@ def build_towns():
         chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in t["postcodes"])
         svc = "".join(f'<li><a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a></li>' for x in SERVICES)
         romford = t["slug"] == "romford"
-        title = f"Double Glazing Romford | Windows, Doors & Repairs | {BRAND}" if romford else f"Double Glazing {t['name']} | Windows & Doors | {BRAND}"
+        title = t["title"] if t.get("title") else f"Double Glazing Romford | Windows, Doors & Repairs | {BRAND}" if romford else f"Double Glazing {t['name']} | Windows & Doors | {BRAND}"
         heading = f"Double glazing in {t['name']}"
         near = set(t["near"]) if t.get("near") else None
         links = [f'<a href="{R}double-glazing-ilford/">Ilford</a>'] + [f'<a href="{R}double-glazing-{o["slug"]}/">{o["name"]}</a>' for o in TOWNS if o is not t and ((o["slug"] in near) if near else (not romford or o["slug"] in {"hornchurch", "upminster", "barking-dagenham"}))]
@@ -1189,13 +1189,13 @@ def build_towns():
         faqs = [(f"Do you cover {t['name']}?", f"Yes. We are based in Ilford and cover {t['name']} and nearby areas including {', '.join(t['places'][:5])}, plus postcodes {', '.join(t['postcodes'])}."),
                 (f"Can you replace misted glass in {t['name']} without a new window?", "Usually, yes. If the frame is in good condition we make a new sealed glass unit to size and fit it into your existing frame, which costs far less than a new window."),
                 ("Do you charge for quotes or call-outs?", "No. Quotes are free with no obligation. Send a few photos and rough sizes on WhatsApp or through the quote form and we will price the job."),
-                ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years. We are fully insured.")]
+                ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years. We are fully insured.")] + t.get("extra_faqs", [])
         body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
  <h1>{esc(heading)}</h1><p class="lead">{esc(t["lead"])}</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two">
  <div class="prose">
-  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{homes_html}</p>
+  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{homes_html}</p>{fill(t.get("extra", ""), R)}{'<p>Live in Elm Park? See <a href="../double-glazing-repairs-elm-park/">double glazing repairs in Elm Park</a>.</p>' if t["slug"] == "hornchurch" else ""}
   <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
   <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
   {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}{'<h2>Window and door repairs in Romford</h2><p>Dropped door, faulty lock, worn hinge or misted unit? Repairs now have their own page: <a href="../double-glazing-repairs-romford/">double glazing repairs in Romford</a>. If glass has been broken, see our <a href="../emergency-glazier-east-london/">emergency glazier</a> page.</p>' if romford else ""}
@@ -1310,11 +1310,13 @@ def build_loughton_repairs():
         ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
         ("Can you fix a draughty window in Loughton?", "We check the hinges, seals and alignment to identify where the draught comes from and whether an adjustment or replacement part is needed."),
         ("Do you repair patio doors in Loughton and Debden?", "Yes. We replace worn rollers, faulty locks and handles, and misted or broken glass in sliding and hinged patio doors."),
+        ("How quickly can you repair a window in Loughton?", "We can usually visit the next day. Hinges, handles and many locks are fitted in one visit. Broken glass is measured the same day and a standard unit is normally fitted the next day."),
+        ("What does double glazing repair cost in Loughton?", f'It depends on the part and size. Our <a href="{R}repair-prices/">repair price guide</a> lists typical fitted prices, and they are the same in Loughton as in Ilford.'),
         ("Is there a call-out charge in Loughton?", "No. There is no call-out charge for IG10 addresses and the quote is free."),
         ("How do I get a repair quote in Loughton?", "Send photos of the fault and your postcode by WhatsApp or use our free quote form. We will arrange a visit if measurements or further inspection are needed."),
     ]
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
- <h1>Window &amp; Double Glazing Repairs in Loughton</h1>
+ <h1>Double glazing and window repairs in Loughton</h1>
  <p class="lead">If your double glazing has become cloudy, your window is difficult to shut or your patio door no longer locks correctly, our Ilford-based repair team covers Loughton and the IG10 postcode.</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two"><div class="prose">
@@ -1330,7 +1332,18 @@ def build_loughton_repairs():
  <p>Loughton has a wide mix of housing, from Victorian and Edwardian houses near the High Road to the large Debden estate built after the war and newer flats around the town. That means we see everything from uPVC replacement windows to older aluminium frames and timber-effect casements.</p>
  <p>The most common jobs in IG10 are misted sealed units, window hinges (friction stays) that have worn and stopped the window closing tight, and patio doors whose rollers or locks have failed. On larger detached houses, tall French and patio doors often need toughened safety glass, which takes about 3–4 days to make to size.</p>
  <p>Loughton is about 20 minutes from our Ilford base, so send your postcode and a few photos and we will tell you whether the repair can be priced from the photos or needs a quick visit first.</p>
- <h2>Local coverage</h2><p>We cover Loughton town centre, Debden and nearby areas around IG10. Whether you have a misted bedroom window, a draughty casement or a sticking door, send us photos and your postcode for a repair quote. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>
+ <h2>What is wrong with your window or door?</h2>
+ <ul>
+  <li><strong>Mist or water between the panes:</strong> the seal on the glass unit has failed. We replace <a href="{R}services/misted-glass-replacement/">the sealed unit</a> and keep the frame.</li>
+  <li><strong>Window drops, sticks or leaves a gap:</strong> usually worn <a href="{R}services/window-hinge-repair/">hinges</a>. See <a href="{R}blog/window-wont-close/">why a window won’t close</a>.</li>
+  <li><strong>Handle spins or will not turn:</strong> the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a> behind it has failed.</li>
+  <li><strong>Door has to be lifted to lock:</strong> the <a href="{R}services/upvc-door-repairs/">door has dropped</a> and needs realigning.</li>
+  <li><strong>Patio door drags:</strong> worn <a href="{R}services/patio-door-repair/">rollers or a damaged track</a>.</li>
+  <li><strong>Cold air around a closed window:</strong> flattened <a href="{R}services/draughty-window-seal-replacement/">rubber seals</a> or hinges that no longer pull in tight.</li>
+ </ul>
+ <h2>Repair or replace?</h2>
+ <p>If the frame is straight and solid, a repair is nearly always the better buy, because glass units, hinges, handles and locks can all be changed on their own. If the frame is warped or cracked, or parts are no longer made, we will tell you and quote for a <a href="{R}services/new-windows-doors/">new window or door</a> instead.</p>
+ <h2>Local coverage</h2><p>We cover Loughton town centre, Debden and nearby areas around IG10, along with <a href="{R}double-glazing-buckhurst-hill/">Buckhurst Hill</a>, <a href="{R}window-repairs-chigwell/">Chigwell</a> and <a href="{R}double-glazing-woodford-wanstead/">Woodford</a>. Whether you have a misted bedroom window, a draughty casement or a sticking door, send us photos and your postcode for a repair quote. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>
  <h2>Examples of our repair work</h2><p>These photos show examples of our work across London, not necessarily in Loughton.</p>
  {before_after(R, "window-door-repairs", "Before &amp; After", wrap=False)}
  <p>See more <a href="{R}our-work/">completed jobs</a> and <a href="{R}reviews/">customer reviews</a>.</p>
@@ -1338,7 +1351,7 @@ def build_loughton_repairs():
  </div><aside class="side"><div class="box navy"><h3>Free repair quote</h3><p>Send a photo of the fault and your postcode.</p><a class="btn btn-light" href="{R}contact/">Get a free quote</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp photos</a></div>
  <div class="box"><h3>Local team</h3><p>Based in Ilford. Fully insured. We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years.</p><p>{HOURS_TEXT}</p></div></aside></div></section>
 {cta_band(R)}'''
-    page(path, "Window & Double Glazing Repairs Loughton | Sam Double Glazing", "Window repairs in Loughton IG10: misted double glazing, faulty hinges, locks and door repairs. Keep sound frames and request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Loughton", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Loughton"}, "url": DOMAIN + "/" + path}], priority="0.8")
+    page(path, "Double Glazing Repairs Loughton | Window & Door Repairs", "Window repairs in Loughton IG10: misted double glazing, faulty hinges, locks and door repairs. Keep sound frames and request a free quote.", body, schema=[crumbs_schema(cr), faq_schema(faqs), {"@context": "https://schema.org", "@type": "Service", "name": "Window and double glazing repairs in Loughton", "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "Place", "name": "Loughton"}, "url": DOMAIN + "/" + path}], priority="0.8")
 
 def build_chigwell_repairs():
     path = "window-repairs-chigwell/"; R = "../"
