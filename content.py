@@ -218,7 +218,7 @@ SERVICES = [
     "title": "Double Glazed Glass Replacement London | Sam Double Glazing",
     "desc": "Replace broken or cracked double glazed glass in Ilford, East London and nearby Essex without replacing sound frames. Free quotes: 07399 331633.",
     "intro": "Our glaziers replace broken, cracked or old double glazed units in windows, doors and conservatories across London, including Ilford, Dagenham, Loughton and Chigwell. Where the frame is sound, we fit a new made-to-measure sealed unit without replacing the whole window.",
-    "offer": ["Broken and cracked glass units replaced", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
+    "offer": ["Broken and cracked glass units replaced", "<a href=\"{R}services/door-glass-replacement/\">Door glass replaced</a> without changing the door", "Toughened and laminated safety glass", "Obscure (frosted) glass for privacy", "Upgrades to more energy-efficient glass", "Windows, doors and conservatory roofs"],
     "benefits": ["Safe and secure again quickly", "Warmer rooms with modern glass", "No need to replace the frame", "Open 7 days, 7am – 10pm"],
     "faqs": [
       ("My glass is broken — how quickly can you help?", "Call us on <a href=\"tel:{TEL}\">{PHONE}</a> — we're open 7 days, 7am to 10pm. We'll make the window or door safe and secure and arrange the new glass unit."),
@@ -292,7 +292,7 @@ SERVICES = [
     "offer": ["<strong>Dropped doors</strong> realigned and re-packed (toe and heeled) so they close without lifting", "<strong>Multi-point locks and gearboxes</strong> <a href=\"{R}services/door-lock-repair/\">repaired or replaced</a>",
               "<strong>Cylinders</strong> replaced, with an anti-snap option", "<strong>Handles</strong> that are floppy, stiff or snapped replaced", "<strong>Hinges</strong> adjusted or replaced",
               "<strong>Door panels</strong> that are cracked, faded or kicked in <a href=\"{R}services/door-panel-replacement/\">replaced</a>", "<strong>Seals</strong> replaced to stop draughts and rattles",
-              "<strong>Door glass</strong> that is misted or broken replaced with toughened units"],
+              "<strong><a href=\"{R}services/door-glass-replacement/\">Door glass</a></strong> that is misted or broken replaced with toughened units"],
     "benefits": ["Far cheaper than a new door when the frame is sound", "The door locks properly again, so the house is secure", "We fix the cause, not just the symptom", "Parts fitted during repairs guaranteed for 5 years, glass for 10 years", "Free quote from a photo and no call-out charge"],
     "extra": """
 <h2>What is wrong with your uPVC door?</h2>
@@ -334,7 +334,7 @@ SERVICES = [
 <p>Our glaziers answer the phone and attend from 7am to 10pm, seven days a week. We are not a 24-hour service. If glass breaks overnight, WhatsApp a photo and your postcode: late messages are answered by 8am.</p>
 <p>In Ilford? See <a href="{R}broken-glass-replacement-ilford/">broken glass replacement in Ilford</a>. In East London? See our local page: <a href="{R}emergency-glazier-east-london/">emergency glazier in East London</a>, covering Ilford, Romford, Barking, Dagenham and Walthamstow.</p>
 """,
-    "offer": ["Broken double glazed units in windows and doors", "Cracked glass in French, patio and bifold doors", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
+    "offer": ["Broken double glazed units in windows and doors", "Cracked glass in <a href=\"{R}services/door-glass-replacement/\">front, back, French, patio and bifold doors</a>", "Toughened and laminated safety glass", "Obscure (frosted) glass for bathrooms and front doors", "Conservatory glass", "Broken glass cleared away safely"],
     "benefits": ["No call-out charge and a free quote", "Open 7 days a week, 7am – 10pm", "Same-day board-up to keep your home secure", "Same-day measuring, next-day fitting for standard units", "Toughened glass usually in 3–4 days, with a faster option on request", "Glass guaranteed for 10 years"],
     "faqs": [
       ("Is there a call-out charge?", "No. There is no call-out charge and the quote is free. You only pay for the work you agree to."),
@@ -407,12 +407,53 @@ SERVICES = [
     "title": "Toughened & Safety Glass London | Double Glazed Units | Sam Double Glazing Ltd",
     "desc": "Toughened and laminated safety glass double glazed units made to measure and fitted across London, for doors, side panels and low-level windows. Free quotes: 07399 331633.",
     "intro": "Glass in doors, next to doors and close to the floor has to be safety glass. We measure, supply and fit toughened and laminated double glazed units into your existing frames, and tell you plainly which type each opening needs.",
-    "offer": ["Toughened double glazed units for doors, French doors and patio doors", "Safety glass for side panels and low-level windows", "Laminated glass where extra security is wanted", "Obscure (frosted) toughened glass for bathrooms and front doors", "Units made with a hole for a <a href=\"{R}services/cat-flap-in-glass/\">cat flap</a>", "Broken safety glass cleared away and the opening made safe"],
+    "offer": ["<a href=\"{R}services/door-glass-replacement/\">Door glass</a>: toughened units for doors, French doors and patio doors", "Safety glass for side panels and low-level windows", "Laminated glass where extra security is wanted", "Obscure (frosted) toughened glass for bathrooms and front doors", "Units made with a hole for a <a href=\"{R}services/cat-flap-in-glass/\">cat flap</a>", "Broken safety glass cleared away and the opening made safe"],
     "benefits": ["Meets the safety glazing rules for doors and low-level glass", "Toughened glass is several times stronger than ordinary glass", "If it does break, it crumbles into small pieces rather than sharp shards", "Glass guaranteed for 10 years"],
     "faqs": [
       ("Where is safety glass required?", "In general: glass in doors, glass in side panels next to a door, and glass that comes down close to the floor. We check each opening when we measure and tell you what is needed."),
       ("How long does toughened glass take?", "Toughened glass is made to the exact size and cannot be cut afterwards, so it usually takes about 3–4 days. A faster option is available for an extra charge. If the old glass is broken we can board the opening up the same day."),
       ("How can I tell if my glass is already toughened?", "Toughened glass normally has a small stamp or kitemark etched in one corner. Send us a photo if you are not sure."),
+    ],
+  },
+  {
+    "slug": "door-glass-replacement", "group": "Glass & repairs", "name": "Door Glass Replacement", "h1": "Door Glass Replacement: New Glass in Your Existing Door", "short": "Door glass replacement", "tag": "Broken or misted door glass changed, the door stays", "menu": False, "repair": True, "glass": True,
+    "icon": "glass", "img": "work-white-french-door", "alt": "White uPVC glazed door and side panel fitted by Sam Double Glazing Ltd",
+    "video": {"src": "videos/broken-door-glass-replaced-v2.mp4", "poster": "broken-door-glass-video-poster", "duration": "PT34S", "title": "Broken back door glass replaced", "caption": "One of our jobs from start to finish: the broken back door glass, the new sealed unit being fitted (sped up), and the finished door."},
+    "title": "Door Glass Replacement London | Back, Front, French & Patio Doors",
+    "desc": "Broken or misted glass in a back, front, French, patio or bi-fold door? We replace the glass and keep the door. Guide prices, 10-year guarantee. 07399 331633.",
+    "intro": "Cracked, smashed or misted glass in a door does not mean you need a new door. If the door itself is sound, we take out the old glass and fit a new toughened double glazed unit made to the same size.",
+    "extra": """
+<h2>How much does it cost to replace the glass in a door?</h2>
+<p><strong>As a guide, a standard toughened unit for a uPVC door costs £250 to £350, supplied and fitted.</strong> The price depends on the size, the type of glass and access.</p>
+<div style="overflow-x:auto"><table style="width:100%;min-width:480px;border-collapse:collapse" aria-label="Guide prices for door glass replacement">
+<thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left;padding:.6rem">Door</th><th style="text-align:left;padding:.6rem">Guide price, supplied and fitted</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #d5dbe3"><td style="padding:.6rem">uPVC door, standard size, toughened</td><td style="padding:.6rem">£250 to £350</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><td style="padding:.6rem">Bi-fold door, per panel</td><td style="padding:.6rem">£250 to £350</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><td style="padding:.6rem">Sliding patio door</td><td style="padding:.6rem">£250 to £450</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><td style="padding:.6rem">Leaded, Georgian bar or patterned glass</td><td style="padding:.6rem">Quoted from a photo</td></tr>
+</tbody></table></div>
+<p style="margin-top:1rem">See all <a href="{R}repair-prices/">repair prices</a>. The quote is free and there is no call-out charge.</p>
+<h2>Does door glass have to be toughened?</h2>
+<p>In most doors, yes. The <a href="https://www.planningportal.co.uk/permission/common-projects/doors-and-windows/building-regulations" rel="noopener">Planning Portal</a> lists glass in a door up to 1500mm from the floor as a critical area for safety glazing. The same goes for a side panel within 300mm of the door. We fit <a href="{R}services/toughened-safety-glass/">toughened or laminated safety glass</a> in these places.</p>
+<h2>How long does it take?</h2>
+<p>We usually measure the same day if the glass is broken, and board the door up if the house is not secure. Toughened glass cannot be cut to size afterwards, so it is made to measure and takes about 3 to 4 days. A next-day option costs 20% extra. If the glass has just been smashed, see <a href="{R}services/emergency-glass-replacement/">emergency glass replacement</a>.</p>
+<h2>What to send for a price</h2>
+<ul>
+<li>A photo of the whole door, and one of the damaged glass</li>
+<li>The rough width and height of the glass you can see</li>
+<li>Whether the glass is clear, frosted, patterned or leaded</li>
+<li>Your postcode</li>
+</ul>
+""",
+    "offer": ["Back door and front door glass in uPVC and aluminium doors", "French door and side panel glass", "Sliding patio door glass", "Bi-fold door panels", "Clear, frosted and patterned glass", "Glass made with a hole for a <a href=\"{R}services/cat-flap-in-glass/\">cat flap</a>"],
+    "benefits": ["The door, lock and handle stay as they are", "Toughened safety glass where the rules ask for it", "Old glass cleared up and taken away", "Glass guaranteed for 10 years"],
+    "faqs": [
+      ("Can you replace the glass in a door without replacing the door?", "Yes, if the door is sound. The glass sits behind clip-in beads. We take those out, change the glass unit and put the beads back."),
+      ("Can misted door glass be replaced?", "Yes. Mist between the two panes means the seal has failed. We fit a new sealed unit into the same door."),
+      ("Do you replace glass in composite doors?", "We do not repair composite doors. Send a photo if you are not sure which type you have and we will tell you."),
+      ("Can you replace glass in a wooden door?", "Send us a photo first. Many wooden doors have single glazing and are glazed differently, so we will tell you honestly whether it is a job for us."),
+      ("Do I have to be at home?", "Someone needs to let us in to measure and fit. For the first estimate, photos are enough."),
     ],
   },
   {
@@ -508,7 +549,7 @@ POSTS = [
 <p>If your windows look cloudy or have droplets of water <em>between</em> the two panes of glass, you're not alone — it's one of the most common window problems we see across London. The good news is that it usually doesn't mean you need a new window.</p>
 
 <h2>Inside, outside or in between?</h2>
-<p>First, check where the condensation is:</p>
+<p>First, check where the condensation is. Our guide to <a href="{R}blog/condensation-on-windows-inside-outside-between/">condensation on windows</a> covers each one in more detail.</p>
 <ul>
 <li><strong>On the inside of the glass (room side):</strong> this is normal condensation from cooking, showers, drying clothes and breathing. Better ventilation — opening trickle vents, using extractor fans — usually sorts it out.</li>
 <li><strong>On the outside of the glass:</strong> on cool mornings this can actually be a good sign. It means your glazing is keeping the heat inside, so the outer pane stays cold.</li>
@@ -858,6 +899,55 @@ POSTS += [
 ]
 
 POSTS += [
+  {
+    "slug": "condensation-on-windows-inside-outside-between", "cat": "Repairs",
+    "title": "Condensation on windows: inside, outside or between the glass?", "seo_title": "Condensation on Windows: Inside, Outside or Between the Glass?",
+    "h1": "Condensation on windows: inside, outside or between the glass?",
+    "desc": "Water on your windows in the morning? Where it sits tells you what is wrong. How to check in one minute, what you can do yourself, and when glass needs replacing.",
+    "img": "ba-misted-glass-3-before", "alt": "Double glazed window with moisture trapped between the panes, before we replaced the units", "mins": 5,
+    "body": """
+<p><strong>Short answer:</strong> water you can wipe off inside the room is moisture from the air in your home. Water on the outside of the glass is normal. Mist between the two panes, which you cannot reach from either side, means the sealed glass unit has failed and needs replacing.</p>
+
+<h2>The one-minute check</h2>
+<p>Run a dry finger or cloth over the wet patch from inside, then from outside.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse" aria-label="What the position of condensation means">
+<thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left;padding:.6rem">Where it wipes off</th><th style="text-align:left;padding:.6rem">What it is</th><th style="text-align:left;padding:.6rem">What to do</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Inside the room</th><td style="padding:.6rem">Moist indoor air on cold glass</td><td style="padding:.6rem">More ventilation and steady heat</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Outside</th><td style="padding:.6rem">Dew on a cold outer pane</td><td style="padding:.6rem">Nothing. It clears as the day warms up</td></tr>
+<tr style="border-bottom:1px solid #d5dbe3"><th style="text-align:left;padding:.6rem">Neither side</th><td style="padding:.6rem">Failed seal in the glass unit</td><td style="padding:.6rem">Replace the glass unit, keep the frame</td></tr>
+</tbody></table></div>
+
+<h2>Water on the inside of the glass</h2>
+<p>Cooking, showers, drying clothes and breathing all put moisture into the air. At night the glass gets cold and the moisture settles on it, so it is worst first thing in the morning. These are everyday things and hard to avoid, so the aim is to let the damp air out.</p>
+<ul>
+<li>Keep trickle vents open. They are the small slots at the top of many window frames.</li>
+<li>Run the extractor fan while you cook or bathe, and for a while after.</li>
+<li>Keep kitchen and bathroom doors shut while they are steamy.</li>
+<li>Dry clothes outside if you can, or in one room with the window open and the door closed.</li>
+<li>Keep some steady heat on in cold weather if you can afford to.</li>
+<li>Wipe the glass and sill in the morning so water does not sit on the seals.</li>
+</ul>
+<p>New glass can make the surface warmer and reduce this kind of condensation, but it does not remove moisture from the air. If someone tells you new windows alone will cure it, ask how the damp air will get out.</p>
+
+<h2>Water on the outside of the glass</h2>
+<p>This often worries people after new windows go in, but it is a good sign. Modern double glazing keeps the heat in the room, so the outer pane stays cold and dew forms on it on clear, still mornings. It is not a fault.</p>
+
+<h2>Mist between the panes</h2>
+<p>The gap between the panes is sealed when the unit is made. When the seal fails, damp air gets in and you see fog, droplets or white streaks that no amount of wiping will shift. It does not clear up for good on its own.</p>
+<p>You do not usually need a new window. If the frame is sound, we fit a new sealed unit into it. A window unit costs £100 to £250 fitted as a guide, depending on size. Read <a href="{R}blog/misted-double-glazing-how-to-fix-it/">why misted double glazing happens</a> or see <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
+
+<h2>Can a failed unit be resealed or dried out?</h2>
+<p>Some firms drill the glass and dry the gap. It can look better for a time, but the unit is no longer sealed the way it was made. We replace the unit instead and guarantee the new glass for 10 years.</p>
+
+<h2>If you rent, or you are a landlord</h2>
+<p>Tell your landlord or agent early, with photos taken in the morning. Government guidance says landlords should look for the cause of damp and mould and not blame it on how tenants live. You can read <a href="https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2" rel="noopener">the guidance on GOV.UK</a>. If anyone in the home has breathing problems, or is very young or elderly, report mould straight away.</p>
+<p>Landlords and agents: we can check whether the glass, seals and vents are part of the problem. See <a href="{R}landlords-letting-agents/">our page for landlords and agents</a>.</p>
+
+<h2>Not sure which one you have?</h2>
+<p>Send a photo on WhatsApp or call {PHONE}. If it is ordinary condensation we will tell you, and it costs you nothing to ask.</p>
+""",
+  },
   {
     "slug": "broken-window-glass-what-to-do", "cat": "Emergencies",
     "title": "Broken window glass: what to do in the first hour", "seo_title": "Broken Window Glass? What to Do in the First Hour | Sam Double Glazing Ltd",

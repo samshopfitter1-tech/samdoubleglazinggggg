@@ -643,6 +643,11 @@ def repair_estimate(slug, R):
     <a class="link" href="{R}repair-prices/">All repair prices</a></div></div>"""
 
 REPAIR_QUESTIONS = {
+    "condensation-on-windows-inside-outside-between": [
+      ("Why are my double glazed windows wet inside every morning?", "Moist air in the room settles on the glass when it gets cold overnight. More ventilation and steady heating usually reduce it."),
+      ("Is condensation between the panes dangerous?", "Not usually, but the unit has failed, so it insulates less well and the view will not clear. The glass unit can be replaced without changing the frame."),
+      ("Does condensation on the outside mean my windows are faulty?", "No. It means the outer pane is cold because the heat is staying in your home. It clears as the day warms up."),
+    ],
     "upvc-window-dropped": [
         ("Do I need a whole new window?", "Often the existing frame can stay. We check the hinges and glass supports before quoting for replacement parts."),
         ("How long will it take?", "A straightforward adjustment may be completed during the visit. A special hinge size can mean a return visit."),
@@ -946,6 +951,7 @@ SVC_H2 = {
  "window-handle-lock-repair": ("Window handle and lock repairs we carry out", "Why repair the handle or lock?", "Window handle and lock questions"),
  "draughty-window-seal-replacement": ("Draughty window and seal repairs we carry out", "Why replace worn window seals?", "Draughty window questions"),
  "toughened-safety-glass": ("Toughened and safety glass we supply and fit", "Why toughened safety glass?", "Toughened glass questions"),
+ "door-glass-replacement": ("Door glass we replace", "Why change the glass and keep the door?", "Door glass replacement questions"),
  "cat-flap-in-glass": ("Cat flaps in glass doors and windows we fit", "Why have a glazier fit your cat flap?", "Cat flap in glass questions"),
  "door-panel-replacement": ("uPVC door panel replacements we carry out", "Why replace the panel and keep the door?", "Door panel replacement questions"),
  "upvc-door-repairs": ("uPVC door repairs we carry out", "Why repair your uPVC door?", "uPVC door repair questions"),
