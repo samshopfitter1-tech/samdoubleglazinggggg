@@ -940,7 +940,7 @@ def build_services():
     secs = ""
     for g, items in groups.items():
         gid = g.lower().split()[0]
-        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + "</div>"
+        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Services", "services/")])}
  <h1>Our services</h1><p class="lead">uPVC and aluminium windows, doors, conservatories, roof lanterns, glass replacement and repairs — supplied, installed and repaired across London.</p></div></section>
 <section><div class="wrap"><div class="slists">{secs}</div></div></section>
@@ -974,6 +974,15 @@ def rating_badges(extra_cls=""):
             + (f'<a class="g-rating" href="{_g}" target="_blank" rel="noopener">{_gp}</a>' if _g else f'<span class="g-rating">{_gp}</span>')
             + (f'<a class="g-rating" href="{_mjq}" target="_blank" rel="noopener">{_mp}</a>' if _mjq else f'<span class="g-rating">{_mp}</span>')
             + '</div>')
+
+# Short pointer to the sofa page on related service pages: (heading, text, link text). Each one is worded differently.
+SOFA_NOTES = {
+ "french-doors": ("Sofa won't fit through the French doors?", "If one of the door panels can come out safely, that may give your movers the room they need. We remove it, they bring the sofa in, and we refit it.", "See how it works"),
+ "patio-doors": ("Large sofa on its way?", "A sliding panel or a nearby window can sometimes be taken out for the delivery and put back on the same visit.", "Sofa delivery help"),
+ "patio-door-repair": ("Moving a sofa in through the garden?", "Send us a photo of the doors and the sofa's size. We will tell you if taking a door panel out would give enough space.", "Ask about sofa access"),
+ "window-door-repairs": ("Sofa stuck outside?", "We can take the glass out of a suitable ground-floor window so your movers can bring it in, then refit the glass. From £150.", "Sofa won't fit through the door"),
+ "double-glazed-glass-replacement": ("Need the glass out for a delivery?", "When a sofa will not go through the front door, we can remove and refit the glass in one ground-floor window.", "Window glass removal for sofas"),
+}
 
 # Keyword-bearing H2s per service: (what we offer, why, questions)
 SVC_H2 = {
@@ -1107,6 +1116,10 @@ def build_service(s):
         if s.get("img_caption"):
             hero_media = f'<div>{hero_media}<p style="font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center">{esc(s["img_caption"])}</p></div>'
     styles_html = panel_styles_section(R) if s.get("panel_styles") else ""
+    sofa_html = ""
+    if s["slug"] in SOFA_NOTES:
+        sh, st, sl = SOFA_NOTES[s["slug"]]
+        sofa_html = f'<h2>{esc(sh)}</h2><p>{esc(st)} <a href="{R}sofa-wont-fit-through-door/">{esc(sl)}</a>.</p>'
     body = f'''<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(s.get("h1") or s["name"])}</h1><p class="price-line">{PRICE_LINES.get(s["slug"], "Free quote and no call-out charge.")}</p>
   <div class="btn-row phero-cta"><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo for a price</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
@@ -1117,7 +1130,7 @@ def build_service(s):
  <div class="prose">
   {repair_estimate(s["slug"], R) or prices_link}{video_html}<h2>{h2_offer}</h2><ul class="ticks">{offer}</ul>
   <h2>{h2_why}</h2><ul class="ticks">{ben}</ul>{fensa_note}{s.get("extra", "")}
-  {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}
+  {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}{sofa_html}
   <h2>{h2_faq}</h2>{faq_html(faqs, R)}
  </div>
  {side}

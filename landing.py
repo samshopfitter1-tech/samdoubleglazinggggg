@@ -71,7 +71,7 @@ LANDINGS = [
       ("What guarantee do I get?", "Replacement glass is guaranteed for 10 years, and we are fully insured."),
     ],
     "related": [("Emergency glazier East London", "emergency-glazier-east-london/"), ("Misted glass replacement", "services/misted-glass-replacement/"),
-                ("uPVC window repairs", "services/upvc-window-repairs/"), ("Repair price guide", "repair-prices/")],
+                ("uPVC window repairs", "services/upvc-window-repairs/"), ("Repair price guide", "repair-prices/"), ("Window taken out for a sofa delivery", "sofa-wont-fit-through-door/")],
   },
   # ------------------------------------------------------------------ 1. Double glazing repairs Ilford
   {
