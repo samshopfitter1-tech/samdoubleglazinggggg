@@ -996,7 +996,7 @@ SVC_H2 = {
  "door-lock-repair": ("uPVC door lock repairs and replacements we carry out", "Why repair the lock and keep the door?", "Door lock repair questions"),
  "emergency-glass-replacement": ("Emergency glazing we carry out", "Why call our emergency glaziers?", "Emergency glazier questions"),
  "front-doors": ("uPVC and composite front doors we supply and fit", "Why fit a new front door?", "Front door questions"),
- "patio-door-repair": ("Patio and sliding door repairs we carry out", "Why repair a sliding patio door?", "Patio door repair questions"),
+ "patio-door-repair": ("Patio and French door repairs we carry out", "Why repair instead of replace?", "Patio and French door questions"),
  "window-handle-lock-repair": ("Window handle and lock repairs we carry out", "Why repair the handle or lock?", "Window handle and lock questions"),
  "draughty-window-seal-replacement": ("Draughty window and seal repairs we carry out", "Why replace worn window seals?", "Draughty window questions"),
  "toughened-safety-glass": ("Toughened and safety glass we supply and fit", "Why toughened safety glass?", "Toughened glass questions"),
@@ -1018,6 +1018,7 @@ PRICE_LINES = {
  "upvc-window-repairs": "Handles <b>from £60</b>, hinges <b>from £80 a pair</b>, fitted. No call-out charge.",
  "door-lock-repair": "New door gearbox <b>from £190 fitted</b>. No call-out charge.",
  "upvc-door-repairs": "New door gearbox <b>from £190 fitted</b>. No call-out charge.",
+ "patio-door-repair": "Sliding door glass <b>£250 – £450</b>, bifold door glass <b>£250 – £350 a panel</b>, fitted. No call-out charge.",
  "window-door-repairs": "Handles <b>from £60</b>, hinges <b>from £80 a pair</b>, fitted. No call-out charge.",
 }
 FENSA_PAGES = {"new-windows-doors", "upvc-windows", "tilt-and-turn-windows", "aluminium-windows", "front-doors", "french-doors", "patio-doors", "bifold-doors", "aluminium-sliding-doors"}
@@ -1399,7 +1400,7 @@ def build_loughton_repairs():
     faqs = [
         ("Can you replace misted glass without replacing the window?", "Yes, if the existing frame is sound, we can measure and replace just the sealed glass unit."),
         ("Can you fix a draughty window in Loughton?", "We check the hinges, seals and alignment to identify where the draught comes from and whether an adjustment or replacement part is needed."),
-        ("Do you repair patio doors in Loughton and Debden?", "Yes. We replace worn rollers, faulty locks and handles, and misted or broken glass in sliding and hinged patio doors."),
+        ("Do you repair patio doors in Loughton and Debden?", "Yes. We replace misted or broken glass in patio, French and bifold doors, and repair locks, handles and hinges on French doors."),
         ("How quickly can you repair a window in Loughton?", "We can usually visit the next day. Hinges, handles and many locks are fitted in one visit. Broken glass is measured the same day and a standard unit is normally fitted the next day."),
         ("What does double glazing repair cost in Loughton?", f'It depends on the part and size. Our <a href="{R}repair-prices/">repair price guide</a> lists typical fitted prices, and they are the same in Loughton as in Ilford.'),
         ("Is there a call-out charge in Loughton?", "No. There is no call-out charge for IG10 addresses and the quote is free."),
@@ -1407,7 +1408,7 @@ def build_loughton_repairs():
     ]
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
  <h1>Double glazing and window repairs in Loughton</h1>
- <p class="lead">If your double glazing has become cloudy, your window is difficult to shut or your patio door no longer locks correctly, our Ilford-based repair team covers Loughton and the IG10 postcode.</p>
+ <p class="lead">If your double glazing has become cloudy, your window is difficult to shut or your back door no longer locks correctly, our Ilford-based repair team covers Loughton and the IG10 postcode.</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two"><div class="prose">
  <h2>Keep your existing frames where possible</h2>
@@ -1420,7 +1421,7 @@ def build_loughton_repairs():
  <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
  <h2>Windows in Loughton homes</h2>
  <p>Loughton has a wide mix of housing, from Victorian and Edwardian houses near the High Road to the large Debden estate built after the war and newer flats around the town. That means we see everything from uPVC replacement windows to older aluminium frames and timber-effect casements.</p>
- <p>The most common jobs in IG10 are misted sealed units, window hinges (friction stays) that have worn and stopped the window closing tight, and patio doors whose rollers or locks have failed. On larger detached houses, tall French and patio doors often need toughened safety glass, which takes about 3–4 days to make to size.</p>
+ <p>The most common jobs in IG10 are misted sealed units, window hinges (friction stays) that have worn and stopped the window closing tight, and patio doors with misted or broken glass. On larger detached houses, tall French and patio doors often need toughened safety glass, which takes about 3–4 days to make to size.</p>
  <p>Loughton is about 20 minutes from our Ilford base, so send your postcode and a few photos and we will tell you whether the repair can be priced from the photos or needs a quick visit first.</p>
  <h2>What is wrong with your window or door?</h2>
  <ul>
@@ -1428,7 +1429,7 @@ def build_loughton_repairs():
   <li><strong>Window drops, sticks or leaves a gap:</strong> usually worn <a href="{R}services/window-hinge-repair/">hinges</a>. See <a href="{R}blog/window-wont-close/">why a window won’t close</a>.</li>
   <li><strong>Handle spins or will not turn:</strong> the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a> behind it has failed.</li>
   <li><strong>Door has to be lifted to lock:</strong> the <a href="{R}services/upvc-door-repairs/">door has dropped</a> and needs realigning.</li>
-  <li><strong>Patio door drags:</strong> worn <a href="{R}services/patio-door-repair/">rollers or a damaged track</a>.</li>
+  <li><strong>Patio or French door glass has misted or broken:</strong> see <a href="{R}services/patio-door-repair/">patio and French door repair</a>.</li>
   <li><strong>Cold air around a closed window:</strong> flattened <a href="{R}services/draughty-window-seal-replacement/">rubber seals</a> or hinges that no longer pull in tight.</li>
  </ul>
  <h2>Repair or replace?</h2>
@@ -1467,7 +1468,7 @@ def build_chigwell_repairs():
  <li><a href="{R}services/door-lock-repair/">Door lock and mechanism repairs</a> — faulty handles, locks and dropped doors.</li>
  <li><a href="{R}services/window-door-repairs/">General window and door repairs</a> — alignment, seals and other hardware faults.</li></ul>
  <h2>Windows in Chigwell homes</h2>
- <p>Chigwell is mostly larger detached and semi-detached houses, many with wide bay windows, French doors, bi-fold doors and conservatories. Bigger glass panels and heavier doors put more load on hinges, rollers and locking mechanisms, so dropped doors and stiff multi-point locks are common repairs here, alongside misted sealed units.</p>
+ <p>Chigwell is mostly larger detached and semi-detached houses, many with wide bay windows, French doors, bi-fold doors and conservatories. Bigger glass panels and heavier doors put more load on hinges and locking mechanisms, so dropped doors and stiff multi-point locks are common repairs here, alongside misted sealed units.</p>
  <p>Around Grange Hill and Chigwell Row there are also many 1930s and post-war semi-detached houses with standard uPVC casement windows, where a failed unit or a worn hinge can usually be replaced without touching the frame. Glass in doors and low-level panes must be toughened safety glass, and we will tell you which type you need when we measure.</p>
  <p>Chigwell is about 15 minutes from our Ilford base along Manor Road, so visits can usually be booked quickly.</p>
  <h2>Local coverage</h2><p>Our repair service covers Chigwell, Grange Hill and Chigwell Row, including IG7 addresses. Send photos showing the whole window or door and the affected part, together with your postcode, to help us assess the job. See our <a href="{R}areas/">service areas</a> for wider coverage.</p>

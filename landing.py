@@ -96,7 +96,7 @@ LANDINGS = [
  <li><a href="{R}services/upvc-door-repairs/">uPVC door repairs</a>: dropped doors that catch on the sill, doors you have to lift to lock, floppy handles.</li>
  <li><a href="{R}services/door-lock-repair/">Door locks and multi-point mechanisms</a>: gearboxes, cylinders and handles replaced.</li>
  <li><a href="{R}services/draughty-window-seal-replacement/">Draughty windows and worn seals</a>: new rubber seals and an adjustment so the window closes firmly.</li>
- <li><a href="{R}services/patio-door-repair/">Patio and sliding doors</a>: rollers, tracks and locks.</li>
+ <li><a href="{R}services/patio-door-repair/">Patio and French doors</a>: broken or misted glass, and French doors that will not lock.</li>
  <li><a href="{R}broken-glass-replacement-ilford/">Broken or cracked glass</a>, including <a href="{R}services/toughened-safety-glass/">toughened safety glass</a> for doors and low windows.</li>
 </ul>
 <h2>Repair or replace? How we decide</h2>
@@ -158,7 +158,7 @@ LANDINGS = [
  <li><strong>Tired seals.</strong> A whistle or a draught from a closed window is usually a flattened rubber seal, which we <a href="{R}services/draughty-window-seal-replacement/">replace</a>.</li>
 </ul>
 <h2>uPVC door repairs in Romford</h2>
-<p>Back doors and front doors take more punishment than windows. The usual pattern is a door that has dropped a few millimetres on the lock side, so it catches the sill and the hooks no longer meet the keeps. People then lift the handle harder, and that is what breaks the gearbox. We realign the door first and only then replace whatever has been damaged. Read more on our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a> and <a href="{R}services/door-lock-repair/">door lock repair</a> pages. Sliding patio doors that drag or will not lock are covered on the <a href="{R}services/patio-door-repair/">patio door repair</a> page.</p>
+<p>Back doors and front doors take more punishment than windows. The usual pattern is a door that has dropped a few millimetres on the lock side, so it catches the sill and the hooks no longer meet the keeps. People then lift the handle harder, and that is what breaks the gearbox. We realign the door first and only then replace whatever has been damaged. Read more on our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a> and <a href="{R}services/door-lock-repair/">door lock repair</a> pages. Broken patio door glass and French doors that will not lock are covered on the <a href="{R}services/patio-door-repair/">patio and French door repair</a> page.</p>
 <h2>What Romford homes tend to need</h2>
 <p>Collier Row, Rise Park and Harold Wood are mostly 1930s semis and post-war houses, and Harold Hill is a large post-war estate. A great many of these homes are on double glazing that is 15 to 25 years old, which is exactly the age when sealed units start to mist and friction hinges wear out. The frames have generally lasted well, so repairs make sense.</p>
 <p>In Gidea Park there are older Edwardian and garden-suburb houses, some inside the conservation area, with leaded or Georgian-bar glass. We can match those patterns when a unit is replaced. Send a close-up of the design with your first photo so we can quote for the right glass.</p>
@@ -439,7 +439,7 @@ LANDINGS = [
  <li><a href="{R}services/window-handle-lock-repair/">Handles and window locks</a>: handles that spin, snap or will not turn.</li>
  <li><a href="{R}services/upvc-door-repairs/">Dropped uPVC doors</a>: doors that rub on the sill or have to be lifted to lock.</li>
  <li><a href="{R}services/door-lock-repair/">Door locks and gearboxes</a>: multi-point mechanisms, cylinders and handles.</li>
- <li><a href="{R}services/patio-door-repair/">Patio doors</a>: rollers, tracks and locks.</li>
+ <li><a href="{R}services/patio-door-repair/">Patio and French doors</a>: broken or misted glass, and French doors that will not lock.</li>
  <li><a href="{R}services/double-glazed-glass-replacement/">Broken or cracked glass</a>, including toughened safety glass for doors.</li>
 </ul>
 <h2>Homes in Elm Park</h2>

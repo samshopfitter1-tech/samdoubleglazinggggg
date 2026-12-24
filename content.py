@@ -76,12 +76,12 @@ SERVICES = [
     "slug": "patio-doors", "group": "Doors", "name": "Patio Doors", "short": "Patio doors", "tag": "Big glass panels that slide open",
     "icon": "bifold", "img": "illus-patio-doors", "alt": "Illustration of a sliding patio door partly open",
     "title": "Patio Doors London | uPVC Sliding Doors | Sam Double Glazing",
-    "desc": "uPVC sliding patio doors supplied, fitted and replaced in London and Essex. Based in Ilford. Free quotes for new patio doors and repairs.",
-    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can assess whether an old door can be repaired instead.",
+    "desc": "uPVC sliding patio doors supplied, fitted and replaced in London and Essex. Based in Ilford. Free quotes for new patio doors and glass.",
+    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can replace just the glass if the door itself is still sound.",
     "offer": ["uPVC sliding patio doors", "Two, three and four panel layouts", "Smooth-running sliding tracks", "Secure multi-point locking", "White, grey and woodgrain finishes", "Replacement of old, stiff patio doors"],
     "benefits": ["Lots of daylight and a clear view", "No swing space needed", "Warm double glazed panels", "Good value for wide openings"],
     "faqs": [
-      ("My old patio door is hard to slide — can you help?", "Often the rollers or track can be repaired. If the door is worn out, we'll quote for a replacement. See <a href=\"{R}services/window-door-repairs/\">window and door repairs</a>."),
+      ("My old patio door is hard to slide — can you help?", "If the door is worn out, we can quote for a new one made to fit the opening. Send a photo of the whole door and your postcode."),
       ("What's the difference between patio and aluminium sliding doors?", "Both slide. Aluminium sliding doors have slimmer frames and can take larger panels; uPVC patio doors are often a more affordable option. Thermal performance depends on the complete door specification. See our <a href=\"{R}services/aluminium-sliding-doors/\">aluminium sliding doors</a> for wider glazing options."),
       ("How much do sliding patio doors cost in London?", "The price depends on the opening size, number of panels, frame finish, glazing and installation requirements. Send us photos and approximate measurements for a free initial quote."),
       ("Can you replace an existing patio door?", "Yes. We can measure the existing opening and recommend a suitable replacement, including the frame, glazing, locking and threshold options."),
@@ -243,13 +243,13 @@ SERVICES = [
 <h2>uPVC window repairs</h2>
 <p>See <a href="{R}services/upvc-window-repairs/">uPVC window repairs</a> for faults, causes and guide prices. In short: a window that drops, sticks or will not pull in tight usually needs <a href="{R}services/window-hinge-repair/">new hinges</a>. A handle that spins or will not turn points to the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a>. A whistle or a draught from a closed window is normally a <a href="{R}services/draughty-window-seal-replacement/">worn seal</a>. And mist between the panes means the glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>, with the frame left in place.</p>
 <h2>uPVC door repairs</h2>
-<p>Doors that catch on the sill, need lifting to lock or have a floppy handle are covered on our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a> page. For gearboxes, cylinders and multi-point locks, see <a href="{R}services/door-lock-repair/">door lock repair and replacement</a>. Sliding doors have their own page: <a href="{R}services/patio-door-repair/">patio door repair</a>.</p>
+<p>Doors that catch on the sill, need lifting to lock or have a floppy handle are covered on our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a> page. For gearboxes, cylinders and multi-point locks, see <a href="{R}services/door-lock-repair/">door lock repair and replacement</a>. For patio, French and bifold doors, see <a href="{R}services/patio-door-repair/">patio and French door repair</a>.</p>
 <h2>Double glazing repair costs</h2>
 <p>Typical fitted prices for glass units, hinges, handles and lock mechanisms are listed on our <a href="{R}repair-prices/">repair price guide</a>. Quotes are free and there is no call-out charge. Send a photo and your postcode and we will give you a fixed price before any work starts.</p>
 <h2>Local double glazing repairs</h2>
 <p><a href="{R}double-glazing-repairs-ilford/">Double glazing repairs in Ilford</a> · <a href="{R}double-glazing-repairs-romford/">Double glazing repairs in Romford</a> · <a href="{R}window-repairs-dagenham/">Dagenham</a> · <a href="{R}window-repairs-loughton/">Loughton</a> · <a href="{R}window-repairs-chigwell/">Chigwell</a></p>
 """,
-    "offer": ["<strong>Hinges</strong> — stiff, sagging or broken hinges replaced", "<strong>Locks and handles</strong> — faulty multi-point locks and snapped handles", "<strong>Dropped uPVC doors</strong> — adjusted and re-packed so they close and lock", "<strong>Patio and sliding doors</strong> — rollers and tracks repaired", "<strong>Draughty frames</strong> — seals and gaskets replaced"],
+    "offer": ["<strong>Hinges</strong> — stiff, sagging or broken hinges replaced", "<strong>Locks and handles</strong> — faulty multi-point locks and snapped handles", "<strong>Dropped uPVC doors</strong> — adjusted and re-packed so they close and lock", "<strong>Patio, French and bifold doors</strong> — misted or broken glass replaced", "<strong>Draughty frames</strong> — seals and gaskets replaced"],
     "benefits": ["Usually far cheaper than replacing", "Security restored", "Draughts and leaks stopped", "Send a photo for a quick price"],
     "faqs": [
       ("My uPVC door has dropped and won't lock — do I need a new one?", "Usually not. A dropped door can normally be adjusted and re-packed so it closes and locks properly again."),
@@ -370,7 +370,7 @@ SERVICES = [
 <p>Send a photo of the whole door, a close-up of the metal strip on its edge, and a line about what it does. Many repairs can be priced from that. Adjustments, handles and cylinders are normally done in one visit. If a gearbox or hinge has to be ordered, we confirm the return date with you. Door glass has to be toughened, which takes about 3 to 4 days to make.</p>
 <p>We are open 7 days a week, 7am to 10pm. Repairs up to £250 need no deposit and are paid for on completion. Typical prices are on our <a href="{R}repair-prices/">repair price guide</a>.</p>
 <h2>uPVC door repairs near you</h2>
-<p>We cover all of London, with most of our door repairs in East London and nearby Essex: <a href="{R}double-glazing-repairs-ilford/">Ilford</a>, <a href="{R}double-glazing-repairs-romford/">Romford</a>, <a href="{R}window-repairs-dagenham/">Dagenham</a>, <a href="{R}double-glazing-barking-dagenham/">Barking</a>, <a href="{R}double-glazing-walthamstow/">Walthamstow</a>, <a href="{R}double-glazing-hornchurch/">Hornchurch</a>, <a href="{R}window-repairs-loughton/">Loughton</a> and <a href="{R}window-repairs-chigwell/">Chigwell</a>. For sliding doors see <a href="{R}services/patio-door-repair/">patio door repair</a>.</p>
+<p>We cover all of London, with most of our door repairs in East London and nearby Essex: <a href="{R}double-glazing-repairs-ilford/">Ilford</a>, <a href="{R}double-glazing-repairs-romford/">Romford</a>, <a href="{R}window-repairs-dagenham/">Dagenham</a>, <a href="{R}double-glazing-barking-dagenham/">Barking</a>, <a href="{R}double-glazing-walthamstow/">Walthamstow</a>, <a href="{R}double-glazing-hornchurch/">Hornchurch</a>, <a href="{R}window-repairs-loughton/">Loughton</a> and <a href="{R}window-repairs-chigwell/">Chigwell</a>. For patio and French doors see <a href="{R}services/patio-door-repair/">patio and French door repair</a>.</p>
 """,
     "faqs": [
       ("Why has my uPVC door dropped?", "The glass or panel in the door holds it square. Over the years the packers under it settle or slip, and the hinges wear, so the lock side sinks a few millimetres. Re-packing the door and adjusting the hinges lifts it back."),
@@ -419,17 +419,17 @@ SERVICES = [
     ],
   },
   {
-    "slug": "patio-door-repair", "group": "Glass & repairs", "name": "Patio & Sliding Door Repair", "short": "Patio door repair", "tag": "Sliding doors that stick, drag or won't lock", "menu": False, "repair": True,
-    "icon": "wrench", "img": "illus-patio-doors", "alt": "Illustration of a sliding patio door partly open",
-    "title": "Patio & Sliding Door Repair London | Rollers, Tracks & Locks | Sam Double Glazing Ltd",
-    "desc": "Sliding patio doors that stick, drag, jump off the track or won't lock repaired across London: rollers, tracks, locks, handles and glass. Free quotes: 07399 331633.",
-    "intro": "A patio door that is heavy to slide, drags along the track or will not lock is usually suffering from worn rollers, a damaged track or a failed lock. In most cases we can repair the door you have, so it slides and locks properly again without the cost of a new one.",
-    "offer": ["Worn or seized rollers replaced", "Tracks cleaned, repaired or re-capped", "Doors lifted and realigned so they slide and lock", "Sliding door locks, hooks, handles and keeps replaced", "Misted or broken glass in sliding panels replaced with toughened units", "Brush seals replaced to cut draughts"],
-    "benefits": ["Far cheaper than a new patio door", "Door slides with one hand again", "Locks properly, so the back of the house is secure", "Send a photo or a short video for a quick price"],
+    "slug": "patio-door-repair", "group": "Glass & repairs", "name": "Patio & French Door Repair", "short": "Patio door repair", "tag": "Patio, French and bifold door glass, and French doors that won't lock", "menu": False, "repair": True,
+    "icon": "wrench", "img": "work-rosewood-french-doors", "alt": "Rosewood-effect uPVC French doors fitted in a brick wall",
+    "title": "Patio & French Door Repair London | Glass, Locks & Hinges",
+    "desc": "Broken or misted patio, French and bifold door glass replaced across London. French doors realigned, locks and hinges fixed. Free quotes: 07399 331633.",
+    "intro": "Broken or misted glass in a patio, French or bifold door? French doors that have dropped or will not lock? In most cases we can repair the doors you have, without the cost of new ones.",
+    "offer": ["<a href=\"{R}services/door-glass-replacement/\">Misted or broken glass</a> in patio, French and bifold doors replaced with toughened units", "Dropped French doors realigned so they close and lock", "French door locks, handles and cylinders replaced", "French door hinges adjusted or replaced", "Worn seals on French doors replaced to cut draughts"],
+    "benefits": ["Far cheaper than new doors", "Locks properly, so the back of the house is secure", "New glass guaranteed for 10 years, other parts for 5 years", "Send a photo for a quick price"],
     "faqs": [
-      ("Why is my patio door so hard to slide?", "Nearly always the rollers under the door have worn out or seized, or the track is damaged or full of grit. Forcing the door makes the track worse, so it is worth fixing early."),
-      ("Can every sliding door be repaired?", "Most can. A few older doors have parts that are no longer made. If yours cannot be repaired we will say so and quote for a <a href=\"{R}services/patio-doors/\">replacement patio door</a> instead."),
-      ("What should I send for a quote?", "A photo of the whole door, a close-up of the bottom track, and a short video of you sliding it if you can. Tell us whether it also fails to lock."),
+      ("Can you replace just the glass in a patio or bifold door?", "Yes. If the door is sound, we take out the old glass and fit a new toughened unit made to the same size. Sliding door glass is £250 to £450 fitted and bifold door glass is £250 to £350 a panel, as a guide."),
+      ("My French doors will not lock. Can you fix them?", "In most cases, yes. We realign the doors first so the locking points meet the frame again, then replace the lock mechanism only if it has failed."),
+      ("What should I send for a quote?", "A photo of the whole door, a close-up of the problem and your postcode. For glass, add the rough width and height if you can."),
     ],
   },
   {
