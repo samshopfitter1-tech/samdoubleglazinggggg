@@ -940,7 +940,7 @@ def build_services():
     secs = ""
     for g, items in groups.items():
         gid = g.lower().split()[0]
-        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
+        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a><a href="{R}care-home-window-repairs/"><span class="sli">{ic("shield")}</span><span><b>Window Repairs for Care Homes</b><small>Restrictors, hinges, handles, locks and glass</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Services", "services/")])}
  <h1>Our services</h1><p class="lead">uPVC and aluminium windows, doors, conservatories, roof lanterns, glass replacement and repairs — supplied, installed and repaired across London.</p></div></section>
 <section><div class="wrap"><div class="slists">{secs}</div></div></section>
@@ -1609,7 +1609,7 @@ def build_landlords():
    <li><a href="{R}services/window-door-repairs/">Hinges, handles, locks and dropped doors</a></li>
    <li><a href="{R}services/new-windows-doors/">New windows and doors</a> when a repair is not worth it</li>
   </ul>
-  <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
+  <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>. We also look after <a href="{R}care-home-window-repairs/">care home windows and restrictors</a>.</p>
   <h2>Window and door repair questions from landlords and agents</h2>{faq_html(faqs, R)}
  </div>
  <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo, the tenant's contact details, your work order number and your approval limit. We ask you before any work above that limit.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email {EMAIL}</a></div>

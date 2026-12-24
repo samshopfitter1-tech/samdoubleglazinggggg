@@ -442,7 +442,7 @@ SERVICES = [
 <h2>How much does a window handle or lock replacement cost?</h2>
 <p><strong>A new window handle starts at £60 and a new locking mechanism starts at £150, both fitted.</strong> The price depends on the handle or mechanism your window needs. Quotes are free and there is no call-out charge. See the full <a href="{R}repair-prices/">repair price guide</a>.</p>
 <h2>Window restrictors</h2>
-<p>A restrictor stops a window opening more than a small gap, so a child cannot climb or fall out. We fit child-safe restrictors to upper-floor windows. Send a photo of the open window and tell us how many you need.</p>
+<p>A restrictor stops a window opening more than a small gap, so a child cannot climb or fall out. We fit child-safe restrictors to upper-floor windows. Send a photo of the open window and tell us how many you need. Running a care home? See <a href="{R}care-home-window-repairs/">window restrictor repairs for care homes</a>.</p>
 <h2>More window faults</h2>
 <p>Handle fine but the window drops, sticks or leaves a gap? See <a href="{R}services/upvc-window-repairs/">uPVC window repairs</a>.</p>
 """,
