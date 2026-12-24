@@ -6,9 +6,73 @@ Only facts confirmed by the business are used here. Do not add prices, job locat
 """
 
 LANDINGS = [
+  # ------------------------------------------------------------------ Glazier in London
+  {
+    "path": "glazier-london/",
+    "need": "glass",
+    "crumbs": [("Services", "services/"), ("Glazier in London", None)],
+    "title": "Glazier in London | Window & Door Glass Replaced",
+    "desc": "Local glazier based in Ilford. Broken, misted and toughened glass replaced in windows and doors across London. Photo estimate in 1 hour.",
+    "h1": "Glazier for windows and doors across London",
+    "lead": "Broken, misted or cracked glass replaced in your existing frame. WhatsApp a photo and get an estimate within 1 hour, 7am to 10pm, 7 days a week.",
+    "speed": ["<b>No call-out charge</b> and a free quote",
+              "<b>Broken glass measured the same day</b>, standard units usually fitted the next day",
+              "<b>Any London address</b>, even for a single unit"],
+    "img": "card-broken-glass", "alt": "Broken window glass before, and the new glass we fitted after",
+    "wa": "Hi Sam, I need a glazier. The glass is in a window / door. My postcode is ____. I'll attach a photo.",
+    "service_name": "Glazier in London", "service_type": "Window and door glass replacement",
+    "areas": ["London", "East London", "North London", "South London", "West London", "Central London", "Ilford", "Romford"],
+    "sections": """
+<h2>Glass we replace</h2>
+<ul class="ticks">
+ <li><a href="{R}services/misted-glass-replacement/">Misted or blown double glazed units</a>, keeping your frame</li>
+ <li><a href="{R}services/emergency-glass-replacement/">Broken or cracked window glass</a>, with same-day board-up if your home can't be left as it is</li>
+ <li><a href="{R}services/door-glass-replacement/">Door glass</a> in front, back, French, patio and bifold doors</li>
+ <li><a href="{R}services/toughened-safety-glass/">Toughened and laminated safety glass</a></li>
+ <li>Obscure (frosted) glass for bathrooms and front doors</li>
+ <li><a href="{R}services/conservatories/">Conservatory glass</a></li>
+ <li><a href="{R}services/cat-flap-in-glass/">Cat flaps fitted into glass</a></li>
+</ul>
+<p>We fit glass. We don't sell cut-to-size glass or units without fitting, and we do not replace shopfront glass.</p>
+<h2>What a glazier costs in London</h2>
+<p>These are guide prices, supplied and fitted.</p>
+<div class="ptable"><table><thead><tr><th>Job</th><th>Guide price, fitted</th></tr></thead><tbody>
+<tr><td>Misted or broken window glass unit</td><td>£100 to £250</td></tr>
+<tr><td>Small toughened window unit</td><td>From £140</td></tr>
+<tr><td>Toughened glass for a uPVC door (standard size)</td><td>£250 to £350</td></tr>
+<tr><td>Bifold door glass (per panel)</td><td>£250 to £350</td></tr>
+<tr><td>Sliding door glass</td><td>£250 to £450</td></tr>
+</tbody></table></div>
+<p>The price depends on size, glass type and access, so send a photo for an exact quote. Repairs up to £250 need no deposit and are paid on completion. Over £250, a 50% deposit is needed. You can pay by cash, card or bank transfer. The full list is on our <a href="{R}repair-prices/">repair price guide</a>.</p>
+<h2>How it works</h2>
+<ol>
+ <li><strong>Send a photo and your postcode</strong> on WhatsApp, or call.</li>
+ <li><strong>Get an estimate within 1 hour,</strong> 7am to 10pm. Broken glass is usually measured the same day.</li>
+ <li><strong>We fit the new glass.</strong> It is made to measure, and we take the old glass away. Toughened glass usually takes 3 to 4 days, with a faster option on request.</li>
+</ol>
+<h2>New glass or a whole new window?</h2>
+<p>If the frame is straight and solid, only the glass needs changing, and that costs far less than a new window. If the frame is cracked or warped, new glass will not cure it, and we will tell you so and price a <a href="{R}services/new-windows-doors/">new window or door</a> instead. Our <a href="{R}blog/misted-glass-replacement-cost-london/">glass cost guide</a> has more examples.</p>
+""",
+    "ba": "emergency-glass-replacement", "ba_note": "One of our broken-glass jobs, before and after.",
+    "reviews": [3, 0, 2],
+    "area_h2": "Where we work",
+    "area_text": "We are based on Thornton Road in Ilford and cover <a href=\"{R}areas/\">all of London</a>. East London is closest to us: <a href=\"{R}broken-glass-replacement-ilford/\">Ilford</a>, <a href=\"{R}double-glazing-repairs-romford/\">Romford</a>, <a href=\"{R}double-glazing-barking-dagenham/\">Barking and Dagenham</a>, <a href=\"{R}double-glazing-walthamstow/\">Walthamstow</a>, <a href=\"{R}double-glazing-stratford-newham/\">Stratford</a> and <a href=\"{R}double-glazing-woodford-wanstead/\">Woodford and Wanstead</a>. Broken glass today? See our <a href=\"{R}emergency-glazier-east-london/\">emergency glazier in East London</a> page.",
+    "postcodes": ["IG1", "IG11", "RM1", "RM8", "E4", "E6", "E7", "E11", "E15", "E17", "E18"],
+    "faq_h2": "Glazier questions",
+    "faqs": [
+      ("Can you replace just the glass, not the whole window?", "Yes. If the frame is sound, we replace only the sealed glass unit, which costs far less than a new window."),
+      ("Are you a 24-hour glazier?", "No. We answer calls and WhatsApp 7am to 10pm, 7 days a week, and messages sent later are answered by 8am. If your home can't be left open, we can board it up the same day."),
+      ("Is there a call-out charge?", "No. Quotes are free."),
+      ("Do you cut glass to size?", "No. We supply and fit glass in your windows and doors."),
+      ("What guarantee do I get?", "Replacement glass is guaranteed for 10 years, and we are fully insured."),
+    ],
+    "related": [("Emergency glazier East London", "emergency-glazier-east-london/"), ("Misted glass replacement", "services/misted-glass-replacement/"),
+                ("uPVC window repairs", "services/upvc-window-repairs/"), ("Repair price guide", "repair-prices/")],
+  },
   # ------------------------------------------------------------------ 1. Double glazing repairs Ilford
   {
     "path": "double-glazing-repairs-ilford/",
+    "need": "repair",
     "crumbs": [("Areas", "areas/"), ("Double glazing Ilford", "double-glazing-ilford/"), ("Double glazing repairs Ilford", None)],
     "title": "Double Glazing Repairs Ilford | Window & Door Repairs",
     "desc": "Ilford-based double glazing repairs: misted glass, hinges, locks, handles and dropped doors fixed. Free quotes, open 7 days 7am-10pm. Call 07399 331633.",
@@ -70,6 +134,7 @@ LANDINGS = [
   # ------------------------------------------------------------------ 2. Double glazing repairs Romford
   {
     "path": "double-glazing-repairs-romford/",
+    "need": "repair",
     "crumbs": [("Areas", "areas/"), ("Double glazing Romford", "double-glazing-romford/"), ("Double glazing repairs Romford", None)],
     "title": "Double Glazing Repairs Romford | Window & Door Repairs",
     "desc": "Window and door repairs in Romford (RM1-RM7): misted units, locks, hinges, handles, dropped doors. Free quote, open 7 days. Call 07399 331633.",
@@ -122,6 +187,7 @@ LANDINGS = [
   # ------------------------------------------------------------------ 3. Emergency glazier East London
   {
     "path": "emergency-glazier-east-london/",
+    "need": "glass",
     "crumbs": [("Areas", "areas/"), ("East London", "areas/east-london/"), ("Emergency glazier East London", None)],
     "title": "Emergency Glazier East London | Same-Day Board-Up",
     "desc": "Broken window in Ilford, Romford, Barking or Walthamstow? Same-day board-up and measure, new glass fitted next day. Open 7 days 7am-10pm. Call 07399 331633.",
@@ -183,6 +249,7 @@ LANDINGS = [
   # ------------------------------------------------------------------ Broken glass replacement Ilford
   {
     "path": "broken-glass-replacement-ilford/",
+    "need": "glass",
     "crumbs": [("Areas", "areas/"), ("Double glazing Ilford", "double-glazing-ilford/"), ("Broken glass replacement Ilford", None)],
     "title": "Broken Glass Replacement Ilford | Local Window Glazier",
     "desc": "Broken window or door glass in Ilford? Local glazier: boarded up and measured the same day, standard glass usually fitted next day. Call 07399 331633.",
@@ -240,6 +307,7 @@ LANDINGS = [
   # ------------------------------------------------------------------ 4. Misted double glazing repairs Ilford
   {
     "path": "misted-double-glazing-repairs-ilford/",
+    "need": "glass",
     "crumbs": [("Areas", "areas/"), ("Double glazing Ilford", "double-glazing-ilford/"), ("Misted double glazing repairs Ilford", None)],
     "title": "Misted Double Glazing Repairs Ilford | Blown Units Replaced",
     "desc": "Misted or blown double glazing in Ilford and East London? We replace just the glass unit, not the frame. 10-year glass guarantee. Free quote: 07399 331633.",
@@ -292,6 +360,7 @@ LANDINGS = [
   # ------------------------------------------------------------------ 5. Cat flap fitter East London
   {
     "path": "cat-flap-fitter-east-london/",
+    "need": "other",
     "crumbs": [("Services", "services/"), ("Cat flap in glass", "services/cat-flap-in-glass/"), ("Cat flap fitter East London", None)],
     "title": "Cat Flap Fitter Ilford & East London | Cat Flaps in Glass",
     "desc": "Cat flap fitted in a glass door, patio door or double glazed window. New toughened unit made to size, fitted in 3-4 days. Free quote: 07399 331633.",
@@ -348,6 +417,7 @@ LANDINGS = [
   # ------------------------------------------------------------------ Double glazing repairs Elm Park
   {
     "path": "double-glazing-repairs-elm-park/",
+    "need": "repair",
     "crumbs": [("Areas", "areas/"), ("Double glazing Hornchurch", "double-glazing-hornchurch/"), ("Double glazing repairs Elm Park", None)],
     "title": "Double Glazing Repairs Elm Park RM12 | Windows & Doors",
     "desc": "Double glazing repairs in Elm Park RM12: misted glass, hinges, locks, handles and dropped uPVC doors. Free quotes, open 7 days. Call 07399 331633.",

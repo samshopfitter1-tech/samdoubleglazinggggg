@@ -138,6 +138,29 @@ def crumbs_html(R, items):
 NAV = [("3D Configurator", "design-your-window/"), ("Door Styles", "door-styles/"), ("Recent Work", "our-work/"), ("About Us", "about/"), ("Contact Us", "contact/")]
 MOB_EXTRA = [("Reviews", "reviews/"), ("Areas we cover", "areas/"), ("Blog", "blog/")]
 
+def html_attr(t): return t.replace("&", "&amp;").replace('"', "&quot;")
+
+def wa_text(path):
+    """Ready WhatsApp message for each page, so no button opens an empty chat."""
+    tail = " My postcode is ____. I’ll attach a photo."
+    slug = path.strip("/").split("/")[-1]
+    if "cat-flap" in slug: return "Hi Sam, I’d like a cat flap fitted in glass." + tail
+    if "landlords" in slug: return "Hi Sam, I’m a landlord or letting agent with a repair. The property postcode is ____. I’ll attach a photo."
+    if "misted" in slug or "condensation" in slug: return "Hi Sam, my double glazing is misted. Number of panes: ____." + tail
+    if any(k in slug for k in ("emergency", "broken")): return "Hi Sam, I have broken glass. My postcode is ____. Can the property be locked: yes / no. I’ll attach a photo."
+    if "glazier" in slug: return "Hi Sam, I need a glazier. The glass is in a window / door." + tail
+    if "glass" in slug: return "Hi Sam, I need glass replaced. It is in a window / door." + tail
+    if any(k in slug for k in ("window-repair", "window-hinge", "window-handle", "window-wont", "window-dropped", "draughty")): return "Hi Sam, I need a window repaired. The problem is ____." + tail
+    if any(k in slug for k in ("door-lock", "door-repair", "dropped-upvc-door", "door-panel-replacement")): return "Hi Sam, I need a door repaired. The problem is ____." + tail
+    if "repair" in slug: return "Hi Sam, I need a window or door repaired. The problem is ____." + tail
+    if path.startswith("services/") and slug != "services" or any(k in slug for k in ("styles", "fensa", "bifold", "design-your")):
+        s = next((x for x in SERVICES if x["slug"] == slug), None)
+        what = {"new-windows-doors": "new windows or doors", "upvc-windows": "uPVC windows", "tilt-and-turn-windows": "tilt and turn windows", "aluminium-windows": "aluminium windows",
+                "french-doors": "French doors", "patio-doors": "patio doors", "bifold-doors": "bifold doors", "aluminium-sliding-doors": "aluminium sliding doors", "conservatories": "a conservatory",
+                "roof-lanterns": "a roof lantern", "flat-rooflights": "a flat rooflight", "front-doors": "a front door"}.get(slug) or ("a new door" if "styles" in slug else "new windows or doors")
+        return f"Hi Sam, I’d like a quote for {what}. Rough size: ____." + tail
+    return "Hi Sam, I need help with a window or door." + tail
+
 def header(R, path):
     cur = lambda p: ' aria-current="page"' if path == p else ""
     groups = {}
@@ -173,7 +196,7 @@ def header(R, path):
  <p style="margin-top:1.2rem;color:var(--mute);font-size:.9rem">{HOURS_SHORT} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </nav>'''
 
-LOCAL_LINKS = [("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
+LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
                ("Double Glazing Repairs Elm Park", "double-glazing-repairs-elm-park/"), ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Broken Glass Replacement Ilford", "broken-glass-replacement-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
                ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
                ("Window Repairs Loughton", "window-repairs-loughton/"), ("Window Repairs Chigwell", "window-repairs-chigwell/")]
@@ -210,7 +233,7 @@ def mbar(R):
 
 def cookie(R):
     return f'''<div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="ck-t">
- <p id="ck-t"><b>Cookies</b> — we use cookies to see how our site is used and to measure our adverts. <a href="{R}cookie-policy/">Cookie policy</a></p>
+ <p id="ck-t"><b>Cookies</b> help us see how the site is used and measure our adverts. <a href="{R}cookie-policy/">Cookie policy</a></p>
  <div class="ck-prefs" hidden>
   <label><input type="checkbox" checked disabled> Necessary <small>always on</small></label>
   <label><input type="checkbox" data-ck="analytics"> Analytics <small>Google Analytics</small></label>
@@ -247,7 +270,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=composite-20261223">
+<link rel="stylesheet" href="{R}assets/site.css?v=fixes-20261224">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -261,15 +284,28 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 {mbar(R)}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><img alt=""><button class="nx" type="button" aria-label="Next">→</button><p></p></div>
 {cookie(R)}
-<script src="{R}assets/site.js" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
+<script src="{R}assets/site.js?v=fixes-20261224" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
 </body>
 </html>'''
+    from urllib.parse import quote as _q
+    m = _re.search(r'<section class="phero">.*?</section>', doc, _re.S)
+    if m and 'class="btn-row"' in m.group(0) and "btn-wa" not in m.group(0):
+        top = m.group(0).replace('<div class="btn-row">', f'<div class="btn-row"><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a>', 1)
+        doc = doc.replace(m.group(0), top, 1)
+    doc = doc.replace(f'href="https://wa.me/{WHATSAPP}"', f'href="https://wa.me/{WHATSAPP}?text={_q(wa_text(path))}"')
     d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(doc)
     if not noindex: PAGES.append((path, priority))
 
 # ---------------------------------------------------------------- shared blocks
+def need_for(s):
+    """Quote-form job type for a service page (install / glass / repair / other)."""
+    if s["slug"] == "cat-flap-in-glass": return "other"
+    if s.get("glass") or s["slug"] in ("misted-glass-replacement", "double-glazed-glass-replacement", "emergency-glass-replacement", "door-glass-replacement", "toughened-safety-glass"): return "glass"
+    if s.get("repair") or s["slug"] in ("window-door-repairs", "window-hinge-repair", "door-lock-repair"): return "repair"
+    return "install"
+
 def quote_form(R, title="Get your free quote", sub="Tell us about the job — photos help us price it faster."):
     if FORM_BACKEND == "netlify":
         FORM_ATTRS = f'action="{R}thank-you/" data-netlify="true" netlify-honeypot="_honey"'
@@ -285,10 +321,11 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
     needs = [("install", "Installation or replacement", "window"), ("glass", "Misted or broken glass", "glass"), ("repair", "Window or door repair", "wrench"), ("other", "Other / not sure", "chat")]
     nd = "".join(f'<input type="radio" id="{{FID}}n-{k}" name="need" value="{esc(t)}" data-need="{k}"><label for="{{FID}}n-{k}">{ic(icn)}<span>{esc(t)}</span></label>' for k, t, icn in needs)
     wa_fb = f"https://wa.me/{WHATSAPP}"
+    NEEDS = html_attr(json.dumps({s["slug"]: need_for(s) for s in SERVICES}, separators=(",", ":")))
     return f'''<div class="form-card" id="quote-form">
 <div class="fc-head">{ic("edit")}<h3>{title}</h3></div><p class="fc-sub">{sub}</p>
 <div class="fail" role="alert" hidden><b>Your enquiry may not have been sent.</b><p>Your details are still filled in below — please try again, or send them to us on WhatsApp instead.</p><a class="btn btn-wa wa-fallback" href="{wa_fb}" rel="noopener">{ic("wa")}Send on WhatsApp instead</a></div>
-<form class="qform" name="quote" {FORM_ATTRS} method="POST" enctype="multipart/form-data" data-next="{R}thank-you/" novalidate>
+<form class="qform" name="quote" {FORM_ATTRS} method="POST" enctype="multipart/form-data" data-next="{R}thank-you/" data-needs="{NEEDS}" novalidate>
  <input type="hidden" name="form-name" value="quote">
  {FORM_HIDDEN}
  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -493,7 +530,7 @@ def cta_band(R, svc=None):
 
 def steps_html():
     s = [("Send photos", "Use the quote form or WhatsApp a few photos and rough sizes."), ("Free quote", "We send a clear price, and visit to measure where needed."),
-         ("Made & fitted", "Made to measure and fitted by our own team, with the mess cleared away."), ("Guaranteed", "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.")]
+         ("Made & fitted", "Made to measure and fitted by us, with the mess cleared away."), ("Guaranteed", "Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.")]
     return '<ol class="steps">' + "".join(f'<li class="rv"><b>{a}</b><p>{b}</p></li>' for a, b in s) + "</ol>"
 
 def london_map(R):
@@ -616,9 +653,13 @@ def symptom_links(R):
     for slug, (label, hint, icon, _) in REPAIR_GUIDES.items():
         folder = "services" if slug == "door-lock-repair" else "blog"
         links.append(f'<a class="ocard" href="{R}{folder}/{slug}/"><span class="oic">{ic(icon)}</span><span class="obody"><b>{esc(label)}</b><span>{esc(hint)}</span></span><span class="ogo">{ic("arrow")}</span></a>')
+    more = "".join(f'<a href="{R}{p}">{esc(n)} {ic("arrow")}</a>' for n, p in [("uPVC window repairs", "services/upvc-window-repairs/"), ("uPVC door repairs", "services/upvc-door-repairs/"),
+        ("Window handles and locks", "services/window-handle-lock-repair/"), ("Patio door repair", "services/patio-door-repair/"), ("Glazier in London", "glazier-london/"), ("Landlords and letting agents", "landlords-letting-agents/")])
     return f"""<section class="sec tint" id="repair-help"><div class="wrap">
     <div class="ctitle"><h2>What's wrong with your window or door?</h2><p>Choose a problem to see likely causes, repair options and costs.</p></div>
-    <div class="opt3">{''.join(links)}</div></div></section>"""
+    <div class="opt3">{''.join(links)}</div>
+    <p class="center" style="margin:1.3rem 0 .8rem"><a class="link" href="{R}repair-prices/">See our repair prices {ic("arrow")}</a></p>
+    <div class="pills more-repairs">{more}</div></div></section>"""
 
 PHOTO_TIPS = {
     "upvc-window-dropped": "Show the whole window straight on and the corner that catches.",
@@ -697,7 +738,7 @@ def prepare_repair_guides():
 <h2>How to spot a dropped window</h2>
 <p>Look at the gap between the opening section, called the sash, and the fixed frame. On a side-opening window, the corner furthest from the hinges can sit lower than the hinge side. The bottom edge may rub and the handle can feel stiff as the locking points miss their keeps.</p>
 <h2>Does it need new hinges?</h2>
-<p>Worn friction stays can let the sash sag. Sometimes the hinges are sound but the glass needs supporting differently inside the sash. We check the hinge tracks, fixings and glazing packers before deciding whether to realign the sash or <a href="{R}services/window-hinge-repair/">fit a matching pair of hinges</a>.</p>
+<p>Worn friction stays can let the sash sag. Sometimes the hinges are sound but the glass needs supporting differently inside the sash. We check the hinge tracks, fixings and glazing packers first. Sometimes a uPVC window adjustment is enough: we realign the sash so it closes squarely again. Otherwise we <a href="{R}services/window-hinge-repair/">fit a matching pair of hinges</a>.</p>
 <h2>Photos that help us quote</h2>
 <p>From indoors, take a straight-on photo of the whole window and a close-up of the corner that catches. Tell us whether it opens from the side or the top. If a hinge looks loose, leave the window alone until it can be checked.</p>
 <p>If the gaps look even, see <a href="{R}blog/window-wont-close/">other reasons a window won’t close</a>.</p>"""),
@@ -717,7 +758,7 @@ def prepare_repair_guides():
 <h2>Is the handle loose or turning freely?</h2>
 <p>If the base moves against the frame, the fixings or handle body may be loose. If the base stays still but the lever turns without resistance, the spindle may no longer engage the gearbox inside the window.</p>
 <h2>Will a new handle solve it?</h2>
-<p>We check the handle and spindle first. If the gearbox has failed, a new handle alone will still turn without moving the locking points. We identify the matching mechanism and test the window after fitting.</p>
+<p>We check the handle and spindle first. If the gearbox has failed, a new handle alone will still turn without moving the locking points. We identify the matching mechanism and test the window after fitting. See <a href="{R}services/window-handle-lock-repair/">window handle and lock replacement</a> for prices.</p>
 <h2>What to send for a quote</h2>
 <p>Send a close-up of the handle and a wider photo showing the opening section. Tell us if the window is stuck open or closed. There’s no need to remove the handle. A matching replacement can often be fitted on the first visit if the part is available.</p>
 <p>If the handle is stiff rather than loose, see <a href="{R}blog/window-wont-close/">why a window won’t close</a>.</p>""")
@@ -734,31 +775,27 @@ def build_home():
     if HERO_VIDEO:
         poster = f"{R}images/{slides[0][0]}.webp"
         video = f'<video class="hero2-video" muted autoplay loop playsinline preload="metadata" poster="{poster}" data-src="{R}{HERO_VIDEO}" aria-hidden="true"></video>'
-    quote_wa = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").parse.quote("Hi Sam, I’d like a free quote for windows or doors.")
+    photo_wa = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").parse.quote(wa_text(""))
     hero = f'''<section class="hero2 hero2--cinematic" aria-label="Sam Double Glazing Ltd — London windows and doors">
  <div class="hero2-slides" data-interval="2000" aria-hidden="true">{sl}</div>{video}
  <div class="hero2-shade"></div>
  <div class="wrap hero2-in">
   <div class="hero2-txt">
-   <h1>Double Glazing London</h1>
-   <p class="hero2-kicker">Windows, Doors, Installation &amp; Repairs</p>
-   <ul class="hero-trust"><li>{ic("shield")}10-yr <span class="ht-x">glass </span>guarantee</li><li>{ic("check")}Fully insured</li></ul>
+   <h1>Double Glazing Repairs &amp; New Windows Across London</h1>
+   <p class="hero2-kicker">Broken or misted glass, faulty windows and doors, and new installations. Based in Ilford, East London.</p>
    <div class="hero-quote-actions">
-    <a class="hero-design-cta" href="{R}design-your-window/"><b>Design Your Windows &amp; Doors</b><span>Create your design and get a free quote</span></a>
-    <a class="btn btn-wa btn-lg hero2-quote" href="{quote_wa}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a>
-    <a class="btn btn-wa btn-lg hero2-quote" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a>
+    <a class="hero-photo-cta" href="{photo_wa}" target="_blank" rel="noopener">{ic("wa")}<span><b>Send a Photo on WhatsApp</b><small>Estimate within 1 hour, 7am–10pm</small></span></a>
+    <a class="btn btn-lg hero-call" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a>
+    <a class="hero-design-text" href="{R}design-your-window/">Planning new windows or doors? Design them in 3D {ic("arrow")}</a>
    </div>
+   <ul class="hero-trust"><li>{ic("shield")}10-yr glass guarantee</li><li>{ic("check")}No call-out charge</li><li>{ic("check")}Fully insured</li></ul>
   </div>
   <div class="hero2-dots" role="group" aria-label="Photos">{dots}</div>
  </div>
 </section>
 <div class="urgent-bar"><div class="wrap urgent-in"><a class="urgent-txt" href="{R}services/emergency-glass-replacement/">{ic("alert")}<span><b>Broken glass?</b> Same-day board-up</span></a><a class="urgent-call" href="tel:{PHONE_TEL}">{ic("phone")}Call now</a></div></div>
 <section class="hero-details"><div class="wrap hero-details-in">
- <p class="hero-details-copy">We supply and fit uPVC and aluminium windows and doors, replace misted glass and repair faulty hinges, handles and locks across London.</p>
- <div class="hero-details-actions">
-  <a class="hero-design-link" href="{R}design-your-window/">Design Your Own {ic("arrow")}</a>
-  <a class="hero-form-link" href="#quote">{ic("edit")}Get a quote using our form</a>
- </div>
+ <p class="hero-details-copy">Send a photo and your postcode and we reply with an estimate within 1 hour, 7am to 10pm, 7 days a week. Often you do not need a new window: we change the glass, hinge or lock and keep your frame. When you do want new windows or doors, we measure, supply and fit them. <a href="#quote">Prefer a form? Use our quote form</a>.</p>
 </div></section>'''
     options = f'''<section class="opts-sec" id="options"><div class="wrap"><div class="opt3">{"".join(f'<a class="ocard rv" href="{R}{u}"><span class="oic">{ic(i)}</span><span class="obody"><b>{t}</b><span>{d}</span></span><span class="ogo">{ic("arrow")}</span></a>' for i, t, d, u in OPTIONS)}</div></div></section>'''
     cards = "".join(f'''<a class="pcard rv" href="{R}{u}"><span class="pim{' pim-portrait' if im in ('card-french-doors-retouched', 'hero-french-doors-clean', 'aluminium-window-green') else ''}">{img(R, im, alt)}</span><span class="plb"><b>{esc(n)}</b><i>{ic("arrow")}</i></span></a>''' for n, u, im, alt in HOME_SVC)
@@ -772,7 +809,7 @@ def build_home():
  <div><h2>Design Your Windows &amp; Doors</h2><p>Try our 3D configurator — choose the style, size, colour and glass and see it on screen before you get a quote.</p>
  <a class="btn btn-primary btn-lg" href="{R}design-your-window/">Try 3D Configurator {ic("arrow")}</a></div>{cfg_art()}
 </div></div></section>'''
-    why_items = [("award", "High-Quality Installations", "Durable, long-lasting and fitted by our own team."),
+    why_items = [("award", "High-Quality Installations", "Durable, long-lasting and fitted by us."),
                  ("leaf", "Energy Efficiency", "Help reduce heat loss and save on energy bills."),
                  ("shield", "Security &amp; Peace of Mind", "Modern, reliable multi-point locking systems."),
                  ("wrench", "Repairs &amp; Replacements", "Keep your doors and windows in top condition."),
@@ -788,7 +825,8 @@ def build_home():
             ("What areas in London do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
             ("What guarantee do you provide?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We're also fully insured."),
             ("How long does installation take?", "We'll confirm this with your quote. As a guide, a single window takes a few hours and a typical house is often done in one to two days. Glass replacements are usually done in one visit."),
-            ("Do you supply and install, or just install?", "We do both — we measure, supply and install, and we also repair existing windows and doors.")]
+            ("Do you supply and install, or just install?", "We do both — we measure, supply and install, and we also repair existing windows and doors."),
+            ("Will I get a FENSA certificate?", "For full window and door replacement that we supply and install, FENSA certification is provided through our FENSA-registered partner, where applicable. Repairs and glass replacement do not need a certificate. <a href=\"{R}blog/do-i-need-a-fensa-certificate/\">More about certificates</a>.")]
     faq_quote = f'''<section class="sec tint" id="quote"><div class="wrap fq">
  <div class="fq-faq"><div class="ctitle left"><h2>Frequently Asked Questions</h2></div><div class="faq2">{"".join(f'<details class="rv"><summary>{esc(q)}<i aria-hidden="true"></i></summary><div class="ans"><p>{fill(a, R)}</p></div></details>' for q, a in faqs)}</div></div>
  <div>{quote_form(R, "Get a Free Quote", "Installation, glass or repair — tell us what you need and we'll get back to you with a free, no-obligation quote.")}</div>
@@ -810,7 +848,7 @@ def build_home():
  <span class="dprev-txt"><b>Design your window or door in 3D</b><span>Choose the style, colour, glass and handles, see it from outside, then send the design with your quote — no need to type it all again.</span>
  <span class="btn btn-primary">{ic("window")}Design Your Window or Door</span></span></a></div></section>'''
     dpicks = (load_json("door_styles.json", {}).get("items") or [])
-    dpicks = [d for d in dpicks if "confirm" not in d["name"].lower()][::max(1, len(dpicks) // 6)][:6]
+    dpicks = [d for d in dpicks if not d["name"].startswith("SDG ")][::max(1, len(dpicks) // 6)][:6]
     dcards = "".join(f'<a class="dstyle dhome rv" href="{R}door-styles/"><span class="dsi">{img(R, d["img"], "uPVC front door panel style " + d["name"])}</span><b>{esc(d["name"])}</b></a>' for d in dpicks)
     doorstyles = f'''<section class="sec" id="door-styles"><div class="wrap">
  <div class="ctitle"><h2>Front Door Panel Designs</h2><p>Browse over 50 uPVC front door and panel designs, pick one you like and get a price on WhatsApp.</p></div>
@@ -928,7 +966,9 @@ def energy_block():
 def rating_badges(extra_cls=""):
     _g = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "google"), "")
     _mjq = next((p["url"] for p in REVIEW_PLATFORMS if p["key"] == "myjobquote"), "")
-    _gp = f'{GOOGLE_G}<span class="st" aria-hidden="true">★★★★★</span><b>5-star reviews on Google</b>'
+    _gd = next((p for p in REVIEW_PLATFORMS if p["key"] == "google"), {})
+    _gt = f'{esc(str(_gd["score"]))} on Google · {_gd["count"]} reviews' if _gd.get("score") and _gd.get("count") else "5-star reviews on Google"
+    _gp = f'{GOOGLE_G}<span class="st" aria-hidden="true">★★★★★</span><b>{_gt}</b>'
     _mp = '<span class="st" aria-hidden="true">★★★★★</span><b>5-star reviews on MyJobQuote</b>'
     return (f'<div class="g-ratings{extra_cls}">'
             + (f'<a class="g-rating" href="{_g}" target="_blank" rel="noopener">{_gp}</a>' if _g else f'<span class="g-rating">{_gp}</span>')
@@ -951,6 +991,7 @@ SVC_H2 = {
  "misted-glass-replacement": ("Misted and blown double glazing repairs we carry out", "Why replace the glass unit and keep the frame?", "Misted double glazing questions"),
  "double-glazed-glass-replacement": ("Double glazed glass replacement we carry out", "Why replace the glass and not the window?", "Glass replacement questions"),
  "window-door-repairs": ("Double glazing repairs we carry out", "Why repair instead of replace?", "Double glazing repair questions"),
+ "upvc-window-repairs": ("uPVC window repairs we carry out", "Why repair instead of replacing the window?", "Window repair questions"),
  "window-hinge-repair": ("uPVC window hinge repairs we carry out", "Why replace worn window hinges?", "Window hinge repair questions"),
  "door-lock-repair": ("uPVC door lock repairs and replacements we carry out", "Why repair the lock and keep the door?", "Door lock repair questions"),
  "emergency-glass-replacement": ("Emergency glazing we carry out", "Why call our emergency glaziers?", "Emergency glazier questions"),
@@ -964,6 +1005,22 @@ SVC_H2 = {
  "door-panel-replacement": ("uPVC door panel replacements we carry out", "Why replace the panel and keep the door?", "Door panel replacement questions"),
  "upvc-door-repairs": ("uPVC door repairs we carry out", "Why repair your uPVC door?", "uPVC door repair questions"),
 }
+
+# One line under each service heading. Prices are copied from the repair price list in build_prices(): change both together.
+PRICE_LINES = {
+ "misted-glass-replacement": "Window units <b>£100 – £250 fitted</b>, depending on size. No call-out charge.",
+ "double-glazed-glass-replacement": "Window units <b>£100 – £250 fitted</b>, depending on size. No call-out charge.",
+ "emergency-glass-replacement": "<b>Same-day board-up.</b> Window units £100 – £250 fitted. No call-out charge.",
+ "toughened-safety-glass": "Small toughened window unit <b>from £140 fitted</b>. No call-out charge.",
+ "door-glass-replacement": "Toughened glass for a uPVC door <b>£250 – £350 fitted</b>. No call-out charge.",
+ "window-hinge-repair": "One pair of window hinges <b>£80 – £250 fitted</b>. No call-out charge.",
+ "window-handle-lock-repair": "New handle <b>from £60</b>, new locking mechanism <b>from £150</b>, fitted. No call-out charge.",
+ "upvc-window-repairs": "Handles <b>from £60</b>, hinges <b>from £80 a pair</b>, fitted. No call-out charge.",
+ "door-lock-repair": "New door gearbox <b>from £190 fitted</b>. No call-out charge.",
+ "upvc-door-repairs": "New door gearbox <b>from £190 fitted</b>. No call-out charge.",
+ "window-door-repairs": "Handles <b>from £60</b>, hinges <b>from £80 a pair</b>, fitted. No call-out charge.",
+}
+FENSA_PAGES = {"new-windows-doors", "upvc-windows", "tilt-and-turn-windows", "aluminium-windows", "front-doors", "french-doors", "patio-doors", "bifold-doors", "aluminium-sliding-doors"}
 
 def build_service(s):
     path = f"services/{s['slug']}/"
@@ -1011,7 +1068,7 @@ def build_service(s):
     service_steps = steps_html()
     if repair:
         service_steps = service_steps.replace("Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years.", guarantee_text)
-    fensa_note = f'<p>FENSA certification available through our registered partner, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>' if s["slug"] == "new-windows-doors" else ""
+    fensa_note = f'<p>FENSA certification available through our registered partner, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>' if s["slug"] in FENSA_PAGES else ""
     video_html = ""
     fg = s.get("figure")
     if fg:
@@ -1035,8 +1092,9 @@ def build_service(s):
     else:
         hero_media = f'<div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>'
     body = f'''<section class="phero"><div class="wrap phero-grid">
- <div>{crumbs_html(R, cr)}<h1>{esc(s.get("h1") or s["name"])}</h1>{rating_bar}<p class="lead">{s["intro"]}</p>{speed_box}
-  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/?service={s['slug']}">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div>
+ <div>{crumbs_html(R, cr)}<h1>{esc(s.get("h1") or s["name"])}</h1><p class="price-line">{PRICE_LINES.get(s["slug"], "Free quote and no call-out charge.")}</p>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo for a price</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
+  <p class="phero-form"><a href="{R}contact/?service={s['slug']}">Or use our quote form {ic("arrow")}</a></p>{speed_box}<p class="lead">{s["intro"]}</p></div>
  {hero_media}
 </div></section>
 <section><div class="wrap two">
@@ -1143,7 +1201,7 @@ def build_ilford():
   <ol><li><strong>Free survey.</strong> We visit, usually the next day, measure every opening and talk through styles, colours and glass.</li>
   <li><strong>Written quote.</strong> A clear price with no obligation.</li>
   <li><strong>Made to measure.</strong> Your windows and doors are manufactured to the survey sizes. We confirm the lead time with the quote.</li>
-  <li><strong>Fitted by our own team.</strong> Old frames are taken out and removed, the new ones are fitted and sealed, and we clear up before we leave.</li></ol>
+  <li><strong>Fitted by us.</strong> Old frames are taken out and removed, the new ones are fitted and sealed, and we clear up before we leave.</li></ol>
   <h2>FENSA, guarantee and insurance</h2>
   <p>Replacement windows have to comply with Building Regulations. FENSA certification is available through our registered partner on supply-and-install window replacements, where applicable. <a href="{R}blog/do-i-need-a-fensa-certificate/">Learn more about certification.</a></p>
   <p>New windows and doors carry our guarantee: frames 10 years, glass 10 years and locking mechanisms 5 years. We are fully insured, and every quote is free with no obligation.</p>
@@ -1246,7 +1304,6 @@ def build_landings():
         speed = '<ul class="speed">' + "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in L["speed"]) + "</ul>"
         call = f'<a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a>'
         wab = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a>'
-        form = f'<a class="btn btn-outline" href="{R}contact/">Quote form {ic("arrow")}</a>'
         cap = f'<p style="font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center">{esc(L["img_caption"])}</p>' if L.get("img_caption") else ""
         ba = ""
         if L.get("ba"):
@@ -1258,8 +1315,9 @@ def build_landings():
         chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in L["postcodes"])
         related = "".join(f'<li><a href="{R}{p}">{esc(n)}</a></li>' for n, p in L["related"])
         body = f"""<section class="phero"><div class="wrap phero-grid">
- <div>{crumbs_html(R, cr)}<h1>{esc(L["h1"])}</h1><p class="lead">{esc(L["lead"])}</p>{speed}
-  <div class="btn-row">{call}{wab}{form}</div></div>
+ <div>{crumbs_html(R, cr)}<h1>{esc(L["h1"])}</h1>
+  <div class="btn-row phero-cta">{call + wab if L.get("call_first") else wab + call}</div>
+  <p class="phero-form"><a href="{R}contact/{"?need=" + L["need"] if L.get("need") else ""}">Or use our quote form {ic("arrow")}</a></p>{speed}<p class="lead">{esc(L["lead"])}</p></div>
  <div><div class="{"phero-img tall" if L.get("tall") else phero_cls(L["img"])}">{img(R, L["img"], L["alt"], eager=True)}</div>{cap}</div>
 </div></section>
 <section><div class="wrap two">
@@ -1458,7 +1516,7 @@ def build_landlords():
   <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>.</p>
   <h2>Window and door repair questions from landlords and agents</h2>{faq_html(faqs, R)}
  </div>
- <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo and the tenant's contact details, and we will take it from there.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
+ <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo, the tenant's contact details, your work order number and your approval limit. We ask you before any work above that limit.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p></div></aside>
 </div></section>
 {cta_band(R)}'''
@@ -1486,9 +1544,10 @@ def build_about():
  <h1>About {BRAND}</h1><p class="lead">A London windows and doors company based in Ilford, supplying, installing and repairing uPVC and aluminium windows and doors across the capital.</p></div>{team}</div></section>
 <section><div class="wrap two">
  <div class="prose">
-  <h2>Who we are</h2>
-  <p>{BRAND} is based on {ADDRESS["street"]} in {ADDRESS["town"]} and works right across London — North, East, South, West and Central — on everything from a single misted glass unit to new windows, French doors, bi-folds, conservatories and roof lanterns.</p>
-  <p>You deal with the same people from start to finish: we measure, supply and fit your windows and doors with our own team, and look after you afterwards.</p>
+  <h2>Who you deal with</h2>
+  <p>Hi, I’m Sam. I run {BRAND} from {ADDRESS["street"]} in {ADDRESS["town"]}. When you call or send a photo, you speak to me, not a call centre. I give you the price, measure the job and see it through to the end.</p>
+  <p>I have replaced more than 300 glass units across London and Essex. I repair windows and doors when a repair makes sense, and I fit new ones when it does not. If your job needs a FENSA certificate, it is provided through my FENSA-registered partner.</p>
+  <p>I speak English, Punjabi and Hindi. I am a mobile business, so I come to you and there is no showroom to visit.</p>
   <h2>How we work</h2>
   <ul class="ticks"><li>Free, no-obligation quotes — send photos for a fast quote</li><li>Everything measured and made to order</li><li>Tidy installation, with the old windows and doors taken away</li><li>Repairs where a repair makes more sense than a replacement</li><li>Open 7 days, 7am – 10pm</li></ul>
   <h2>Our guarantees</h2>
@@ -1552,6 +1611,7 @@ def build_privacy():
 <li><strong>Vercel</strong> — hosts this website.</li>
 <li><strong>FormSubmit</strong> — passes quote-form enquiries and photos to our business email so we can reply to you.</li>
 <li><strong>Google</strong> — the contact page shows an embedded Google Map, which Google may use to set cookies when it loads.</li>
+<li><strong>Render</strong> — hosts the system where we keep a record of quote-form enquiries.</li>
 <li><strong>Website hosting</strong> — our website host processes basic technical data (such as IP addresses) to deliver the site.</li>
 <li>Suppliers and manufacturers only where needed to make or fit your windows or doors (for example, delivery address).</li>
 </ul>
@@ -1609,7 +1669,6 @@ def build_door_styles():
 <section><div class="wrap"><div class="dstyles">{cards}</div>
 <div class="prose" style="margin-top:2rem"><h2>Choosing a door panel</h2>
 <p>We fit new uPVC front and back doors complete, or replace just the door panel in your existing door frame. Standard panels are 28mm thick and foam-filled for warmth. Sizes vary from door to door, so we always measure before ordering and confirm the model code with you.</p>
-<p>Designs marked <b>Model to confirm</b> are in our range but the model code still needs checking — quote the number shown (for example "Model to confirm 3") and we'll match it.</p>
 <p>Prefer a composite door? Browse our <a href="{R}composite-door-styles/">composite front door styles and colours</a>.</p>
 <p>See also our <a href="{R}services/front-doors/">uPVC &amp; composite front doors</a> and <a href="{R}services/door-panel-replacement/">door panel replacement</a> pages.</p></div></div></section>
 {cta_band(R, "front-doors")}'''
@@ -1680,6 +1739,7 @@ def build_prices():
 <h2>How much will my repair cost?</h2>
 <p>All prices include supply and fitting and are a guide only. The final price depends on the size, the type of glass, access (for example upstairs windows or parking) and your location. Send a photo for an exact quote, with no call-out charge.</p>
 <table style="width:100%;border-collapse:collapse" aria-label="Repair prices including supply and fitting"><tbody>{rows}</tbody></table>
+<p style="margin-top:1rem"><strong>We are not VAT registered, so no VAT is added to these prices.</strong></p>
 <h2>Georgian bars, leaded or patterned glass</h2>
 <p>We quote these designs individually. Send a photo of the whole window and a close-up of the pattern so we can match it.</p>
 <h2>Repair guarantees</h2><p>We guarantee replacement glass for 10 years and other parts fitted during repairs for 5 years, including handles, hinges, locks and gearboxes.</p>
@@ -1689,7 +1749,7 @@ def build_prices():
 <p>Send your postcode, a photo and any rough measurements you have. Tell us which floor the window is on.</p>
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Sam%2C%20please%20quote%20for%20a%20repair.%20My%20postcode%20is%20____.%20I%27ll%20attach%20a%20photo.">Send a photo on WhatsApp</a>
 <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
-<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li></ul></div></aside></div></section>"""
+<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/upvc-window-repairs/">uPVC window repairs</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/window-handle-lock-repair/">Window handles and locks</a></li><li><a href="../services/upvc-door-repairs/">uPVC door repairs</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li><li><a href="../services/patio-door-repair/">Patio door repair</a></li></ul></div></aside></div></section>"""
     page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting: window glass units £100–£250, door glass £250–£350, sliding door glass £250–£450, hinge pairs £80–£250. Guide prices, no call-out charge.", body, schema=[crumbs_schema(cr)])
 
 def build_terms():
@@ -1820,6 +1880,9 @@ def apply_admin_data():
         FEATURED_REVIEWS = [{"text": r.get("text", ""), "name": (r.get("name", "") + (", " + r["area"] if r.get("area") else "")),
                              "platform": r.get("platform", "Google"), "stars": r.get("stars") or 5,
                              "title": r.get("title", ""), "date": r.get("date", "")} for r in revs if r.get("text")]
+    # Best Google reviews first, the MyBuilder ones stay after them
+    goog = [{"text": r["text"], "name": r["name"], "platform": "Google", "stars": 5, "title": "", "date": ""} for r in sorted(GOOGLE_GLASS_REVIEWS, key=lambda r: r["name"] != "Tashan D.")]
+    FEATURED_REVIEWS = goog + [r for r in FEATURED_REVIEWS if r["platform"] != "Google"]
     photos = load_json("gallery.json", {}).get("photos") or []
     gal = []
     for ph in photos:

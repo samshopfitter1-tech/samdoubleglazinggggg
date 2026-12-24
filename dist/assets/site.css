@@ -1484,3 +1484,49 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .dphoto{margin:0;font-size:.9rem;text-align:center}.dphoto img{width:100%;height:auto;border-radius:10px;margin-bottom:.35rem}
 @media(max-width:600px){.cswatches{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.dphotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
 @media(max-width:600px){.dstyles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
+
+/* ===== 24 Dec 2026: clearer first screen on phones, WhatsApp and Call first ===== */
+.hero-photo-cta{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.2rem;border-radius:12px;background:#20c765;color:#062b17;text-decoration:none;box-sizing:border-box;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.hero-photo-cta svg{width:1.7rem;height:1.7rem;flex:none}
+.hero-photo-cta span{display:flex;flex-direction:column;line-height:1.25}
+.hero-photo-cta b{font-size:1.12rem}
+.hero-photo-cta small{font-size:.86rem;font-weight:600}
+.hero-photo-cta:hover{background:#16b858}
+.hero-call{background:#fff;color:var(--navy);border-radius:12px}
+.hero-design-text{flex-basis:100%;display:inline-flex;align-items:center;gap:.35rem;color:#fff;font-weight:600;padding:.4rem 0}
+.hero-design-text svg{width:1rem;height:1rem;flex:none}
+.hero2--cinematic .hero-trust{margin:.7rem 0 0}
+.hero2--cinematic h1{line-height:1.05;max-width:17ch}
+.hero-details-copy{max-width:60rem}
+.more-repairs{justify-content:center}
+.price-line{font-size:1.05rem;color:var(--ink);margin:0 0 .9rem}
+.phero-cta{margin:.2rem 0 .5rem}
+.phero-form{margin:0 0 1rem;font-size:.92rem}
+.phero-form a{font-weight:700;color:var(--navy)}
+.phero-form svg{width:1rem;height:1rem;vertical-align:-.15em}
+.ty-tick.wait{background:#eef3f9}.ty-tick.wait .ty-spin{width:1.6rem;height:1.6rem;border-width:3px}
+.ty-tick.warn{background:#b86e00}
+.ty-again{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:760px){
+ .mstrip{display:none}
+ .g-ratings .g-rating+.g-rating{display:none}
+ .rate-strip .g-ratings{padding:.35rem 0}
+ .phero{padding-top:1rem}
+ .phero h1{font-size:clamp(1.55rem,6.6vw,2.1rem);margin-bottom:.7rem}
+ .phero h1::after{margin-top:.6rem;height:4px}
+ .phero-cta .btn{flex:1 1 100%;justify-content:center}
+}
+@media (max-width:560px){
+ .hero2--cinematic{min-height:0}
+ .hero2--cinematic .hero2-in{justify-content:flex-start;padding-top:1.3rem}
+ .hero2--cinematic .hero2-shade{background:rgba(9,27,51,.74)}
+ .hero2--cinematic h1{max-width:none;font-size:clamp(1.6rem,7vw,2.1rem)}
+ .hero2--cinematic .hero2-kicker{font-size:.95rem;margin-bottom:.9rem}
+ .hero2--cinematic .hero-trust{flex-wrap:wrap}
+ .hero-photo-cta,.hero-call{width:100%;justify-content:center}
+ .hero-design-text{padding:.2rem 0;font-size:.92rem}
+}
+.ptable{overflow-x:auto;margin:1rem 0 1.6rem}.ptable table{width:100%;border-collapse:collapse}.ptable th,.ptable td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line,#e2e7ee);vertical-align:top}.ptable th{border-bottom-width:2px}
+@media (max-width:560px){.ptable thead{display:none}.ptable tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line,#e2e7ee)}.ptable td{display:block;border:0;padding:.1rem 0}.ptable td:first-child{font-weight:700;color:var(--navy)}.ptable td:last-child{font-weight:600}}
+@media (min-width:761px){.cookie{left:auto;right:1rem}}
+@media (max-width:760px){.phero>.wrap:has(>.btn-row){display:flex;flex-direction:column;align-items:stretch}.phero>.wrap:has(>.btn-row)>.btn-row{order:1;margin-bottom:1rem}.phero>.wrap:has(>.btn-row)>.lead,.phero>.wrap:has(>.btn-row)>.lead~p{order:2}.phero>.wrap>.btn-row .btn{flex:1 1 100%;justify-content:center}}

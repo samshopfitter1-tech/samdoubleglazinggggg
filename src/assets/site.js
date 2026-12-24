@@ -225,11 +225,13 @@ $$('.cfg').forEach(function(cfg){
 });
 
 /* ---------- quote form ---------- */
-var NEED_BY_SLUG={'misted-glass-replacement':'glass','double-glazed-glass-replacement':'glass','window-door-repairs':'repair'};
+/* job type for each service page: written by build.py (NEED_BY_SLUG) into data-needs, so every page picks the right one.
+   An unknown page leaves the choice open instead of guessing. */
 function setNeed(form,k){var r=form.querySelector('input[name=need][data-need="'+k+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}
 $$('form.qform').forEach(function(form){
   var card=form.closest('.form-card'),fail=$('.fail',card);
   var dlabel=$('.dlabel',form),more=$('details.more',form);
+  var needs={};try{needs=JSON.parse(form.dataset.needs||'{}')}catch(e){}
   var applyNeed=function(){var r=form.querySelector('input[name=need]:checked'),k=r?r.dataset.need:'';
     dlabel.textContent=k==='install'?'Short job description':k==='other'?'How can we help?':'Short description of the problem';
     var fs=$('.need',form);if(r)fs.classList.remove('bad')};
@@ -240,7 +242,7 @@ $$('form.qform').forEach(function(form){
   if(qs.get('postcode'))form.postcode.value=qs.get('postcode').toUpperCase();
   var svc=qs.get('service');
   if(qs.get('need'))setNeed(form,qs.get('need'));
-  else if(svc)setNeed(form,NEED_BY_SLUG[svc]||'install');
+  else if(svc&&needs[svc])setNeed(form,needs[svc]);
   if(svc&&form.product){var o=$$('option',form.product).filter(function(x){return x.dataset.slug===svc})[0];if(o)form.product.value=o.value}
   if(qs.get('design')){setNeed(form,'install');form.design_details.value=qs.get('design');var dm=qs.get('design');[['colour',/(White|Anthracite Grey|Black|Golden Oak|Rosewood)/],['handles',/(White|Chrome|Black|Gold) handle/i]].forEach(function(p){var m=dm.match(p[1]);if(m&&form[p[0]])form[p[0]].value=m[1].replace(/^./,function(c){return c.toUpperCase()})});if(more)more.open=true}
   ['width','height'].forEach(function(k){if(qs.get(k)&&form[k+'_mm']){form[k+'_mm'].value=qs.get(k);if(more)more.open=true}});
@@ -303,17 +305,20 @@ $$('form.qform').forEach(function(form){
       inputs.forEach(function(inp){try{inp.value=''}catch(e){}});
       out.forEach(function(f,i){if(!inputs[i])return;try{var dt=new DataTransfer();dt.items.add(f);inputs[i].files=dt.files}catch(err){}});
       fillAttribution(form);save(true);
-      /* copy of the enquiry (text only, no photos) to Sam's lead dashboard; fire-and-forget, never blocks the real send */
+      /* success is only shown once somebody has confirmed the enquiry: the lead dashboard (reply ok:true) or the
+         thank-you page FormSubmit sends the hidden frame to. A timer never counts as success. */
+      var confirmed=function(){},rejected=function(){};
+      /* copy of the enquiry (text only, no photos) to Sam's lead dashboard; its reply confirms that the details arrived */
       try{var lp=new URLSearchParams(),need=(form.querySelector('input[name=need]:checked')||{}).value||'';
         lp.append('name',form.name?form.name.value:'');lp.append('phone',form.phone?form.phone.value:'');
         lp.append('email',form.email?form.email.value:'');lp.append('postcode',form.postcode?form.postcode.value:'');
         lp.append('service',[need,form.product?form.product.value:''].filter(Boolean).join(' – '));
         var lm=[];[['description',''],['width_mm','Width mm: '],['height_mm','Height mm: '],['colour','Colour: '],['handles','Handles: '],['design_details','Spec: ']].forEach(function(p){if(form[p[0]]&&form[p[0]].value)lm.push(p[1]+form[p[0]].value)});
-        if(out.length)lm.push(out.length+' photo(s) sent with the email');lm.push('Page: '+location.pathname);
+        if(out.length)lm.push(out.length+' photo(s) added on the form, sent with the email');lm.push('Page: '+location.pathname);
         lp.append('message',lm.join(' | '));
-        if(!(navigator.sendBeacon&&navigator.sendBeacon('https://sam-double-glazing-ai-agent.onrender.com/enquiry',lp)))fetch('https://sam-double-glazing-ai-agent.onrender.com/enquiry',{method:'POST',body:lp,mode:'no-cors',keepalive:true}).catch(function(){})}catch(err){}
+        fetch('https://sam-double-glazing-ai-agent.onrender.com/enquiry',{method:'POST',body:lp,keepalive:true}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok)confirmed('dashboard')}).catch(function(){})}catch(err){}
       try{sessionStorage.setItem('sdg-lead',(form.querySelector('input[name=need]:checked')||{}).value||'quote')}catch(err){}
-      /* send in the background (hidden frame) and thank the customer straight away */
+      /* send in the background (hidden frame); the panel says "Sending" until the enquiry is confirmed */
       var hasPhotos=out.length>0,fr=d.createElement('iframe'),fname='sdg-send-'+Date.now(),done=false;
       fr.name=fname;fr.title='Sending enquiry';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
       fr.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0';
@@ -322,20 +327,30 @@ $$('form.qform').forEach(function(form){
       window.addEventListener('beforeunload',guard);
       var card=form.closest('.form-card')||form.parentNode,tel=d.querySelector('a[href^="tel:"]'),telHref=tel?tel.getAttribute('href'):'tel:+447399331633';
       var ty=d.createElement('div');ty.className='ty-panel';ty.setAttribute('role','status');ty.setAttribute('aria-live','polite');
-      ty.innerHTML='<div class="ty-tick" aria-hidden="true">✓</div><h3>Thank you — we\'ve got your enquiry</h3>'+
-        '<p>We\'ll look at your details'+(hasPhotos?' and photos':'')+' and get back to you with a quote during opening hours.</p>'+
-        '<p class="ty-status"><span class="ty-spin" aria-hidden="true"></span><span class="ty-txt">'+(hasPhotos?'Uploading your photos — please keep this page open for a moment…':'Finishing sending…')+'</span></p>'+
+      ty.innerHTML='<div class="ty-tick wait" aria-hidden="true"><span class="ty-spin"></span></div><h3 class="ty-h">Sending your enquiry…</h3>'+
+        '<p class="ty-lead">Please keep this page open for a moment.</p>'+
+        '<p class="ty-status"><span class="ty-spin" aria-hidden="true"></span><span class="ty-txt">'+(hasPhotos?'Sending your details and photos…':'Sending your details…')+'</span></p>'+
         '<p class="ty-urgent">Urgent, e.g. broken glass? Call <a href="'+telHref+'"><strong>07399 331633</strong></a>.</p>';
       fail.hidden=true;form.hidden=true;card.appendChild(ty);ty.scrollIntoView({behavior:'smooth',block:'center'});
-      var finish=function(ok){if(done)return;done=true;window.removeEventListener('beforeunload',guard);clearTimeout(slow);
-        var st=$('.ty-status',ty);
-        if(ok){st.classList.add('ok');st.innerHTML='<span class="ty-txt">✓ '+(hasPhotos?'Photos sent — all done.':'All sent.')+'</span>';try{localStorage.removeItem(DK)}catch(err){}}
-        else{st.classList.add('warn');st.innerHTML='<span class="ty-txt">This is taking longer than usual. If you don\'t hear from us, please <a class="ty-wa" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText())+'" rel="noopener">send your details on WhatsApp</a>.</span>'}};
-      var slow=setTimeout(function(){finish(false)},180000);
-      /* FormSubmit replies slowly (often ~1 min) and the frame rarely reports back, although the enquiry arrives.
-         Show "All sent" after a short wait instead (longer when photos are uploading). */
-      setTimeout(function(){finish(true)},hasPhotos?20000:5000);
-      fr.addEventListener('load',function(){var h='';try{h=fr.contentWindow.location.href}catch(err){h='x'}if(h&&h!=='about:blank')finish(true)});
+      var tick=$('.ty-tick',ty),hd=$('.ty-h',ty),lead=$('.ty-lead',ty),st=$('.ty-status',ty),photosOk=!hasPhotos;
+      var waLink=function(t){return '<a class="ty-wa" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText())+'" rel="noopener">'+t+'</a>'};
+      var showOk=function(){tick.classList.remove('wait','warn');tick.textContent='✓';hd.textContent='Thank you — we\'ve got your enquiry';lead.hidden=false;
+        lead.textContent='We\'ll look at your details and get back to you with a quote during opening hours, 7am to 10pm, 7 days a week.';
+        st.className='ty-status ok';st.innerHTML='<span class="ty-txt">'+(photosOk?'✓ Enquiry received.':'✓ Your details are in. Photos can take a little longer: if we can\'t see them we\'ll ask you, or you can '+waLink('send them on WhatsApp')+'.')+'</span>'};
+      confirmed=function(by){
+        if(by==='form')photosOk=true;
+        if(done){if(by==='form')showOk();return}
+        done=true;clearTimeout(slow);window.removeEventListener('beforeunload',guard);showOk();try{localStorage.removeItem(DK)}catch(err){}
+        var ld=null;try{ld=sessionStorage.getItem('sdg-lead');sessionStorage.removeItem('sdg-lead')}catch(err){}
+        if(ld)leadSent(ld);
+      };
+      rejected=function(){if(done)return;window.removeEventListener('beforeunload',guard);track('form_send_fail',{form:'quote'});
+        tick.classList.remove('wait');tick.classList.add('warn');tick.textContent='!';hd.textContent='We couldn\'t confirm your enquiry arrived';lead.hidden=false;lead.textContent='Your details are still saved on this page.';
+        st.className='ty-status warn';st.innerHTML='<span class="ty-txt">Please '+waLink('send them on WhatsApp')+' or <button type="button" class="ty-again">go back and try again</button>.</span>';
+        $('.ty-again',st).addEventListener('click',function(){ty.remove();form.hidden=false;sending=false;btn.disabled=false;btn.querySelector('span').textContent='Send Enquiry';form.scrollIntoView({behavior:'smooth',block:'start'})})};
+      /* no confirmation after a while: say so honestly. A late confirmation still turns the panel green. */
+      var slow=setTimeout(function(){rejected()},hasPhotos?90000:45000);
+      fr.addEventListener('load',function(){var p='';try{p=fr.contentWindow.location.pathname||''}catch(err){return}if(/thank-you/.test(p))confirmed('form')});
       form.target=fname;
       HTMLFormElement.prototype.submit.call(form);
     });
@@ -383,7 +398,7 @@ function track(name,params){
   if(window.fbq){if(name==='generate_lead')fbq('track','Lead',params);else if(/phone_click|whatsapp_click|send_design_whatsapp|email_click/.test(name))fbq('track','Contact',{method:name})}
   /* cookieless counts in Vercel Web Analytics (no cookies, no personal data): each action is recorded
      as a virtual page, e.g. /event/call/contact, /event/whatsapp/home, /event/form-error-phone/contact */
-  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',configurator_start:'configurator-start',stayed_30s:'stayed-30s'}[name];
+  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',generate_lead:'form-sent',configurator_start:'configurator-start',stayed_30s:'stayed-30s'}[name];
   if(name==='form_error')vk='form-error-'+String(params.field||'field').replace(/[^a-z0-9]/gi,'');
   if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg})}catch(e){}}
 }
@@ -409,7 +424,9 @@ d.addEventListener('click',function(e){
   else if(h.indexOf('mailto:')===0)track('email_click',{location:loc});
 },true);
 $$('.cfg').forEach(function(c){var started=false;c.addEventListener('click',function(e){if(!started&&e.target.closest('[data-k]')){started=true;track('configurator_start',{style:(c.querySelector('[data-k=style][aria-pressed=true]')||{}).textContent||''})}})});
-/* quote enquiries: counted once on the thank-you page after a real submission */
+/* quote enquiries: counted once, when the enquiry is confirmed (in the page or on the thank-you page) */
+function leadSent(need){track('generate_lead',{form:'quote',product:need});
+  if(loaded.ads&&(getConsent()||{}).marketing)gtag('event','conversion',{'send_to':'AW-18607697661/DEtRCK2vw88dEP3d66hF'})}
 if(d.body.classList.contains('thanks')){var lead=null;try{lead=sessionStorage.getItem('sdg-lead');sessionStorage.removeItem('sdg-lead')}catch(e){}if(lead){track('generate_lead',{form:'quote',product:lead});window.__sdgLeadConv=true}}
 
 /* ---------- cookie banner: Accept / Reject / Manage ---------- */

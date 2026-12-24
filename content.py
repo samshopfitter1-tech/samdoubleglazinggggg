@@ -6,7 +6,7 @@ SERVICES = [
     "icon": "window", "img": "card-french-doors-retouched", "alt": "White uPVC French doors fitted by Sam Double Glazing Ltd",
     "title": "New Windows & Doors London | Sam Double Glazing Ltd",
     "desc": "New uPVC and aluminium windows and doors installed and replaced across London — French, patio, bi-fold and sliding doors. Free quotes: 07399 331633.",
-    "intro": "We install and replace uPVC and aluminium windows and doors across London — measured, supplied and fitted by our own team, with the old frames taken away.",
+    "intro": "We install and replace uPVC and aluminium windows and doors across London — measured, supplied and fitted by us, with the old frames taken away.",
     "offer": ["<a href=\"{R}services/upvc-windows/\">uPVC windows</a> — casement and tilt &amp; turn", "<a href=\"{R}services/aluminium-windows/\">Aluminium windows</a> — slim, modern frames",
               "<a href=\"{R}services/french-doors/\">French doors</a>", "<a href=\"{R}services/patio-doors/\">Patio doors</a>", "<a href=\"{R}services/bifold-doors/\">Bi-fold doors</a>",
               "<a href=\"{R}services/aluminium-sliding-doors/\">Aluminium sliding doors</a>", "Front and back doors", "<a href=\"{R}services/conservatories/\">Conservatories</a> and <a href=\"{R}services/roof-lanterns/\">roof lanterns</a>"],
@@ -21,7 +21,7 @@ SERVICES = [
     "icon": "window", "img": "upvc-green-bay-windows-french-doors", "alt": "Green uPVC bay windows with French doors fitted by Sam Double Glazing Ltd",
     "title": "uPVC Windows London | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC windows supplied and fitted across London. Warmer, quieter, more secure homes. Free quotes — call or WhatsApp 07399 331633.",
-    "intro": "Made-to-measure uPVC double glazed windows, supplied and fitted by our own team across London — warmer, quieter and more secure rooms with no painting ever again.",
+    "intro": "Made-to-measure uPVC double glazed windows, supplied and fitted by us across London — warmer, quieter and more secure rooms with no painting ever again.",
     "offer": ["Casement and <a href=\"{R}services/tilt-and-turn-windows/\">tilt & turn windows</a>", "Replacement of single glazing or old double glazing", "White, anthracite grey, black and woodgrain (golden oak, rosewood) finishes", "Clear or obscure (frosted) glass", "Multi-point locking and child-safe restrictors", "Removal of your old windows and tidy making-good"],
     "benefits": ["Rooms stay warmer and lose less heat", "Less outside noise from traffic and neighbours", "Better security with multi-point locking", "No painting — just wipe the frames clean"],
     "energy": True,
@@ -111,8 +111,10 @@ SERVICES = [
 <p>Bifolds open almost the full width, so the room and the garden become one space in summer. The trade-off is more frame: every panel has its own uprights, so there is a little less glass when the doors are shut. <a href="{R}services/aluminium-sliding-doors/">Aluminium sliding doors</a> are the opposite. They have larger panes and a clearer view when closed, but one panel always stays in the opening. If the doors will be open on most warm days, choose bifolds. If you mainly want the view and the light all year, choose sliders. Our <a href="{R}blog/bifold-vs-sliding-vs-french-doors/">bifold, sliding and French doors guide</a> compares all three.</p>
 <h2>How much do bifold doors cost?</h2>
 <p>The price depends on the width and height of the opening, the number of panels, the colour, the glass and the threshold. Because every set is made to order, we give a fixed written price after measuring. For a quick estimate, send the opening size, your postcode and a photo on WhatsApp, or send a design from the configurator: designs sent between 7am and 10pm get an estimate within an hour.</p>
+<h2>Broken or misted glass in a bifold door?</h2>
+<p>You do not need a new set of doors. We replace the glass in the panel you have. <strong>The guide price is £250 to £350 per panel, fitted.</strong> Glass in doors has to be toughened, which usually takes 3 to 4 days to make. See <a href="{R}services/door-glass-replacement/">door glass replacement</a>.</p>
 <h2>From survey to fitting</h2>
-<p>We survey free of charge, usually the next day. If the doors are going into a new extension, we work with your builder to agree the opening size and threshold before anything is manufactured. The doors are then made to measure, and we confirm the lead time with your quote. Our own team fits them and clears away afterwards. Frames are guaranteed for 10 years, glass for 10 years and locking mechanisms for 5 years.</p>
+<p>We survey free of charge, usually the next day. If the doors are going into a new extension, we work with your builder to agree the opening size and threshold before anything is manufactured. The doors are then made to measure, and we confirm the lead time with your quote. We fit them and clear away afterwards. Frames are guaranteed for 10 years, glass for 10 years and locking mechanisms for 5 years.</p>
 <h2>Bifold doors across London and Essex</h2>
 <p>From our base in Ilford we fit bifold doors across <a href="{R}areas/east-london/">East London</a> and the rest of <a href="{R}areas/">London</a>, and into Essex, including <a href="{R}double-glazing-romford/">Romford</a>, <a href="{R}double-glazing-hornchurch/">Hornchurch</a>, <a href="{R}double-glazing-upminster/">Upminster</a>, <a href="{R}double-glazing-brentwood/">Brentwood</a>, <a href="{R}double-glazing-chelmsford/">Chelmsford</a>, Loughton and Chigwell.</p>
 """,
@@ -151,6 +153,11 @@ SERVICES = [
     "title": "Conservatories London | Sam Double Glazing Ltd",
     "desc": "uPVC conservatories designed, supplied and fitted across London, plus repairs and glass replacement for existing conservatories. Free quotes: 07399 331633.",
     "intro": "A conservatory adds a bright extra room to your home — a dining space, playroom, office or somewhere to enjoy the garden all year.",
+    "extra": """
+<h2>Conservatory glass replacement</h2>
+<p>Misted, cracked or broken glass in a conservatory window or door can be changed without replacing the frame, as long as the frame is sound. We measure the unit, have a new one made to size and fit it. New glass is guaranteed for 10 years.</p>
+<p>Send a photo of the whole conservatory and a close-up of the pane, with your postcode. Glass prices depend on size and type: see our <a href="{R}repair-prices/">repair price guide</a>.</p>
+""",
     "offer": ["New uPVC conservatories in a range of styles", "Double glazed windows and doors throughout", "Replacement of failed or misted conservatory glass", "Repairs to conservatory doors, locks and hinges", "Help with layout and design"],
     "benefits": ["More living space without moving house", "Natural light all year round", "Direct access to the garden", "Low-maintenance uPVC frames"],
     "faqs": [
@@ -198,7 +205,7 @@ SERVICES = [
 <p>In Ilford? Read <a href="{R}misted-double-glazing-repairs-ilford/">misted double glazing repairs in Ilford</a>.</p>
 """,
     "desc": "Misted double glazing repair in Ilford, East London and nearby Essex. Replace foggy or blown glass without changing sound frames. Free quote: 07399 331633.",
-    "intro": "Are your double glazed windows cloudy, foggy or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair in Ilford, East London and nearby Essex, including Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",
+    "intro": "Are your double glazed windows cloudy, foggy, steamed up or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair in Ilford, East London and nearby Essex, including Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
     "benefits": ["300+ glass units replaced across London", "Window units from £100 to £250 fitted, depending on size", "Much cheaper than a new window", "Usually done in a single visit once the unit is made", "Glass – 10 years guarantee"],
     "faqs": [
@@ -234,7 +241,7 @@ SERVICES = [
     "intro": "Based in Ilford, we carry out double glazing repairs on uPVC and aluminium windows and doors across London and nearby Essex, including Dagenham, Loughton and Chigwell. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, adjust dropped doors and change misted glass units.",
     "extra": """
 <h2>uPVC window repairs</h2>
-<p>A window that drops, sticks or will not pull in tight usually needs <a href="{R}services/window-hinge-repair/">new hinges</a>. A handle that spins or will not turn points to the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a>. A whistle or a draught from a closed window is normally a <a href="{R}services/draughty-window-seal-replacement/">worn seal</a>. And mist between the panes means the glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>, with the frame left in place.</p>
+<p>See <a href="{R}services/upvc-window-repairs/">uPVC window repairs</a> for faults, causes and guide prices. In short: a window that drops, sticks or will not pull in tight usually needs <a href="{R}services/window-hinge-repair/">new hinges</a>. A handle that spins or will not turn points to the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a>. A whistle or a draught from a closed window is normally a <a href="{R}services/draughty-window-seal-replacement/">worn seal</a>. And mist between the panes means the glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>, with the frame left in place.</p>
 <h2>uPVC door repairs</h2>
 <p>Doors that catch on the sill, need lifting to lock or have a floppy handle are covered on our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a> page. For gearboxes, cylinders and multi-point locks, see <a href="{R}services/door-lock-repair/">door lock repair and replacement</a>. Sliding doors have their own page: <a href="{R}services/patio-door-repair/">patio door repair</a>.</p>
 <h2>Double glazing repair costs</h2>
@@ -249,6 +256,53 @@ SERVICES = [
       ("Can you repair windows you didn't fit?", "Yes — we repair most uPVC and aluminium windows and doors, whoever fitted them."),
       ("Is it worth repairing 20 or 25-year-old double glazing?", "Usually, yes. If the frames are still straight and solid, new glass units, hinges and locks give the windows many more years for much less than replacing them. If the frames themselves have failed, we will tell you and quote for new ones."),
       ("How much do double glazing repairs cost?", "It depends on the part. Typical fitted prices are on our <a href=\"{R}repair-prices/\">repair price guide</a>, and every quote is free with no call-out charge."),
+    ],
+  },
+  {
+    "slug": "upvc-window-repairs", "group": "Glass & repairs", "name": "uPVC Window Repairs", "h1": "uPVC Window Repairs in London", "short": "uPVC window repairs", "tag": "Windows that won't close, lock or open", "repair": True,
+    "icon": "window", "img": "card-window-hinge-top", "alt": "Worn top hinge on a uPVC window before, and the new hinge we fitted after",
+    "title": "uPVC Window Repairs London | Handles from £60 | Free Quotes",
+    "desc": "Window won't close, lock or open? uPVC windows repaired across London. Handles from £60, hinges from £80 fitted. No call-out charge. 07399 331633.",
+    "intro": "Window won't close, lock or open? Send a photo on WhatsApp and get an estimate within 1 hour, 7am to 10pm. We repair uPVC and aluminium windows across London from our base in Ilford, and there is no call-out charge.",
+    "offer": ["<strong><a href=\"{R}services/window-hinge-repair/\">Hinges</a>:</strong> windows that drop, stick or leave a gap", "<strong><a href=\"{R}services/window-handle-lock-repair/\">Handles</a>:</strong> loose, snapped or spinning, or the key is lost",
+              "<strong>Locking mechanisms:</strong> windows stuck shut or stuck open", "<strong><a href=\"{R}services/draughty-window-seal-replacement/\">Seals</a>:</strong> draughts and whistling when the window is shut",
+              "<strong><a href=\"{R}services/misted-glass-replacement/\">Glass</a>:</strong> misted, cracked or broken panes changed, frame kept"],
+    "benefits": ["Usually far cheaper than a new window", "Most hinges, handles and locks are done in one visit", "Parts guaranteed for 5 years and new glass for 10 years", "No call-out charge, and you know the price before work starts"],
+    "extra": """
+<h2>What is wrong with your window, and what does it cost?</h2>
+<p>These are guide prices and include supply and fitting. The final price depends on size, type of glass, access and your location. Send a photo for an exact quote.</p>
+<div class="ptable"><table><thead><tr><th>What you see</th><th>Usual cause</th><th>Guide price, fitted</th></tr></thead><tbody>
+<tr><td>Window drops, sticks or leaves a gap</td><td>Worn hinges</td><td>Pair of hinges: £80 to £250</td></tr>
+<tr><td>Handle is loose, snapped or the key is lost</td><td>Broken handle</td><td>New handle: from £60</td></tr>
+<tr><td>Handle turns but the window will not open or lock</td><td>Failed locking mechanism</td><td>New mechanism: from £150</td></tr>
+<tr><td>Mist or water between the two panes</td><td>Failed glass unit</td><td>New glass unit: £100 to £250</td></tr>
+<tr><td>Cracked or smashed glass</td><td>Broken glass unit</td><td>New glass unit: £100 to £250. Small toughened unit: from £140</td></tr>
+<tr><td>Cold air or whistling when it is shut</td><td>Flat or shrunken seals</td><td>Priced from your photo</td></tr>
+</tbody></table></div>
+<h2>Window stuck open tonight?</h2>
+<p>Do not force the handle, because that can break the lock inside the window. Take a photo from indoors and send it with your postcode, or call <a href="tel:{TEL}">{PHONE}</a>. We are open 7 days a week, 7am to 10pm. We are not a 24-hour service, but WhatsApp messages sent overnight are answered by 8am.</p>
+<h2>How a window repair works</h2>
+<ol>
+<li><strong>Send two photos and your postcode.</strong> One of the whole window and one close-up of the problem. Tell us which floor it is on.</li>
+<li><strong>Get your estimate.</strong> Within 1 hour, 7am to 10pm. Many repairs can be priced from photos.</li>
+<li><strong>We visit.</strong> Usually the next day if we need to measure or check a part. The visit is free.</li>
+<li><strong>We fix it.</strong> Most hinges, handles and locks are done in one visit. Glass is measured first and then fitted.</li>
+</ol>
+<p>Repairs up to £250 need no deposit. You pay when the work is finished.</p>
+<h2>More than one window to fix?</h2>
+<p>Tell us about anything else in the house that is misted, stiff or hard to lock, and send one photo per room. We price each repair on its own line, so you can decide what to do now and what can wait.</p>
+<h2>Repair or a new window?</h2>
+<p>If the frame is straight and solid, a repair is nearly always the better buy. If the frame is cracked or warped, or the parts are no longer made, we will tell you and price a <a href="{R}services/upvc-windows/">new uPVC window</a> instead.</p>
+<h2>Where we repair windows</h2>
+<p>We are based in Ilford, so East London is closest: <a href="{R}double-glazing-repairs-ilford/">Ilford</a>, Barking, <a href="{R}window-repairs-dagenham/">Dagenham</a>, <a href="{R}double-glazing-repairs-romford/">Romford</a>, Stratford, Walthamstow, Wanstead and Woodford. We also travel across the rest of London.</p>
+""",
+    "faqs": [
+      ("How much does it cost to repair a uPVC window in London?", "As a guide, a new handle is from £60, a pair of hinges £80 to £250 and a locking mechanism from £150, all fitted. A new double glazed unit is £100 to £250. Quotes are free and there is no call-out charge."),
+      ("Why won't my uPVC window close?", "Usually the hinges are worn, the window has dropped, or the lock no longer lines up with the frame. Our guide to <a href=\"{R}blog/window-wont-close/\">windows that won't close</a> explains more."),
+      ("Can you repair a window another company fitted?", "Yes. We repair most uPVC and aluminium windows, whoever fitted them. A photo of the hinge, handle or lock helps us bring the right part."),
+      ("How soon can you come?", "For most repairs we can visit the next day. Broken glass is measured the same day and can be boarded up if the house is not secure."),
+      ("Which windows do you not repair?", "We do not repair tilt and turn windows, roof windows or rooflights."),
+      ("Is the repair guaranteed?", "Yes. Parts fitted during a repair are guaranteed for 5 years and replacement glass for 10 years."),
     ],
   },
   {
@@ -270,7 +324,9 @@ SERVICES = [
     "icon": "door", "img": "door-handle-spinning-poster", "alt": "uPVC door handle spinning loosely because the lock mechanism has failed",
     "video": {"hero": True, "src": "videos/door-handle-spinning.mp4", "poster": "door-handle-spinning-poster", "title": "A uPVC door handle that spins without locking", "duration": "PT4S", "caption": "Video from one of our call-outs: the handle turns freely but the door will not lock or open properly. This usually means the gearbox or the handle spindle has failed, and we replace it."},
     "title": "uPVC Door Lock Repair & Replacement London | Multi-Point Locks | Sam Double Glazing",
-    "extra": """<p>Door catching on the sill, draughty or damaged as well? See all our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a>.</p>""",
+    "extra": """<h2>uPVC door stuck shut?</h2>
+<p>Do not force the handle or the key, because that can turn a small repair into a new lock. Send a photo of the whole door and one of the handle, with your postcode, or call <a href="tel:{TEL}">{PHONE}</a>. Tell us if it is your only way in or out. A new door gearbox starts at £190 fitted. If the door has only dropped, realigning it may be enough.</p>
+<p>Door catching on the sill, draughty or damaged as well? See all our <a href="{R}services/upvc-door-repairs/">uPVC door repairs</a>.</p>""",
     "desc": "uPVC door locks, multi-point mechanisms (gearboxes), handles and cylinders repaired and replaced across London. Free quotes: 07399 331633.",
     "intro": "When a uPVC door won't lock, the handle goes floppy or you have to lift it hard, the problem is usually the multi-point mechanism or a door that has dropped. We find the cause, fix the door's alignment and replace only the parts that have failed.",
     "offer": ["Multi-point locking mechanisms (gearboxes) replaced", "Floppy or snapped handles replaced", "Euro cylinders replaced, including anti-snap cylinders", "Dropped doors adjusted so the lock lines up again", "Hinges and keeps adjusted or replaced", "uPVC front, back, French and patio doors"],
@@ -305,6 +361,9 @@ SERVICES = [
  <li><strong>There is a draught or a rattle when it is shut.</strong> The seals have flattened or the door is not pulling in tight against the frame.</li>
  <li><strong>It sticks in hot weather.</strong> uPVC expands in the sun, dark colours most of all. A small adjustment gives it the clearance it needs.</li>
 </ul>
+<p>Door stuck shut? See <a href="{R}services/door-lock-repair/">door lock repair</a> for what to do first.</p>
+<h2>uPVC French door repairs</h2>
+<p>French doors have two leaves that must line up with each other as well as with the frame, so a small drop on one side is enough to stop them locking. We realign the leaves, adjust or replace the hinges, and replace the lock mechanism or the bolts on the second door if they have failed.</p>
 <h2>Repair or a new door?</h2>
 <p>If the frame is straight and the door itself is not warped or split, a repair is the sensible choice: the parts that wear out (lock, handles, hinges, seals, panel and glass) can all be replaced on their own. A new door makes sense when the frame is damaged, the door has bowed, or parts for an old lock are no longer made. In that case we can show you <a href="{R}services/front-doors/">new uPVC and composite doors</a>. We will always tell you which it is before you spend anything.</p>
 <h2>How a uPVC door repair works</h2>
@@ -374,11 +433,19 @@ SERVICES = [
     ],
   },
   {
-    "slug": "window-handle-lock-repair", "group": "Glass & repairs", "name": "Window Handle & Lock Repair", "short": "Window handle & lock repair", "tag": "Broken handles, lost keys and windows stuck shut", "menu": False, "repair": True,
+    "slug": "window-handle-lock-repair", "group": "Glass & repairs", "name": "Window Handle & Lock Repair", "h1": "Window Handle & Lock Replacement and Repair", "short": "Window handle & lock repair", "tag": "Broken handles, lost keys and windows stuck shut", "menu": False, "repair": True,
     "icon": "key", "img": "ba-misted-glass-3-after", "alt": "White uPVC window with opening sashes and handles",
-    "title": "Window Handle & Lock Repair London | uPVC Window Locks | Sam Double Glazing Ltd",
+    "title": "Window Handle & Lock Replacement London | Repairs",
     "desc": "Broken, loose or jammed window handles and locking mechanisms repaired and replaced across London. Windows stuck shut or open, lost keys. Free quotes: 07399 331633.",
     "intro": "If a window handle spins, snaps off, will not turn or leaves the window stuck shut, the handle or the locking mechanism inside the window has failed. We replace the handle, the mechanism or both, and leave the window opening, closing and locking as it should.",
+    "extra": """
+<h2>How much does a window handle or lock replacement cost?</h2>
+<p><strong>A new window handle starts at £60 and a new locking mechanism starts at £150, both fitted.</strong> The price depends on the handle or mechanism your window needs. Quotes are free and there is no call-out charge. See the full <a href="{R}repair-prices/">repair price guide</a>.</p>
+<h2>Window restrictors</h2>
+<p>A restrictor stops a window opening more than a small gap, so a child cannot climb or fall out. We fit child-safe restrictors to upper-floor windows. Send a photo of the open window and tell us how many you need.</p>
+<h2>More window faults</h2>
+<p>Handle fine but the window drops, sticks or leaves a gap? See <a href="{R}services/upvc-window-repairs/">uPVC window repairs</a>.</p>
+""",
     "offer": ["Broken, loose and spinning handles replaced", "Locking mechanisms (espagnolette and shootbolt gear) replaced", "Windows stuck shut or stuck open released and repaired", "New locking handles where the keys are lost", "Child-safe restrictors fitted on upper-floor windows", "Hinges checked and adjusted at the same visit"],
     "benefits": ["Usually done in one visit", "Window locks again, which insurers expect on the ground floor", "No new window needed in most cases", "Send a photo of the handle for a quick price"],
     "faqs": [
@@ -531,7 +598,7 @@ GALLERY = [
 HOME_WORK = [g[0] for g in GALLERY]
 
 HOME_FAQS = [
-  ("How much do new windows or doors cost?", "Every job is different — the price depends on the size, style, material and number of windows or doors. Send us a few photos with rough sizes using the <a href=\"{R}contact/\">quote form</a> or on WhatsApp and we'll give you a free, no-obligation quote. We don't publish prices because every job is measured and made to order."),
+  ("How much do new windows or doors cost?", "Every job is different: the price depends on the size, style, material and number of windows or doors. Send a photo and rough sizes on WhatsApp and we'll reply with a free estimate within 1 hour, 7am to 10pm. We measure for free and give you the final price in writing before you order. For glass, hinges, handles and locks, see our <a href=\"{R}repair-prices/\">repair price list</a>."),
   ("How long does fitting take?", "We'll confirm the fitting time with your quote. As a general guide, a single window takes a few hours and a typical house is often done in one to two days. Repairs, such as replacing a misted glass unit, are usually finished in one visit."),
   ("What guarantee do you give?", "Our 10-Year Frame Guarantee: Frames – 10 years, Glass – 10 years, Locking mechanisms – 5 years. We're also fully insured."),
   ("Which areas do you cover?", "All of London — North, East, South, West and Central London, including every E, IG and RM postcode. See <a href=\"{R}areas/\">areas we cover</a>."),
