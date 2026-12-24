@@ -76,8 +76,8 @@ SERVICES = [
     "slug": "patio-doors", "group": "Doors", "name": "Patio Doors", "short": "Patio doors", "tag": "Big glass panels that slide open",
     "icon": "bifold", "img": "illus-patio-doors", "alt": "Illustration of a sliding patio door partly open",
     "title": "Patio Doors London | uPVC Sliding Doors | Sam Double Glazing",
-    "desc": "uPVC sliding patio doors supplied, fitted and replaced in London and Essex. Based in Ilford. Free quotes for new patio doors and glass.",
-    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. Based in Ilford, Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes in East London and across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can replace just the glass if the door itself is still sound.",
+    "desc": "uPVC sliding patio doors supplied, fitted and replaced across London and Essex. No call-out charge. Free quotes for new patio doors and glass.",
+    "intro": "Looking for patio doors in London? Patio doors include sliding, French and bi-fold styles. This page focuses on uPVC sliding patio doors; we also install <a href=\"{R}services/french-doors/\">French doors</a> and <a href=\"{R}services/bifold-doors/\">bi-fold doors</a>. Sam Double Glazing Ltd supplies and fits double glazed uPVC patio doors for homes across London and Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Sliding panels bring daylight into your home without taking up swing space. We can replace an existing patio door or fit into a suitable new opening, and can replace just the glass if the door itself is still sound.",
     "offer": ["uPVC sliding patio doors", "Two, three and four panel layouts", "Smooth-running sliding tracks", "Secure multi-point locking", "White, grey and woodgrain finishes", "Replacement of old, stiff patio doors"],
     "benefits": ["Lots of daylight and a clear view", "No swing space needed", "Warm double glazed panels", "Good value for wide openings"],
     "faqs": [
@@ -85,7 +85,7 @@ SERVICES = [
       ("What's the difference between patio and aluminium sliding doors?", "Both slide. Aluminium sliding doors have slimmer frames and can take larger panels; uPVC patio doors are often a more affordable option. Thermal performance depends on the complete door specification. See our <a href=\"{R}services/aluminium-sliding-doors/\">aluminium sliding doors</a> for wider glazing options."),
       ("How much do sliding patio doors cost in London?", "The price depends on the opening size, number of panels, frame finish, glazing and installation requirements. Send us photos and approximate measurements for a free initial quote."),
       ("Can you replace an existing patio door?", "Yes. We can measure the existing opening and recommend a suitable replacement, including the frame, glazing, locking and threshold options."),
-      ("Do you cover my area?", "We are based in Ilford and cover East London, Greater London and nearby Essex. Contact us with your postcode and photos to discuss your installation."),
+      ("Do you cover my area?", "Yes. We cover all of London and nearby Essex, with no call-out charge. Contact us with your postcode and photos to discuss your installation."),
       ("Can I get a quote on WhatsApp?", "Yes. Send a photo of the existing door or opening, approximate width and height, and your postcode to 07399 331633. We will confirm what further measurements are needed."),
     ],
   },
@@ -135,7 +135,7 @@ SERVICES = [
     "icon": "bifold", "img": "illus-sliding-doors", "alt": "Dark framed aluminium sliding patio doors opening onto a garden",
     "title": "Aluminium Sliding Doors London | Sam Double Glazing Ltd",
     "desc": "Aluminium sliding patio doors supplied and fitted in London and Essex. Slim frames, double glazing and free quotes from our Ilford-based team.",
-    "intro": "Looking for aluminium sliding doors in London? Sam Double Glazing Ltd supplies and installs aluminium sliding patio doors for extensions, kitchen renovations and existing openings. Based in Ilford, we cover East London, Greater London and nearby Essex, including Stratford, Walthamstow, Hornchurch and Upminster. Slim frames and large glazed panels bring natural light into your home without needing swing space. We help you choose a suitable panel layout, frame finish, glazing and threshold for your opening.",
+    "intro": "Looking for aluminium sliding doors in London? Sam Double Glazing Ltd supplies and installs aluminium sliding patio doors for extensions, kitchen renovations and existing openings. We cover all of London and nearby Essex, with no call-out charge, including Stratford, Walthamstow, Hornchurch and Upminster. Slim frames and large glazed panels bring natural light into your home without needing swing space. We help you choose a suitable panel layout, frame finish, glazing and threshold for your opening.",
     "offer": ["Two, three and four panel aluminium sliders", "Slim frames for maximum glass", "Smooth, easy-running rollers", "Multi-point locking", "Powder-coated colours, single or dual colour", "Fitting into extensions and existing openings"],
     "benefits": ["The most glass and the best view", "No swing space needed", "Strong, long-lasting frames", "Modern, minimal look"],
     "faqs": [
@@ -205,7 +205,7 @@ SERVICES = [
 <p>In Ilford? Read <a href="{R}misted-double-glazing-repairs-ilford/">misted double glazing repairs in Ilford</a>.</p>
 """,
     "desc": "Misted double glazing repair in Ilford, East London and nearby Essex. Replace foggy or blown glass without changing sound frames. Free quote: 07399 331633.",
-    "intro": "Are your double glazed windows cloudy, foggy, steamed up or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair in Ilford, East London and nearby Essex, including Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",
+    "intro": "Are your double glazed windows cloudy, foggy, steamed up or misted between the panes? Sam Double Glazing Ltd provides misted double glazing repair across London and nearby Essex, with no call-out charge, including Ilford, Barking, Dagenham, Romford, Walthamstow, Loughton and Chigwell. We replace failed sealed glass units while keeping your existing frames where sound. Send us photos, your postcode and approximate glass sizes on WhatsApp for a free, no-obligation quote.",
     "offer": ["New sealed glass units made to measure", "Fitted into your existing uPVC or aluminium frames", "Clear, obscure and toughened glass", "Windows, doors and conservatories", "New glazing packers and seals where needed"],
     "benefits": ["300+ glass units replaced across London", "Window units from £100 to £250 fitted, depending on size", "Much cheaper than a new window", "Usually done in a single visit once the unit is made", "Glass – 10 years guarantee"],
     "faqs": [
