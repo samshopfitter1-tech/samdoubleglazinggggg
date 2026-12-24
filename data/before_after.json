@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "Old sliding patio door replaced with French doors",
+      "area": "Brentwood",
+      "description": "Worn aluminium sliding door taken out and white uPVC French doors with glazed side panels fitted.",
+      "service": [
+        "french-doors",
+        "new-windows-doors"
+      ],
+      "before": "/images/ba-patio-to-french-doors-before.webp",
+      "after": "/images/ba-patio-to-french-doors-after.webp"
+    },
+    {
       "title": "Shattered window glass replaced",
       "area": "",
       "description": "A top-opening window with shattered glass, measured the same day and fitted with a new clear toughened double glazed unit in the existing frame.",

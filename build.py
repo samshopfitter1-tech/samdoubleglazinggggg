@@ -1279,12 +1279,17 @@ def build_towns():
                 (f"Can you replace misted glass in {t['name']} without a new window?", "Usually, yes. If the frame is in good condition we make a new sealed glass unit to size and fit it into your existing frame, which costs far less than a new window."),
                 ("Do you charge for quotes or call-outs?", "No. Quotes are free with no obligation. Send a few photos and rough sizes on WhatsApp or through the quote form and we will price the job."),
                 ("What guarantee do you give?", "New windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years. We are fully insured.")] + t.get("extra_faqs", [])
+        town_ba = ""
+        if t.get("ba_titles"):
+            jobs = {it["title"]: it for it in ba_items()}
+            town_ba = (f'<h2>A job we did in {esc(t["name"])}</h2>' + ba_cards(R, [jobs[x] for x in t["ba_titles"]])
+                       + f'<p style="margin-top:1rem">See more <a href="{R}services/french-doors/">French doors</a> and <a href="{R}our-work/">recent work</a>.</p>')
         body = f"""<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
  <h1>{esc(heading)}</h1><p class="lead">{esc(t["lead"])}</p>
  <div class="btn-row"><a class="btn btn-primary" href="{R}contact/">Get a free quote {ic("arrow")}</a><a class="btn btn-outline" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a></div></div></section>
 <section><div class="wrap two">
  <div class="prose">
-  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{homes_html}</p>{fill(t.get("extra", ""), R)}{'<p>Live in Elm Park? See <a href="../double-glazing-repairs-elm-park/">double glazing repairs in Elm Park</a>.</p>' if t["slug"] == "hornchurch" else ""}
+  <h2>Windows and doors for {esc(t["name"])} homes</h2><p>{homes_html}</p>{town_ba}{fill(t.get("extra", ""), R)}{'<p>Live in Elm Park? See <a href="../double-glazing-repairs-elm-park/">double glazing repairs in Elm Park</a>.</p>' if t["slug"] == "hornchurch" else ""}
   <h2>What we do in {esc(t["name"])}</h2><ul class="ticks">{svc}</ul>
   <p><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></p><h2>Misted or broken glass?</h2><p>Misted double glazing means the seal on the glass unit has failed. In most cases we fit a new sealed unit into your existing frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.</p>
   {'<p>Need a repair rather than new windows? See our <a href="../window-repairs-dagenham/">window repairs in Dagenham</a> page.</p>' if t["slug"] == "barking-dagenham" else ""}{'<h2>Window and door repairs in Romford</h2><p>Dropped door, faulty lock, worn hinge or misted unit? Repairs now have their own page: <a href="../double-glazing-repairs-romford/">double glazing repairs in Romford</a>. If glass has been broken, see our <a href="../emergency-glazier-east-london/">emergency glazier</a> page.</p>' if romford else ""}

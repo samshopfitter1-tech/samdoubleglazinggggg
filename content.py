@@ -61,7 +61,7 @@ SERVICES = [
   },
   {
     "slug": "french-doors", "group": "Doors", "name": "French Doors", "short": "French doors", "tag": "A classic pair of doors to the garden",
-    "icon": "door", "img": "hero-french-doors-clean", "alt": "Anthracite grey uPVC French doors with side panels fitted by Sam Double Glazing Ltd",
+    "icon": "door", "img": "french-doors-before-after", "alt": "Worn aluminium sliding patio door before, and the new white uPVC French doors with side panels we fitted after",
     "title": "French Doors London | Sam Double Glazing Ltd",
     "desc": "uPVC and aluminium French doors supplied and fitted across London, with optional side panels. Free, no-obligation quotes — 07399 331633.",
     "intro": "French doors are a pair of doors that open from the middle — a classic, affordable way to open a kitchen or living room up to the garden.",
@@ -797,7 +797,7 @@ TOWNS = [
    "postcodes": ["IG9", "IG10", "IG7"],
    "lead": "Buckhurst Hill is a short drive from our Ilford base. We supply and fit uPVC and aluminium windows, French, sliding and bi-fold doors, and repair existing double glazing, including misted glass, hinges, handles and locks.",
    "homes": "Buckhurst Hill has large Victorian and Edwardian houses near the station and the forest, with 1930s and later homes around them. Larger houses often want aluminium sliding or bi-fold doors and slim aluminium windows, while older double glazing usually just needs new sealed glass units or hardware. We also cover neighbouring <a href=\"../window-repairs-loughton/\">Loughton</a> and <a href=\"../window-repairs-chigwell/\">Chigwell</a>.", "homes_html": True},
-  {"slug": "brentwood", "name": "Brentwood", "region": None, "near": ["upminster", "hornchurch", "romford", "chelmsford"],
+  {"slug": "brentwood", "name": "Brentwood", "ba_titles": ["Old sliding patio door replaced with French doors"], "region": None, "near": ["upminster", "hornchurch", "romford", "chelmsford"],
    "places": ["Brentwood", "Shenfield", "Hutton", "Warley", "Pilgrims Hatch", "Ingatestone"],
    "postcodes": ["CM13", "CM14", "CM15", "CM4"],
    "lead": "We cover Brentwood, Shenfield and Hutton from our Ilford base, straight up the A12. We supply and fit made-to-measure uPVC and aluminium windows and doors, replace misted and broken glass, and repair windows and doors that no longer close or lock properly.",
