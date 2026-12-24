@@ -1543,3 +1543,12 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .sofa-modes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}.sofa-modes button{min-height:44px;padding:.55rem 1rem;border:1px solid #afc0d2;border-radius:99px;background:#fff;color:#10294B;font-weight:700;font-size:.92rem;cursor:pointer}.sofa-modes button[aria-pressed=true]{background:#10294B;color:#fff;border-color:#10294B}
 .sofa-form{display:grid;grid-template-columns:.8fr 1.2fr;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.1rem,2.6vw,2rem)}.sofa-form .wide{grid-column:1/-1}.sofa-form p{margin:0}
 @media(max-width:860px){.steps.sofa-steps,.sofa-enq{grid-template-columns:1fr}}@media(max-width:560px){.sofa-form{grid-template-columns:1fr}}
+
+/* care homes page */
+.care-fig svg{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.care-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.care-cards li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem}.care-cards b{display:block;font-size:1.08rem;margin-bottom:.35rem}.care-cards p{color:var(--ink-2);font-size:.95rem;margin:0}
+.care-note{margin-top:1.4rem;max-width:62rem}.care-note a{text-decoration:underline;font-weight:600}
+.care-report{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem}.care-tag{font-weight:700;font-size:.9rem;color:#9a1b22;margin:0 0 .6rem}
+.care-report table{width:100%;border-collapse:collapse;font-size:.98rem}.care-report th,.care-report td{text-align:left;padding:.8rem .7rem .8rem 0;border-bottom:1px solid var(--line);vertical-align:top}.care-report tbody tr:last-child>*{border-bottom:0}.care-report thead th{font-size:.88rem;color:var(--ink-2)}
+@media(max-width:900px){.care-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.care-cards{grid-template-columns:1fr}.care-report thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.care-report tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}.care-report tbody tr:last-child{border-bottom:0}.care-report tbody th,.care-report td{display:block;border:0;padding:.15rem 0}.care-report td::before{content:attr(data-l) ": ";font-weight:600}}

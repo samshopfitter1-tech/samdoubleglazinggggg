@@ -203,7 +203,7 @@ LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repair
 
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
-    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
+    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Care homes", "care-home-window-repairs/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
     soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
@@ -1620,6 +1620,67 @@ def build_landlords():
          "Window, door and glass repairs for landlords and letting agents across London. Priced from photos, no call-out charge, invoices to the agency, weekly or monthly payment.",
          body, schema=[crumbs_schema(cr), faq_schema(faqs)], priority="0.8")
 
+def restrictor_svg():
+    """Plan view of a casement held by a restrictor (own drawing)."""
+    return """<svg viewBox="0 0 640 400" role="img" aria-label="Drawing of a window seen from above. A restrictor joins the frame to the opening window and stops it at a gap of 100 millimetres or less." font-family="Poppins,system-ui,sans-serif">
+<rect width="640" height="400" rx="16" fill="#eef3f9"/><text x="34" y="50" font-size="20" font-weight="700" fill="#10294B">Outside</text><text x="34" y="356" font-size="20" font-weight="700" fill="#10294B">Inside</text><text x="606" y="50" font-size="16" fill="#3d4f66" text-anchor="end">Seen from above</text>
+<rect x="0" y="208" width="106" height="66" fill="#c98b73"/><rect x="534" y="208" width="106" height="66" fill="#c98b73"/>
+<rect x="106" y="214" width="24" height="54" rx="3" fill="#fff" stroke="#10294B" stroke-width="3"/><rect x="510" y="214" width="24" height="54" rx="3" fill="#fff" stroke="#10294B" stroke-width="3"/><rect x="130" y="244" width="380" height="14" fill="#fff" stroke="#10294B" stroke-width="2"/>
+<g transform="rotate(-14 134 236)"><rect x="134" y="222" width="376" height="26" rx="4" fill="#fff" stroke="#10294B" stroke-width="3"/><rect x="156" y="231" width="332" height="8" fill="#9cc7e6"/></g><circle cx="134" cy="238" r="7" fill="#10294B"/>
+<path d="M392 250 L414 171" stroke="#C8232C" stroke-width="7" stroke-linecap="round"/><circle cx="392" cy="250" r="8" fill="#C8232C"/><circle cx="414" cy="171" r="8" fill="#C8232C"/>
+<path d="M392 262 L372 312" stroke="#10294B" stroke-width="2"/><text x="340" y="338" font-size="20" font-weight="700" fill="#10294B" text-anchor="middle">Restrictor</text>
+<path d="M508 150 L519 208" stroke="#10294B" stroke-width="3"/><path d="M501 153 L515 148 M512 211 L526 206" stroke="#10294B" stroke-width="3"/><text x="530" y="150" font-size="22" font-weight="700" fill="#10294B">100 mm</text><text x="530" y="176" font-size="20" font-weight="700" fill="#10294B">or less</text></svg>"""
+
+def build_care_homes():
+    """Window restrictor and repair page for care homes. Scope only: no compliance claims."""
+    from urllib.parse import quote
+    path = "care-home-window-repairs/"; R = "../"
+    cr = [("Home", ""), ("Window repairs for care homes", path)]
+    hse = "https://www.hse.gov.uk/healthservices/falls-windows.htm"
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote("Hi Sam, we have a window or door repair at our care home.\nHome and postcode: ____\nWhat needs doing: ____\nNumber of windows: ____\nI'll attach photos.")
+    speed = "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in ["<b>Written findings</b> for each window we check", "<b>Price agreed first</b>, with no call-out charge for the quote", "<b>Fully insured</b>, with public liability cover"])
+    problems = [("Loose", "The screws have pulled or the fixing moves when you push the window."), ("Damaged", "The arm is bent, the cable is frayed or the catch no longer holds."),
+                ("Missing", "The restrictor has been taken off, or was never fitted."), ("Opening too far", "It is still in place, but the gap is wider than your home allows.")]
+    steps = [("Tell us the problem", "Send a photo or read us the line from your maintenance book. If there are several windows, tell us how many and which floors."),
+             ("We visit and check", "We agree a time with you, look at the windows you list, measure how far each one opens and see what the frame will take."),
+             ("You get it in writing", "A short report, window by window: what we found, what we suggest and the price. Nothing goes ahead until you approve it."),
+             ("We fix and record", "We carry out the approved work and send photos, so you have something to put in your maintenance file.")]
+    rows = [("Room 4, first floor", "140 mm", "Restrictor loose, two screws pulled", "Refix with new fixings"), ("Room 7, first floor", "90 mm", "Holding firmly", "No work needed"),
+            ("Landing, second floor", "Opens fully", "Restrictor missing", "Fit new key-release restrictor"), ("Room 11, second floor", "95 mm", "Window drops when opened, worn hinge", "Replace hinges, then recheck the gap")]
+    faqs = [("What does the guidance say about window restrictors?", f'HSE guidance for health and social care says that where people are at risk of falling, windows large enough to fall out of should be restricted to an opening of 100 mm or less, and the restrictor should only be released with a special tool or key. <a href="{hse}" rel="noopener">Read the HSE guidance</a>.'),
+            ("Will your report make our home compliant?", "No. Our report tells you what we found on the windows we looked at and what we did to them. It is not a risk assessment or a compliance certificate. Your own assessment of the building and of each resident decides which windows need restricting."),
+            ("Can you check every window in the home?", "Yes. Tell us how many windows there are and on which floors, and we will agree the visit and any cost with you before we start."),
+            ("What about windows used as a fire escape?", "Tell us before the visit if a window is part of your escape plan. We will not restrict it until you have confirmed what your fire risk assessment allows."),
+            ("How do you work around residents?", "We agree the time and the rooms with you, sign in, keep our tools with us and do not leave an open window unattended."),
+            ("Can you do other repairs on the same visit?", "Yes. Many homes save up a list: handles, hinges, locks, misted glass and doors that stick. Send us the list and we will price it together.")]
+    prob_h = "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in problems)
+    step_h = "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in steps)
+    row_h = "".join(f'<tr><th scope="row">{a}</th><td data-l="Opens to">{o}</td><td data-l="Found">{f}</td><td data-l="Suggested">{s}</td></tr>' for a, o, f, s in rows)
+    body = f"""<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}<h1>Window restrictor repairs for care homes in London</h1>
+  <p class="price-line">Loose, damaged or missing restrictors put right, along with the rest of your window and door repairs.</p>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
+  <ul class="speed">{speed}</ul>
+  <p class="lead">Is there a window repair waiting in your maintenance book? Send us a photo and we will tell you what it needs.</p></div>
+ <div class="care-fig">{restrictor_svg()}<p class="sofa-cap">A restrictor holds the window at a small gap.</p></div>
+</div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Restrictors</p><h2>Problems we put right</h2></div></div><ul class="care-cards">{prob_h}</ul>
+ <p class="care-note">HSE guidance for health and social care: where people are at risk of falling, the opening should be <b>100 mm or less</b>, and the restrictor should only be released with <b>a special tool or key</b>. <a href="{hse}" rel="noopener">Read it on the HSE website</a>.</p></div></section>
+<section><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>From your list to a finished job</h2></div></div><ol class="steps">{step_h}</ol></div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Example report</p><h2>What you get after a visit</h2></div></div>
+ <div class="care-report"><p class="care-tag">Example only, not a real home</p><table><thead><tr><th scope="col">Window</th><th scope="col">Opens to</th><th scope="col">What we found</th><th scope="col">What we suggest</th></tr></thead><tbody>{row_h}</tbody></table></div>
+ <p class="care-note">Your report also has a price beside each repair and photos of the windows that need work. It covers the windows we checked on the day. It is not a risk assessment or a compliance certificate.</p></div></section>
+<section><div class="wrap two"><div class="prose"><h2>Other window and door repairs</h2><p>Once we are on site we can look at the rest of your list too.</p>
+ <ul class="ticks"><li><a href="{R}services/window-hinge-repair/">Hinges</a> that have dropped or will not hold the window</li><li><a href="{R}services/window-handle-lock-repair/">Window handles and locks</a> that are broken, loose or missing a key</li><li><a href="{R}services/draughty-window-seal-replacement/">Draughty windows</a> and worn seals</li><li><a href="{R}services/misted-glass-replacement/">Misted glass units</a> replaced in the existing frame</li><li><a href="{R}services/emergency-glass-replacement/">Broken glass</a> made safe and replaced</li><li><a href="{R}services/toughened-safety-glass/">Toughened safety glass</a> for doors and low windows</li><li><a href="{R}services/upvc-door-repairs/">uPVC doors</a> that stick, drop or will not lock</li></ul>
+ <h2>Questions from care homes</h2>{faq_html(faqs, R)}</div>
+ <aside class="side"><div class="box navy"><h3>Send us your list</h3><p>WhatsApp or email the home's postcode, photos and what needs doing. One repair is fine.</p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div></aside></div></section>
+{cta_band(R)}"""
+    desc = "Loose, damaged or missing window restrictors repaired in London care homes. Written findings for each window, price agreed first. Call 07399 331633."
+    page(path, "Window Restrictor Repairs for Care Homes in London", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
+         {"@context": "https://schema.org", "@type": "Service", "name": "Window restrictor and window repairs for care homes", "serviceType": "Window repair", "description": desc,
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], priority="0.8")
+
 def build_reviews():
     R = "../"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Reviews", "reviews/")])}
@@ -2173,6 +2234,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
