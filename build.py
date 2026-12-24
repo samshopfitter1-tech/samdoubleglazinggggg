@@ -92,7 +92,7 @@ def phero_cls(name):
     p = os.path.join(SRC, "images", name + ".webp")
     if not os.path.exists(p): return "phero-img"
     w, h = Image.open(p).size
-    return "phero-img tall" if (h > w or "before-after" in name or name == "card-broken-glass-bathroom") else "phero-img"
+    return "phero-img tall" if (h > w or "before-after" in name or name.startswith("card-broken") or name.startswith("card-window-hinge")) else "phero-img"
 
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
@@ -1022,6 +1022,12 @@ PRICE_LINES = {
 }
 FENSA_PAGES = {"new-windows-doors", "upvc-windows", "tilt-and-turn-windows", "aluminium-windows", "front-doors", "french-doors", "patio-doors", "bifold-doors", "aluminium-sliding-doors"}
 
+def related_services(s, n=6):
+    """A short list of related services, so the page does not end in 26 choices."""
+    glass = need_for(s)
+    same = [o for o in SERVICES if o is not s and o["slug"] != "patio-door-repair" and need_for(o) == glass]
+    return ([o for o in same if o["group"] == s["group"]] + [o for o in same if o["group"] != s["group"]])[:n]
+
 def build_service(s):
     path = f"services/{s['slug']}/"
     R = "../../"
@@ -1107,7 +1113,7 @@ def build_service(s):
  {side}
 </div></section>
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>From photo to fitted</h2></div></div>{service_steps}</div></section>
-<section><div class="wrap"><p class="kicker">More services</p><div class="pills">{"".join(f'<a href="{R}services/{o["slug"]}/">{esc(o["name"])} {ic("arrow")}</a>' for o in SERVICES if o is not s)}</div></div></section>
+<section><div class="wrap"><p class="kicker">Related services</p><div class="pills">{"".join(f'<a href="{R}services/{o["slug"]}/">{esc(o["name"])} {ic("arrow")}</a>' for o in related_services(s))}<a href="{R}services/">All services {ic("arrow")}</a></div></div></section>
 {cta_band(R, s["slug"])}'''
     schema = [crumbs_schema(cr), faq_schema(faqs),
               {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"],
@@ -1313,6 +1319,11 @@ def build_landings():
         if L.get("reviews"):
             revs = f'<h2>What customers say</h2><div class="quotes">{review_cards(L["reviews"])}</div><p><a class="link" href="{g_url}" target="_blank" rel="noopener">Read all our Google reviews {ic("arrow")}</a> · <a href="{R}reviews/">Reviews page</a></p>'
         chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in L["postcodes"])
+        v = L.get("video"); vid = ""
+        if v:
+            vid = (f'<h2>{esc(v["title"])}</h2><figure class="svc-video rv"><video controls muted loop playsinline preload="none" '
+                   f'poster="{R}images/{v["poster"]}.webp" width="540" height="960"><source src="{R}{v["src"]}" type="video/mp4"></video>'
+                   f'<figcaption>{esc(v["caption"])}</figcaption></figure>')
         related = "".join(f'<li><a href="{R}{p}">{esc(n)}</a></li>' for n, p in L["related"])
         body = f"""<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(L["h1"])}</h1>
@@ -1322,7 +1333,7 @@ def build_landings():
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  {L["sections"]}
+  {vid}{L["sections"]}
   {ba}{revs}
   <h2>{esc(L["area_h2"])}</h2><p>{L["area_text"]}</p><p>Tap your postcode to start a quote.</p><div class="chips">{chips}</div>
   <h2>{esc(L["faq_h2"])}</h2>{faq_html(L["faqs"], R)}
@@ -1337,7 +1348,8 @@ def build_landings():
 {cta_band(R)}"""
         svc = {"@context": "https://schema.org", "@type": "Service", "name": L["service_name"], "serviceType": L["service_type"], "description": L["desc"],
                "provider": {"@id": BIZ_ID}, "areaServed": [{"@type": "Place", "name": a} for a in L["areas"]], "url": DOMAIN + "/" + path}
-        page(path, L["title"], L["desc"], body, schema=[business_schema(), crumbs_schema(cr), faq_schema(L["faqs"]), svc], og=L["img"], priority="0.9")
+        page(path, L["title"], L["desc"], body, schema=[business_schema(), crumbs_schema(cr), faq_schema(L["faqs"]), svc] + ([{"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["caption"],
+             "thumbnailUrl": DOMAIN + "/images/" + v["poster"] + ".webp", "contentUrl": DOMAIN + "/" + v["src"], "uploadDate": "2026-12-20", "duration": v["duration"]}] if v else []), og=L["img"], priority="0.9")
 
 def build_dagenham_repairs():
     path = "window-repairs-dagenham/"; R = "../"
