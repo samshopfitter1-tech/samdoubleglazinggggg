@@ -1620,16 +1620,12 @@ def build_landlords():
          "Window, door and glass repairs for landlords and letting agents across London. Priced from photos, no call-out charge, invoices to the agency, weekly or monthly payment.",
          body, schema=[crumbs_schema(cr), faq_schema(faqs)], priority="0.8")
 
-def restrictor_svg():
-    """Plan view of a casement held by a restrictor (own drawing)."""
-    return """<svg viewBox="0 0 640 400" role="img" aria-label="Drawing of a window seen from above. A restrictor joins the frame to the opening window and stops it at a gap of 100 millimetres or less." font-family="Poppins,system-ui,sans-serif">
-<rect width="640" height="400" rx="16" fill="#eef3f9"/><text x="34" y="50" font-size="20" font-weight="700" fill="#10294B">Outside</text><text x="34" y="356" font-size="20" font-weight="700" fill="#10294B">Inside</text><text x="606" y="50" font-size="16" fill="#3d4f66" text-anchor="end">Seen from above</text>
-<rect x="0" y="208" width="106" height="66" fill="#c98b73"/><rect x="534" y="208" width="106" height="66" fill="#c98b73"/>
-<rect x="106" y="214" width="24" height="54" rx="3" fill="#fff" stroke="#10294B" stroke-width="3"/><rect x="510" y="214" width="24" height="54" rx="3" fill="#fff" stroke="#10294B" stroke-width="3"/><rect x="130" y="244" width="380" height="14" fill="#fff" stroke="#10294B" stroke-width="2"/>
-<g transform="rotate(-14 134 236)"><rect x="134" y="222" width="376" height="26" rx="4" fill="#fff" stroke="#10294B" stroke-width="3"/><rect x="156" y="231" width="332" height="8" fill="#9cc7e6"/></g><circle cx="134" cy="238" r="7" fill="#10294B"/>
-<path d="M392 250 L414 171" stroke="#C8232C" stroke-width="7" stroke-linecap="round"/><circle cx="392" cy="250" r="8" fill="#C8232C"/><circle cx="414" cy="171" r="8" fill="#C8232C"/>
-<path d="M392 262 L372 312" stroke="#10294B" stroke-width="2"/><text x="340" y="338" font-size="20" font-weight="700" fill="#10294B" text-anchor="middle">Restrictor</text>
-<path d="M508 150 L519 208" stroke="#10294B" stroke-width="3"/><path d="M501 153 L515 148 M512 211 L526 206" stroke="#10294B" stroke-width="3"/><text x="530" y="150" font-size="22" font-weight="700" fill="#10294B">100 mm</text><text x="530" y="176" font-size="20" font-weight="700" fill="#10294B">or less</text></svg>"""
+def restrictor_figure(R):
+    """Restrictor picture with two labels drawn over it."""
+    return (f'<div class="care-pic">{img(R, "illus-care-home-window-restrictor", "Illustration of a white window restrictor with a key lock and a short cable, holding a window open at a small gap in a care home room", eager=True)}'
+            '<svg viewBox="0 0 1448 1086" aria-hidden="true" font-family="Poppins,system-ui,sans-serif" font-weight="700" font-size="58">'
+            '<path d="M452 654 H598" stroke="#C8232C" stroke-width="9"/><circle cx="604" cy="654" r="13" fill="#C8232C"/><rect x="58" y="604" width="396" height="100" rx="50" fill="#10294B"/><text x="256" y="675" fill="#fff" text-anchor="middle">Restrictor</text>'
+            '<path d="M862 928 V872" stroke="#C8232C" stroke-width="9"/><circle cx="862" cy="866" r="13" fill="#C8232C"/><rect x="592" y="926" width="540" height="100" rx="50" fill="#10294B"/><text x="862" y="997" fill="#fff" text-anchor="middle">100 mm or less</text></svg></div>')
 
 def build_care_homes():
     """Window restrictor and repair page for care homes. Scope only: no compliance claims."""
@@ -1662,7 +1658,7 @@ def build_care_homes():
   <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
   <ul class="speed">{speed}</ul>
   <p class="lead">Is there a window repair waiting in your maintenance book? Send us a photo and we will tell you what it needs.</p></div>
- <div class="care-fig">{restrictor_svg()}<p class="sofa-cap">A restrictor holds the window at a small gap.</p></div>
+ <div class="care-fig">{restrictor_figure(R)}<p class="sofa-cap">Illustration: the restrictor stops the window at a small gap and is released with a key.</p></div>
 </div></section>
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Restrictors</p><h2>Problems we put right</h2></div></div><ul class="care-cards">{prob_h}</ul>
  <p class="care-note">HSE guidance for health and social care: where people are at risk of falling, the opening should be <b>100 mm or less</b>, and the restrictor should only be released with <b>a special tool or key</b>. <a href="{hse}" rel="noopener">Read it on the HSE website</a>.</p></div></section>
@@ -1679,7 +1675,7 @@ def build_care_homes():
     desc = "Loose, damaged or missing window restrictors repaired in London care homes. Written findings for each window, price agreed first. Call 07399 331633."
     page(path, "Window Restrictor Repairs for Care Homes in London", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
          {"@context": "https://schema.org", "@type": "Service", "name": "Window restrictor and window repairs for care homes", "serviceType": "Window repair", "description": desc,
-          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], priority="0.8")
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="illus-care-home-window-restrictor", priority="0.8")
 
 def build_reviews():
     R = "../"

@@ -1545,7 +1545,7 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 @media(max-width:860px){.steps.sofa-steps,.sofa-enq{grid-template-columns:1fr}}@media(max-width:560px){.sofa-form{grid-template-columns:1fr}}
 
 /* care homes page */
-.care-fig svg{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.care-pic{position:relative;border-radius:16px;overflow:hidden}.care-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.care-pic svg{position:absolute;inset:0;width:100%;height:100%}
 .care-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.care-cards li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem}.care-cards b{display:block;font-size:1.08rem;margin-bottom:.35rem}.care-cards p{color:var(--ink-2);font-size:.95rem;margin:0}
 .care-note{margin-top:1.4rem;max-width:62rem}.care-note a{text-decoration:underline;font-weight:600}
 .care-report{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem}.care-tag{font-weight:700;font-size:.9rem;color:#9a1b22;margin:0 0 .6rem}
