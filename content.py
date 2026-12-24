@@ -339,8 +339,8 @@ SERVICES = [
   },
   {
     "slug": "upvc-door-repairs", "group": "Glass & repairs", "name": "uPVC Door Repairs", "short": "uPVC door repairs", "tag": "Dropped doors, locks, handles and hinges fixed", "repair": True,
-    "icon": "door", "img": "ba-front-door-blue-after", "alt": "White uPVC front door fitted by Sam Double Glazing Ltd",
-    "figure": {"img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side", "title": "The most common fault: a dropped door", "caption": "Illustration. When a uPVC door drops, the bottom corner on the lock side drags on the sill and the locking points stop lining up with the frame."},
+    "icon": "door", "img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side", "img_caption": "Illustration: a dropped uPVC door dragging on the sill.",
+    "figure": {"title": "The most common fault: a dropped door", "caption": "When a uPVC door drops, the bottom corner on the lock side drags on the sill and the locking points stop lining up with the frame."},
     "h1": "uPVC Door Repairs in London & East London",
     "title": "uPVC Door Repairs London | Locks, Hinges & Dropped Doors | Sam Double Glazing",
     "desc": "uPVC door repairs in London: dropped doors, failed multi-point locks, handles, hinges and panels fixed. Open 7 days. Call 07399 331633.",
@@ -550,11 +550,11 @@ SERVICES = [
   },
   {
     "slug": "door-panel-replacement", "group": "Glass & repairs", "name": "uPVC Door Panel Replacement", "short": "Door panel replacement", "tag": "A new panel in your existing door", "menu": False, "repair": True,
-    "icon": "door", "img": "ba-front-door-after", "alt": "White uPVC panel front door",
+    "icon": "door", "img": "front-door-before-after-full", "alt": "Old blue front door before, and the new white uPVC panel door we fitted after", "panel_styles": True,
     "title": "uPVC Door Panel Replacement London | New Door Panels Fitted | Sam Double Glazing Ltd",
     "desc": "Cracked, faded, damaged or dated uPVC door panels replaced across London. A new panel fitted into your existing door and frame. Free quotes: 07399 331633.",
     "intro": "If the frame and locks on your uPVC door are still good, there is no need to replace the whole door. We take out the cracked, faded or kicked-in panel and fit a new one into the same door, which changes the look of the door for much less than a new one.",
-    "offer": ["<a href=\"{R}door-styles/\">Browse our door panel styles</a> — over 50 designs with model codes", "Damaged, cracked or faded door panels replaced", "Plain, moulded and part-glazed panel designs", "Panels with a cat flap", "Break-in damage made secure and repaired", "Glazed sections replaced with toughened glass", "Lock and hinges checked at the same visit"],
+    "offer": ["<a href=\"#panel-styles\">Choose from our door panel designs</a>: over 50 styles with model codes, further down this page", "Damaged, cracked or faded door panels replaced", "Plain, moulded and part-glazed panel designs", "Panels with a cat flap", "Break-in damage made secure and repaired", "Glazed sections replaced with toughened glass", "Lock and hinges checked at the same visit"],
     "benefits": ["Much cheaper than a new door", "The door looks new from the street", "Frame, hinges and locks stay as they are", "Send a photo and the panel size for a quick price"],
     "faqs": [
       ("Can any uPVC door have its panel replaced?", "Most can. The panel is held in by beads, the same way glass is. We measure the panel size and thickness and order a new one to fit."),

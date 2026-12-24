@@ -1484,6 +1484,8 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .dphoto{margin:0;font-size:.9rem;text-align:center}.dphoto img{width:100%;height:auto;border-radius:10px;margin-bottom:.35rem}
 @media(max-width:600px){.cswatches{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.dphotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
 @media(max-width:600px){.dstyles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
+.more-styles{margin-top:1.4rem;text-align:center}.more-styles summary{list-style:none;cursor:pointer;display:inline-flex}.more-styles summary::-webkit-details-marker{display:none}
+.more-styles[open]{margin-top:1rem}.more-styles[open] summary{display:none}@media(max-width:600px){.more-styles[open]{margin-top:.6rem}}
 
 /* ===== 24 Dec 2026: clearer first screen on phones, WhatsApp and Call first ===== */
 .hero-photo-cta{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.2rem;border-radius:12px;background:#20c765;color:#062b17;text-decoration:none;box-sizing:border-box;box-shadow:0 10px 28px rgba(0,0,0,.18)}

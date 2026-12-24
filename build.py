@@ -1085,7 +1085,8 @@ def build_service(s):
     fg = s.get("figure")
     if fg:
         video_html += (f'<h2>{esc(fg["title"])}</h2><figure class="svc-fig rv">{img(R, fg["img"], fg["alt"])}'
-                       f'<figcaption>{esc(fg["caption"])}</figcaption></figure>')
+                       f'<figcaption>{esc(fg["caption"])}</figcaption></figure>' if fg.get("img")
+                       else f'<h2>{esc(fg["title"])}</h2><p>{esc(fg["caption"])}</p>')
     v = s.get("video")
     if v:
         video_html = (f'<h2>{esc(v["title"])}</h2><figure class="svc-video rv"><video controls muted loop playsinline preload="none" '
@@ -1103,6 +1104,9 @@ def build_service(s):
                       f'<source src="{R}{v["src"]}" type="video/mp4"></video></div>')
     else:
         hero_media = f'<div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>'
+        if s.get("img_caption"):
+            hero_media = f'<div>{hero_media}<p style="font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center">{esc(s["img_caption"])}</p></div>'
+    styles_html = panel_styles_section(R) if s.get("panel_styles") else ""
     body = f'''<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(s.get("h1") or s["name"])}</h1><p class="price-line">{PRICE_LINES.get(s["slug"], "Free quote and no call-out charge.")}</p>
   <div class="btn-row phero-cta"><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo for a price</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
@@ -1117,7 +1121,7 @@ def build_service(s):
   <h2>{h2_faq}</h2>{faq_html(faqs, R)}
  </div>
  {side}
-</div></section>
+</div></section>{styles_html}
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>From photo to fitted</h2></div></div>{service_steps}</div></section>
 <section><div class="wrap"><p class="kicker">Related services</p><div class="pills">{"".join(f'<a href="{R}services/{o["slug"]}/">{esc(o["name"])} {ic("arrow")}</a>' for o in related_services(s))}<a href="{R}services/">All services {ic("arrow")}</a></div></div></section>
 {cta_band(R, s["slug"])}'''
@@ -1668,18 +1672,33 @@ REPAIR_PAYMENTS = """<p>Free quotations. No call-out charge. The final price dep
 <p><strong>Repairs over £250:</strong> A 50% deposit is required upfront. The remaining 50% is due on completion.</p>
 <p>The threshold applies to the total repair quote, including all windows and doors in the job.</p>"""
 
-def build_door_styles():
+def door_style_cards(R, items):
     import urllib.parse as _u
-    path = "door-styles/"; R = "../"
-    cr = [("Home", ""), ("Door styles", path)]
-    items = load_json("door_styles.json", {}).get("items") or []
-    cards = ""
+    cards = []
     for d in items:
         wa = "https://wa.me/" + WHATSAPP + "?text=" + _u.quote(f"Hi Sam, I'd like a quote for door panel style {d['name']}. My postcode is ____.")
         alt = f"uPVC door panel style {d['name']}" + (f" ({d['detail']})" if d['detail'] else "")
-        cards += (f'<figure class="dstyle rv"><div class="dsi">{img(R, d["img"], alt)}</div><figcaption><b>{esc(d["name"])}</b>'
+        cards.append(f'<figure class="dstyle rv"><div class="dsi">{img(R, d["img"], alt)}</div><figcaption><b>{esc(d["name"])}</b>'
                   f'{("<span>" + esc(d["detail"]) + "</span>") if d["detail"] else ""}'
                   f'<a class="btn btn-wa btn-sm" href="{wa}" target="_blank" rel="noopener">{ic("wa")}Quote this style</a></figcaption></figure>')
+    return cards
+
+def panel_styles_section(R, first=12):
+    """The full door panel range on a service page: a first dozen, the rest behind one button."""
+    items = load_json("door_styles.json", {}).get("items") or []
+    cards = door_style_cards(R, items)
+    return f'''
+<section id="panel-styles"><div class="wrap"><p class="kicker">Door panel designs</p><h2>Choose your new door panel</h2>
+<p class="lead" style="margin:.8rem 0 1.4rem">All {len(items)} of our uPVC door panel designs, each with a model code. Tap <b>Quote this style</b> to send it to us on WhatsApp and we will price it for your door.</p>
+<div class="dstyles">{"".join(cards[:first])}</div>
+<details class="more-styles"><summary class="btn btn-primary">Show all {len(items)} designs {ic("arrow")}</summary><div class="dstyles">{"".join(cards[first:])}</div></details>
+</div></section>'''
+
+def build_door_styles():
+    path = "door-styles/"; R = "../"
+    cr = [("Home", ""), ("Door styles", path)]
+    items = load_json("door_styles.json", {}).get("items") or []
+    cards = "".join(door_style_cards(R, items))
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, cr)}
  <h1>uPVC Front Door &amp; Door Panel Styles</h1>
  <p class="lead">Browse {len(items)} uPVC front door and door panel designs we supply and fit across London — classic white panel doors, half-glazed and arched designs, decorative leaded and bevelled glass, and woodgrain, black and grey finishes. Every style comes with a model code: tap <b>Quote this style</b> to send it to us on WhatsApp and we'll price it for your door.</p>
