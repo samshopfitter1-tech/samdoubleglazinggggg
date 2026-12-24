@@ -1322,6 +1322,11 @@ def build_landings():
         wab = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a>'
         cap = f'<p style="font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center">{esc(L["img_caption"])}</p>' if L.get("img_caption") else ""
         ba = ""
+        if L.get("ba_titles"):
+            jobs = {it["title"]: it for it in ba_items()}
+            ba = (f'<div class="ctitle"><h2>{esc(L["ba_h2"])}</h2><p>{esc(L["ba_note"])} Tap a photo to enlarge it.</p></div>' + ba_cards(R, [jobs[t] for t in L["ba_titles"]])
+                  + (f'<h2>More windows and doors we have fitted</h2>{work_grid(R, L["gallery"])}' if L.get("gallery") else "")
+                  + f'<p style="margin-top:1.2rem"><a class="link" href="{R}our-work/">See more recent work {ic("arrow")}</a></p>')
         if L.get("ba"):
             inner = before_after(R, L["ba"], esc(L.get("ba_h2") or "Before and after: our repair work"), wrap=False, limit=3)
             if inner: ba = inner + f'<p style="font-size:.9rem;color:var(--ink-2)">{esc(L["ba_note"])} See more <a href="{R}our-work/">recent work</a>.</p>'
