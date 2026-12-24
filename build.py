@@ -654,7 +654,7 @@ def symptom_links(R):
         folder = "services" if slug == "door-lock-repair" else "blog"
         links.append(f'<a class="ocard" href="{R}{folder}/{slug}/"><span class="oic">{ic(icon)}</span><span class="obody"><b>{esc(label)}</b><span>{esc(hint)}</span></span><span class="ogo">{ic("arrow")}</span></a>')
     more = "".join(f'<a href="{R}{p}">{esc(n)} {ic("arrow")}</a>' for n, p in [("uPVC window repairs", "services/upvc-window-repairs/"), ("uPVC door repairs", "services/upvc-door-repairs/"),
-        ("Window handles and locks", "services/window-handle-lock-repair/"), ("Patio door repair", "services/patio-door-repair/"), ("Glazier in London", "glazier-london/"), ("Landlords and letting agents", "landlords-letting-agents/")])
+        ("Window handles and locks", "services/window-handle-lock-repair/"), ("Glazier in London", "glazier-london/"), ("Landlords and letting agents", "landlords-letting-agents/")])
     return f"""<section class="sec tint" id="repair-help"><div class="wrap">
     <div class="ctitle"><h2>What's wrong with your window or door?</h2><p>Choose a problem to see likely causes, repair options and costs.</p></div>
     <div class="opt3">{''.join(links)}</div>
@@ -1749,7 +1749,7 @@ def build_prices():
 <p>Send your postcode, a photo and any rough measurements you have. Tell us which floor the window is on.</p>
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Sam%2C%20please%20quote%20for%20a%20repair.%20My%20postcode%20is%20____.%20I%27ll%20attach%20a%20photo.">Send a photo on WhatsApp</a>
 <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
-<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/upvc-window-repairs/">uPVC window repairs</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/window-handle-lock-repair/">Window handles and locks</a></li><li><a href="../services/upvc-door-repairs/">uPVC door repairs</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li><li><a href="../services/patio-door-repair/">Patio door repair</a></li></ul></div></aside></div></section>"""
+<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/upvc-window-repairs/">uPVC window repairs</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/window-handle-lock-repair/">Window handles and locks</a></li><li><a href="../services/upvc-door-repairs/">uPVC door repairs</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li></ul></div></aside></div></section>"""
     page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting: window glass units £100–£250, door glass £250–£350, sliding door glass £250–£450, hinge pairs £80–£250. Guide prices, no call-out charge.", body, schema=[crumbs_schema(cr)])
 
 def build_terms():
