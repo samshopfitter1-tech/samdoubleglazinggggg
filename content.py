@@ -484,7 +484,7 @@ SERVICES = [
   },
   {
     "slug": "door-glass-replacement", "group": "Glass & repairs", "name": "Door Glass Replacement", "h1": "Door Glass Replacement: New Glass in Your Existing Door", "short": "Door glass replacement", "tag": "Broken or misted door glass changed, the door stays", "menu": False, "repair": True, "glass": True,
-    "icon": "glass", "img": "work-white-french-door", "alt": "White uPVC glazed door and side panel fitted by Sam Double Glazing Ltd",
+    "icon": "glass", "img": "door-glass-before-after", "alt": "Shattered glass in a white uPVC back door before, and the same door with new clear glass after",
     "video": {"src": "videos/broken-door-glass-replaced-v2.mp4", "poster": "broken-door-glass-video-poster", "duration": "PT34S", "title": "Broken back door glass replaced", "caption": "One of our jobs from start to finish: the broken back door glass, the new sealed unit being fitted (sped up), and the finished door."},
     "title": "Door Glass Replacement London | Back, Front, French & Patio Doors",
     "desc": "Broken or misted glass in a back, front, French, patio or bi-fold door? We replace the glass and keep the door. Guide prices, 10-year guarantee. 07399 331633.",
