@@ -238,7 +238,7 @@ SERVICES = [
     "figure": {"img": "illus-upvc-door-rubbing-sill", "alt": "Illustration: a dropped uPVC door rubbing on the sill at the lock side", "title": "Dropped doors that rub on the floor", "caption": "Illustration. When a uPVC door drops, the bottom corner on the lock side starts to drag on the sill and the locks stop lining up. We realign and re-pack the door so it closes and locks freely again."},
     "title": "Double Glazing Repairs East London | Window & Door Repairs | Sam Double Glazing",
     "desc": "Double glazing repairs in Ilford, East London and nearby Essex: uPVC window and door hinges, locks, handles and misted glass fixed. Free quotes: 07399 331633.",
-    "intro": "Based in Ilford, we carry out double glazing repairs on uPVC and aluminium windows and doors across London and nearby Essex, including Dagenham, Loughton and Chigwell. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, adjust dropped doors and change misted glass units.",
+    "intro": "We carry out double glazing repairs on uPVC and aluminium windows and doors across London and nearby Essex, with no call-out charge. Most faults don't need a new window or door: we replace worn parts such as hinges, handles and locks, adjust dropped doors and change misted glass units.",
     "extra": """
 <h2>uPVC window repairs</h2>
 <p>See <a href="{R}services/upvc-window-repairs/">uPVC window repairs</a> for faults, causes and guide prices. In short: a window that drops, sticks or will not pull in tight usually needs <a href="{R}services/window-hinge-repair/">new hinges</a>. A handle that spins or will not turn points to the <a href="{R}services/window-handle-lock-repair/">handle or the locking mechanism</a>. A whistle or a draught from a closed window is normally a <a href="{R}services/draughty-window-seal-replacement/">worn seal</a>. And mist between the panes means the glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>, with the frame left in place.</p>
@@ -263,7 +263,7 @@ SERVICES = [
     "icon": "window", "img": "card-window-hinge-top", "alt": "Worn top hinge on a uPVC window before, and the new hinge we fitted after",
     "title": "uPVC Window Repairs London | Handles from £60 | Free Quotes",
     "desc": "Window won't close, lock or open? uPVC windows repaired across London. Handles from £60, hinges from £80 fitted. No call-out charge. 07399 331633.",
-    "intro": "Window won't close, lock or open? Send a photo on WhatsApp and get an estimate within 1 hour, 7am to 10pm. We repair uPVC and aluminium windows across London from our base in Ilford, and there is no call-out charge.",
+    "intro": "Window won't close, lock or open? Send a photo on WhatsApp and get an estimate within 1 hour, 7am to 10pm. We repair uPVC and aluminium windows anywhere in London, and there is no call-out charge.",
     "offer": ["<strong><a href=\"{R}services/window-hinge-repair/\">Hinges</a>:</strong> windows that drop, stick or leave a gap", "<strong><a href=\"{R}services/window-handle-lock-repair/\">Handles</a>:</strong> loose, snapped or spinning, or the key is lost",
               "<strong>Locking mechanisms:</strong> windows stuck shut or stuck open", "<strong><a href=\"{R}services/draughty-window-seal-replacement/\">Seals</a>:</strong> draughts and whistling when the window is shut",
               "<strong><a href=\"{R}services/misted-glass-replacement/\">Glass</a>:</strong> misted, cracked or broken panes changed, frame kept"],
@@ -344,7 +344,7 @@ SERVICES = [
     "h1": "uPVC Door Repairs in London & East London",
     "title": "uPVC Door Repairs London | Locks, Hinges & Dropped Doors | Sam Double Glazing",
     "desc": "uPVC door repairs in London: dropped doors, failed multi-point locks, handles, hinges and panels fixed. Open 7 days. Call 07399 331633.",
-    "intro": "A uPVC door that catches, will not lock or lets in a draught can nearly always be repaired. From our base in Ilford we fix front doors, back doors and French doors across East London and the rest of London, replacing only the parts that have failed.",
+    "intro": "A uPVC door that catches, will not lock or lets in a draught can nearly always be repaired. We fix front doors, back doors and French doors across London with no call-out charge, replacing only the parts that have failed.",
     "offer": ["<strong>Dropped doors</strong> realigned and re-packed (toe and heeled) so they close without lifting", "<strong>Multi-point locks and gearboxes</strong> <a href=\"{R}services/door-lock-repair/\">repaired or replaced</a>",
               "<strong>Cylinders</strong> replaced, with an anti-snap option", "<strong>Handles</strong> that are floppy, stiff or snapped replaced", "<strong>Hinges</strong> adjusted or replaced",
               "<strong>Door panels</strong> that are cracked, faded or kicked in <a href=\"{R}services/door-panel-replacement/\">replaced</a>", "<strong>Seals</strong> replaced to stop draughts and rattles",

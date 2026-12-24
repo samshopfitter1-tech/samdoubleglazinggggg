@@ -782,13 +782,13 @@ def build_home():
  <div class="wrap hero2-in">
   <div class="hero2-txt">
    <h1>Double Glazing Repairs &amp; New Windows Across London</h1>
-   <p class="hero2-kicker">Broken or misted glass, faulty windows and doors, and new installations. Based in Ilford, East London.</p>
+   <p class="hero2-kicker">Broken or misted glass, faulty windows and doors, and new installations. We come to you anywhere in London, with no call-out charge.</p>
    <div class="hero-quote-actions">
     <a class="hero-photo-cta" href="{photo_wa}" target="_blank" rel="noopener">{ic("wa")}<span><b>Send a Photo on WhatsApp</b><small>Estimate within 1 hour, 7am–10pm</small></span></a>
     <a class="btn btn-lg hero-call" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a>
     <a class="hero-design-text" href="{R}design-your-window/">Planning new windows or doors? Design them in 3D {ic("arrow")}</a>
    </div>
-   <ul class="hero-trust"><li>{ic("shield")}10-yr glass guarantee</li><li>{ic("check")}No call-out charge</li><li>{ic("check")}Fully insured</li></ul>
+   <ul class="hero-trust"><li>{ic("shield")}10-yr glass guarantee</li><li>{ic("check")}Free quotes</li><li>{ic("check")}Fully insured</li></ul>
   </div>
   <div class="hero2-dots" role="group" aria-label="Photos">{dots}</div>
  </div>
@@ -1559,7 +1559,7 @@ def build_about():
     if os.path.exists(os.path.join(SRC, "images", "team.webp")):
         team = f'<div class="phero-img">{img(R, "team", "The " + BRAND + " team with their van")}</div>'
     body = f'''<section class="phero"><div class="wrap{" phero-grid" if team else ""}"><div>{crumbs_html(R, [("Home", ""), ("About us", "about/")])}
- <h1>About {BRAND}</h1><p class="lead">A London windows and doors company based in Ilford, supplying, installing and repairing uPVC and aluminium windows and doors across the capital.</p></div>{team}</div></section>
+ <h1>About {BRAND}</h1><p class="lead">A London windows and doors company, supplying, installing and repairing uPVC and aluminium windows and doors across the capital.</p></div>{team}</div></section>
 <section><div class="wrap two">
  <div class="prose">
   <h2>Who you deal with</h2>

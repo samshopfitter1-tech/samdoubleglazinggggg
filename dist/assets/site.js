@@ -369,13 +369,14 @@ function attribution(){
   var A=null;try{A=JSON.parse(sessionStorage.getItem('sdg-attr')||'null')}catch(e){}
   var q=new URLSearchParams(location.search),utm={};
   ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
-  var click=q.get('gclid')?'gclid:'+q.get('gclid'):q.get('fbclid')?'fbclid:'+q.get('fbclid'):q.get('msclkid')?'msclkid:'+q.get('msclkid'):'';
+  var gad=['gclid','gbraid','wbraid'].filter(function(k){return q.get(k)})[0];/* iPhone ad clicks carry gbraid or wbraid instead of gclid */
+  var click=gad?gad+':'+q.get(gad):q.get('fbclid')?'fbclid:'+q.get('fbclid'):q.get('msclkid')?'msclkid:'+q.get('msclkid'):'';
   var ref='';try{ref=d.referrer&&new URL(d.referrer).host!==location.host?d.referrer:''}catch(e){}
   /* keep the first source of the visit, unless a new campaign link was used */
   if(A&&!utm.utm_source&&!click)return A;
   if(!utm.utm_source){
     var h='';try{h=ref?new URL(ref).hostname:''}catch(e){}
-    if(q.get('gclid')){utm.utm_source='google';utm.utm_medium='cpc'}
+    if(gad){utm.utm_source='google';utm.utm_medium='cpc'}
     else if(q.get('fbclid')||/facebook|instagram/.test(h)){utm.utm_source=/instagram/.test(h)?'instagram':'facebook';utm.utm_medium=q.get('fbclid')?'paid_social':'social'}
     else if(/google\.|bing\.|yahoo\.|duckduckgo/.test(h)){utm.utm_source=h.replace(/^www\./,'').split('.')[0];utm.utm_medium='organic'}
     else if(h){utm.utm_source=h.replace(/^www\./,'');utm.utm_medium='referral'}
@@ -403,7 +404,9 @@ function track(name,params){
      as a virtual page, e.g. /event/call/contact, /event/whatsapp/home, /event/form-error-phone/contact */
   var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',generate_lead:'form-sent',configurator_start:'configurator-start',stayed_30s:'stayed-30s'}[name];
   if(name==='form_error')vk='form-error-'+String(params.field||'field').replace(/[^a-z0-9]/gi,'');
-  if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg})}catch(e){}}
+  if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg});
+    /* the same action again when the visit came from a Google ad, e.g. /event/ad-whatsapp/home: a plain count, no cookies, no click id */
+    if(/^(call|whatsapp|whatsapp-design|form-sent)$/.test(vk)&&ATTR&&ATTR.utm_source==='google'&&ATTR.utm_medium==='cpc')window.va('pageview',{path:'/event/ad-'+vk+'/'+pg})}catch(e){}}
 }
 window.sdgTrack=track;
 /* owner opt-out (set with ?notrack=1, cleared with ?notrack=0): this device's visits are not counted anywhere */

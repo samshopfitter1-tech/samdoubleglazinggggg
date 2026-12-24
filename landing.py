@@ -12,7 +12,7 @@ LANDINGS = [
     "need": "glass",
     "crumbs": [("Services", "services/"), ("Glazier in London", None)],
     "title": "Glazier in London | Window & Door Glass Replaced",
-    "desc": "Local glazier based in Ilford. Broken, misted and toughened glass replaced in windows and doors across London. Photo estimate in 1 hour.",
+    "desc": "Glazier covering all of London. Broken, misted and toughened glass replaced in windows and doors. No call-out charge. Photo estimate in 1 hour.",
     "h1": "Glazier for windows and doors across London",
     "lead": "Broken, misted or cracked glass replaced in your existing frame. WhatsApp a photo and get an estimate within 1 hour, 7am to 10pm, 7 days a week.",
     "speed": ["<b>No call-out charge</b> and a free quote",
