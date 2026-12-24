@@ -1535,3 +1535,11 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .holiday{background:#fff7e8;border-left:4px solid #c9a24a;border-radius:0 8px 8px 0;padding:.55rem .8rem;margin:.2rem 0 1rem;font-size:.92rem;color:var(--ink)}
 .holiday[hidden]{display:none}
 @media (max-width:560px){.urgent-in{flex-wrap:nowrap}.urgent-txt{white-space:normal;line-height:1.3;min-width:0}.urgent-call{flex:none}}
+
+/* sofa page */
+.sofa-small{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.sofa-cap{font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center}
+.steps.sofa-steps{grid-template-columns:repeat(3,1fr)}.sofa-door{margin-top:1.4rem}
+.sofa-enq{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}.sofa-enq p{margin-top:.9rem}
+.sofa-modes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}.sofa-modes button{min-height:44px;padding:.55rem 1rem;border:1px solid #afc0d2;border-radius:99px;background:#fff;color:#10294B;font-weight:700;font-size:.92rem;cursor:pointer}.sofa-modes button[aria-pressed=true]{background:#10294B;color:#fff;border-color:#10294B}
+.sofa-form{display:grid;grid-template-columns:.8fr 1.2fr;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.1rem,2.6vw,2rem)}.sofa-form .wide{grid-column:1/-1}.sofa-form p{margin:0}
+@media(max-width:860px){.steps.sofa-steps,.sofa-enq{grid-template-columns:1fr}}@media(max-width:560px){.sofa-form{grid-template-columns:1fr}}

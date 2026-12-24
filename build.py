@@ -198,7 +198,7 @@ def header(R, path):
 
 LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
                ("Double Glazing Repairs Elm Park", "double-glazing-repairs-elm-park/"), ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Broken Glass Replacement Ilford", "broken-glass-replacement-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
-               ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
+               ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Sofa Won't Fit? Window Removed and Refitted", "sofa-wont-fit-through-door/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
                ("Window Repairs Loughton", "window-repairs-loughton/"), ("Window Repairs Chigwell", "window-repairs-chigwell/")]
 
 def footer(R):
@@ -1371,6 +1371,57 @@ def build_landings():
         page(path, L["title"], L["desc"], body, schema=[business_schema(), crumbs_schema(cr), faq_schema(L["faqs"]), svc] + ([{"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["caption"],
              "thumbnailUrl": DOMAIN + "/images/" + v["poster"] + ".webp", "contentUrl": DOMAIN + "/" + v["src"], "uploadDate": "2026-12-20", "duration": v["duration"]}] if v else []), og=L["img"], priority="0.9")
 
+def build_sofa():
+    '''Sofa will not fit through the door: glass taken out of a ground-floor window and refitted in one visit.'''
+    from urllib.parse import quote
+    path = "sofa-wont-fit-through-door/"; R = "../"
+    cr = [("Home", ""), ("Services", "services/"), ("Sofa won't fit through the door", path)]
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote("Hi Sam, my sofa won't fit through the door. Can you check the access and quote for a ground-floor window or door?\nPostcode: ____\nSofa size (W x H x D): ____\nDelivery slot: ____\nI'll attach photos of the opening.")
+    steps = [("Show us the opening", "Send photos from inside and outside, your postcode and the sofa's width, height and depth. Include the packaging in your measurements."),
+             ("Agree a delivery slot", "We check the access and quote for the work. Once your movers confirm they can use the opening, we agree a time together."),
+             ("We take the glass out and refit it", "We remove the agreed glass unit or door panel when your movers are ready. Once the sofa is in, we refit it and check the seals and operation.")]
+    faqs = [("What does the £150 starting price cover?", "Removal and refitting of one suitable, easily accessible ground-floor glass unit in a single visit. Large or heavy units, door panels, full frame removal and extra visits need a separate quote."),
+            ("What if my old glass breaks while you take it out?", "Older units can be brittle or stuck in the frame, and now and then one cracks as it comes out. We look for signs of this in your photos and again before we start, and we tell you if we see a risk. If an old unit does crack, new glass is not part of the starting price. We agree the cost of a replacement with you first and make the opening safe until it is fitted."),
+            ("Are you insured?", "Yes. Sam Double Glazing Ltd holds public liability insurance."),
+            ("Will you carry my sofa?", "No. Your delivery team or removals company is responsible for lifting and moving the sofa. Some delivery firms will not bring furniture in through a window, so check that yours agrees before you book us."),
+            ("Can you help if the van is outside now?", "Call us with your postcode and tell us how long the driver can wait. We will check whether we can get there in time. If the van has left, we can plan around your next delivery slot."),
+            ("Do you work on upper floors?", "No. This service covers ground-floor access only. We do not offer hoisting or lifting through upper-storey windows."),
+            ("Will my sofa fit through the window?", "We review your measurements and photos first. The clear opening, the approach outside and the space to turn inside all matter. We may need a site visit to confirm.")]
+    steps_h = "".join(f'<li class="rv"><b>{esc(a)}</b><p>{esc(b)}</p></li>' for a, b in steps)
+    speed = "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in ["<b>Price confirmed</b> before you book", "<b>Fully insured</b>, with public liability cover", "<b>Glass out and back in</b> on the same visit"])
+    body = f'''<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}<h1>Sofa won't fit through the door?</h1>
+  <p class="price-line"><b>From £150</b> to remove and refit one ground-floor glass unit.</p>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
+  <ul class="speed">{speed}</ul>
+  <p class="lead">We take the glass out of a suitable ground-floor window. Your movers bring the sofa in, then we refit the glass on the same visit.</p>
+  <p class="sofa-small">Furniture lifting is not included. If an old glass unit cracks as it comes out, new glass is priced separately.</p></div>
+ <div><div class="phero-img">{img(R, "illus-sofa-through-window", "Illustration of two movers guiding a sofa through a ground-floor window after the glass has been taken out", eager=True)}</div><p class="sofa-cap">Illustration</p></div>
+</div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">How it works</p><h2>Plan your sofa delivery</h2></div></div><ol class="steps sofa-steps">{steps_h}</ol>
+ <p class="sofa-door"><b>Have French or patio doors?</b> Send a photo. If removing a door panel gives you enough space, we will quote for that option too.</p></div></section>
+<section id="sofa-quote"><div class="wrap sofa-enq"><div><p class="kicker">Free photo assessment</p><h2>When is your sofa coming?</h2>
+ <div class="sofa-modes" role="group" aria-label="Delivery status"><button type="button" aria-pressed="true" data-s="Delivery is booked">Booked</button><button type="button" aria-pressed="false" data-s="The van is here now">Van is here</button><button type="button" aria-pressed="false" data-s="The van has left, re-delivery needed">Van has left</button></div>
+ <p id="sofa-hint" aria-live="polite">Share the delivery slot so we can check our availability before you book.</p>
+ <p>Prefer to talk? <a href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></p></div>
+ <form class="sofa-form" id="sofa-form"><div class="fld"><label for="sf-pc">Postcode</label><input type="text" id="sf-pc" name="postcode" autocomplete="postal-code" maxlength="12" placeholder="e.g. IG1 1AA"></div>
+  <div class="fld"><label for="sf-slot">Delivery date or time</label><input type="text" id="sf-slot" name="slot" maxlength="100" placeholder="e.g. Friday, 10am to 12pm"></div>
+  <div class="fld wide"><label for="sf-size">Sofa size in cm (width × height × depth)</label><input type="text" id="sf-size" name="size" maxlength="60" placeholder="e.g. 210 × 85 × 95"></div>
+  <p class="wide sofa-small">Attach your photos of the window or door in WhatsApp. You can check your message before you send it.</p>
+  <button type="submit" class="btn btn-wa wide">{ic("wa")}Continue to WhatsApp</button></form></div></section>
+<section><div class="wrap"><div class="prose"><h2>Common questions</h2>{faq_html(faqs, R)}
+ <h2>Related pages</h2><ul><li><a href="{R}services/window-door-repairs/">Window and door repairs</a></li><li><a href="{R}services/door-glass-replacement/">Door glass replacement</a></li><li><a href="{R}glazier-london/">Glazier in London</a></li></ul></div></div></section>
+{cta_band(R)}
+<script>(function(){{var f=document.getElementById('sofa-form'),h=document.getElementById('sofa-hint'),m=[].slice.call(document.querySelectorAll('.sofa-modes button')),t=['Share the delivery slot so we can check our availability before you book.','Call us now on {PHONE_DISPLAY} to check availability. Please tell us how long the van can wait.','Ask for a new delivery slot, then check it with us so we can plan both visits together.'];
+m.forEach(function(b,i){{b.onclick=function(){{m.forEach(function(x){{x.setAttribute('aria-pressed',String(x===b))}});h.textContent=t[i]}}}});
+f.onsubmit=function(e){{e.preventDefault();var v=function(n){{return f.elements[n].value.trim()||'To confirm'}},s=m.filter(function(b){{return b.getAttribute('aria-pressed')==='true'}})[0].dataset.s;
+window.open('https://wa.me/{WHATSAPP}?text='+encodeURIComponent(["Hi Sam, could you check whether my sofa can go through a ground-floor window or door?",s,'Postcode: '+v('postcode'),'Delivery: '+v('slot'),'Sofa size (W x H x D in cm): '+v('size'),"I'll attach photos of the opening. Could you confirm the price and availability?"].join('\\n')),'_blank','noopener')}}}})();</script>'''
+    title = "Sofa Won't Fit Through the Door? Ilford & East London"
+    desc = "Sofa stuck outside? We take the glass out of a ground-floor window in Ilford and East London and refit it the same visit. From £150. Call 07399 331633."
+    page(path, title, desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
+         {"@context": "https://schema.org", "@type": "Service", "name": "Window glass removal and refitting for sofa delivery", "serviceType": "Window removal and refitting", "description": desc,
+          "provider": {"@id": BIZ_ID}, "areaServed": [{"@type": "Place", "name": a} for a in ("Ilford", "East London")], "url": DOMAIN + "/" + path}], og="illus-sofa-through-window", priority="0.8")
+
 def build_dagenham_repairs():
     path = "window-repairs-dagenham/"; R = "../"
     cr = [("Home", ""), ("Areas", "areas/"), ("Barking & Dagenham", "double-glazing-barking-dagenham/"), ("Window repairs Dagenham", path)]
@@ -2109,6 +2160,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
