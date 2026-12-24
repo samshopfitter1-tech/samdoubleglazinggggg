@@ -317,7 +317,7 @@ LANDINGS = [
     "speed": ["<b>More than 300 glass units replaced</b> across London and Essex",
               "<b>10-year guarantee</b> on every new glass unit",
               "<b>Free quote from a photo</b>, small units typically around £100 fitted"],
-    "img": "ba-misted-glass-2-before", "alt": "Misted double glazed window with condensation trapped between the panes, before the glass unit was replaced",
+    "img": "card-misted-glass-panes", "tall": True, "alt": "Four misted panes in one window before, and the same window clear after we replaced the glass units",
     "wa": "Hi Sam, I have misted double glazing in Ilford. My postcode is ____. Rough glass size is ____. I'll attach a photo.",
     "service_name": "Misted double glazing repairs in Ilford", "service_type": "Misted and blown double glazed unit replacement",
     "areas": ["Ilford", "Seven Kings", "Goodmayes", "Gants Hill", "Newbury Park", "Barkingside", "Clayhall", "Barking", "Romford", "Woodford"],
