@@ -85,7 +85,11 @@
       "title": "Bottom window hinge replaced",
       "area": "",
       "description": "Rusted, worn hinge replaced so the window opens and closes smoothly.",
-      "service": "window-door-repairs",
+      "service": [
+        "window-door-repairs",
+        "window-hinge-repair",
+        "upvc-window-repairs"
+      ],
       "before": "/images/ba-window-hinge-before.webp",
       "after": "/images/ba-window-hinge-after.webp"
     },
@@ -93,7 +97,11 @@
       "title": "Top window hinge replaced",
       "area": "",
       "description": "Rusted top hinge replaced with a new stainless hinge.",
-      "service": "window-door-repairs",
+      "service": [
+        "window-door-repairs",
+        "window-hinge-repair",
+        "upvc-window-repairs"
+      ],
       "before": "/images/ba-window-hinge-top-before.webp",
       "after": "/images/ba-window-hinge-top-after.webp"
     },

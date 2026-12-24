@@ -7,6 +7,9 @@ var $=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return Arra
 var WA_NUM=(document.querySelector('a[href^="https://wa.me/"]')||{href:'https://wa.me/447399331633'}).href.split('wa.me/')[1].split('?')[0];
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* holiday lines: shown only before their end date */
+$$('[data-until]').forEach(function(e){if(new Date()<new Date(e.dataset.until+'T00:00:00')){e.hidden=false;var n=e.parentNode.querySelector('[data-normal]');if(n)n.hidden=true}});
+
 /* header shadow */
 var head=$('.site-head');/* white top bar */
 function onScroll(){head&&head.classList.toggle('scrolled',window.scrollY>8)}

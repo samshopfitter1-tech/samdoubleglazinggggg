@@ -16,6 +16,8 @@ FORM_EMAIL = "info@samdoubleglazingltd.co.uk"   # where quote-form enquiries are
 ADDRESS = {"street": "Thornton Road", "town": "Ilford", "postcode": "IG1 2ER", "country": "GB"}
 HOURS_TEXT = "Monday to Sunday, 7am – 10pm"
 HOURS_SHORT = "Open 7 days, 7am – 10pm"
+# Christmas and New Year: normal hours (confirmed 24 Dec 2026). The holiday line hides itself from this date.
+HOLIDAY_UNTIL = "2027-01-04"
 
 # Quote form: FormSubmit emails every enquiry (and photos as attachments) to FORM_EMAIL.
 # The first test submission sends an activation email to FORM_EMAIL — click the link in it once.

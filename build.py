@@ -793,7 +793,7 @@ def build_home():
   <div class="hero2-dots" role="group" aria-label="Photos">{dots}</div>
  </div>
 </section>
-<div class="urgent-bar"><div class="wrap urgent-in"><a class="urgent-txt" href="{R}services/emergency-glass-replacement/">{ic("alert")}<span><b>Broken glass?</b> Same-day board-up</span></a><a class="urgent-call" href="tel:{PHONE_TEL}">{ic("phone")}Call now</a></div></div>
+<div class="urgent-bar"><div class="wrap urgent-in"><a class="urgent-txt" href="{R}services/emergency-glass-replacement/">{ic("alert")}<span><b>Broken glass?</b> <span data-normal>Same-day board-up</span><span data-until="{HOLIDAY_UNTIL}" hidden>Open Christmas &amp; New Year</span></span></a><a class="urgent-call" href="tel:{PHONE_TEL}">{ic("phone")}Call now</a></div></div>
 <section class="hero-details"><div class="wrap hero-details-in">
  <p class="hero-details-copy">Send a photo and your postcode and we reply with an estimate within 1 hour, 7am to 10pm, 7 days a week. Often you do not need a new window: we change the glass, hinge or lock and keep your frame. When you do want new windows or doors, we measure, supply and fit them. <a href="#quote">Prefer a form? Use our quote form</a>.</p>
 </div></section>'''
@@ -1022,9 +1022,14 @@ PRICE_LINES = {
 }
 FENSA_PAGES = {"new-windows-doors", "upvc-windows", "tilt-and-turn-windows", "aluminium-windows", "front-doors", "french-doors", "patio-doors", "bifold-doors", "aluminium-sliding-doors"}
 
+def holiday_note(glass=False):
+    """Holiday line: site.js shows it only until HOLIDAY_UNTIL, then it disappears by itself."""
+    return (f'<p class="holiday" data-until="{HOLIDAY_UNTIL}" hidden><b>Open over Christmas and New Year, 7am to 10pm.</b>'
+            + (" We can still board up broken glass the same day. New glass can take longer while suppliers are closed, so we confirm the fitting date with your quote." if glass else "") + '</p>')
+
 def related_services(s, n=6):
     """A short list of related services, so the page does not end in 26 choices."""
-    glass = need_for(s)
+    glass = "glass" if need_for(s) == "other" else need_for(s)
     same = [o for o in SERVICES if o is not s and o["slug"] != "patio-door-repair" and need_for(o) == glass]
     return ([o for o in same if o["group"] == s["group"]] + [o for o in same if o["group"] != s["group"]])[:n]
 
@@ -1100,7 +1105,7 @@ def build_service(s):
     body = f'''<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(s.get("h1") or s["name"])}</h1><p class="price-line">{PRICE_LINES.get(s["slug"], "Free quote and no call-out charge.")}</p>
   <div class="btn-row phero-cta"><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo for a price</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
-  <p class="phero-form"><a href="{R}contact/?service={s['slug']}">Or use our quote form {ic("arrow")}</a></p>{speed_box}<p class="lead">{s["intro"]}</p></div>
+  <p class="phero-form"><a href="{R}contact/?service={s['slug']}">Or use our quote form {ic("arrow")}</a></p>{holiday_note(need_for(s) == "glass")}{speed_box}<p class="lead">{s["intro"]}</p></div>
  {hero_media}
 </div></section>
 <section><div class="wrap two">
@@ -1328,7 +1333,7 @@ def build_landings():
         body = f"""<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(L["h1"])}</h1>
   <div class="btn-row phero-cta">{call + wab if L.get("call_first") else wab + call}</div>
-  <p class="phero-form"><a href="{R}contact/{"?need=" + L["need"] if L.get("need") else ""}">Or use our quote form {ic("arrow")}</a></p>{speed}<p class="lead">{esc(L["lead"])}</p></div>
+  <p class="phero-form"><a href="{R}contact/{"?need=" + L["need"] if L.get("need") else ""}">Or use our quote form {ic("arrow")}</a></p>{holiday_note(L.get("need") == "glass")}{speed}<p class="lead">{esc(L["lead"])}</p></div>
  <div><div class="{"phero-img tall" if L.get("tall") else phero_cls(L["img"])}">{img(R, L["img"], L["alt"], eager=True)}</div>{cap}</div>
 </div></section>
 <section><div class="wrap two">
@@ -1576,7 +1581,7 @@ def build_contact():
     R = "../"
     q = "+".join(f'{ADDRESS["street"]}, {ADDRESS["town"]} {ADDRESS["postcode"]}'.split())
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Get a quote", "contact/")])}
- <h1>Get a free quote</h1><p class="lead"><strong>Send a photo on WhatsApp and get an estimate within 1 hour</strong>, 7am – 10pm, 7 days a week. Messages sent later are answered by 8am.</p>
+ <h1>Get a free quote</h1><p class="lead"><strong>Send a photo on WhatsApp and get an estimate within 1 hour</strong>, 7am – 10pm, 7 days a week. Messages sent later are answered by 8am.</p>{holiday_note()}
  <div class="btn-row contact-wa"><a class="btn btn-wa btn-lg" href="{QUOTE_WA}" target="_blank" rel="noopener">{ic("wa")}Get a Free Quote</a><a class="btn btn-wa btn-lg" href="{REPAIR_WA}" target="_blank" rel="noopener">{ic("wa")}Send a Repair Photo on WhatsApp</a></div>
  <p style="margin-top:1rem;color:var(--ink-2)">Prefer to talk or fill in the form? Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or use the quote form below.</p></div></section>
 {quote_section(R, "Tell us about your job", sid="quote").replace('<p class="kicker">Free quote</p>', "")}

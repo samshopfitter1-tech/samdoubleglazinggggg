@@ -1530,3 +1530,5 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 @media (max-width:560px){.ptable thead{display:none}.ptable tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line,#e2e7ee)}.ptable td{display:block;border:0;padding:.1rem 0}.ptable td:first-child{font-weight:700;color:var(--navy)}.ptable td:last-child{font-weight:600}}
 @media (min-width:761px){.cookie{left:auto;right:1rem}}
 @media (max-width:760px){.phero>.wrap:has(>.btn-row){display:flex;flex-direction:column;align-items:stretch}.phero>.wrap:has(>.btn-row)>.btn-row{order:1;margin-bottom:1rem}.phero>.wrap:has(>.btn-row)>.lead,.phero>.wrap:has(>.btn-row)>.lead~p{order:2}.phero>.wrap>.btn-row .btn{flex:1 1 100%;justify-content:center}}
+.holiday{background:#fff7e8;border-left:4px solid #c9a24a;border-radius:0 8px 8px 0;padding:.55rem .8rem;margin:.2rem 0 1rem;font-size:.92rem;color:var(--ink)}
+.holiday[hidden]{display:none}
