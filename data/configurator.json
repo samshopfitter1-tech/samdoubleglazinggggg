@@ -7,21 +7,83 @@
     "three_panel_max": 2000,
     "fanlight_from": 1000,
     "fanlight_height": 300,
-    "side_hung_min_height": 700
+    "side_hung_min_height": 700,
+    "max_fixed": 1200,
+    "limits": {
+      "w": [
+        300,
+        4800
+      ],
+      "h": [
+        300,
+        2400
+      ]
+    },
+    "bay": {
+      "w": [
+        1500,
+        4800
+      ],
+      "h": [
+        900,
+        2100
+      ]
+    },
+    "sash": {
+      "w": [
+        400,
+        1500
+      ],
+      "h": [
+        600,
+        2400
+      ]
+    }
   },
   "french": {
     "door_min": 1000,
     "door_max": 1600,
-    "side_min": 300
+    "side_min": 300,
+    "toplight_from": 2200,
+    "limits": {
+      "w": [
+        1000,
+        3600
+      ],
+      "h": [
+        1900,
+        3000
+      ]
+    }
   },
   "bifold": {
     "min_panel": 600,
     "max_panel": 1000,
-    "max_panels": 7
+    "max_panels": 7,
+    "limits": {
+      "w": [
+        1200,
+        7000
+      ],
+      "h": [
+        1900,
+        2500
+      ]
+    }
   },
   "sliding": {
     "min_panel": 800,
     "max_panel": 1800,
-    "max_panels": 4
+    "max_panels": 4,
+    "limits": {
+      "w": [
+        1600,
+        7200
+      ],
+      "h": [
+        1900,
+        2500
+      ]
+    }
   }
 }
