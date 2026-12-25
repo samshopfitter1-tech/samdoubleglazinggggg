@@ -145,6 +145,7 @@ def wa_text(path):
     tail = " My postcode is ____. I’ll attach a photo."
     slug = path.strip("/").split("/")[-1]
     if "cat-flap" in slug: return "Hi Sam, I’d like a cat flap fitted in glass." + tail
+    if "survey-report" in slug: return "Hi Sam, a home survey report has flagged the windows or doors. The property postcode is ____. I’ll attach the page from the report and any photos."
     if "block-management" in slug: return "Hi Sam, we manage a block of flats and need a window or door repair. The block postcode is ____. I’ll attach a photo."
     if "restrictor" in slug: return "Hi Sam, I’d like window restrictors fitted. Number of windows: ____." + tail
     if "conservatory-glass" in slug: return "Hi Sam, I need a repair in my conservatory. The problem is ____." + tail
@@ -208,7 +209,7 @@ LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repair
 
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
-    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Care homes", "care-home-window-repairs/"), ("Window restrictors", "window-restrictor-fitting/"), ("Conservatory repairs", "conservatory-glass-door-repairs/"), ("Leaking windows &amp; doors", "leaking-window-door-repair/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
+    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Care homes", "care-home-window-repairs/"), ("Window restrictors", "window-restrictor-fitting/"), ("Conservatory repairs", "conservatory-glass-door-repairs/"), ("Leaking windows &amp; doors", "leaking-window-door-repair/"), ("Survey report repairs", "survey-report-window-repairs/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
     soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
@@ -275,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=fixes-20261224">
+<link rel="stylesheet" href="{R}assets/site.css?v=fixes-20261225">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -289,7 +290,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 {mbar(R)}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><img alt=""><button class="nx" type="button" aria-label="Next">→</button><p></p></div>
 {cookie(R)}
-<script src="{R}assets/site.js?v=fixes-20261224" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
+<script src="{R}assets/site.js?v=fixes-20261225" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
 </body>
 </html>'''
     from urllib.parse import quote as _q
@@ -1809,7 +1810,7 @@ def build_awaabs_law():
          {"@context": "https://schema.org", "@type": "Service", "name": "Window and condensation checks for letting agents", "serviceType": "Window inspection and repair", "description": desc,
           "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="ba-misted-glass-6-before", priority="0.8", scripts=("damp-planner.js",))
 
-def topic_page(path, crumb, h1, line, lead, wa_msg, points, hero, sections, faqs, faq_title, ask, related, title, desc, service, stype, og, parent=None):
+def topic_page(path, crumb, h1, line, lead, wa_msg, points, hero, sections, faqs, faq_title, ask, related, title, desc, service, stype, og, parent=None, second=None, scripts=()):
     """Shared frame for the topic pages below (blocks of flats, restrictors, conservatory repairs, leaks)."""
     from urllib.parse import quote
     R = "../"
@@ -1820,7 +1821,7 @@ def topic_page(path, crumb, h1, line, lead, wa_msg, points, hero, sections, faqs
     body = f"""<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{h1}</h1>
   <p class="price-line">{line}</p>
-  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a>{second or f'<a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a>'}</div>
   <ul class="speed">{speed}</ul>
   <p class="lead">{lead}</p></div>
  <div>{hero}</div>
@@ -1833,7 +1834,7 @@ def topic_page(path, crumb, h1, line, lead, wa_msg, points, hero, sections, faqs
 {cta_band(R)}"""
     page(path, title, desc, body, schema=[crumbs_schema(cr), faq_schema(faqs, R),
          {"@context": "https://schema.org", "@type": "Service", "name": service, "serviceType": stype, "description": desc,
-          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og=og, priority="0.8")
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og=og, priority="0.8", scripts=scripts)
 
 def _cards(items): return '<ul class="care-cards">' + "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in items) + "</ul>"
 def _steps(items): return '<ol class="steps">' + "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in items) + "</ol>"
@@ -1985,6 +1986,61 @@ def build_leaks():
                [("Draughty windows and seals", "services/draughty-window-seal-replacement/"), ("Window hinge repair", "services/window-hinge-repair/"), ("uPVC door repairs", "services/upvc-door-repairs/"), ("Conservatory repairs", "conservatory-glass-door-repairs/")],
                "Leaking Window & Door Repair London | uPVC", "Water coming through a window or door? We find the cause and repair seals, sealant, drainage or hinges across London. No call-out charge. 07399 331633.",
                "Leaking window and door repair", "Window and door repair", "illus-leaking-window-sill")
+
+def build_survey_report():
+    """For home buyers whose survey flags windows or doors: tick what it says, see our published guide prices, send it on WhatsApp.
+    Tool: src/assets/survey-estimate.js. It reads the prices from the data-lo / data-hi set here, so keep SURVEY_ITEMS the same as build_prices()."""
+    R = "../"
+    # key, what the report says, what it counts, price from, price to ("" = no upper guide, both "" = priced from photos)
+    SURVEY_ITEMS = [
+        ("Windows", [("misted", "Misted or failed double glazing in a window", "panes", 100, 250), ("cracked", "Cracked or broken window glass", "panes", 100, 250),
+                     ("safety", "Low window without safety glass (small pane)", "panes", 140, ""), ("hinges", "Window has dropped or won’t close properly", "windows", 80, 250),
+                     ("handle", "Window handle broken or key missing", "handles", 60, ""), ("mech", "Window won’t open or lock", "windows", 150, ""), ("seals", "Worn seals, draughts or gaps in sealant", "windows", "", "")]),
+        ("Doors", [("doorglass", "Misted or broken glass in a uPVC door", "panes", 250, 350), ("bifold", "Misted or broken glass in a bifold door", "panels", 250, 350), ("sliding", "Misted or broken glass in a sliding door", "panes", 250, 450),
+                   ("lock", "Door won’t lock", "doors", 190, ""), ("rubs", "Door has dropped or rubs on the frame", "doors", "", "")])]
+    def row(k, label, unit, lo, hi):
+        opts = "".join(f'<option value="{n}">{n}</option>' for n in range(1, 21))
+        return (f'<div class="sv-row"><label class="dp-opt"><input type="checkbox" name="item" value="{k}" data-lo="{lo}" data-hi="{hi}" data-label="{esc(label)}" data-unit="{unit}"><span>{esc(label)}</span></label>'
+                f'<label class="sv-qty" hidden><span>How many {unit}?</span><select name="qty-{k}">{opts}</select></label></div>')
+    form = "".join(f'<fieldset><legend>{i}. {g}</legend><div class="dp-opts">{"".join(row(*x) for x in items)}</div></fieldset>' for i, (g, items) in enumerate(SURVEY_ITEMS, 1))
+    rows = [("“Failed” or “misted” double glazing", "The seal round the glass has gone, so mist sits between the panes", f'<a href="{R}services/misted-glass-replacement/">New glass unit</a>. The frame stays', "£100 to £250 a pane"),
+            ("“Windows bind, drop or do not close”", "Worn hinges, or a sash that has moved", f'<a href="{R}services/window-hinge-repair/">New hinges</a> and adjustment', "£80 to £250 a pair"),
+            ("“Defective handles or locks”", "A snapped handle, a lost key or a failed mechanism", f'<a href="{R}services/window-handle-lock-repair/">New handle or mechanism</a>', "Handle from £60, mechanism from £150"),
+            ("“Safety glass could not be confirmed”", "No safety mark was seen on low glass or a door", "We look for the mark, and fit toughened glass if it is needed", "Small window unit from £140, uPVC door £250 to £350"),
+            ("“Doors require easing or repair”", "The door has dropped, or its gearbox has worn", f'<a href="{R}services/upvc-door-repairs/">Realign the door</a> or fit a <a href="{R}services/door-lock-repair/">new gearbox</a>', "Gearbox from £190, alignment priced from photos"),
+            ("“Seals or sealant have deteriorated”", "Draughts, or rain getting in round the frame", f'<a href="{R}services/draughty-window-seal-replacement/">New seals</a> or fresh sealant', "Priced from photos"),
+            ("“Windows are nearing the end of their life”", "Sometimes true. Sometimes it is only the glass or the hinges", f'We tell you which can be repaired and quote for <a href="{R}services/new-windows-doors/">new ones</a> only where needed', "Priced from photos")]
+    send = [("The page about windows and doors", "A screenshot is fine. Cover any names or details you don’t want to share."), ("Photos of the problem", "Use the ones in the report, or ask the estate agent for some."),
+            ("A rough count", "How many panes, windows or doors. Tell us which floor they are on."), ("Your date", "Tell us if you need the figure before you exchange contracts.")]
+    faqs = [("Can you quote before I own the house?", "Yes. We can price many repairs from the report and clear photos. If we need to measure or look closer, the seller or their estate agent has to agree to a visit."),
+            ("Is the guide price a quote?", "No. It adds up our normal prices for what you tick. Size, type of glass, access and location change the figure. Your written quote comes after we have seen photos or visited."),
+            ("Can I show your quote to the seller?", "Yes, it is yours to use. Whether the seller fixes the problem or changes the price is between you, and your solicitor or estate agent can help with that."),
+            ("The report says to replace all the windows. Is that right?", f'It depends on the frames. If they are sound, new glass, hinges or seals are often enough. See <a href="{R}blog/misted-double-glazing-how-to-fix-it/">how misted glass is fixed</a>, or send us photos and we will tell you what we think.'),
+            ("There is no FENSA certificate. Can you give me one?", 'Not for windows somebody else fitted. Ask the seller first. <a href="https://www.fensa.org.uk/selling-your-home" rel="noopener">FENSA</a> can help with copies of its own certificates. If there is no record, ask your solicitor or the council’s building control team.'),
+            ("Do you replace the survey?", "No. We look at windows, doors and glass only. Your surveyor looks at the whole house."),
+            ("I am a surveyor or an estate agent. Can I send this page to a client?", "Yes, please do. It is free to use and there is no sign-up.")]
+    tool = f"""<section class="tint" id="estimate"><div class="wrap">{_head("Free guide price", "What did your survey find?", "Tick what the report mentions. You will see a guide price from our own price list, then you can send it to us.")}
+ <div class="dp"><form class="dp-form" id="sv-form" novalidate>{form}
+  <div class="dp-two"><div class="fld"><label for="sv-who">3. Who is asking?</label><select id="sv-who" name="who"><option value="I’m buying the property">I’m buying</option><option value="I’m selling the property">I’m selling</option><option value="I already own the property">I already own it</option><option value="I’m a surveyor or estate agent">Surveyor or estate agent</option></select></div>
+   <div class="fld"><label for="sv-pc">Property postcode <span class="opt">(optional)</span></label><input type="text" id="sv-pc" name="postcode" maxlength="10" autocomplete="off" placeholder="e.g. IG1 1AA"></div></div>
+  <button type="submit" class="btn btn-primary">Show my guide price</button><p class="dp-err" id="sv-err" role="alert" hidden></p>
+  <p class="sofa-small">Nothing you enter here is saved. We only see it if you send it on WhatsApp.</p></form>
+  <div class="dp-out" id="sv-out" tabindex="-1" aria-live="polite"><p class="dp-empty">Your guide price will show here.</p><noscript><p>Our prices are on the <a href="{R}repair-prices/">repair price list</a>.</p></noscript></div></div></div></section>"""
+    sections = f"""{tool}
+<section><div class="wrap">{_head("In plain English", "What the report says, and what it usually means")}{_table(["In the report", "What it usually means", "What we do", "Guide price"], rows)}
+ <p class="care-note">Prices include supply and fitting and are a guide. See the full <a href="{R}repair-prices/">repair price list</a>.</p></div></section>
+<section class="tint"><div class="wrap">{_head("The numbers in your report", "What do the condition ratings mean?", "RICS home surveys give each part of the house a rating.")}{_cards([("Rating 3", "Serious, or needs repair, replacement or a closer look urgently. Get a price before you commit."), ("Rating 2", "Needs repair or replacement, but not serious or urgent."), ("Rating 1", "No repair needed now. Normal upkeep only."), ("NI", "Not inspected. Ask your surveyor why, then ask for photos.")])}
+ <p class="care-note">Based on the <a href="https://www.rics.org/content/dam/ricsglobal/documents/standards/description_of_the_rics_home_survey_level_2.pdf" rel="noopener">RICS Home Survey description</a>.</p></div></section>
+<section><div class="wrap">{_head("For a written quote", "What to send us")}{_cards(send)}</div></section>"""
+    topic_page("survey-report-window-repairs/", "Survey report repairs", "Survey found window or door problems? Get a repair price", "Misted glass from £100, hinges from £80 a pair, handles from £60. Fitted.",
+               "Your survey tells you what is wrong. It rarely tells you what it costs. Tick the problems below for a guide price, then send us the page for a written quote.",
+               "Hi Sam, a home survey report has flagged the windows or doors.\nProperty postcode: ____\nWhat it says: ____\nI need the quote by: ____\nI'll attach the page from the report and any photos.",
+               ["<b>Free guide price</b> in under a minute", "<b>Free written quote</b> within 24 hours of clear photos", "<b>No call-out charge</b>, and we say so if a repair will do"],
+               _hero_img(R, "ba-misted-glass-6-before", "uPVC bedroom window with both glass units misted between the panes, before we replaced them", "One of our jobs, before the new glass went in."), sections, faqs, "Questions from home buyers", ("Send us the page", "Send the windows and doors page from your report, any photos and the property postcode."),
+               [("Repair price list", "repair-prices/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("Window hinge repair", "services/window-hinge-repair/"), ("Leaking windows and doors", "leaking-window-door-repair/")],
+               "Home Survey Window & Door Repair Costs | London", "Home survey flagged misted glass, faulty windows or doors? Tick the problems for a free guide price, then get a written quote. London. 07399 331633.",
+               "Window and door repair quotes from a home survey report", "Window and door repair", "ba-misted-glass-6-before",
+               second=f'<a class="btn btn-primary" href="#estimate">Get a guide price</a>', scripts=("survey-estimate.js",))
 
 def build_reviews():
     R = "../"
@@ -2226,7 +2282,7 @@ def build_prices():
 <p>Send your postcode, a photo and any rough measurements you have. Tell us which floor the window is on.</p>
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Sam%2C%20please%20quote%20for%20a%20repair.%20My%20postcode%20is%20____.%20I%27ll%20attach%20a%20photo.">Send a photo on WhatsApp</a>
 <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
-<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/upvc-window-repairs/">uPVC window repairs</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/window-handle-lock-repair/">Window handles and locks</a></li><li><a href="../services/upvc-door-repairs/">uPVC door repairs</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li></ul></div></aside></div></section>"""
+<div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/upvc-window-repairs/">uPVC window repairs</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/window-handle-lock-repair/">Window handles and locks</a></li><li><a href="../services/upvc-door-repairs/">uPVC door repairs</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li><li><a href="../survey-report-window-repairs/">Buying a home? Price up your survey report</a></li></ul></div></aside></div></section>"""
     page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting: window glass units £100–£250, door glass £250–£350, sliding door glass £250–£450, hinge pairs £80–£250. Guide prices, no call-out charge.", body, schema=[crumbs_schema(cr)])
 
 def build_terms():
@@ -2299,7 +2355,7 @@ def build_seo_files():
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
             "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
-            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window and door repair costs from a home survey report]({DOMAIN}/survey-report-window-repairs/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
@@ -2539,6 +2595,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_blocks_of_flats(); build_restrictors(); build_conservatory_repairs(); build_leaks(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_blocks_of_flats(); build_restrictors(); build_conservatory_repairs(); build_leaks(); build_survey_report(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")

@@ -402,7 +402,7 @@ function track(name,params){
   if(window.fbq){if(name==='generate_lead')fbq('track','Lead',params);else if(/phone_click|whatsapp_click|send_design_whatsapp|email_click/.test(name))fbq('track','Contact',{method:name})}
   /* cookieless counts in Vercel Web Analytics (no cookies, no personal data): each action is recorded
      as a virtual page, e.g. /event/call/contact, /event/whatsapp/home, /event/form-error-phone/contact */
-  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',generate_lead:'form-sent',configurator_start:'configurator-start',stayed_30s:'stayed-30s'}[name];
+  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',generate_lead:'form-sent',configurator_start:'configurator-start',stayed_30s:'stayed-30s',survey_estimate:'survey-estimate'}[name];
   if(name==='form_error')vk='form-error-'+String(params.field||'field').replace(/[^a-z0-9]/gi,'');
   if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg});
     /* the same action again when the visit came from a Google ad, e.g. /event/ad-whatsapp/home: a plain count, no cookies, no click id */
