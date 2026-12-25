@@ -883,7 +883,7 @@ def build_design():
     sw = lambda k: "".join(f'<button type="button" class="sw" data-k="{k}" data-v="{v}" title="{n}" aria-label="{n}" style="--c:{v.split(":")[-1]}"{" data-wood" if v.startswith("wood") else ""}><i></i><span>{n}</span></button>' for v, n in CFG_COLOURS)
     body = f'''<section class="wz-hero"><div class="wrap"><h1>Window &amp; Door Configurator</h1><p>Design · Customise · Get a Free Quote</p></div></section>
 <section class="wz-sec"><div class="wrap">
-<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=3" data-rules=\'{json.dumps(rules)}\'>
+<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=4" data-rules=\'{json.dumps(rules)}\'>
  <ol class="wz-steps">{stp}</ol>
  <div class="wz-prog"><span>Step <b class="wz-n">1</b> of 8</span><div class="bar"><i></i></div><span class="pct">13% complete</span></div>
  <div class="wz-grid">

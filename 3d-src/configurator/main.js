@@ -105,7 +105,7 @@ function buildBifold(v){const W=v.w/1000,H=v.h/1000,inward=v.dir==='Inward';
   /* first = the end the panels fold to. A set that folds the other way is the same set in a mirror. */
   const add=(m,right,main)=>{const g=new T.Group();g.scale.x=right?-1:1;g.position.x=right?O.x1-F-.004:O.x0+F+.004;N.add(g);const st={g,L:[],m,main,cars:[]};
     for(let i=0;i<m;i++){const l=leafMesh(leafW,H,mo,mi,v.glass);hinge(l,i%2?-1:1,H,i%2?mi:mo);g.add(l);st.L.push(l)}
-    const last=st.L[m-1];if(main){lever(last,leafW,hw);const k=Math.min(.85,leafW*1.02);tag.scale.set(k,k*.3125,1);tag.position.set(leafW/2,H*.74,0);last.add(tag)}if(m>1)pull(st.L[0],leafW-.034,hw,-1);if(!main&&m>1)pull(last,leafW-.034,hw,-1);
+    const last=st.L[m-1];if(main){lever(last,leafW,hw);const k=Math.min(.85,leafW*1.02);tag.scale.set(k,k*.3125,1);tag.position.set(leafW/2,H*.74,0);last.add(tag)}if(m>1)pull(st.L[0],leafW-.034,hw,inward?1:-1);if(!main&&m>1)pull(last,leafW-.034,hw,inward?1:-1);
     for(let j=2;j<=m;j+=2){const c=new T.Group();bx(.088,.010,.026,steel,0,.0445,0,c);cyl(.007,.03,steel,0,.05,0,c);g.add(c);st.cars.push(c)}
     stacks.push(st)};
   if(v.master){add(v.panels-1,v.master==='Left',false);add(1,v.master==='Right',true)}else add(v.panels,v.fold==='Right',true);
@@ -147,10 +147,11 @@ function winHandle(g,x,y,z,s,mat,flat){const q=new T.Group();q.position.set(x,y,
 const markOp=(g,op)=>g.traverse(o=>{if(o.isMesh)o.userData.op=op});
 const addOp=(g,set,o={})=>{const op={val:0,tgt:0,sp:.75,set,...o};ops.push(op);if(g)markOp(g,op);return op};
 /* one opening casement in the opening o */
-function casement(parent,o,kind,hinge,v,d){const{g,b}=sashMesh(o,v,d,d.S),z=d.D+.020,mat=v.hw;
-  if(kind==='top'){const l=winHandle(g,(b.x0+b.x1)/2,b.y0+d.S*.5+.008,-.020,-1,mat,true),p=onHinge(parent,g,0,b.y1,z);
+/* the handle is always on the room side: that is the front of a set that is turned over to open inwards */
+function casement(parent,o,kind,hinge,v,d){const{g,b}=sashMesh(o,v,d,d.S),z=d.D+.020,mat=v.hw,fz=v.inward?z:-.020,fs=v.inward?1:-1;
+  if(kind==='top'){const l=winHandle(g,(b.x0+b.x1)/2,b.y0+d.S*.5+.008,fz,fs,mat,true),p=onHinge(parent,g,0,b.y1,z);
     addOp(p,k=>{const a=k*.60;p.rotation.x=-a;p.position.y=b.y1-Math.sin(a)*.05;l.rotation.z=Math.PI/2+Math.min(1,k*6)*Math.PI/2});return}
-  const left=hinge==='left',x=left?b.x0:b.x1,hx=left?b.x1-d.S*.5-.008:b.x0+d.S*.5+.008,l=winHandle(g,hx,(b.y0+b.y1)/2,-.020,-1,mat),p=onHinge(parent,g,x,0,z);
+  const left=hinge==='left',x=left?b.x0:b.x1,hx=left?b.x1-d.S*.5-.008:b.x0+d.S*.5+.008,l=winHandle(g,hx,(b.y0+b.y1)/2,fz,fs,mat),p=onHinge(parent,g,x,0,z);
   addOp(p,k=>{const a=k*1.25;p.rotation.y=left?-a:a;p.position.x=x+(left?1:-1)*Math.sin(a)*.06;l.rotation.z=(left?-1:1)*Math.min(1,k*6)*Math.PI/2})}
 /* tilt and turn: built turned over like every inward-opening set, so the room side is +z here */
 function tiltTurn(parent,o,hinge,v,d){const{g,b}=sashMesh(o,v,d,d.S),z=d.D+.020,left=hinge==='left',x=left?b.x0:b.x1,l=winHandle(g,left?b.x1-d.S*.5:b.x0+d.S*.5,(b.y0+b.y1)/2,z,1,v.hw);
@@ -222,7 +223,7 @@ const mBay=(()=>{const t=brick.clone();t.repeat.set(1/.9,1/.9);t.needsUpdate=tru
 function buildOther(v0){
   const W=v0.w/1000,H=v0.h/1000,inward=v0.dir==='Inward',alu=v0.material==='Aluminium',door=v0.product!=='windows',st=v0.style;
   /* sets that open inwards are built turned over, so the two face colours swap */
-  const v={...v0,alu,door,mo:paintMat(inward?v0.inn:v0.out),mi:paintMat(inward?v0.out:v0.inn),hw:handleMat(v0.handleName)};
+  const v={...v0,alu,door,inward,mo:paintMat(inward?v0.inn:v0.out),mi:paintMat(inward?v0.out:v0.inn),hw:handleMat(v0.handleName)};
   const d=dims(alu,v0.product==='french'),yb=door?0:.42,m=door?.34:clamp(W*.2,.18,.34);let reach=.9,depth=.0;
   if(st==='Bay Window'&&!door){v.mo=paintMat(v0.out);v.mi=paintMat(v0.inn);depth=bay(v,W,H,yb,d);reach=depth+.45;VW={reach:depth+.35,out:1,yb,m};surround(W,H,yb,m,Math.max(1.15,depth+.65));pose();return}
   const g=new T.Group();g.position.set(-W/2,yb,0);N.add(g);let D=d.D;
