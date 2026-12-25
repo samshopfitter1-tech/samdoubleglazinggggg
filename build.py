@@ -276,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=3d-20261225">
+<link rel="stylesheet" href="{R}assets/site.css?v=3d-20261225b">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1051,11 +1051,15 @@ def related_services(s, n=6):
     return ([o for o in same if o["group"] == s["group"]] + [o for o in same if o["group"] != s["group"]])[:n]
 
 V3D_ATTR = 'data-v3d="{R}3d/misted-glass/" data-video="{R}videos/misted-glass-3d.mp4" data-poster="{R}images/misted-glass-3d-poster.webp"'
-def view3d_full(R):
-    """The full 3D explainer (src/3d/misted-glass). It loads when scrolled to; slow phones get the video."""
-    return (f'<h2>Why has my double glazing misted up? See it in 3D</h2><div class="v3d" {V3D_ATTR.replace("{R}", R)}><button type="button" aria-label="Play the 3D view of a misted window">'
-            f'{img(R, "misted-glass-3d-poster", "3D view of a misted double glazed window beside a clear one")}<span>See it in 3D</span></button></div>'
-            '<p class="v3d-note">The edge seal around the glass wears out, damp air gets in and the drying granules inside the spacer bar fill up. The mist is then trapped between the panes, so wiping will not clear it. '
+def view3d_box(R):
+    """The 3D explainer (src/3d/misted-glass) at the top of the misted glass page. The picture shows at once; the 3D starts after the page has loaded. Slow phones get the video."""
+    return (f'<div class="v3d-top"><div class="v3d" {V3D_ATTR.replace("{R}", R)}><button type="button" aria-label="Play the 3D view of a misted window">'
+            f'{img(R, "misted-glass-3d-poster", "3D view of a misted double glazed window beside a clear one", eager=True)}<span>See it in 3D</span></button></div>'
+            '<p class="v3d-note">Why glass mists up, and how we change it without changing the frame.</p></div>')
+def view3d_after(R, s):
+    """Straight after the 3D: his own job photo, then the same story in words."""
+    return (f'<h2 style="margin-top:0">One of our own jobs, before and after</h2><figure class="svc-fig rv">{img(R, s["img"], s["alt"])}</figure>'
+            '<h2>Why has my double glazing misted up?</h2><p>The edge seal around the glass wears out, damp air gets in and the drying granules inside the spacer bar fill up. The mist is then trapped between the panes, so wiping will not clear it. '
             'We unclip the beads, lift out the failed unit and fit a new one made to measure. Your frame stays in place.</p>')
 def view3d_card(R, title="See what happens inside misted glass", text="A short 3D view: why it mists up, how we measure, and how the glass is changed without changing the frame."):
     """Button that opens the same 3D over the page, so the page itself stays light."""
@@ -1134,6 +1138,7 @@ def build_service(s):
         hero_media = f'<div class="{phero_cls(s["img"])}">{img(R, s["img"], s["alt"], eager=True)}</div>'
         if s.get("img_caption"):
             hero_media = f'<div>{hero_media}<p style="font-size:.86rem;color:var(--ink-2);margin-top:.5rem;text-align:center">{esc(s["img_caption"])}</p></div>'
+    if s["slug"] == "misted-glass-replacement": hero_media = view3d_box(R)
     styles_html = panel_styles_section(R) if s.get("panel_styles") else ""
     sofa_html = ""
     if s["slug"] in SOFA_NOTES:
@@ -1147,7 +1152,7 @@ def build_service(s):
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  {repair_estimate(s["slug"], R) or prices_link}{video_html}{view3d_full(R) if s['slug'] == 'misted-glass-replacement' else ''}<h2>{h2_offer}</h2><ul class="ticks">{offer}</ul>
+  {view3d_after(R, s) if s['slug'] == 'misted-glass-replacement' else ''}{repair_estimate(s["slug"], R) or prices_link}{video_html}<h2>{h2_offer}</h2><ul class="ticks">{offer}</ul>
   <h2>{h2_why}</h2><ul class="ticks">{ben}</ul>{view3d_card(R, 'Misted glass? See what has happened') if s['slug'] == 'window-door-repairs' else ''}{fensa_note}{s.get("extra", "")}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}{sofa_html}
   <h2>{h2_faq}</h2>{faq_html(faqs, R)}
@@ -1168,7 +1173,7 @@ def build_service(s):
         schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": "Why double glazing mists up and how the glass is replaced (3D)",
                        "description": "A 3D view of a misted double glazed window: what is inside the glass, how the edge seal fails, how the glass is measured, and how a new sealed unit is fitted in the same frame.",
                        "thumbnailUrl": DOMAIN + "/images/misted-glass-3d-poster.webp", "contentUrl": DOMAIN + "/videos/misted-glass-3d.mp4", "uploadDate": "2026-12-25T20:00:00+00:00", "duration": "PT55S"})
-    page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9", scripts=("view3d.js?v=1",) if s["slug"] in ("misted-glass-replacement", "window-door-repairs") else ())
+    page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9", scripts=("view3d.js?v=2",) if s["slug"] in ("misted-glass-replacement", "window-door-repairs") else ())
 
 def build_areas():
     R = "../"
@@ -1969,7 +1974,7 @@ def build_conservatory_repairs():
                sections, faqs, "Conservatory repair questions", ("Get a price from photos", "Send your postcode, one photo of the whole side and one of the pane or door."),
                [("Misted glass replacement", "services/misted-glass-replacement/"), ("French and patio door repair", "services/patio-door-repair/"), ("Toughened and safety glass", "services/toughened-safety-glass/"), ("New conservatories", "services/conservatories/")],
                "Conservatory Glass Replacement & Door Repairs London", "Misted or broken conservatory glass replaced, and doors and windows repaired, across London. Frames kept. Guide prices online. Call 07399 331633.",
-               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes", scripts=("view3d.js?v=1",))
+               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes", scripts=("view3d.js?v=2",))
 
 def build_leaks():
     """Rain coming in at a window or door. Honest about leaks that are not the window."""
@@ -2114,7 +2119,7 @@ def build_price_index():
                [("Repair price list", "repair-prices/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("What affects the cost of misted glass", "blog/misted-glass-replacement-cost-london/"), ("Survey report repairs", "survey-report-window-repairs/")],
                "Misted Glass Replacement Prices: Real Jobs | London", desc,
                "Misted and broken window glass replacement", "Window glass replacement", "ba-misted-glass-5-after",
-               second='<a class="btn btn-primary" href="#prices">See the prices</a>', scripts=("view3d.js?v=1",))
+               second='<a class="btn btn-primary" href="#prices">See the prices</a>', scripts=("view3d.js?v=2",))
 
 def build_reviews():
     R = "../"

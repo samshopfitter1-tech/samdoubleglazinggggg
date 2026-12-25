@@ -25,6 +25,9 @@ boxes.forEach(function(box){
   function go(){if(f||box.classList.contains('on'))return;if(ok3d())f=three(box,true);else video(box,true)}
   b.addEventListener('click',go);
   if(!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.35){if(!f&&!calm&&ok3d())go();else if(f)tell(f,'play')}else if(f&&!e.isIntersecting)tell(f,'pause')})},{threshold:[0,.4]}).observe(box);
+  function watch(){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.35){if(!f&&!calm&&ok3d())go();else if(f)tell(f,'play')}else if(f&&!e.isIntersecting)tell(f,'pause')})},{threshold:[0,.4]}).observe(box)}
+  // wait until the page itself has finished loading
+  function later(){setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(watch,{timeout:2500});else watch()},900)}
+  if(document.readyState==='complete')later();else window.addEventListener('load',later);
 });
 })();
