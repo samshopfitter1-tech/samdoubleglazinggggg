@@ -276,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=fixes-20261225b">
+<link rel="stylesheet" href="{R}assets/site.css?v=3d-20261225">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1050,6 +1050,18 @@ def related_services(s, n=6):
     same = [o for o in SERVICES if o is not s and o["slug"] != "patio-door-repair" and need_for(o) == glass]
     return ([o for o in same if o["group"] == s["group"]] + [o for o in same if o["group"] != s["group"]])[:n]
 
+V3D_ATTR = 'data-v3d="{R}3d/misted-glass/" data-video="{R}videos/misted-glass-3d.mp4" data-poster="{R}images/misted-glass-3d-poster.webp"'
+def view3d_full(R):
+    """The full 3D explainer (src/3d/misted-glass). It loads when scrolled to; slow phones get the video."""
+    return (f'<h2>Why has my double glazing misted up? See it in 3D</h2><div class="v3d" {V3D_ATTR.replace("{R}", R)}><button type="button" aria-label="Play the 3D view of a misted window">'
+            f'{img(R, "misted-glass-3d-poster", "3D view of a misted double glazed window beside a clear one")}<span>See it in 3D</span></button></div>'
+            '<p class="v3d-note">The edge seal around the glass wears out, damp air gets in and the drying granules inside the spacer bar fill up. The mist is then trapped between the panes, so wiping will not clear it. '
+            'We unclip the beads, lift out the failed unit and fit a new one made to measure. Your frame stays in place.</p>')
+def view3d_card(R, title="See what happens inside misted glass", text="A short 3D view: why it mists up, how we measure, and how the glass is changed without changing the frame."):
+    """Button that opens the same 3D over the page, so the page itself stays light."""
+    return (f'<div class="v3d-card rv">{img(R, "misted-glass-3d-poster", "3D view of a misted double glazed window beside a clear one")}<div><h3>{title}</h3><p>{text}</p>'
+            f'<button type="button" class="btn btn-light" data-dialog {V3D_ATTR.replace("{R}", R)}>See it in 3D</button></div></div>')
+
 def build_service(s):
     path = f"services/{s['slug']}/"
     R = "../../"
@@ -1135,8 +1147,8 @@ def build_service(s):
 </div></section>
 <section><div class="wrap two">
  <div class="prose">
-  {repair_estimate(s["slug"], R) or prices_link}{video_html}<h2>{h2_offer}</h2><ul class="ticks">{offer}</ul>
-  <h2>{h2_why}</h2><ul class="ticks">{ben}</ul>{fensa_note}{s.get("extra", "")}
+  {repair_estimate(s["slug"], R) or prices_link}{video_html}{view3d_full(R) if s['slug'] == 'misted-glass-replacement' else ''}<h2>{h2_offer}</h2><ul class="ticks">{offer}</ul>
+  <h2>{h2_why}</h2><ul class="ticks">{ben}</ul>{view3d_card(R, 'Misted glass? See what has happened') if s['slug'] == 'window-door-repairs' else ''}{fensa_note}{s.get("extra", "")}
   {energy_block() if s.get("energy") else ""}{before_after(R, s["slug"], "Before &amp; After", wrap=False)}{glass_reviews}{emerg}{sofa_html}
   <h2>{h2_faq}</h2>{faq_html(faqs, R)}
  </div>
@@ -1152,7 +1164,11 @@ def build_service(s):
         schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["caption"],
                        "thumbnailUrl": DOMAIN + "/images/" + v["poster"] + ".webp", "contentUrl": DOMAIN + "/" + v["src"],
                        "uploadDate": "2026-12-20", "duration": v.get("duration", "PT13S")})
-    page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9")
+    if s["slug"] == "misted-glass-replacement":
+        schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": "Why double glazing mists up and how the glass is replaced (3D)",
+                       "description": "A 3D view of a misted double glazed window: what is inside the glass, how the edge seal fails, how the glass is measured, and how a new sealed unit is fitted in the same frame.",
+                       "thumbnailUrl": DOMAIN + "/images/misted-glass-3d-poster.webp", "contentUrl": DOMAIN + "/videos/misted-glass-3d.mp4", "uploadDate": "2026-12-25T20:00:00+00:00", "duration": "PT55S"})
+    page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9", scripts=("view3d.js?v=1",) if s["slug"] in ("misted-glass-replacement", "window-door-repairs") else ())
 
 def build_areas():
     R = "../"
@@ -1944,7 +1960,7 @@ def build_conservatory_repairs():
 <section class="tint"><div class="wrap"><div class="law-box"><p class="kicker">Before you message us</p><h2>We do not repair conservatory roofs</h2>
  <p>Water dripping from the ceiling, slipped roof panels and blocked gutters need a conservatory roof company. If water is coming in <b>beside a window or door</b>, that may be one for us. See <a href="{R}leaking-window-door-repair/">leaking windows and doors</a>.</p></div></div></section>
 <section><div class="wrap">{_head("Photos", "What to send us for a price")}{_steps([("The whole side", "Stand back so we can see every pane and door on that side."), ("The problem pane", "A close-up, with a tape measure across it if you have one."), ("The corner of the glass", "Look for a small etched stamp. It tells us if the glass is toughened."), ("Your postcode", "Add it to the message, and we will come back with a price or a question.")])}</div></section>
-<section class="ba-sec"><div class="wrap"><div class="ctitle"><h2>Misted glass we have replaced</h2><p>Real jobs, photographed before and after. Tap a photo to enlarge it.</p></div>{ba_cards(R, [x for x in ba_items() if x["b"] in ("ba-misted-glass-4-before", "ba-misted-glass-6-before")])}</div></section>"""
+<section class="ba-sec"><div class="wrap"><div class="ctitle"><h2>Misted glass we have replaced</h2><p>Real jobs, photographed before and after. Tap a photo to enlarge it.</p></div>{ba_cards(R, [x for x in ba_items() if x["b"] in ("ba-misted-glass-4-before", "ba-misted-glass-6-before")])}{view3d_card(R, "See how one pane is changed", "A short 3D view of a window. Conservatory glass is changed the same way: new glass, same frame.")}</div></section>"""
     topic_page("conservatory-glass-door-repairs/", "Conservatory repairs", "Conservatory glass, window and door repairs in London", "Misted or broken panes from £100 fitted. Your frames stay.",
                "Most tired conservatories do not need replacing. We change the glass, put the doors and windows right, and leave the frame where it is.",
                "Hi Sam, I need a repair in my conservatory.\nPostcode: ____\nProblem: misted glass / broken glass / door / window\nNumber of panes: ____\nI'll attach photos.",
@@ -1953,7 +1969,7 @@ def build_conservatory_repairs():
                sections, faqs, "Conservatory repair questions", ("Get a price from photos", "Send your postcode, one photo of the whole side and one of the pane or door."),
                [("Misted glass replacement", "services/misted-glass-replacement/"), ("French and patio door repair", "services/patio-door-repair/"), ("Toughened and safety glass", "services/toughened-safety-glass/"), ("New conservatories", "services/conservatories/")],
                "Conservatory Glass Replacement & Door Repairs London", "Misted or broken conservatory glass replaced, and doors and windows repaired, across London. Frames kept. Guide prices online. Call 07399 331633.",
-               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes")
+               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes", scripts=("view3d.js?v=1",))
 
 def build_leaks():
     """Rain coming in at a window or door. Honest about leaks that are not the window."""
@@ -2083,7 +2099,7 @@ def build_price_index():
  <p class="care-note">Sizes are rounded to the nearest 50 mm. We show a size only where we have one.</p></div></section>
 <section class="tint"><div class="wrap">{_head("Two or more panels", "Jobs with several glass panels")}{_table(heads, rows(many))}</div></section>
 <section class="ba-sec"><div class="wrap"><div class="ctitle"><h2>What the change looks like</h2><p>Our own misted glass jobs. The frames stayed and only the glass was changed. Tap a photo to enlarge it.</p></div>{ba_cards(R, [x for x in ba_items() if x["b"] in ("ba-misted-glass-4-before", "ba-misted-glass-6-before")])}
- <p class="care-note">These photos show our work. They are not matched to a price in the lists above.</p></div></section>
+ <p class="care-note">These photos show our work. They are not matched to a price in the lists above.</p>{view3d_card(R, "See what the price pays for", "A short 3D view: how we measure, take out the old glass and fit the new unit in your frame.")}</div></section>
 <section class="tint"><div class="wrap">{_head("Your price", "Why two windows can cost different amounts")}{_cards(why)}
  <p class="care-note">For our normal prices, including hinges, handles and locks, see the <a href="{R}repair-prices/">repair price list</a>.</p></div></section>
 <section><div class="wrap">{_head("Doors", "Three door glass jobs", "Door glass is usually toughened safety glass, so we keep it out of the window figures.")}{_table(["What we replaced", "Area", "When", "Total paid"], [(j["work"], j["area"], mon(j["when"]), f'<b>{gbp(j["total"])}</b>') for j in sorted(D["doors"], key=lambda x: x["when"], reverse=True)])}</div></section>
@@ -2098,7 +2114,7 @@ def build_price_index():
                [("Repair price list", "repair-prices/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("What affects the cost of misted glass", "blog/misted-glass-replacement-cost-london/"), ("Survey report repairs", "survey-report-window-repairs/")],
                "Misted Glass Replacement Prices: Real Jobs | London", desc,
                "Misted and broken window glass replacement", "Window glass replacement", "ba-misted-glass-5-after",
-               second='<a class="btn btn-primary" href="#prices">See the prices</a>')
+               second='<a class="btn btn-primary" href="#prices">See the prices</a>', scripts=("view3d.js?v=1",))
 
 def build_reviews():
     R = "../"

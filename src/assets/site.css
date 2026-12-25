@@ -1583,3 +1583,22 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 
 /* glass price index */
 .pi-size{color:var(--ink-2);font-weight:400;font-size:.92rem}.pi-hero>*{display:grid!important;grid-template-columns:1fr!important;margin:0}.pi-hero .bacard{margin:0;width:100%;max-width:none}
+/* 3D misted glass explainer */
+.v3d{position:relative;margin:1rem 0 .8rem;height:min(82svh,660px);border-radius:16px;overflow:hidden;background:#04213f}
+.v3d>button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.v3d>button img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.v3d>button span{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--navy);font-weight:700;font-size:1rem;padding:.8rem 1.4rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.v3d.load>button span{opacity:.75}
+.v3d iframe,.v3d video,.v3d-in iframe,.v3d-in video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#04213f}
+.v3d iframe{opacity:0;transition:opacity .4s}.v3d.on iframe{opacity:1}.v3d.on>button{display:none}
+.v3d video,.v3d-in video{object-fit:contain}
+.v3d-note{font-size:.95rem;color:var(--ink-2);margin:0 0 2rem}
+.v3d-card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:1.2rem;align-items:center;margin:1.6rem 0 2rem;padding:1rem;border-radius:16px;background:var(--navy);color:#fff}
+.v3d-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:10px;display:block}
+.v3d-card h3{color:#fff;margin:0 0 .35rem;font-size:1.2rem}.v3d-card p{margin:0 0 .9rem;color:#dbe5f0}
+.v3d-dlg{width:min(1100px,100vw);height:min(860px,100dvh);max-width:100vw;max-height:100dvh;margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;background:#04213f}
+.v3d-dlg::backdrop{background:rgba(8,16,22,.8)}
+.v3d-in{position:absolute;inset:0}
+.v3d-x{position:absolute;z-index:3;right:.7rem;top:.7rem;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.15rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@media(max-width:1100px){.v3d-dlg{border-radius:0;width:100vw;height:100dvh}}
+@media(max-width:560px){.v3d-card{grid-template-columns:minmax(0,1fr)}.v3d{margin-inline:calc(var(--gut)*-1);border-radius:0;height:min(74svh,600px)}}
