@@ -22,7 +22,7 @@ SERVICES = [
     "title": "uPVC Windows London | Sam Double Glazing Ltd",
     "desc": "Made-to-measure uPVC windows supplied and fitted across London. Warmer, quieter, more secure homes. Free quotes — call or WhatsApp 07399 331633.",
     "intro": "Made-to-measure uPVC double glazed windows, supplied and fitted by us across London — warmer, quieter and more secure rooms with no painting ever again.",
-    "offer": ["Casement and <a href=\"{R}services/tilt-and-turn-windows/\">tilt & turn windows</a>", "Replacement of single glazing or old double glazing", "White, anthracite grey, black and woodgrain (golden oak, rosewood) finishes", "Clear or obscure (frosted) glass", "Multi-point locking and child-safe restrictors", "Removal of your old windows and tidy making-good"],
+    "offer": ["Casement and <a href=\"{R}services/tilt-and-turn-windows/\">tilt & turn windows</a>", "Replacement of single glazing or old double glazing", "White, anthracite grey, black and woodgrain (golden oak, rosewood) finishes", "Clear or obscure (frosted) glass", "Multi-point locking and child-safe restrictors", "<a href=\"{R}trickle-vent-fitting/\">Trickle vents</a> for fresh air with the window shut", "Removal of your old windows and tidy making-good"],
     "benefits": ["Rooms stay warmer and lose less heat", "Less outside noise from traffic and neighbours", "Better security with multi-point locking", "No painting — just wipe the frames clean"],
     "energy": True,
     "faqs": [
@@ -460,7 +460,7 @@ SERVICES = [
     "title": "Draughty Windows & Door Seal Replacement London | Sam Double Glazing Ltd",
     "desc": "Draughty uPVC and aluminium windows and doors fixed across London: worn rubber seals replaced, hinges and locks adjusted so they close tight. Free quotes: 07399 331633.",
     "intro": "Feeling a draught or hearing wind whistle through a closed window or door? The rubber seals have usually flattened or shrunk with age, or the window no longer pulls tight against the frame. We replace the seals and adjust the hinges and locks so it closes firmly again.",
-    "offer": ["Flattened, shrunk or missing rubber seals replaced", "Hinges and locking points adjusted so the window pulls in tight", "Dropped doors realigned to close the gap", "Brush seals replaced on sliding doors", "Failed sealant around the frame renewed", "Trickle vents and letterboxes checked"],
+    "offer": ["Flattened, shrunk or missing rubber seals replaced", "Hinges and locking points adjusted so the window pulls in tight", "Dropped doors realigned to close the gap", "Brush seals replaced on sliding doors", "Failed sealant around the frame renewed", "Letterboxes checked, and <a href=\"{R}trickle-vent-fitting/\">trickle vents fitted</a> if the room needs more air"],
     "benefits": ["A warmer, quieter room without new windows", "Lower heat loss in winter", "Helps stop condensation and damp around the frame", "Usually done in one visit"],
     "faqs": [
       ("Do draughty windows mean I need new windows?", "Not usually. If the frames are sound, new seals and an adjustment cure most draughts for a fraction of the price of new windows. If a frame is warped or damaged we will tell you honestly."),
@@ -618,7 +618,7 @@ POSTS = [
 <h2>Inside, outside or in between?</h2>
 <p>First, check where the condensation is. Our guide to <a href="{R}blog/condensation-on-windows-inside-outside-between/">condensation on windows</a> covers each one in more detail.</p>
 <ul>
-<li><strong>On the inside of the glass (room side):</strong> this is normal condensation from cooking, showers, drying clothes and breathing. Better ventilation — opening trickle vents, using extractor fans — usually sorts it out.</li>
+<li><strong>On the inside of the glass (room side):</strong> this is normal condensation from cooking, showers, drying clothes and breathing. Better ventilation, such as opening <a href="{R}trickle-vent-fitting/">trickle vents</a> and using extractor fans, usually sorts it out.</li>
 <li><strong>On the outside of the glass:</strong> on cool mornings this can actually be a good sign. It means your glazing is keeping the heat inside, so the outer pane stays cold.</li>
 <li><strong>Between the panes:</strong> this means the sealed unit has failed. This is the one that needs fixing.</li>
 </ul>
@@ -988,7 +988,7 @@ POSTS += [
 <h2>Water on the inside of the glass</h2>
 <p>Cooking, showers, drying clothes and breathing all put moisture into the air. At night the glass gets cold and the moisture settles on it, so it is worst first thing in the morning. These are everyday things and hard to avoid, so the aim is to let the damp air out.</p>
 <ul>
-<li>Keep trickle vents open. They are the small slots at the top of many window frames.</li>
+<li>Keep trickle vents open. They are the small slots at the top of many window frames. If your windows have none, we can often <a href="{R}trickle-vent-fitting/">fit trickle vents to the existing frames</a>.</li>
 <li>Run the extractor fan while you cook or bathe, and for a while after.</li>
 <li>Keep kitchen and bathroom doors shut while they are steamy.</li>
 <li>Dry clothes outside if you can, or in one room with the window open and the door closed.</li>

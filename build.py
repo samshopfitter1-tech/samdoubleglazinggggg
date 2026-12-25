@@ -203,7 +203,7 @@ LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repair
 
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
-    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Care homes", "care-home-window-repairs/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
+    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Care homes", "care-home-window-repairs/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
     soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
@@ -940,7 +940,7 @@ def build_services():
     secs = ""
     for g, items in groups.items():
         gid = g.lower().split()[0]
-        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a><a href="{R}care-home-window-repairs/"><span class="sli">{ic("shield")}</span><span><b>Window Repairs for Care Homes</b><small>Restrictors, hinges, handles, locks and glass</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
+        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a><a href="{R}care-home-window-repairs/"><span class="sli">{ic("shield")}</span><span><b>Window Repairs for Care Homes</b><small>Restrictors, hinges, handles, locks and glass</small></span>{ic("arrow")}</a><a href="{R}trickle-vent-fitting/"><span class="sli">{ic("window")}</span><span><b>Trickle Vent Fitting</b><small>Fresh air vents added to the windows you already have</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Services", "services/")])}
  <h1>Our services</h1><p class="lead">uPVC and aluminium windows, doors, conservatories, roof lanterns, glass replacement and repairs — supplied, installed and repaired across London.</p></div></section>
 <section><div class="wrap"><div class="slists">{secs}</div></div></section>
@@ -1607,6 +1607,7 @@ def build_landlords():
    <li><a href="{R}services/misted-glass-replacement/">Misted glass units</a> replaced in the existing frame</li>
    <li><a href="{R}services/emergency-glass-replacement/">Broken glass</a>: same-day board-up, standard units usually fitted next day</li>
    <li><a href="{R}services/window-door-repairs/">Hinges, handles, locks and dropped doors</a></li>
+   <li><a href="{R}trickle-vent-fitting/">Trickle vents</a> added where a room has condensation</li>
    <li><a href="{R}services/new-windows-doors/">New windows and doors</a> when a repair is not worth it</li>
   </ul>
   <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>. We also look after <a href="{R}care-home-window-repairs/">care home windows and restrictors</a>.</p>
