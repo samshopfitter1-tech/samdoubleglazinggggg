@@ -145,6 +145,10 @@ def wa_text(path):
     tail = " My postcode is ____. I’ll attach a photo."
     slug = path.strip("/").split("/")[-1]
     if "cat-flap" in slug: return "Hi Sam, I’d like a cat flap fitted in glass." + tail
+    if "block-management" in slug: return "Hi Sam, we manage a block of flats and need a window or door repair. The block postcode is ____. I’ll attach a photo."
+    if "restrictor" in slug: return "Hi Sam, I’d like window restrictors fitted. Number of windows: ____." + tail
+    if "conservatory-glass" in slug: return "Hi Sam, I need a repair in my conservatory. The problem is ____." + tail
+    if "leaking" in slug: return "Hi Sam, water is coming in at my window / door." + tail
     if "awaabs" in slug: return "Hi Sam, I’m a landlord or letting agent with a damp or condensation report. The property postcode is ____. I’ll attach photos of the windows."
     if "landlords" in slug: return "Hi Sam, I’m a landlord or letting agent with a repair. The property postcode is ____. I’ll attach a photo."
     if "misted" in slug or "condensation" in slug: return "Hi Sam, my double glazing is misted. Number of panes: ____." + tail
@@ -204,7 +208,7 @@ LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repair
 
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
-    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Care homes", "care-home-window-repairs/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
+    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Care homes", "care-home-window-repairs/"), ("Window restrictors", "window-restrictor-fitting/"), ("Conservatory repairs", "conservatory-glass-door-repairs/"), ("Leaking windows &amp; doors", "leaking-window-door-repair/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
     soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
@@ -941,7 +945,7 @@ def build_services():
     secs = ""
     for g, items in groups.items():
         gid = g.lower().split()[0]
-        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a><a href="{R}care-home-window-repairs/"><span class="sli">{ic("shield")}</span><span><b>Window Repairs for Care Homes</b><small>Restrictors, hinges, handles, locks and glass</small></span>{ic("arrow")}</a><a href="{R}trickle-vent-fitting/"><span class="sli">{ic("window")}</span><span><b>Trickle Vent Fitting</b><small>Fresh air vents added to the windows you already have</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
+        secs += f'''<div class="slist rv" id="{gid}"><h2>{g}</h2>''' + "".join(f'<a href="{R}services/{x["slug"]}/"><span class="sli">{ic(x["icon"])}</span><span><b>{esc(x["name"])}</b><small>{esc(x["tag"])}</small></span>{ic("arrow")}</a>' for x in items) + (f'<a href="{R}sofa-wont-fit-through-door/"><span class="sli">{ic("window")}</span><span><b>Sofa Won\'t Fit Through the Door?</b><small>Window glass removed for the delivery, then refitted</small></span>{ic("arrow")}</a><a href="{R}conservatory-glass-door-repairs/"><span class="sli">{ic("home")}</span><span><b>Conservatory Glass &amp; Door Repairs</b><small>Misted panes, broken glass and doors that won\'t lock</small></span>{ic("arrow")}</a><a href="{R}leaking-window-door-repair/"><span class="sli">{ic("alert")}</span><span><b>Leaking Window &amp; Door Repair</b><small>Find where the rain gets in, and fix that part</small></span>{ic("arrow")}</a><a href="{R}window-restrictor-fitting/"><span class="sli">{ic("key")}</span><span><b>Window Restrictor Fitting</b><small>Child safety for upstairs windows</small></span>{ic("arrow")}</a><a href="{R}block-management-window-repairs/"><span class="sli">{ic("users")}</span><span><b>Repairs for Blocks of Flats</b><small>For block managers, freeholders and residents\' companies</small></span>{ic("arrow")}</a><a href="{R}care-home-window-repairs/"><span class="sli">{ic("shield")}</span><span><b>Window Repairs for Care Homes</b><small>Restrictors, hinges, handles, locks and glass</small></span>{ic("arrow")}</a><a href="{R}trickle-vent-fitting/"><span class="sli">{ic("window")}</span><span><b>Trickle Vent Fitting</b><small>Fresh air vents added to the windows you already have</small></span>{ic("arrow")}</a>' if g == "Glass & repairs" else "") + "</div>"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Services", "services/")])}
  <h1>Our services</h1><p class="lead">uPVC and aluminium windows, doors, conservatories, roof lanterns, glass replacement and repairs — supplied, installed and repaired across London.</p></div></section>
 <section><div class="wrap"><div class="slists">{secs}</div></div></section>
@@ -1609,10 +1613,11 @@ def build_landlords():
    <li><a href="{R}services/emergency-glass-replacement/">Broken glass</a>: same-day board-up, standard units usually fitted next day</li>
    <li><a href="{R}services/window-door-repairs/">Hinges, handles, locks and dropped doors</a></li>
    <li><a href="{R}trickle-vent-fitting/">Trickle vents</a> added where a room has condensation</li>
+   <li><a href="{R}window-restrictor-fitting/">Window restrictors</a> for upstairs rooms and flats</li>
    <li><a href="{R}awaabs-law-letting-agents/">Damp and mould reports</a>: we check the windows and send you our findings</li>
    <li><a href="{R}services/new-windows-doors/">New windows and doors</a> when a repair is not worth it</li>
   </ul>
-  <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>. We also look after <a href="{R}care-home-window-repairs/">care home windows and restrictors</a>.</p>
+  <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>. We also look after <a href="{R}care-home-window-repairs/">care home windows and restrictors</a>, and <a href="{R}block-management-window-repairs/">blocks of flats</a>.</p>
   <h2>Window and door repair questions from landlords and agents</h2>{faq_html(faqs, R)}
  </div>
  <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo, the tenant's contact details, your work order number and your approval limit. We ask you before any work above that limit.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
@@ -1670,7 +1675,7 @@ def build_care_homes():
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Example report</p><h2>What you get after a visit</h2></div></div>
  <div class="care-report"><p class="care-tag">Example only, not a real home</p><table><thead><tr><th scope="col">Window</th><th scope="col">Opens to</th><th scope="col">What we found</th><th scope="col">What we suggest</th></tr></thead><tbody>{row_h}</tbody></table></div>
  <p class="care-note">Your report also has a price beside each repair and photos of the windows that need work. It covers the windows we checked on the day. It is not a risk assessment or a compliance certificate.</p></div></section>
-<section><div class="wrap two"><div class="prose"><h2>Other window and door repairs</h2><p>Once we are on site we can look at the rest of your list too.</p>
+<section><div class="wrap two"><div class="prose"><h2>Other window and door repairs</h2><p>Once we are on site we can look at the rest of your list too. For homes and flats, see <a href="{R}window-restrictor-fitting/">window restrictor fitting</a>.</p>
  <ul class="ticks"><li><a href="{R}services/window-hinge-repair/">Hinges</a> that have dropped or will not hold the window</li><li><a href="{R}services/window-handle-lock-repair/">Window handles and locks</a> that are broken, loose or missing a key</li><li><a href="{R}services/draughty-window-seal-replacement/">Draughty windows</a> and worn seals</li><li><a href="{R}services/misted-glass-replacement/">Misted glass units</a> replaced in the existing frame</li><li><a href="{R}services/emergency-glass-replacement/">Broken glass</a> made safe and replaced</li><li><a href="{R}services/toughened-safety-glass/">Toughened safety glass</a> for doors and low windows</li><li><a href="{R}services/upvc-door-repairs/">uPVC doors</a> that stick, drop or will not lock</li></ul>
  <h2>Questions from care homes</h2>{faq_html(faqs, R)}</div>
  <aside class="side"><div class="box navy"><h3>Send us your list</h3><p>WhatsApp or email the home's postcode, photos and what needs doing. One repair is fine.</p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
@@ -1803,6 +1808,183 @@ def build_awaabs_law():
     page(path, "Awaab's Law for Letting Agents: Damp & Window Checks", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
          {"@context": "https://schema.org", "@type": "Service", "name": "Window and condensation checks for letting agents", "serviceType": "Window inspection and repair", "description": desc,
           "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="ba-misted-glass-6-before", priority="0.8", scripts=("damp-planner.js",))
+
+def topic_page(path, crumb, h1, line, lead, wa_msg, points, hero, sections, faqs, faq_title, ask, related, title, desc, service, stype, og, parent=None):
+    """Shared frame for the topic pages below (blocks of flats, restrictors, conservatory repairs, leaks)."""
+    from urllib.parse import quote
+    R = "../"
+    cr = [("Home", ""), parent or ("Services", "services/"), (crumb, path)]
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote(wa_msg)
+    speed = "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in points)
+    rel = "".join(f'<p><a class="link" href="{R}{p}">{n}</a></p>' for n, p in related)
+    body = f"""<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}<h1>{h1}</h1>
+  <p class="price-line">{line}</p>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
+  <ul class="speed">{speed}</ul>
+  <p class="lead">{lead}</p></div>
+ <div>{hero}</div>
+</div></section>
+{sections}
+<section><div class="wrap two"><div class="prose"><h2 style="margin-top:0">{faq_title}</h2>{faq_html(faqs, R)}</div>
+ <aside class="side"><div class="box navy"><h3>{ask[0]}</h3><p>{ask[1]}</p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
+ <div class="box"><h3>Related pages</h3>{rel}</div>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div></aside></div></section>
+{cta_band(R)}"""
+    page(path, title, desc, body, schema=[crumbs_schema(cr), faq_schema(faqs, R),
+         {"@context": "https://schema.org", "@type": "Service", "name": service, "serviceType": stype, "description": desc,
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og=og, priority="0.8")
+
+def _cards(items): return '<ul class="care-cards">' + "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in items) + "</ul>"
+def _steps(items): return '<ol class="steps">' + "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in items) + "</ol>"
+def _table(heads, rows):
+    """Table that turns into cards on a phone (data-l is the label shown there)."""
+    return ('<div class="care-report"><table><thead><tr>' + "".join(f'<th scope="col">{h}</th>' for h in heads) + "</tr></thead><tbody>"
+            + "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f'<td data-l="{h}">{c}</td>' for h, c in zip(heads[1:], r[1:])) + "</tr>" for r in rows) + "</tbody></table></div>")
+def _head(kicker, h2, lead=""): return f'<div class="head"><div><p class="kicker">{kicker}</p><h2>{h2}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div></div>'
+def _hero_img(R, name, alt, cap): return f'<div class="vent-pic">{img(R, name, alt, eager=True)}</div><p class="sofa-cap">{cap}</p>'
+
+def build_blocks_of_flats():
+    """Block managers, freeholders and residents' companies. No insurance amount, no fire door or compliance claims."""
+    R = "../"
+    jobs = [("Stairwell and landing windows", "Hinges, handles, locks and seals on windows nobody looks after until they stop closing."),
+            ("Broken or misted glass", "In shared areas or inside a flat. We can board up the same day and change the unit in the existing frame."),
+            ("Windows in several flats", "Send one list. We visit the flats together where we can and price each one on its own line."),
+            ("uPVC and French doors", "Dropped doors, worn hinges and locks that will not catch on uPVC doors, plus new glass in most doors.")]
+    steps = [("Send the job", "The block address, flat numbers, photos, your order number and any approval limit."),
+             ("We arrange access", "We contact residents ourselves if you give us their details, or work through your caretaker."),
+             ("One clear quote", "Each window, door or flat has its own price, so you can see what belongs to the building and what belongs to a flat."),
+             ("Photos and invoice", "You get before and after photos for your records, and an invoice to the company you name.")]
+    faqs = [("Who pays for a window repair, the flat owner or the building?", "It depends on the lease. In some blocks the leaseholder looks after the glass and the building looks after the frame. In others one side is responsible for both. Please check the lease before you book. Tell us who is paying for what and we will split the quote and the invoices to match."),
+            ("Can you work on upper floors?", "Often, yes. Many glass units, hinges and handles can be changed from inside the flat. If a window can only be reached from outside, we tell you before you book and show any access cost separately."),
+            ("How fast can you deal with broken glass?", "We can board up the same day and usually measure on the same visit. Standard glass is usually fitted the next day. Toughened glass normally takes 3 to 4 days."),
+            ("Do you charge VAT or a call-out fee?", "Neither. We are not VAT registered, so no VAT is added, and quotes and call-outs are free."),
+            ("Are you insured?", "Yes, we hold public liability insurance. Ask us for the details when you send the job."),
+            ("Can we have an account with monthly payment?", "Ask us. We agree payment terms with you before the first job."),
+            ("Can you replace all the windows in a block?", f'We can quote for <a href="{R}services/new-windows-doors/">new windows and doors</a>. FENSA certification is available through our registered partner when we supply and install them. Tell us how many floors the building has, because taller blocks can need extra approvals before work starts.')]
+    sections = f"""<section class="tint"><div class="wrap">{_head("What we fix", "Jobs we do in blocks of flats")}{_cards(jobs)}
+ <p class="care-note">One handle or one window is fine. You do not need to save up a big job.</p></div></section>
+<section><div class="wrap">{_head("How it works", "From your email to a closed job")}{_steps(steps)}</div></section>
+<section class="tint"><div class="wrap">{_head("Example quote", "Priced line by line", "Managing agents often need to know which cost sits with the service charge and which sits with a flat. This is how we lay it out.")}
+ <div class="care-report"><p class="care-tag">Example layout only, not a real building</p>{_table(["Where", "What we found", "Suggested repair", "Charge to"], [("Stairwell, second floor", "Hinges worn, window will not close", "New pair of hinges", "Building"), ("Flat 6, bedroom", "Misted between the panes", "New glass unit in the same frame", "Flat 6"), ("Flat 9, kitchen", "Handle spins", "New handle", "Flat 9")]).replace('<div class="care-report">', "", 1).rsplit("</div>", 1)[0]}</div>
+ <p class="care-note">Each line on your quote has a price beside it. Typical fitted prices are on our <a href="{R}repair-prices/">repair price guide</a>.</p></div></section>
+<section><div class="wrap two"><div class="prose"><h2 style="margin-top:0">What we leave to other firms</h2>
+ <p>It saves everyone time to say this early. We do not repair:</p><ul><li>fire doors, door closers and entry phone systems</li><li>composite front doors</li><li>sliding door rollers and tracks</li><li>skylights and pitched-roof windows</li></ul>
+ <p>Many flat front doors are fire doors, so please check with your fire risk assessor or a fire door specialist before anyone changes one.</p></div>
+ <aside class="side"><div class="box"><h3>Upstairs windows and children</h3><p style="color:var(--ink-2)">We also fit <a href="{R}window-restrictor-fitting/" style="text-decoration:underline;font-weight:600">window restrictors</a>, so a window opens for air but not wide enough to climb through.</p></div></aside></div></section>"""
+    topic_page("block-management-window-repairs/", "Blocks of flats", "Window and door repairs for blocks of flats in London", "For block managers, freeholders and residents' companies.",
+               "A stairwell window that will not shut, a misted unit in flat 6, a broken pane by the entrance. Send us the list and get one quote back.",
+               "Hi Sam, we manage a block of flats and need a window or door repair.\nBlock address and postcode: ____\nFlat or area: ____\nWhat needs doing: ____\nI'll attach photos.",
+               ["<b>Priced from photos</b>, with no call-out charge", "<b>No VAT added</b>, because we are not VAT registered", "<b>Public liability insured</b>, open 7 days, 7am to 10pm"],
+               _hero_img(R, "ba-toughened-window-after", "New toughened glass unit fitted in an upper-floor aluminium window, with a cable restrictor on the bottom opening", "One of our jobs: new toughened glass in an upper-floor window."),
+               sections, faqs, "Questions from block managers", ("Send us a job", "Block address, photos, your order number and your approval limit. We ask before doing any work above it."),
+               [("Repairs for landlords and agents", "landlords-letting-agents/"), ("Broken glass and board-up", "services/emergency-glass-replacement/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("Repair prices", "repair-prices/")],
+               "Window & Door Repairs for Blocks of Flats in London", "Window, door and glass repairs for block managers and freeholders in London. Priced flat by flat from photos. No VAT, no call-out charge. 07399 331633.",
+               "Window and door repairs for blocks of flats", "Window and door repair", "ba-toughened-window-after", parent=("Landlords and letting agents", "landlords-letting-agents/"))
+
+def build_restrictors():
+    """Window restrictors for homes and rented flats. No price until Sam sets one. DHS facts checked on GOV.UK Dec 2026."""
+    R = "../"
+    dhs = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/the-new-decent-homes-standard-policy-statement"
+    newham = "https://www.newham.gov.uk/keepingchildrensafearoundwindows"
+    places = [("Children's bedrooms", "Above all where a bed, a cot or a toy box sits under the window."), ("Upper-floor flats", "Any window a child could reach that opens over a drop."),
+              ("Landings and stairs", "Low windows at the top of the stairs are easy to forget."), ("Homes with cats", "A small gap lets air in and makes it harder for a cat to get out.")]
+    types = [("Cable with a key", "A short steel cable joins the opening part to the frame. It unlocks with a key for cleaning.", "Rented homes and rooms where the window should stay restricted"),
+             ("Catch with a push release", "A metal arm in the side gap stops the window at a small opening. An adult presses it to open the window fully.", "Bedrooms where you may need the window in an emergency"),
+             ("Locking handle", "Not a restrictor. It keeps the window shut until you turn the key.", "Windows that never need to be open")]
+    steps = [("Count the windows", "Tell us how many, which floor and what they are made of. Send one photo of each type, open and closed."),
+             ("Choose the type", "We suggest what suits the frame, who lives there and whether the window is a way out in a fire."),
+             ("We fit and test", "We fix it to the frame, open the window against it and measure the gap."), ("You try it", "You release and reset it yourself before we go, and keep the keys if it has them.")]
+    faqs = [("How far should a restricted window open?", f'No more than 100 mm, or about 4 inches, is the usual guide where children are around. <a href="{newham}" rel="noopener">Newham Council</a> gives the same figure to parents.'),
+            ("Can you fit them to my existing windows?", "Usually, yes, on uPVC and aluminium windows that open outwards. Some frames are too slim or too worn to hold the screws. Send a photo and we will tell you before you book."),
+            ("What if the window is our fire escape?", "Tell us before we fit anything. A window you might need to climb out of should not depend on finding a key. We would use a type an adult can release quickly by hand, or leave that window alone."),
+            ("Do landlords have to fit window restrictors?", f'The new <a href="{dhs}" rel="noopener">Decent Homes Standard</a> for rented homes in England will ask for child-resistant restrictors on windows with a fall risk. It is due to apply from 2035. Landlords already have to deal with serious hazards today, so a low window over a drop is worth sorting now.'),
+            ("I am a tenant. Can I have them fitted?", "Ask your landlord or agent first, because the fixings go into the frame. We are happy to quote them directly."),
+            ("Will a restrictor stop a burglar?", "It is made to stop falls, not break-ins. Close and lock ground-floor windows when you go out."),
+            ("How much does it cost?", "It depends on the type and how many windows you have. We give you a price from your photos before you book, and there is no call-out charge.")]
+    sections = f"""<section class="tint"><div class="wrap">{_head("Where they help", "Windows worth checking first")}{_cards(places)}
+ <p class="care-note">A restrictor is a back-up. Keep beds and chairs away from windows, and do not leave young children alone in a room with a window open.</p></div></section>
+<section><div class="wrap">{_head("Types", "Which restrictor suits your window?")}{_table(["Type", "How it works", "Good for"], types)}</div></section>
+<section class="tint"><div class="wrap">{_head("Fitting", "What happens when you book")}{_steps(steps)}</div></section>
+<section><div class="wrap two"><div class="prose"><h2 style="margin-top:0">Rented homes: what is changing</h2>
+ <p>The government's new Decent Homes Standard will cover social and private rented homes in England from 2035. It says a window has a fall risk for children when all of these are true:</p>
+ <ul><li>the drop from the inside floor to the outside is more than 600 mm</li><li>the window can open more than 100 mm</li><li>the guarding is less than 1,100 mm above the floor inside</li><li>there is no working restrictor</li></ul>
+ <p>The restrictor also has to be one that an adult can override. You can <a href="{dhs}" rel="noopener">read the policy on GOV.UK</a>. We last checked it in December 2026. This is general information, not legal advice.</p></div>
+ <aside class="side"><div class="box"><h3>Care homes</h3><p style="color:var(--ink-2)">The guidance is different for care settings. See <a href="{R}care-home-window-repairs/" style="text-decoration:underline;font-weight:600">window restrictors for care homes</a>.</p></div></aside></div></section>"""
+    topic_page("window-restrictor-fitting/", "Window restrictors", "Window restrictors fitted in London homes and flats", "Fresh air in, without the window opening wide enough to climb through.",
+               "A window restrictor holds the window at a small gap until an adult releases it. We supply and fit them to the windows you already have.",
+               "Hi Sam, I'd like window restrictors fitted.\nPostcode: ____\nNumber of windows: ____\nWhich floor: ____\nI'll attach photos of the windows open and closed.",
+               ["<b>Fitted to your existing windows</b> if the frames are sound", "<b>Price agreed first</b>, with no call-out charge", "<b>Parts guaranteed for 5 years</b>"],
+               _hero_img(R, "illus-care-home-window-restrictor", "Illustration of a white cable window restrictor with a key lock holding a window open at a small gap in a living room", "Illustration: a cable restrictor with a key."),
+               sections, faqs, "Window restrictor questions", ("Get a price from photos", "Send your postcode, the number of windows and a photo of one open and one closed."),
+               [("Window handles and locks", "services/window-handle-lock-repair/"), ("Repairs for landlords and agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Window hinge repair", "services/window-hinge-repair/")],
+               "Window Restrictor Fitting London | Child Safety", "Window restrictors supplied and fitted to existing windows in London homes, flats and rentals. Price from photos, no call-out charge. Call 07399 331633.",
+               "Window restrictor fitting", "Window restrictor installation", "illus-care-home-window-restrictor")
+
+def build_conservatory_repairs():
+    """Glass, windows and doors in an existing conservatory. Roofs are NOT repaired. Prices are the ones already on /repair-prices/."""
+    R = "../"
+    faults = [("Misted panes", "Cloudy between the two sheets of glass, where you cannot wipe it."), ("Cracked or broken glass", "One pane can be changed on its own. The frame and the rest stay as they are."),
+              ("Doors that drag or won't lock", "French doors drop with age and stop lining up with the locks."), ("Windows that let in a draught", "Worn hinges and flat seals stop the small top openers closing tight.")]
+    prices = [("Window glass unit", "£100 to £250", "Depends on size"), ("Small toughened window unit", "From £140", "For low windows"), ("Toughened glass for a uPVC door, standard size", "£250 to £350", "Each door"),
+              ("Window hinges, one pair", "£80 to £250", "Depends on size"), ("Window handle", "From £60", "Loose, snapped or no key"), ("Door gearbox", "From £190", "If the lock has failed")]
+    faqs = [("Do you repair conservatory roofs?", "No. We do not repair or replace roof panels, polycarbonate sheets, roof glass or gutters, and we do not fix roof leaks. A conservatory roof company is the right call for that. We look after the glass, windows and doors below the roof."),
+            ("Can you change just one pane?", "Yes. We measure that pane, have a new unit made and fit it in the same frame."),
+            ("Will the new pane match the others?", "We match clear or patterned glass as closely as we can. Older panes can have a slightly different tint, so tell us if they all sit side by side and you want them to look the same."),
+            ("Does conservatory glass have to be toughened?", f'Glass in doors, beside doors and close to the floor has to be safety glass. Many conservatories have a lot of it. We check each opening when we measure. Read more about <a href="{R}services/toughened-safety-glass/">toughened and safety glass</a>.'),
+            ("How long does it take?", "Once we have measured, standard units are usually quick. Toughened glass normally takes 3 to 4 days to make. Most fitting is done in one visit."),
+            ("Do I need to move anything?", "Please clear about a metre in front of the glass and take down any blinds fixed to that frame before we arrive."),
+            ("Is it worth repairing an old conservatory?", f'If the frames are straight and solid, new glass, hinges and seals usually make sense. If the frames or the roof have failed, we will say so. We also build <a href="{R}services/conservatories/">new conservatories</a>.')]
+    sections = f"""<section class="tint"><div class="wrap">{_head("What we fix", "Common conservatory faults")}{_cards(faults)}</div></section>
+<section><div class="wrap">{_head("Guide prices", "What it costs, fitted", "These are the same guide prices we use for any window or door. The final price depends on size, glass type, access and your location.")}
+ {_table(["Repair", "Price", "Notes"], prices)}
+ <p class="care-note">No VAT is added and there is no call-out charge. See the full <a href="{R}repair-prices/">repair price guide</a>. Got several misted panes? Send them all in one message and we will price them together.</p></div></section>
+<section class="tint"><div class="wrap"><div class="law-box"><p class="kicker">Before you message us</p><h2>We do not repair conservatory roofs</h2>
+ <p>Water dripping from the ceiling, slipped roof panels and blocked gutters need a conservatory roof company. If water is coming in <b>beside a window or door</b>, that may be one for us. See <a href="{R}leaking-window-door-repair/">leaking windows and doors</a>.</p></div></div></section>
+<section><div class="wrap">{_head("Photos", "What to send us for a price")}{_steps([("The whole side", "Stand back so we can see every pane and door on that side."), ("The problem pane", "A close-up, with a tape measure across it if you have one."), ("The corner of the glass", "Look for a small etched stamp. It tells us if the glass is toughened."), ("Your postcode", "Add it to the message, and we will come back with a price or a question.")])}</div></section>
+{before_after(R, "misted-glass-replacement", "Misted glass we have replaced", limit=2)}"""
+    topic_page("conservatory-glass-door-repairs/", "Conservatory repairs", "Conservatory glass, window and door repairs in London", "Misted or broken panes from £100 fitted. Your frames stay.",
+               "Most tired conservatories do not need replacing. We change the glass, put the doors and windows right, and leave the frame where it is.",
+               "Hi Sam, I need a repair in my conservatory.\nPostcode: ____\nProblem: misted glass / broken glass / door / window\nNumber of panes: ____\nI'll attach photos.",
+               ["<b>One pane or many</b>, made to measure", "<b>New glass guaranteed for 10 years</b>, other parts for 5", "<b>No call-out charge</b> and no VAT added"],
+               _hero_img(R, "illus-conservatory", "Illustration of a white uPVC conservatory with French doors and low brick walls", "Illustration. We repair the glass, windows and doors, not the roof."),
+               sections, faqs, "Conservatory repair questions", ("Get a price from photos", "Send your postcode, one photo of the whole side and one of the pane or door."),
+               [("Misted glass replacement", "services/misted-glass-replacement/"), ("French and patio door repair", "services/patio-door-repair/"), ("Toughened and safety glass", "services/toughened-safety-glass/"), ("New conservatories", "services/conservatories/")],
+               "Conservatory Glass Replacement & Door Repairs London", "Misted or broken conservatory glass replaced, and doors and windows repaired, across London. Frames kept. Guide prices online. Call 07399 331633.",
+               "Conservatory glass, window and door repairs", "Conservatory repair", "illus-conservatory")
+
+def build_leaks():
+    """Rain coming in at a window or door. Honest about leaks that are not the window."""
+    R = "../"
+    rows = [("On the sill after wind and rain", "Flat or shrunken seals, or a window that no longer pulls in tight", "New seals, and hinges or locks adjusted"),
+            ("Where the frame meets the wall", "The outside sealant has cracked or come away", "Old sealant cut out and the joint resealed"),
+            ("From the bottom of the frame", "The drainage slots are blocked, so rain fills the frame", "Slots cleared so the rain can drain out"),
+            ("Around the edge of the glass", "A loose bead or a worn glass seal", "Glass reseated with new seals"),
+            ("Under or beside a door", "The door has dropped, or its seal has worn", "Door realigned and the seal renewed"),
+            ("Between the two panes", "The glass unit has failed. It is not a rain leak", f'<a href="{R}services/misted-glass-replacement/">New glass unit</a> in the same frame'),
+            ("On the glass on dry, cold mornings", "Condensation from the air in the room", f'<a href="{R}blog/condensation-on-windows-inside-outside-between/">More air and heat</a>, sometimes a <a href="{R}trickle-vent-fitting/">trickle vent</a>'),
+            ("A stain above the window", "Often the wall, a gutter or the roof", "Usually a builder or roofer, not us")]
+    now = [("Take a photo while it is wet", "Show where the water first appears, not only where it ends up."), ("Note the weather", "Does it happen in all rain, or only when the wind blows one way?"),
+           ("Look at the drainage slots", "Find the small slots low down on the outside of the frame. Brush away dirt you can reach safely."), ("Keep water off electrics", "If it is near a socket or a light, stay clear of it and call an electrician.")]
+    faqs = [("Do I need a new window if it leaks?", "Not usually. Most leaks come from seals, sealant or drainage, and the frame stays. If the frame has cracked or warped, we will tell you."),
+            ("Can I just seal it with silicone?", "Please don't block the slots at the bottom of the frame. They are there to let rain out. Covering them can send water into the room instead."),
+            ("Can you find the leak from a photo?", "Often we can narrow it down. Some leaks only show in wind and rain, so we may need to look at the window before we can price the repair."),
+            ("What if it is not the window?", "We tell you what we saw and which trade to call. There is no call-out charge."),
+            ("My sliding door leaks at the track. Can you help?", "We do not repair sliding door tracks or rollers. We can look at the glass, the seals and the sealant around the frame."),
+            ("Do you fix leaking skylights or conservatory roofs?", f'No. For windows and doors in a conservatory, see <a href="{R}conservatory-glass-door-repairs/">conservatory repairs</a>.'),
+            ("How much does it cost?", "It depends on the cause and how easy the outside is to reach. We agree the price with you before any work starts.")]
+    sections = f"""<section class="tint"><div class="wrap">{_head("Find the cause", "Where does the water show up?", "Match what you see. It tells us both where to look first.")}{_table(["Where you see it", "Likely cause", "What we do"], rows)}</div></section>
+<section><div class="wrap">{_head("Before we come", "Four things that help")}{_cards(now)}</div></section>
+<section class="tint"><div class="wrap">{_head("How it works", "From wet sill to dry sill")}{_steps([("Send photos", "The wet area, the whole window and the outside if you can reach it."), ("We check", "We look at the seals, the glass, the slots and the joint with the wall."), ("You get a price", "One cause, one price, agreed before we start."), ("We fix it", "We check the repair, clear up and show you what we changed.")])}</div></section>"""
+    topic_page("leaking-window-door-repair/", "Leaking windows and doors", "Leaking window and door repair in London", "Rain coming in? It is often a seal, a blocked slot or the outside sealant.",
+               "A leak does not always mean a new window. We find where the water gets in and repair that part. If it is the wall or the roof, we say so.",
+               "Hi Sam, water is coming in at my window / door.\nPostcode: ____\nWhere I see it: ____\nOnly in wind and rain: yes / no\nI'll attach photos.",
+               ["<b>We look for the cause first</b>, then price the repair", "<b>No call-out charge</b>, even if it is not the window", "<b>Parts guaranteed for 5 years</b>"],
+               _hero_img(R, "illus-worn-window-seal", "Illustration of a worn black rubber seal hanging loose from the corner of a white uPVC window", "Illustration: a worn seal like this can let rain in."),
+               sections, faqs, "Leaking window questions", ("Send us the leak", "A photo while it is wet is best. Add your postcode and which floor the window is on."),
+               [("Draughty windows and seals", "services/draughty-window-seal-replacement/"), ("Window hinge repair", "services/window-hinge-repair/"), ("uPVC door repairs", "services/upvc-door-repairs/"), ("Conservatory repairs", "conservatory-glass-door-repairs/")],
+               "Leaking Window & Door Repair London | uPVC", "Water coming through a window or door? We find the cause and repair seals, sealant, drainage or hinges across London. No call-out charge. 07399 331633.",
+               "Leaking window and door repair", "Window and door repair", "illus-worn-window-seal")
 
 def build_reviews():
     R = "../"
@@ -2117,7 +2299,7 @@ def build_seo_files():
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
             "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
-            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
@@ -2357,6 +2539,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_blocks_of_flats(); build_restrictors(); build_conservatory_repairs(); build_leaks(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")

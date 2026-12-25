@@ -156,7 +156,7 @@ SERVICES = [
     "extra": """
 <h2>Conservatory glass replacement</h2>
 <p>Misted, cracked or broken glass in a conservatory window or door can be changed without replacing the frame, as long as the frame is sound. We measure the unit, have a new one made to size and fit it. New glass is guaranteed for 10 years.</p>
-<p>Send a photo of the whole conservatory and a close-up of the pane, with your postcode. Glass prices depend on size and type: see our <a href="{R}repair-prices/">repair price guide</a>.</p>
+<p>Send a photo of the whole conservatory and a close-up of the pane, with your postcode. Glass prices depend on size and type: see our <a href="{R}repair-prices/">repair price guide</a>. For doors, hinges and other faults, see <a href="{R}conservatory-glass-door-repairs/">conservatory glass, window and door repairs</a>.</p>
 """,
     "offer": ["New uPVC conservatories in a range of styles", "Double glazed windows and doors throughout", "Replacement of failed or misted conservatory glass", "Repairs to conservatory doors, locks and hinges", "Help with layout and design"],
     "benefits": ["More living space without moving house", "Natural light all year round", "Direct access to the garden", "Low-maintenance uPVC frames"],
@@ -442,7 +442,7 @@ SERVICES = [
 <h2>How much does a window handle or lock replacement cost?</h2>
 <p><strong>A new window handle starts at £60 and a new locking mechanism starts at £150, both fitted.</strong> The price depends on the handle or mechanism your window needs. Quotes are free and there is no call-out charge. See the full <a href="{R}repair-prices/">repair price guide</a>.</p>
 <h2>Window restrictors</h2>
-<p>A restrictor stops a window opening more than a small gap, so a child cannot climb or fall out. We fit child-safe restrictors to upper-floor windows. Send a photo of the open window and tell us how many you need. Running a care home? See <a href="{R}care-home-window-repairs/">window restrictor repairs for care homes</a>.</p>
+<p>A restrictor stops a window opening more than a small gap, so a child cannot climb or fall out. We <a href="{R}window-restrictor-fitting/">fit child-safe restrictors</a> to upper-floor windows. Send a photo of the open window and tell us how many you need. Running a care home? See <a href="{R}care-home-window-repairs/">window restrictor repairs for care homes</a>.</p>
 <h2>More window faults</h2>
 <p>Handle fine but the window drops, sticks or leaves a gap? See <a href="{R}services/upvc-window-repairs/">uPVC window repairs</a>.</p>
 """,
@@ -460,7 +460,7 @@ SERVICES = [
     "title": "Draughty Windows & Door Seal Replacement London | Sam Double Glazing Ltd",
     "desc": "Draughty uPVC and aluminium windows and doors fixed across London: worn rubber seals replaced, hinges and locks adjusted so they close tight. Free quotes: 07399 331633.",
     "intro": "Feeling a draught or hearing wind whistle through a closed window or door? The rubber seals have usually flattened or shrunk with age, or the window no longer pulls tight against the frame. We replace the seals and adjust the hinges and locks so it closes firmly again.",
-    "offer": ["Flattened, shrunk or missing rubber seals replaced", "Hinges and locking points adjusted so the window pulls in tight", "Dropped doors realigned to close the gap", "Brush seals replaced on sliding doors", "Failed sealant around the frame renewed", "Letterboxes checked, and <a href=\"{R}trickle-vent-fitting/\">trickle vents fitted</a> if the room needs more air"],
+    "offer": ["Flattened, shrunk or missing rubber seals replaced", "Hinges and locking points adjusted so the window pulls in tight", "Dropped doors realigned to close the gap", "Brush seals replaced on sliding doors", "Failed sealant around the frame renewed (see <a href=\"{R}leaking-window-door-repair/\">leaking windows and doors</a> if rain is getting in)", "Letterboxes checked, and <a href=\"{R}trickle-vent-fitting/\">trickle vents fitted</a> if the room needs more air"],
     "benefits": ["A warmer, quieter room without new windows", "Lower heat loss in winter", "Helps stop condensation and damp around the frame", "Usually done in one visit"],
     "faqs": [
       ("Do draughty windows mean I need new windows?", "Not usually. If the frames are sound, new seals and an adjustment cure most draughts for a fraction of the price of new windows. If a frame is warped or damaged we will tell you honestly."),
