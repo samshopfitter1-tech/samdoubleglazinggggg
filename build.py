@@ -276,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261225e">
+<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261226a">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -290,7 +290,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 {mbar(R)}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><img alt=""><button class="nx" type="button" aria-label="Next">→</button><p></p></div>
 {cookie(R)}
-<script src="{R}assets/site.js?v=fixes-20261225b" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
+<script src="{R}assets/site.js?v=fixes-20261226a" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
 </body>
 </html>'''
     from urllib.parse import quote as _q
@@ -312,7 +312,7 @@ def need_for(s):
     if s.get("repair") or s["slug"] in ("window-door-repairs", "window-hinge-repair", "door-lock-repair"): return "repair"
     return "install"
 
-def quote_form(R, title="Get your free quote", sub="Tell us about the job — photos help us price it faster."):
+def quote_form(R, title="Get your free quote", sub="Tell us about the job — photos help us price it faster.", design=False):
     if FORM_BACKEND == "netlify":
         FORM_ATTRS = f'action="{R}thank-you/" data-netlify="true" netlify-honeypot="_honey"'
         FORM_HIDDEN = ""
@@ -328,10 +328,28 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
     nd = "".join(f'<input type="radio" id="{{FID}}n-{k}" name="need" value="{esc(t)}" data-need="{k}"><label for="{{FID}}n-{k}">{ic(icn)}<span>{esc(t)}</span></label>' for k, t, icn in needs)
     wa_fb = f"https://wa.me/{WHATSAPP}"
     NEEDS = html_attr(json.dumps({s["slug"]: need_for(s) for s in SERVICES}, separators=(",", ":")))
+    if design:
+        # Everything the configurator knows is shown here but cannot be typed over, so the enquiry never contradicts itself.
+        hid = "".join(f'<input type="hidden" name="{n}">' for n in ["design_reference", "product", "material", "width_mm", "height_mm", "layout", "colour_outside", "colour_inside", "glass", "georgian_bars", "handles", "design_details", "design_picture_status"])
+        details = f'''<div class="fld full"><label for="f-email">Email <span class="opt">(optional)</span></label><span class="inp">{ic("mail")}<input id="f-email" type="email" name="email" autocomplete="email"></span><span class="msg">Please check your email address</span></div>
+  <div class="fld full fdesign"><div class="fd-top"><b>Your design <span class="fd-ref"></span></b><button type="button" class="edit-design">{ic("edit")}Edit design</button></div><dl class="fd-list"></dl><img class="fd-img" alt="Picture of your design" hidden><p class="fd-pic" role="status"></p>{hid}<input type="file" name="design_picture" accept="image/png" hidden tabindex="-1"></div>'''
+    else:
+        details = f'''<details class="fld full more"><summary>{ic("plus")}Add more details <span class="opt">(optional — sizes, colours, handles)</span></summary>
+   <div class="fgrid more-in">
+    <p class="fld full mm-note">No measurements? No problem — we measure everything at the free survey.</p>
+    <div class="fld full"><label for="f-email">Email <span class="opt">(optional)</span></label><span class="inp">{ic("mail")}<input id="f-email" type="email" name="email" autocomplete="email"></span><span class="msg">Please check your email address</span></div>
+    <div class="fld full"><label for="f-svc">Product</label><select id="f-svc" name="product"><option value="" selected>Please choose</option>{opts}</select></div>
+    <div class="fld"><label for="f-w">Width (mm, approx.)</label><input id="f-w" type="text" name="width_mm" inputmode="numeric" placeholder="e.g. 1200"></div>
+    <div class="fld"><label for="f-h">Height (mm, approx.)</label><input id="f-h" type="text" name="height_mm" inputmode="numeric" placeholder="e.g. 1050"></div>
+    <div class="fld"><label for="f-col">Colour</label><select id="f-col" name="colour"><option value="">Not sure yet</option>{"".join(f'<option>{c}</option>' for c in ["White", "Anthracite Grey", "Black", "Golden Oak", "Rosewood", "Other"])}</select></div>
+    <div class="fld"><label for="f-hdl">Handles</label><select id="f-hdl" name="handles"><option value="">Not sure yet</option>{"".join(f'<option>{c}</option>' for c in ["White", "Chrome", "Black", "Gold"])}</select></div>
+    <div class="fld full"><label for="f-design">Other specifications</label><textarea id="f-design" name="design_details" rows="2" placeholder="Style, glass, opening — or use our 3D designer"></textarea></div>
+   </div>
+  </details>'''
     return f'''<div class="form-card" id="quote-form">
 <div class="fc-head">{ic("edit")}<h3>{title}</h3></div><p class="fc-sub">{sub}</p>
 <div class="fail" role="alert" hidden><b>Your enquiry may not have been sent.</b><p>Your details are still filled in below — please try again, or send them to us on WhatsApp instead.</p><a class="btn btn-wa wa-fallback" href="{wa_fb}" rel="noopener">{ic("wa")}Send on WhatsApp instead</a></div>
-<form class="qform" name="quote" {FORM_ATTRS} method="POST" enctype="multipart/form-data" data-next="{R}thank-you/" data-needs="{NEEDS}" novalidate>
+<form class="qform" name="quote" {FORM_ATTRS} method="POST" enctype="multipart/form-data" data-next="{R}thank-you/" data-needs="{NEEDS}"{" data-design" if design else ""} novalidate>
  <input type="hidden" name="form-name" value="quote">
  {FORM_HIDDEN}
  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -347,18 +365,7 @@ def quote_form(R, title="Get your free quote", sub="Tell us about the job — ph
    <div class="drop" tabindex="0" role="button" aria-label="Add photos">{ic("upload")} Add photos — <b>take or choose</b><small class="cnt">Up to 6 photos</small></div>
    <input class="pick" type="file" accept="image/*" multiple hidden>
    <div class="thumbs"></div><div class="slots">{"".join(f'<input type="file" name="photo_{i}" accept="image/*" hidden>' for i in range(1, 7))}</div></div>
-  <details class="fld full more"><summary>{ic("plus")}Add more details <span class="opt">(optional — sizes, colours, handles)</span></summary>
-   <div class="fgrid more-in">
-    <p class="fld full mm-note">No measurements? No problem — we measure everything at the free survey.</p>
-    <div class="fld full"><label for="f-email">Email <span class="opt">(optional)</span></label><span class="inp">{ic("mail")}<input id="f-email" type="email" name="email" autocomplete="email"></span><span class="msg">Please check your email address</span></div>
-    <div class="fld full"><label for="f-svc">Product</label><select id="f-svc" name="product"><option value="" selected>Please choose</option>{opts}</select></div>
-    <div class="fld"><label for="f-w">Width (mm, approx.)</label><input id="f-w" type="text" name="width_mm" inputmode="numeric" placeholder="e.g. 1200"></div>
-    <div class="fld"><label for="f-h">Height (mm, approx.)</label><input id="f-h" type="text" name="height_mm" inputmode="numeric" placeholder="e.g. 1050"></div>
-    <div class="fld"><label for="f-col">Colour</label><select id="f-col" name="colour"><option value="">Not sure yet</option>{"".join(f'<option>{c}</option>' for c in ["White", "Anthracite Grey", "Black", "Golden Oak", "Rosewood", "Other"])}</select></div>
-    <div class="fld"><label for="f-hdl">Handles</label><select id="f-hdl" name="handles"><option value="">Not sure yet</option>{"".join(f'<option>{c}</option>' for c in ["White", "Chrome", "Black", "Gold"])}</select></div>
-    <div class="fld full"><label for="f-design">Other specifications</label><textarea id="f-design" name="design_details" rows="2" placeholder="Style, glass, opening — or use our 3D designer"></textarea></div>
-   </div>
-  </details>
+  {details}
   <div class="fld full"><label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to {SHORT_LEGAL} using these details to reply to my enquiry, as explained in the <a href="{R}privacy-policy/">privacy policy</a>.</span></label><span class="msg">Please tick to let us reply to you</span></div>
  </div>
  <div class="fsubmit"><button class="btn btn-send" type="submit"><span>Send Enquiry</span>{ic("arrow")}</button><small>We reply during opening hours: {HOURS_TEXT}.</small></div>
@@ -883,13 +890,13 @@ def build_design():
     sw = lambda k: "".join(f'<button type="button" class="sw" data-k="{k}" data-v="{v}" title="{n}" aria-label="{n}" style="--c:{v.split(":")[-1]}"{" data-wood" if v.startswith("wood") else ""}><i></i><span>{n}</span></button>' for v, n in CFG_COLOURS)
     body = f'''<section class="wz-hero"><div class="wrap"><h1>Window &amp; Door Configurator</h1><p>Design · Customise · Get a Free Quote</p></div></section>
 <section class="wz-sec"><div class="wrap">
-<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=5" data-rules=\'{json.dumps(rules)}\'>
+<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=6" data-rules=\'{json.dumps(rules)}\'>
  <ol class="wz-steps">{stp}</ol>
  <div class="wz-prog"><span>Step <b class="wz-n">1</b> of 8</span><div class="bar"><i></i></div><span class="pct">13% complete</span></div>
  <div class="wz-grid">
   <div class="wz-left">
    <div class="wz-view">
-    <div class="wz-vtop"><span class="ext-badge">{ic("cube")}<em class="vlabel">External view</em></span><div class="vt" role="group" aria-label="View"><button type="button" data-view="out" aria-pressed="true">Outside</button><button type="button" data-view="in" aria-pressed="false">Inside</button></div></div>
+    <div class="wz-vtop"><span class="ext-badge">{ic("cube")}<em class="vlabel">Seen from outside</em></span><div class="vt" role="group" aria-label="View"><button type="button" data-view="out" aria-pressed="true">Outside</button><button type="button" data-view="in" aria-pressed="false">Inside</button></div></div>
     <div class="stage"><div class="turn"><div class="wz-svg"></div></div><div class="floor"></div></div>
     <div class="wz-3d"></div><p class="wz-load3">Loading 3D view…</p>
     <div class="cfg-turn"><button type="button" class="open3 only3d" hidden>Open</button><button type="button" class="one3 only3d" hidden>One door</button><button type="button" class="spin">⟲ Turn</button><button type="button" class="flat3" hidden>Drawing</button><span class="turnhint">Drag to turn</span></div>
@@ -897,9 +904,10 @@ def build_design():
    <div class="wz-sum"><h3>{ic("check")}Your configuration</h3><dl class="wz-dl"></dl></div>
   </div>
   <div class="wz-right">
-   <div class="wz-pane" data-step="1"><h2>{ic("cube")}Choose your product</h2><p class="hint">Select the product you'd like to design. You can customise the style, size, colour and glass in the next steps.</p><div class="prods"></div></div>
+   <p class="no3d" role="status" hidden><span class="no3d-t"></span><button type="button" class="try3" hidden>Show 3D</button></p>
+   <div class="wz-pane" data-step="1"><h2>{ic("cube")}Choose your product</h2><p class="hint">Pick one to start. You can change the size, colour, layout and glass in the next steps.</p><div class="prods"></div></div>
    <div class="wz-pane" data-step="2"><h2>Style &amp; material</h2>
-    <div class="bifold-controls" hidden></div>
+    <div class="q-first"></div>
     <div class="dir-first" hidden><h3>Do the doors open outward or inward?</h3><div class="opts"><button type="button" data-k="dir" data-v="Outward">Outward <small>(to the garden)</small></button><button type="button" data-k="dir" data-v="Inward">Inward <small>(into the room)</small></button></div></div>
     <h3>Frame material</h3><div class="opts" data-group="material"><button type="button" data-k="material" data-v="uPVC">uPVC</button><button type="button" data-k="material" data-v="Aluminium">Aluminium</button></div>
     <p class="wz-note" role="status" hidden></p>
@@ -908,7 +916,8 @@ def build_design():
    <div class="wz-pane" data-step="4"><h2>Size</h2><p class="hint">Enter the approximate size of the opening in millimetres.</p>
     <div class="dims"><label>Width (mm)<input type="number" inputmode="numeric" class="in-w" min="300" max="8000" step="10"></label><label>Height (mm)<input type="number" inputmode="numeric" class="in-h" min="300" max="3000" step="10"></label></div>
     <p class="dim-msg" role="alert" hidden></p><p class="wz-note" role="status" hidden></p>
-    <h3>Suggested layouts</h3><div class="sugs"></div><p class="note">Suggestion only – final design confirmed at your free survey.</p>
+    <div class="q-light"></div>
+    <h3>Layouts for this size <small>(seen from outside)</small></h3><div class="sugs"></div><p class="note">Approximate sizes are fine. We measure everything and confirm what can be made at your free survey.</p>
    </div>
    <div class="wz-pane" data-step="3"><h2>Colour</h2>
     <h3>Outside colour <em class="cn-out"></em></h3><div class="sws">{sw("out")}</div>
@@ -917,15 +926,14 @@ def build_design():
    </div>
    <div class="wz-pane" data-step="6"><h2>Glass &amp; handles</h2>
     <h3>Glass</h3><div class="opts glass-opts"><button type="button" data-k="glass" data-v="Clear"><i class="gsw g-clear"></i>Clear<small>Clear double glazing</small></button><button type="button" data-k="glass" data-v="Stippolyte"><i class="gsw g-stip"></i>Stippolyte<small>Obscure · dimpled bathroom glass</small></button><button type="button" data-k="glass" data-v="Satin"><i class="gsw g-satin"></i>Satin<small>Obscure · smooth frosted glass</small></button></div>
-    <div class="bars-opt"><h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div></div>
-    <h3>Handle colour</h3><div class="opts">{"".join(f'<button type="button" class="hsw" data-k="handle" data-v="{n}" style="--c:{v}"><i></i>{n}</button>' for v, n in CFG_HANDLES)}</div>
+    <div class="bars-opt"><h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div><div class="q-grid"></div></div>
+    <p class="note">Doors and low windows need safety glass. We check this at the survey and include it in your quote.</p>
+    <div class="handle-opt"><h3>Handle colour</h3><div class="opts">{"".join(f'<button type="button" class="hsw" data-k="handle" data-v="{n}" style="--c:{v}"><i></i>{n}</button>' for v, n in CFG_HANDLES)}</div></div>
    </div>
    <div class="wz-pane" data-step="5"><h2>Panel layout &amp; opening</h2>
-    <div class="bifold-controls" hidden></div><div class="standard-layout-controls"><h3 class="pc-h">Number of panels</h3><div class="opts pcount"></div>
-    <h3 class="op-h">Opening or fixed <small>(tap a panel)</small></h3><div class="ptoggles"></div></div><p class="wz-note" role="status" hidden></p>
+    <div class="q-lay"></div><p class="wz-note" role="status" hidden></p>
     <p class="note tt-note" hidden>Tilt and turn windows open inwards: they tilt in at the top and turn in like a door.</p>
     <div class="dir-opt"><h3>Opening direction</h3><div class="opts"><button type="button" data-k="dir" data-v="Outward">Outward</button><button type="button" data-k="dir" data-v="Inward">Inward</button></div></div>
-    <div class="hand-opt"><h3>Handle side <small>(seen from outside)</small></h3><div class="opts"><button type="button" data-k="hand" data-v="Left">Left</button><button type="button" data-k="hand" data-v="Right">Right</button></div></div>
    </div>
    <div class="wz-pane" data-step="7"><h2>Review your design</h2><p class="hint">Check your selections, then send them to us for a free quote.</p>
     <table class="spec"></table>
@@ -935,7 +943,7 @@ def build_design():
     <div class="wz-acts"><a class="btn btn-wa go-wa" href="https://wa.me/{WHATSAPP}" rel="noopener">{ic("wa")}Send this design on WhatsApp</a><button class="btn btn-outline go-dl" type="button">{ic("dl")}Download design image</button></div>
     <div class="nextbox">{ic("shield")}<div><b>What happens next?</b><p>We review your design, confirm the measurements at a free survey and send you a clear, no-obligation quote. No prices are shown online because everything is made to measure.</p></div></div>
    </div>
-   <div class="wz-pane" data-step="8"><h2>Your details</h2><p class="hint">Your design, its reference and a picture of it are sent with this enquiry automatically.</p>{quote_form(R, "Get a quote for this design", "Add your details and any photos of the existing window or door.")}</div>
+   <div class="wz-pane" data-step="8"><h2>Your details</h2><p class="hint">Your design, its reference and a picture of it are sent with this enquiry automatically.</p>{quote_form(R, "Get a quote for this design", "Add your details and any photos of the existing window or door.", design=True)}</div>
    <div class="wz-nav"><button type="button" class="btn btn-back">{ic("chevl")}Back</button><span class="wz-mid"></span><button type="button" class="btn btn-next">Next {ic("chevr")}</button></div>
    <button type="button" class="again" hidden>Start again with a new design</button>
   </div>
@@ -944,7 +952,7 @@ def build_design():
 </div></section>'''
     page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
-         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225e",))
+         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261226a",))
 
 def build_services():
     R = "../"

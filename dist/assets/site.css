@@ -1656,5 +1656,58 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
   .wz-acts .btn{flex:1 1 100%;min-width:0;white-space:normal;text-align:center}
   .wz.pin .cfg-turn{gap:.35rem}
 }
-.wz .bifold-controls .opts button[data-master-side]{flex:1 1 6rem;text-align:center;font-weight:700}
-.wz .dir-first .opts button small{font-weight:500;opacity:.8}
+.wz .dir-first .opts button small{font-weight:500;opacity:.85}
+/* seven products, all easy to see at once */
+.wz .prods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wz .prod .pv{position:relative;aspect-ratio:1.25;padding:0;overflow:hidden}
+.wz .prod .pv svg{position:absolute;inset:8%;width:84%;height:84%}
+.wz .prod b{font-size:.98rem;line-height:1.2}
+.wz .prod small{font-size:.78rem;line-height:1.3}
+/* questions: a choice can carry a line that explains it */
+.wz .opts button[data-act]{display:inline-flex;flex-direction:column;justify-content:center;text-align:left;border-radius:14px;padding:.55rem 1rem;min-height:2.75rem;max-width:100%}
+.wz .opts button[data-act] small{display:block;font-weight:500;font-size:.78rem;line-height:1.3;opacity:.85;margin-top:.15rem;white-space:normal}
+.wz .opts.two button,.wz .opts.four button{flex:1 1 7rem;text-align:center}
+.wz .opts button[disabled],.wz .sug[disabled]{background:#f3f5f8;color:var(--ink-2);border-style:dashed;cursor:not-allowed;opacity:1}
+.wz .hint.small{font-size:.86rem;margin:-.25rem 0 .6rem}
+.wz .prows{display:grid;gap:.6rem}
+.wz .prow{border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center}
+.wz .prow>b{color:var(--navy);flex:0 0 5.4rem;font-size:.9rem}
+.wz .prow .opts{gap:.4rem}
+.wz .prow .opts button{padding:.4rem .8rem;font-size:.85rem;min-height:2.6rem}
+.wz .prow .opts.sub{flex-basis:100%;align-items:center;font-size:.85rem;color:var(--ink-2)}
+.wz .numf{display:inline-flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:600;color:var(--ink-2);margin-top:.5rem}
+.wz .prow .numf{margin-top:0}
+.wz .numf input{width:6.2rem;padding:.5rem .6rem;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:1rem;font-weight:700;color:var(--navy)}
+.wz .numf i{font-style:normal;font-weight:500}
+.wz .nums{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:.5rem}
+.wz .spec td.lr{text-align:left;width:auto;font-size:.82rem;color:var(--ink-2);font-weight:400}
+/* drawing instead of 3D: say so plainly */
+.wz .no3d{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:.55rem .8rem;margin:0 0 1rem;font-size:.84rem;color:#5b4310}
+.wz .try3{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:.3rem}
+/* the design inside the enquiry form */
+.fdesign{background:#f3f6fa;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.fdesign .fd-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;color:var(--navy)}
+.fdesign .edit-design{display:inline-flex;align-items:center;gap:.4rem;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:.4rem .9rem;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;min-height:2.5rem}
+.fdesign .edit-design svg{width:1rem;height:1rem}
+.fdesign .fd-list{display:grid;grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr);gap:.3rem .9rem;font-size:.86rem;margin:.7rem 0 0}
+.fdesign dt{color:var(--ink-2)}.fdesign dd{font-weight:600;margin:0;overflow-wrap:anywhere}
+.fdesign .fd-img{display:block;max-width:100%;width:15rem;border-radius:8px;border:1px solid var(--line);margin:.8rem 0 0}
+.fdesign .fd-pic{font-size:.82rem;color:var(--ink-2);margin:.5rem 0 0}
+@media (max-width:640px){
+  .wz .prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .wz .prod{padding:.45rem .45rem .7rem}
+  .wz .prod .pv{aspect-ratio:1.5;margin-bottom:.35rem}
+  .wz .prod b{font-size:.92rem}
+  .wz .prow>b{flex-basis:100%}
+}
+@media (max-width:960px){
+  /* first page on a phone: the seven products come first, the picture after them */
+  .wz.on-first .wz-grid{display:flex;flex-direction:column}
+  .wz.on-first .wz-right{order:-1;margin-bottom:1rem}
+}
+@media (max-width:640px){
+  .wz .spec th{width:31%;padding-left:0}
+  .wz .spec td{overflow-wrap:anywhere}
+  .wz .spec td:last-child:not(.lr){width:2.6rem;padding-right:0}
+}
+@media (max-width:360px){.wz .wz-nav .btn{min-width:0;white-space:normal;padding-left:.9rem;padding-right:.9rem}.wz .wz-mid{display:none}}

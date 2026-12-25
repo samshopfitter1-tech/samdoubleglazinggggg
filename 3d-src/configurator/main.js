@@ -38,8 +38,8 @@ const handleMat=n=>hm[n]||(hm[n]=std(HC[n][0],HC[n][1],{metalness:HC[n][2]}));
 const bump=canvasTex(512,512,(x,w,h)=>{const rnd=seeded(5);x.fillStyle='#808080';x.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const r=5+rnd()*11,a=rnd()*w,b=rnd()*h,up=rnd()>.45;for(const ox of[-w,0,w])for(const oy of[-h,0,h]){const X=a+ox,Y=b+oy;if(X<-r||X>w+r||Y<-r||Y>h+r)continue;const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,up?'rgba(255,255,255,.5)':'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(128,128,128,0)');x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}}});
 const glassMat={
   Clear:new T.MeshPhysicalMaterial({color:0xcfe4ee,roughness:.04,transparent:true,opacity:.17,envMapIntensity:1.5,depthWrite:false,side:T.DoubleSide}),
-  Satin:new T.MeshPhysicalMaterial({color:0xeef3f5,roughness:.75,transparent:true,opacity:.72,envMapIntensity:.8,depthWrite:false,side:T.DoubleSide}),
-  Stippolyte:new T.MeshPhysicalMaterial({color:0xd9e5ea,roughness:.22,transparent:true,opacity:.58,bumpMap:bump,bumpScale:5,envMapIntensity:1.5,depthWrite:false,side:T.DoubleSide})};
+  Satin:new T.MeshPhysicalMaterial({color:0xeef3f5,roughness:.75,transparent:true,opacity:.90,envMapIntensity:.8,depthWrite:false,side:T.DoubleSide}),
+  Stippolyte:new T.MeshPhysicalMaterial({color:0xd9e5ea,roughness:.22,transparent:true,opacity:.84,bumpMap:bump,bumpScale:5,envMapIntensity:1.5,depthWrite:false,side:T.DoubleSide})};
 
 /* a tag that names the main door while the customer chooses it */
 const tagTex=canvasTex(512,160,(x,w,h)=>{x.fillStyle='#d92732';x.beginPath();x.roundRect(6,6,w-12,h-12,70);x.fill();x.fillStyle='#fff';x.font='700 74px Poppins, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Main door',w/2,h/2+4)});tagTex.colorSpace=T.SRGBColorSpace;
@@ -54,7 +54,7 @@ const brick=canvasTex(1024,1024,(x,w,h)=>{const rnd=seeded(33),rows=12,cols=4,bh
 brick.colorSpace=T.SRGBColorSpace;const mBrick=std(0xffffff,.95,{map:brick});
 
 /* ---------- doors ---------- */
-let N=null,X=null,ops=[],leaves=[],stacks=[],spec=null,key='',O=null,leafW=1,cars=[];
+let N=null,X=null,ops=[],leaves=[],stacks=[],spec=null,key='',shape='',O=null,leafW=1,cars=[];
 const F=.055,TH=.07,YB=.052;
 const half={ // left half of each profile is the room side, right half the outside
   frame:[[0,0],[.044,0],[.044,.024],[F,.024],[F,.030],[F-.012,.030],[F-.012,.039],[.003,.039],[0,.036]],
@@ -105,10 +105,10 @@ function buildBifold(v){const W=v.w/1000,H=v.h/1000,inward=v.dir==='Inward';
   /* first = the end the panels fold to. A set that folds the other way is the same set in a mirror. */
   const add=(m,right,main)=>{const g=new T.Group();g.scale.x=right?-1:1;g.position.x=right?O.x1-F-.004:O.x0+F+.004;N.add(g);const st={g,L:[],m,main,cars:[]};
     for(let i=0;i<m;i++){const l=leafMesh(leafW,H,mo,mi,v.glass);hinge(l,i%2?-1:1,H,i%2?mi:mo);g.add(l);st.L.push(l)}
-    const last=st.L[m-1];if(main){lever(last,leafW,hw);const k=Math.min(.85,leafW*1.02);tag.scale.set(k,k*.3125,1);tag.position.set(leafW/2,H*.74,0);last.add(tag)}if(m>1)pull(st.L[0],leafW-.034,hw,inward?1:-1);if(!main&&m>1)pull(last,leafW-.034,hw,inward?1:-1);
+    const last=st.L[m-1];if(main)lever(last,leafW,hw);if(main&&v.traffic){const k=Math.min(.85,leafW*1.02);tag.scale.set(k,k*.3125,1);tag.position.set(leafW/2,H*.74,0);last.add(tag)}if(m>1)pull(st.L[0],leafW-.034,hw,inward?1:-1);if(!main&&m>1)pull(last,leafW-.034,hw,inward?1:-1);
     for(let j=2;j<=m;j+=2){const c=new T.Group();bx(.088,.010,.026,steel,0,.0445,0,c);cyl(.007,.03,steel,0,.05,0,c);g.add(c);st.cars.push(c)}
     stacks.push(st)};
-  if(v.master){add(v.panels-1,v.master==='Left',false);add(1,v.master==='Right',true)}else add(v.panels,v.fold==='Right',true);
+  v.stacks.forEach(q=>add(q.n,q.side==='Right',q.main));
   if(inward)N.scale.z=-1;
   VW={reach:leafW*.95,out:inward?-1:1,yb:0,m:.34};surround(W,H,0,.34,Math.max(1.9,leafW*1.35+.9));
 }
@@ -118,11 +118,11 @@ function buildBifold(v){const W=v.w/1000,H=v.h/1000,inward=v.dir==='Inward';
 function bar(x0,x1,y0,y1,z0,z1,mat,g){const w=x1-x0,h=y1-y0,d=z1-z0,m=bx(w,h,d,mat,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,g),p=m.geometry.attributes.position,u=m.geometry.attributes.uv,up=h>w;
   for(let i=0;i<p.count;i++)u.setXY(i,(up?p.getY(i):p.getX(i))*1.1,((up?p.getX(i):p.getY(i))+p.getZ(i))*7);return m}
 /* glass unit in a rectangle, with its spacer and optional Georgian bars */
-function pane(g,b,z,v){
+function pane(g,b,z,v,gr){
   const w=b.x1-b.x0,h=b.y1-b.y0,geo=new T.PlaneGeometry(w+.008,h+.008),uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w*3.2,uv.getY(i)*h*3.2);
   for(const q of v.glass==='Clear'?[-.0125,.0125]:[0]){const m=new T.Mesh(geo,glassMat[v.glass]);m.position.set((b.x0+b.x1)/2,(b.y0+b.y1)/2,z+q);m.renderOrder=3;g.add(m)}
   ring(b,poly(box(-.008,z-.010,.009,z+.010,.0004)),spacer,g);
-  if(v.bars){const cols=clamp(Math.round(w/.26),2,5),rows=clamp(Math.round(h/.30),1,7),t=.011;
+  if(gr){const[cols,rows]=gr,t=.011; // columns and rows come from the configurator, the same ones as in the drawing
     for(const[a,c,m]of[[.0135,.0205,v.mo],[-.0205,-.0135,v.mi]]){for(let i=1;i<cols;i++){const x=b.x0+w*i/cols;bar(x-t,x+t,b.y0,b.y1,z+a,z+c,m,g)}for(let i=1;i<rows;i++){const y=b.y0+h*i/rows;bar(b.x0,b.x1,y-t,y+t,z+a,z+c-.0004,m,g)}}}}
 const dims=(alu,door)=>alu?{F:.045,MU:.052,S:door?.080:.056,D:.034}:{F:.058,MU:.070,S:door?.108:.080,D:.035}; // D is half the frame depth
 const inset=(b,q)=>({x0:b.x0+q,x1:b.x1-q,y0:b.y0+q,y1:b.y1-q});
@@ -131,14 +131,14 @@ function frameRing(g,w,h,d,v){const b={x0:0,x1:w,y0:0,y1:h},{F,D}=d;
   ring(b,poly([[0,0],[F-.012,0],[F-.012,.008],[F,.008],[F,D-.006],[F-.006,D],[.002,D],[0,D-.002]]),v.mo,g);
   ring(b,poly([[0,0],[F-.012,0],[F-.012,-.008],[F,-.008],[F,-D+.006],[F-.006,-D],[.002,-D],[0,-D+.002]]),v.mi,g)}
 const post=(g,x0,x1,y0,y1,d,v)=>{bar(x0,x1,y0,y1,0,d.D-.0006,v.mo,g);bar(x0,x1,y0,y1,-d.D+.0006,0,v.mi,g)};
-function fixedCell(g,b,v,d){ring(b,poly([[0,.0145],[.015,.0145],[.015,.019],[.004,d.D-.008],[0,d.D-.008]]),v.mo,g);ring(b,poly([[0,-.0145],[.015,-.0145],[.015,-.019],[.004,-d.D+.008],[0,-d.D+.008]]),v.mi,g);pane(g,inset(b,.013),0,v)}
+function fixedCell(g,b,v,d,gr){ring(b,poly([[0,.0145],[.015,.0145],[.015,.019],[.004,d.D-.008],[0,d.D-.008]]),v.mo,g);ring(b,poly([[0,-.0145],[.015,-.0145],[.015,-.019],[.004,-d.D+.008],[0,-d.D+.008]]),v.mi,g);pane(g,inset(b,.013),0,v,gr)}
 /* an opening sash: its lip laps over the frame outside, the rest sits in the opening */
 const ZG=.011;
-function sashMesh(o,v,d,S){const g=new T.Group(),b=inset(o,-.012),D=d.D;
+function sashMesh(o,v,d,S,gr){const g=new T.Group(),b=inset(o,-.012),D=d.D;
   ring(b,poly([[0,D+.002],[0,D+.017],[.003,D+.020],[S-.014,D+.020],[S,D+.006],[S,.026],[S-.010,.026],[S-.010,.010],[.016,.010],[.016,D+.002]]),v.mo,g);
   ring(b,poly([[.016,.010],[S-.010,.010],[S-.010,-.004],[S,-.004],[S,-.012],[S-.008,-.020],[.018,-.020],[.016,-.018]]),v.mi,g);
   ring(b,poly(box(S-.003,.0235,S+.003,.0262,.0005)),rubber,g);ring(b,poly(box(S-.003,-.0042,S+.003,-.0015,.0005)),rubber,g);
-  ring(b,poly(box(.0125,.012,.0165,D+.001,.0004)),rubber,g);ring(b,poly([[-.0012,D+.0004],[.006,D+.0004],[.006,D+.0021],[-.0012,D+.0021]]),spacer,g);pane(g,inset(b,S-.002),ZG,v);return{g,b}}
+  ring(b,poly(box(.0125,.012,.0165,D+.001,.0004)),rubber,g);ring(b,poly([[-.0012,D+.0004],[.006,D+.0004],[.006,D+.0021],[-.0012,D+.0021]]),spacer,g);pane(g,inset(b,S-.002),ZG,v,gr);return{g,b}}
 /* put a mesh group on a hinge line; returns the group that turns */
 function onHinge(parent,g,x,y,z){const p=new T.Group();p.position.set(x,y,z);p.userData.p=[x,y,z];g.position.set(-x,-y,-z);p.add(g);parent.add(p);return p}
 /* window handle on the face at z (s = side it stands out to); its lever turns as the window opens */
@@ -148,21 +148,21 @@ const markOp=(g,op)=>g.traverse(o=>{if(o.isMesh)o.userData.op=op});
 const addOp=(g,set,o={})=>{const op={val:0,tgt:0,sp:.75,set,...o};ops.push(op);if(g)markOp(g,op);return op};
 /* one opening casement in the opening o */
 /* the handle is always on the room side: that is the front of a set that is turned over to open inwards */
-function casement(parent,o,kind,hinge,v,d){const{g,b}=sashMesh(o,v,d,d.S),z=d.D+.020,mat=v.hw,fz=v.inward?z:-.020,fs=v.inward?1:-1;
+function casement(parent,o,kind,hinge,v,d,gr){const{g,b}=sashMesh(o,v,d,d.S,gr),z=d.D+.020,mat=v.hw,fz=v.inward?z:-.020,fs=v.inward?1:-1;
   if(kind==='top'){const l=winHandle(g,(b.x0+b.x1)/2,b.y0+d.S*.5+.008,fz,fs,mat,true),p=onHinge(parent,g,0,b.y1,z);
     addOp(p,k=>{const a=k*.60;p.rotation.x=-a;p.position.y=b.y1-Math.sin(a)*.05;l.rotation.z=Math.PI/2+Math.min(1,k*6)*Math.PI/2});return}
   const left=hinge==='left',x=left?b.x0:b.x1,hx=left?b.x1-d.S*.5-.008:b.x0+d.S*.5+.008,l=winHandle(g,hx,(b.y0+b.y1)/2,fz,fs,mat),p=onHinge(parent,g,x,0,z);
   addOp(p,k=>{const a=k*1.25;p.rotation.y=left?-a:a;p.position.x=x+(left?1:-1)*Math.sin(a)*.06;l.rotation.z=(left?-1:1)*Math.min(1,k*6)*Math.PI/2})}
 /* tilt and turn: built turned over like every inward-opening set, so the room side is +z here */
-function tiltTurn(parent,o,hinge,v,d){const{g,b}=sashMesh(o,v,d,d.S),z=d.D+.020,left=hinge==='left',x=left?b.x0:b.x1,l=winHandle(g,left?b.x1-d.S*.5:b.x0+d.S*.5,(b.y0+b.y1)/2,z,1,v.hw);
+function tiltTurn(parent,o,hinge,v,d,gr){const{g,b}=sashMesh(o,v,d,d.S,gr),z=d.D+.020,left=hinge==='left',x=left?b.x0:b.x1,l=winHandle(g,left?b.x1-d.S*.5:b.x0+d.S*.5,(b.y0+b.y1)/2,z,1,v.hw);
   const tilt=onHinge(new T.Group(),g,0,b.y0,z),turn=onHinge(parent,tilt.parent,x,0,z);let kt=0,ki=0;const sd=left?-1:1,put=()=>{turn.rotation.y=left?-kt*1.45:kt*1.45;tilt.rotation.x=ki*.17;l.rotation.z=sd*(Math.min(1,kt*6)*Math.PI/2+Math.min(1,ki*5)*Math.PI)};
   const a=addOp(turn,k=>{kt=k;put()}),c=addOp(null,k=>{ki=k;put()},{one:true,sp:.9});a.not=c;c.not=a;return a}
 /* door lever, plate and key on both faces; dir = way the lever points */
 function doorLever(g,x,y,zo,zi,dir,mat,key){for(const[z,s]of[[zo,1],[zi,-1]]){const pl=new T.Mesh(new T.CapsuleGeometry(.0165,.20,8,24),mat);pl.scale.z=.32;pl.position.set(x,y-.02,z+s*.002);g.add(pl);cyl(.0105,.03,mat,x,y+.045,z+s*.018,g,'z');const lv=new T.Mesh(new T.CapsuleGeometry(.0088,.105,8,20),mat);lv.rotation.z=Math.PI/2;lv.position.set(x+dir*.052,y+.045,z+s*.034);lv.castShadow=true;g.add(lv);
   if(key){cyl(.0095,.012,steel,x,y-.055,z+s*.006,g,'z');bx(.0022,.0085,.013,dark,x,y-.055,z+s*.0065,g)}}}
 /* a pair of French doors in the opening o; the main door opens first and closes last */
-function pairOfDoors(parent,o,v,d){const mid=(o.x0+o.x1)/2,S=d.S,z=d.D+.020,mk=(left)=>{
-    const c={...o,...(left?{x1:mid-.013}:{x0:mid+.013})},{g,b}=sashMesh(c,v,d,S),x=left?b.x0:b.x1,main=(v.main==='Left')===left;
+function pairOfDoors(parent,o,v,d,gr){const mid=(o.x0+o.x1)/2,S=d.S,z=d.D+.020,mk=(left)=>{
+    const c={...o,...(left?{x1:mid-.013}:{x0:mid+.013})},{g,b}=sashMesh(c,v,d,S,gr),x=left?b.x0:b.x1,main=(v.main==='Left')===left;
     doorLever(g,left?b.x1-S*.5:b.x0+S*.5,o.y0+Math.min(.98,(o.y1-o.y0)*.5),z,-.020,left?-1:1,v.hw,main);
     if(main){bar(mid-.030,mid+.030,b.y0+.002,b.y1-.002,z-.001,z+.007,v.mo,g);bar(mid-.030,mid+.030,b.y0+.014,b.y1-.014,-.026,-.019,v.mi,g);const k=Math.min(.5,(b.x1-b.x0)*.95);tag.scale.set(k,k*.3125,1);tag.position.set((b.x0+b.x1)/2,o.y0+(o.y1-o.y0)*.76,ZG);g.add(tag)}
     for(const y of[.24,.5,.8])cyl(.010,.11,v.mo,x+(left?-.004:.004),o.y0+(o.y1-o.y0)*y,z-.004,g);
@@ -172,14 +172,14 @@ function pairOfDoors(parent,o,v,d){const mid=(o.x0+o.x1)/2,S=d.S,z=d.D+.020,mk=(
 function unit(g,w,h,cols,v,d,tr){frameRing(g,w,h,d,v);const{F,MU}=d,y0=F,y1=h-F;
   cols.forEach((c,i)=>{if(i){post(g,cols[i-1].x1,c.x0,F-.004,h-F+.004,d,v)}
     let t=y1;if(tr&&c.top!==undefined){const yT=y1-tr;post(g,c.x0-.004,c.x1+.004,yT-MU,yT,d,v);t=yT-MU;const parts=c.topN===2?[[c.x0,(c.x0+c.x1-MU)/2],[(c.x0+c.x1+MU)/2,c.x1]]:[[c.x0,c.x1]];if(c.topN===2)post(g,(c.x0+c.x1-MU)/2,(c.x0+c.x1+MU)/2,yT-.004,y1+.004,d,v);
-      parts.forEach(([a,b])=>{const o={x0:a,x1:b,y0:yT,y1};c.top?casement(g,o,'top','',v,{...d,S:v.door?dims(v.alu).S:d.S}):fixedCell(g,o,v,d)})}
-    const o={x0:c.x0,x1:c.x1,y0,y1:t};if(c.kind==='pair')pairOfDoors(g,o,v,d);else if(c.kind==='tt')tiltTurn(g,o,c.hinge,v,d);else if(c.kind)casement(g,o,c.kind,c.hinge,v,d);else fixedCell(g,o,v,d)})}
+      parts.forEach(([a,b])=>{const o={x0:a,x1:b,y0:yT,y1};c.top?casement(g,o,'top','',v,{...d,S:v.door?dims(v.alu).S:d.S},c.topGr):fixedCell(g,o,v,d,c.topGr)})}
+    const o={x0:c.x0,x1:c.x1,y0,y1:t};if(c.kind==='pair')pairOfDoors(g,o,v,d,c.gr);else if(c.kind==='tt')tiltTurn(g,o,c.hinge,v,d,c.gr);else if(c.kind)casement(g,o,c.kind,c.hinge,v,d,c.gr);else fixedCell(g,o,v,d,c.gr)})}
 /* clear openings from width shares */
 function columns(w,sh,d){const iw=w-2*d.F;let x=d.F;return sh.map((q,i)=>{const a=x+(i?d.MU/2:0);x+=iw*q;return{x0:a,x1:x-(i<sh.length-1?d.MU/2:0)}})}
 function slidingDoors(g,W,H,v,d){
   const n=v.panels,F=d.F,iw=W-2*F,S=v.alu?.058:.085,lap=S*.86,pitch=.052;
   /* where each moving panel goes: on to the first fixed panel in its direction */
-  const mv=v.open.map((o,k)=>{if(!o)return null;const left=k<n/2,inn=v.open[left?k+1:k-1],out=v.open[left?k-1:k+1];let dir=left?1:-1;if(inn&&out===false)dir=-dir;let q=k+dir;while(q>=0&&q<n&&v.open[q])q+=dir;const free=q<0||q>=n;return{k,dir,to:free?k+dir:q,free}});
+  const mv=v.open.map((o,k)=>{if(!o)return null;const dir=v.slides[k];let q=k+dir;while(q>=0&&q<n&&v.open[q])q+=dir;const free=q<0||q>=n;return{k,dir,to:free?k+dir:q,free}});
   const used={};let most=0,fi=0;mv.forEach(m=>{if(!m)return;const t=m.free?fi++:(used[m.to]=(used[m.to]||0)+1);m.track=t;most=Math.max(most,t)});
   const tr=k=>mv[k]?mv[k].track:0,lp=k=>tr(k)===tr(k-1)?-.004:lap,X0=[F];let laps=0;for(let k=1;k<n;k++)laps+=lp(k);const pw=(iw+laps)/n;for(let k=1;k<n;k++)X0.push(X0[k-1]+pw-lp(k));const at=k=>X0[k];
   const tracks=most+1,D=(tracks*pitch+.034)/2,b={x0:0,x1:W,y0:0,y1:H},zt=t=>D-.017-pitch*(t+.5);
@@ -200,7 +200,7 @@ function sashWindow(g,W,H,v,d){const F=d.F,D=.062,b={x0:0,x1:W,y0:0,y1:H},S=.052
   ring(b,poly([[0,0],[F,0],[F,D-.004],[F-.004,D],[.002,D],[0,D-.002]]),v.mo,g);ring(b,poly([[0,0],[F,0],[F,-D+.004],[F-.004,-D],[.002,-D],[0,-D+.002]]),v.mi,g);
   const mid=H/2,mk=(y0,y1,z,upper)=>{const p=new T.Group(),c={x0:F+.003,x1:W-F-.003,y0,y1};
     ring(c,poly([[0,0],[S-.010,0],[S-.010,.0145],[S,.0145],[S,.016],[S-.007,.0225],[.002,.0225],[0,.020]]),v.mo,p);ring(c,poly([[0,0],[S-.010,0],[S-.010,-.0145],[S,-.0145],[S,-.016],[S-.007,-.0225],[.002,-.0225],[0,-.020]]),v.mi,p);
-    pane(p,{x0:c.x0+S-.002,x1:c.x1-S+.002,y0:c.y0+S-.002+(upper?0:.028),y1:c.y1-S+.002},0,v);if(!upper){bar(c.x0+S-.004,c.x1-S+.004,c.y0+S-.004,c.y0+S+.030,.0002,.0218,v.mo,p);bar(c.x0+S-.004,c.x1-S+.004,c.y0+S-.004,c.y0+S+.030,-.0218,-.0002,v.mi,p)}
+    pane(p,{x0:c.x0+S-.002,x1:c.x1-S+.002,y0:c.y0+S-.002+(upper?0:.028),y1:c.y1-S+.002},0,v,upper?v.grids.up:v.grids.low);if(!upper){bar(c.x0+S-.004,c.x1-S+.004,c.y0+S-.004,c.y0+S+.030,.0002,.0218,v.mo,p);bar(c.x0+S-.004,c.x1-S+.004,c.y0+S-.004,c.y0+S+.030,-.0218,-.0002,v.mi,p)}
     p.position.z=z;g.add(p);return{p,c}};
   const up=mk(mid-mr/2-.004,H-F-.002,.026,true),lo=mk(F+.002,mid+mr/2+.004,-.026,false),travel=(H-2*F)/2-S-.05;
   for(const x of[up.c.x0+.014,up.c.x1-.014]){const h=new T.Group();bar(-.013,.013,-.034,0,-.018,.018,v.mo,h);const q=cyl(.013,.036,v.mo,0,-.034,0,h,'z');q.scale.y=1;h.position.set(x,up.c.y0+.001,0);up.p.add(h)}
@@ -211,10 +211,10 @@ function sashWindow(g,W,H,v,d){const F=d.F,D=.062,b={x0:0,x1:W,y0:0,y1:H},S=.052
 function sills(g,x0,x1,y,D,v){bar(x0-.05,x1+.05,y-.030,y-.001,-D,D+.015,v.mo,g);bar(x0-.05,x1+.05,y-.028,y-.003,D+.010,.165,v.mo,g);bar(x0-.05,x1+.05,y-.026,y-.001,-.185,-D+.002,mBoard,g)}
 const mBoard=std(0xfaf9f5,.45);
 function bay(v,W,H,yb,d){ // three framed parts; the sides lean back to the wall
-  const sp=W*.22,a=.66,L=sp/Math.cos(a),dep=sp*Math.tan(a),c=W-2*sp,z0=.075,P=new T.Group();P.position.set(-W/2,yb,z0);N.add(P);
+  const sp=v.bay.side/1000,a=.66,L=sp/Math.cos(a),dep=sp*Math.tan(a),c=W-2*sp,z0=.075,P=new T.Group();P.position.set(-W/2,yb,z0);N.add(P);
   const at=(x,z,rot,w,cols)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;P.add(g);unit(g,w,H,cols,v,d)};
-  const one=(w,k,h)=>{const q=columns(w,[1],d);q[0].kind=k;q[0].hinge=h;return q};
-  at(0,0,-a,L,one(L,true,'left'));at(sp,dep,0,c,one(c,false));at(W-sp,dep,a,L,one(L,true,'right'));
+  const one=(w,m,k,h,gr)=>columns(w,Array(m).fill(1/m),d).map(q=>({...q,kind:k,hinge:h,gr})),{side,mid}=v.grids;
+  at(0,0,-a,L,one(L,1,v.open[0],v.hinge[0],side));at(sp,dep,0,c,one(c,v.bay.lights,v.open[1],'left',mid));at(W-sp,dep,a,L,one(L,1,v.open[2],v.hinge[2],side));
   for(const x of[sp,W-sp]){cyl(.043,H,v.mo,x,H/2,dep+.004,P);cyl(.040,H-.001,v.mi,x,H/2,dep-.012,P)}
   for(const x of[0,W])bar(x-.03,x+.03,0,H,-.05,.03,v.mo,P);
   const plate=(q,y,h,mat,zb)=>{const k=q/Math.cos(a)*.6,s=new T.Shape([[-q*1.2,zb],[W+q*1.2,zb],[W+q*1.2,q*.2],[W-sp+k,dep+q],[sp-k,dep+q],[-q*1.2,q*.2]].map(p=>new T.Vector2(p[0],-p[1]))),g=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new T.Mesh(g,mat);m.position.y=y;m.castShadow=m.receiveShadow=true;P.add(m);return m};
@@ -230,13 +230,15 @@ function buildOther(v0){
   const g=new T.Group();g.position.set(-W/2,yb,0);N.add(g);let D=d.D;
   if(v0.product==='sliding'){D=slidingDoors(g,W,H,v,d);reach=.12}
   else if(st==='Sash Window'&&!door){D=sashWindow(g,W,H,v,d);reach=.1}
-  else{const cols=columns(W,v0.product==='french'?(v0.panels===4?[v0.pw[0],v0.pw[1]*2,v0.pw[0]]:[1]):v0.pw,d),n=cols.length;
-    if(door){cols.forEach((c,i)=>{c.kind=n===1||i===1?'pair':false});reach=(cols[n===1?0:1].x1-cols[n===1?0:1].x0)/2;
+  else{const dr=v0.doors,parts=dr?[['l',dr.l],['door',dr.door],['r',dr.r]].filter(q=>q[1]):null,cols=columns(W,parts?parts.map(q=>q[1]):v0.pw,d),n=cols.length;
+    if(door){let pr=null;cols.forEach((c,i)=>{const k=parts[i][0];c.gr=v0.grids[k];c.kind=k==='door'?'pair':false;if(c.kind)pr=c});reach=(pr.x1-pr.x0)/2;
       if(v0.light){ // window above the doors, right across
-        const lh=v0.light.h/1000,sub=new T.Group();sub.position.y=H-lh;const lo=new T.Group();g.add(sub,lo);unit(lo,W,H-lh,cols,v,d);const q=columns(W,v0.light.two?[.5,.5]:[1],d);q.forEach(c=>{c.kind=v0.light.push?'top':false});unit(sub,W,lh,q,{...v,bars:v.bars},{...d,S:dims(alu).S})}
+        /* it always opens outwards, whatever the doors do: when the doors are turned over, the window is turned back */
+        const lh=v0.light.h/1000,sub=new T.Group();sub.position.y=H-lh;const lo=new T.Group();g.add(sub,lo);unit(lo,W,H-lh,cols,v,d);const m2=v0.light.n,q=columns(W,Array(m2).fill(1/m2),d);q.forEach((c,i)=>{c.kind=v0.light.open[i]?'top':false;c.gr=v0.grids.light});
+        unit(sub,W,lh,q,{...v,inward:false,mo:paintMat(v0.out),mi:paintMat(v0.inn)},{...d,S:dims(alu).S});if(inward)sub.scale.z=-1}
       else unit(g,W,H,cols,v,d)}
-    else{const tt=st==='Tilt & Turn';cols.forEach((c,k)=>{const o=v0.open[k];c.kind=tt?(o?'tt':false):o;c.hinge=n===1?(v0.hand==='Left'?'right':'left'):k<n/2?'left':'right';if(v0.fan)c.top=!!v0.fan[k]});
-      reach=Math.max(.25,...cols.map(c=>c.kind===true||c.kind==='tt'?(c.x1-c.x0)*.95:c.kind==='top'?H*.5:.2));unit(g,W,H,cols,v,d,v0.fan?clamp((v0.fanH||300)/1000,H*.18,H*.4)-d.F*.5:0)}}
+    else{const tt=st==='Tilt & Turn';cols.forEach((c,k)=>{const o=v0.open[k];c.kind=tt?(o?'tt':false):o;c.hinge=v0.hinge[k];c.gr=v0.grids.main[k];if(v0.fan){c.top=!!v0.fan[k];c.topGr=v0.grids.top[k]}});
+      reach=Math.max(.25,...cols.map(c=>c.kind===true||c.kind==='tt'?(c.x1-c.x0)*.95:c.kind==='top'?H*.5:.2));unit(g,W,H,cols,v,d,v0.fan?v0.fanH/1000-d.F-d.MU/2:0)}}
   if(inward)N.scale.z=-1;
   const sv=inward?{...v,mo:v.mi,mi:v.mo}:v;if(!door)sills(X,-W/2,W/2,yb,D,sv);else{bar(-W/2-.02,W/2+.02,-.0005,.018,-D-.02,D+.05,dark,X)}
   VW={reach,out:inward?-1:1,yb,m};surround(W,H,yb,m,door?Math.max(1.35,reach+.65):Math.max(.85,reach+.35));pose();
@@ -273,7 +275,8 @@ function camSet(aspect){cam.aspect=aspect;const W=spec.w/1000,H=spec.h/1000,{out
   const v=Math.tan(cam.fov*Math.PI/360),ca=Math.abs(Math.cos(az)),sa=Math.abs(Math.sin(az)),w=(W+2*m+.10)*ca+(.9+reach)*sa*(yb?.75:1.3),h=full+.24+.25*sa*(yb?.5:1);
   const near=(W/2+.1)*sa+reach*.6*ca,d=(Math.max(h/2/v,w/2/(v*aspect))+near)*zoom*(yb?.92:1),c=new T.Vector3(0,yb*.2+full/2-(yb?.03:.08),out*reach*.25);
   cam.position.set(Math.sin(az)*Math.cos(el)*d,Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d).add(c);cam.position.y=Math.max(.12,cam.position.y);cam.lookAt(c);cam.near=Math.max(.05,d*.05);cam.far=d*4+10;cam.updateProjectionMatrix()}
-function draw(){if(!spec||!W0)return;pose(soft(open),soft(one));camSet(W0/H0);R.render(S,cam)}
+function draw(){if(!spec||!W0)return;pose(soft(open),soft(one));camSet(W0/H0);R.render(S,cam);
+  if(azT===null&&spinLeft<=0){const c=Math.cos(az),s=c<-.06?'in':c>.06?'out':view;if(s!==view){view=s;opt.side&&opt.side(s)}}}
 function size(force){const w=host.clientWidth,h=host.clientHeight;if(!w||!h||(!force&&w===W0&&h===H0))return;W0=w;H0=h;R.setPixelRatio(Math.min(devicePixelRatio||1,px));R.setSize(w,h,false);draw()}
 new ResizeObserver(()=>size()).observe(host);
 /* turning by hand, keyboard and pinch */
@@ -294,7 +297,9 @@ host.addEventListener('keydown',e=>{const k={ArrowLeft:-.2,ArrowRight:.2}[e.key]
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();opt.lost&&opt.lost()});
 const nearest=a=>{const base=view==='in'?Math.PI+a:a;return base+Math.round((az-base)/(2*Math.PI))*2*Math.PI};
 const api={
-  update(v){const k=JSON.stringify({...v,view:0,label:0}),was=spec&&spec.product===v.product&&spec.style===v.style&&ops.some(p=>p.tgt>.01&&!p.one),turn=v.view!==view;spec=v;tag.visible=!!v.label;if(k!==key){key=k;if(v.product!=='bifold'){openT=oneT=open=one=0}build(v);if(was)ops.forEach(p=>{if(!p.one||p.main)p.val=p.tgt=p.full||1})}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
+  /* what is open stays open while only colour, glass, bars or size change; a different layout starts closed */
+  update(v){const k=JSON.stringify({...v,view:0,label:0}),sh=JSON.stringify([v.product,v.style,v.panels,v.open,v.hinge,v.fan,v.dir,v.main,v.stacks,v.slides,v.light&&[v.light.n,v.light.open],v.doors&&[!!v.doors.l,!!v.doors.r],v.bay&&v.bay.lights]),same=sh===shape,was=ops.map(p=>[p.val,p.tgt]),turn=v.view!==view;spec=v;tag.visible=!!v.label;
+    if(k!==key){key=k;shape=sh;if(!same)openT=oneT=open=one=0;build(v);if(same)ops.forEach((p,i)=>{if(was[i]){p.val=was[i][0];p.tgt=was[i][1]}})}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
   stop(){if(raf)cancelAnimationFrame(raf);raf=0},
   hello(){if(calm)return;az=-1.0;azT=-.42;wake()},
   /* everything that opens */
@@ -308,7 +313,7 @@ const api={
     const rest=ops.filter(p=>!p.one||p.main);const o=ops.filter(p=>p.one);return{can:ops.length>0,open:o.length&&o[0].main?rest.every(p=>p.tgt>.01):rest.some(p=>p.tgt>.01),one:!o.length?'':o[0].main?'main':spec.style==='Sash Window'?'top':'tilt',oneOn:o.some(p=>p.tgt>.01)}},
   spin(){azT=null;spinLeft=spinLeft>0?0:Math.PI*2;wake()},
   /* picture for the download and the enquiry */
-  snapshot(w,h){const a=az,b=open,c=one,e=el,z=zoom,s=new T.Vector2(),p=R.getPixelRatio(),keep=ops.map(q=>q.val);ops.forEach(q=>{q.val=0});R.getSize(s);const tv=tag.visible;tag.visible=false;az=view==='in'?Math.PI-.42:-.42;el=.13;open=one=0;zoom=1;R.setPixelRatio(1);R.setSize(w*2,h*2,false);pose(0,0);camSet(w/h);R.render(S,cam);
+  snapshot(w,h){const a=az,b=open,c=one,e=el,z=zoom,s=new T.Vector2(),p=R.getPixelRatio(),keep=ops.map(q=>q.val);ops.forEach(q=>{q.val=0});R.getSize(s);const tv=tag.visible;tag.visible=false;az=-.42;el=.13;open=one=0;zoom=1;R.setPixelRatio(1);R.setSize(w*2,h*2,false);pose(0,0);camSet(w/h);R.render(S,cam);
     const o=document.createElement('canvas');o.width=w*2;o.height=h*2;const x=o.getContext('2d'),g=x.createLinearGradient(0,0,0,h*2);g.addColorStop(0,'#dfe9f3');g.addColorStop(1,'#f4f6f8');x.fillStyle=g;x.fillRect(0,0,w*2,h*2);x.drawImage(canvas,0,0);
     tag.visible=tv;ops.forEach((q,i)=>{q.val=keep[i]});az=a;open=b;one=c;el=e;zoom=z;R.setPixelRatio(p);R.setSize(s.x,s.y,false);draw();return o},
   seek(o,d,a,e){open=openT=o;one=oneT=d;ops.forEach(p=>{p.val=p.tgt=p.one&&!p.main?d:p.main?Math.max(o,d):o*(p.full||1);if(p.one&&!p.main&&o)p.val=p.tgt=0});if(a!==undefined)az=a;if(e!==undefined)el=e;azT=null;spinLeft=0;draw()}

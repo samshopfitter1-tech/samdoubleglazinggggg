@@ -4,6 +4,9 @@
 var d=document,de=d.documentElement;
 de.classList.add('js');
 var $=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+/* a full UK postcode, tidied to "IG1 2ER", or nothing. Shared by the configurator and its form. */
+window.sdgPostcode=function(v){v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  return /^(GIR0AA|[A-PR-UWYZ]([0-9]{1,2}|[A-HK-Y][0-9]([0-9]|[ABEHMNPRV-Y])?|[0-9][A-HJKPS-UW])[0-9][ABD-HJLNP-UW-Z]{2})$/.test(v)?v.slice(0,-3)+' '+v.slice(-3):''};
 var WA_NUM=(document.querySelector('a[href^="https://wa.me/"]')||{href:'https://wa.me/447399331633'}).href.split('wa.me/')[1].split('?')[0];
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -254,10 +257,10 @@ $$('form.qform').forEach(function(form){
   var url=form.querySelector('[name=_url]');if(url)url.value=location.href;
 
   /* keep a draft so nothing is lost if sending fails */
-  var DK='sdg-draft',FIELDS=['name','phone','postcode','email','product','width_mm','height_mm','colour','handles','design_details','description'];
+  var DK='sdg-draft',DES=form.hasAttribute('data-design'),FIELDS=DES?['name','phone','postcode','email','description']:['name','phone','postcode','email','product','width_mm','height_mm','colour','handles','design_details','description'];
   var save=function(pending){try{var o={t:Date.now(),pending:!!pending,need:(form.querySelector('input[name=need]:checked')||{}).value||''};FIELDS.forEach(function(n){if(form[n])o[n]=form[n].value});localStorage.setItem(DK,JSON.stringify(o))}catch(e){}};
   var waText=function(){var r=(form.querySelector('input[name=need]:checked')||{}).value||'A quote';var t='Hi Sam, my website enquiry may not have sent.\nNeed: '+r;
-    [['name','Name'],['postcode','Postcode'],['phone','Phone'],['description','Details'],['product','Product'],['width_mm','Width (mm)'],['height_mm','Height (mm)'],['colour','Colour'],['handles','Handles'],['design_details','Specification']].forEach(function(p){if(form[p[0]]&&form[p[0]].value)t+='\n'+p[1]+': '+form[p[0]].value});
+    (DES?[['name','Name'],['postcode','Postcode'],['phone','Phone'],['description','Details'],['design_details','Specification']]:[['name','Name'],['postcode','Postcode'],['phone','Phone'],['description','Details'],['product','Product'],['width_mm','Width (mm)'],['height_mm','Height (mm)'],['colour','Colour'],['handles','Handles'],['design_details','Specification']]).forEach(function(p){if(form[p[0]]&&form[p[0]].value)t+='\n'+p[1]+': '+form[p[0]].value});
     return t+(files.length?'\nI\'ll attach my photos here.':'')};
   var showFail=function(){track('form_send_fail',{form:'quote'});fail.hidden=false;$('.wa-fallback',fail).href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText());fail.scrollIntoView({behavior:'smooth',block:'center'})};
   if(!$('body.thanks')){
@@ -289,7 +292,7 @@ $$('form.qform').forEach(function(form){
       c.toBlob(function(b){res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.8)}).catch(function(){res(f)})})};
 
   /* validation — shown only after a submit attempt or leaving a field */
-  var rules={name:function(v){return v.trim().length>1},phone:function(v){return v.replace(/\D/g,'').length>=10},postcode:function(v){return /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d?[A-Za-z]{0,2}$/.test(v.trim())},email:function(v){return !v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},consent:function(v,el){return el.checked}};
+  var rules={name:function(v){return v.trim().length>1},phone:function(v){return v.replace(/\D/g,'').length>=10},postcode:function(v){if(form.hasAttribute('data-design'))return !!window.sdgPostcode(v);return /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d?[A-Za-z]{0,2}$/.test(v.trim())},email:function(v){return !v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},consent:function(v,el){return el.checked}};
   var check=function(el){var r=rules[el.name];if(!r)return true;var ok=r(el.value,el);el.closest('.fld').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);return ok};
   Object.keys(rules).forEach(function(n){var el=form.elements[n];if(!el)return;el.addEventListener('blur',function(){if(el.value||el.type==='checkbox')check(el)});el.addEventListener('input',function(){if(el.closest('.fld').classList.contains('bad'))check(el)});el.addEventListener('change',function(){if(el.closest('.fld').classList.contains('bad'))check(el)})});
 
@@ -316,7 +319,7 @@ $$('form.qform').forEach(function(form){
         lp.append('name',form.name?form.name.value:'');lp.append('phone',form.phone?form.phone.value:'');
         lp.append('email',form.email?form.email.value:'');lp.append('postcode',form.postcode?form.postcode.value:'');
         lp.append('service',[need,form.product?form.product.value:''].filter(Boolean).join(' – '));
-        var lm=[];[['description',''],['width_mm','Width mm: '],['height_mm','Height mm: '],['colour','Colour: '],['handles','Handles: '],['design_details','Spec: ']].forEach(function(p){if(form[p[0]]&&form[p[0]].value)lm.push(p[1]+form[p[0]].value)});
+        var lm=[];(DES?[['description',''],['design_details','Spec: '],['design_picture_status','Design picture: ']]:[['description',''],['width_mm','Width mm: '],['height_mm','Height mm: '],['colour','Colour: '],['handles','Handles: '],['design_details','Spec: ']]).forEach(function(p){if(form[p[0]]&&form[p[0]].value)lm.push(p[1]+form[p[0]].value)});
         if(out.length)lm.push(out.length+' photo(s) added on the form, sent with the email');lm.push('Page: '+location.pathname);
         lp.append('message',lm.join(' | '));
         fetch('https://sam-double-glazing-ai-agent.onrender.com/enquiry',{method:'POST',body:lp,keepalive:true}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok)confirmed('dashboard')}).catch(function(){})}catch(err){}
@@ -402,13 +405,15 @@ function track(name,params){
   if(window.fbq){if(name==='generate_lead')fbq('track','Lead',params);else if(/phone_click|whatsapp_click|send_design_whatsapp|email_click/.test(name))fbq('track','Contact',{method:name})}
   /* cookieless counts in Vercel Web Analytics (no cookies, no personal data): each action is recorded
      as a virtual page, e.g. /event/call/contact, /event/whatsapp/home, /event/form-error-phone/contact */
-  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',generate_lead:'form-sent',configurator_start:'configurator-start',stayed_30s:'stayed-30s',survey_estimate:'survey-estimate'}[name];
+  var vk={phone_click:'call',whatsapp_click:'whatsapp',send_design_whatsapp:'whatsapp-design',email_click:'email',form_start:'form-start',form_send_fail:'form-send-fail',generate_lead:'form-sent',configurator_start:'configurator-start',stayed_30s:'stayed-30s',survey_estimate:'survey-estimate',product_selected:'product-selected',design_review:'design-review',design_download:'design-download'}[name];
   if(name==='form_error')vk='form-error-'+String(params.field||'field').replace(/[^a-z0-9]/gi,'');
   if(vk&&window.va){try{var pg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\//g,'_')||'home';window.va('pageview',{path:'/event/'+vk+'/'+pg});
     /* the same action again when the visit came from a Google ad, e.g. /event/ad-whatsapp/home: a plain count, no cookies, no click id */
     if(/^(call|whatsapp|whatsapp-design|form-sent)$/.test(vk)&&ATTR&&ATTR.utm_source==='google'&&ATTR.utm_medium==='cpc')window.va('pageview',{path:'/event/ad-'+vk+'/'+pg})}catch(e){}}
 }
 window.sdgTrack=track;
+/* Google Ads "WhatsApp" conversion for the full configurator: called only after its own checks have passed */
+window.sdgWaConversion=function(){if(loaded.ads&&(getConsent()||{}).marketing)gtag('event','conversion',{'send_to':'AW-18607697661/GnPHCKS50s0dEP3d66hF'})};
 /* owner opt-out (set with ?notrack=1, cleared with ?notrack=0): this device's visits are not counted anywhere */
 var NOTRACK=false;try{NOTRACK=!!localStorage.getItem('sdg-notrack')}catch(e){}
 (function(){var q=null;try{q=new URLSearchParams(location.search).get('notrack')}catch(e){}if(q!=='1'&&q!=='0')return;
@@ -418,6 +423,8 @@ var NOTRACK=false;try{NOTRACK=!!localStorage.getItem('sdg-notrack')}catch(e){}
 setTimeout(function(){if(d.visibilityState==='visible')track('stayed_30s',{})},30000);
 d.addEventListener('click',function(e){
   var a=e.target.closest('a,button');if(!a)return;
+  /* the full configurator reports its own buttons, after the postcode is checked and the picture is made */
+  if(a.closest('#wz')&&/\bgo-(wa|dl)\b/.test(a.className))return;
   var h=a.getAttribute('href')||'',where=a.closest('header,.navbar,.mbar,footer,.trust,.cfg,.hero,.quote-sec,.cta-band,.box')||{};var loc=(where.className||'').toString().split(' ')[0]||'page';
   if((h.indexOf('https://wa.me/')===0||h.indexOf('https://api.whatsapp.com/')===0||h.indexOf('whatsapp:')===0||a.classList.contains('go-wa'))&&loaded.ads&&(getConsent()||{}).marketing)gtag('event','conversion',{'send_to':'AW-18607697661/GnPHCKS50s0dEP3d66hF'});
   /* Google Ads "Click to call" conversion (phone number clicks) */

@@ -6,7 +6,6 @@
     "two_panel_max": 1300,
     "three_panel_max": 2000,
     "fanlight_from": 1000,
-    "fanlight_height": 300,
     "side_hung_min_height": 700,
     "max_fixed": 1200,
     "limits": {
@@ -38,13 +37,13 @@
         600,
         2400
       ]
-    }
+    },
+    "fanlight_height": 300
   },
   "french": {
     "door_min": 1000,
     "door_max": 1600,
     "side_min": 300,
-    "toplight_from": 2200,
     "limits": {
       "w": [
         1000,
@@ -54,7 +53,12 @@
         1900,
         3000
       ]
-    }
+    },
+    "door_height": 2100,
+    "door_height_max": 2300,
+    "light_min": 200,
+    "light_opening_min": 300,
+    "side_max": 1200
   },
   "bifold": {
     "min_panel": 600,
