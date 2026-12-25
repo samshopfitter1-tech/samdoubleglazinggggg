@@ -180,7 +180,7 @@ function slidingDoors(g,W,H,v,d){
   const n=v.panels,F=d.F,iw=W-2*F,S=v.alu?.058:.085,lap=S*.86,pitch=.052;
   /* where each moving panel goes: on to the first fixed panel in its direction */
   const mv=v.open.map((o,k)=>{if(!o)return null;const left=k<n/2,inn=v.open[left?k+1:k-1],out=v.open[left?k-1:k+1];let dir=left?1:-1;if(inn&&out===false)dir=-dir;let q=k+dir;while(q>=0&&q<n&&v.open[q])q+=dir;const free=q<0||q>=n;return{k,dir,to:free?k+dir:q,free}});
-  const used={};let most=0;mv.forEach(m=>{if(!m)return;const t=m.free?k0(m):(used[m.to]=(used[m.to]||0)+1);m.track=t;most=Math.max(most,t)});function k0(m){return m.dir>0?0:1}
+  const used={};let most=0,fi=0;mv.forEach(m=>{if(!m)return;const t=m.free?fi++:(used[m.to]=(used[m.to]||0)+1);m.track=t;most=Math.max(most,t)});
   const tr=k=>mv[k]?mv[k].track:0,lp=k=>tr(k)===tr(k-1)?-.004:lap,X0=[F];let laps=0;for(let k=1;k<n;k++)laps+=lp(k);const pw=(iw+laps)/n;for(let k=1;k<n;k++)X0.push(X0[k-1]+pw-lp(k));const at=k=>X0[k];
   const tracks=most+1,D=(tracks*pitch+.034)/2,b={x0:0,x1:W,y0:0,y1:H},zt=t=>D-.017-pitch*(t+.5);
   ring(b,poly([[0,0],[F,0],[F,D-.004],[F-.004,D],[.002,D],[0,D-.002]]),v.mo,g);ring(b,poly([[0,0],[F,0],[F,-D+.004],[F-.004,-D],[.002,-D],[0,-D+.002]]),v.mi,g);
@@ -192,8 +192,9 @@ function slidingDoors(g,W,H,v,d){
     const hx=m.dir>0?x0+S*.5:x0+pw-S*.5,hy=Math.min(1.02,H*.5);
     for(const s of[1,-1]){for(const y of[-.085,.085])cyl(.007,.026,v.hw,hx,hy+y,s*.034,p,'z');const c2=new T.Mesh(new T.CapsuleGeometry(.0088,.19,8,18),v.hw);c2.position.set(hx,hy,s*.046);c2.castShadow=true;p.add(c2)}
     const far=at(m.to)-x0,stop=m.dir*Math.min(Math.abs(far),Math.abs(far)-(m.track>1?0:0))-m.dir*.035;m.op=addOp(p,q=>{p.position.x=stop*q},{sp:.42})}
-  /* two panels that would pass each other: only one of them opens at a time */
-  const fr=mv.filter(m=>m&&m.free);if(fr.length>1){fr[0].op.not=fr[1].op;fr[1].op.not=fr[0].op;fr.slice(1).forEach(m=>m.op.rival=true)}
+  /* no fixed panel to slide on to: together they all move half way, left ones to the right and right ones to the left,
+     and one panel alone (when it is tapped) goes the whole way */
+  const fr=mv.filter(m=>m&&m.free).map(m=>m.op);if(fr.length>1)fr.forEach(o=>{o.full=.5;o.grp=fr});
   return D}
 function sashWindow(g,W,H,v,d){const F=d.F,D=.062,b={x0:0,x1:W,y0:0,y1:H},S=.052,mr=.040;
   ring(b,poly([[0,0],[F,0],[F,D-.004],[F-.004,D],[.002,D],[0,D-.002]]),v.mo,g);ring(b,poly([[0,0],[F,0],[F,-D+.004],[F-.004,-D],[.002,-D],[0,-D+.002]]),v.mi,g);
@@ -255,7 +256,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(t){raf=0;const dt=Math.min(.06,(t-last)/1000||.016);const raw=t-last;last=t;let busy=false;
   const step=(v,g,s)=>{if(v===g)return v;busy=true;const n=v+Math.sign(g-v)*dt*s;return(g-v)*(g-n)<=0?g:n};
   if(!stacks.length)for(const p of ops){ // each opening part moves on its own; doors that depend on another wait for it
-    const wait=(p.tgt>p.val&&((p.after&&p.after.tgt>.5&&p.after.val<.3)||(p.not&&p.not.val>.001)))||(p.tgt<p.val&&p.first&&p.first.val>.25);
+    const wait=(p.tgt>p.val&&((p.after&&p.after.tgt>.01&&p.after.val<.3)||(p.not&&p.not.val>.001)))||(p.tgt<p.val&&p.first&&p.first.val>.25);
     if(wait)busy=true;else p.val=step(p.val,p.tgt,p.sp)}
   else{const oneGoal=Math.max(oneT,openT>.5?1:0);
   /* the everyday door goes first and comes back last */
@@ -285,7 +286,7 @@ for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{pt.del
 function tapAt(e){const q=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
   const hit=ray.intersectObjects([N,X],true).find(h=>!h.object.isSprite);if(!hit)return;
   if(stacks.length){let o=hit.object,lf=null;while(o&&!lf){if(stacks.some(s=>s.L.includes(o)))lf=o;o=o.parent}if(!lf)return;const main=stacks.find(s=>s.main);if(openT<.5&&main.m%2===1&&main.L[main.m-1]===lf)api.toggleOne();else api.toggle()}
-  else{const p=hit.object.userData.op;if(!p)return;const on=p.tgt>.5||(p.not&&p.not.one&&p.not.tgt>.5);if(on){p.tgt=0;if(p.not&&p.not.one)p.not.tgt=0;if(p.first)p.first.tgt=0}else{p.tgt=1;if(p.not)p.not.tgt=0;if(p.after)p.after.tgt=1}finish()}
+  else{const p=hit.object.userData.op;if(!p)return;const on=p.tgt>.01||(p.not&&p.not.one&&p.not.tgt>.01);if(on){p.tgt=0;if(p.not&&p.not.one)p.not.tgt=0;if(p.first)p.first.tgt=0}else{p.tgt=1;if(p.grp)p.grp.forEach(o=>{if(o!==p)o.tgt=0});if(p.not)p.not.tgt=0;if(p.after)p.after.tgt=1}finish()}
   opt.change&&opt.change()}
 const finish=()=>{if(calm)ops.forEach(p=>{p.val=p.tgt});wake()};
 canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.004),.45,1.3);wake()},{passive:false});
@@ -293,23 +294,23 @@ host.addEventListener('keydown',e=>{const k={ArrowLeft:-.2,ArrowRight:.2}[e.key]
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();opt.lost&&opt.lost()});
 const nearest=a=>{const base=view==='in'?Math.PI+a:a;return base+Math.round((az-base)/(2*Math.PI))*2*Math.PI};
 const api={
-  update(v){const k=JSON.stringify({...v,view:0,label:0}),was=spec&&spec.product===v.product&&spec.style===v.style&&ops.some(p=>p.tgt>.5&&!p.one),turn=v.view!==view;spec=v;tag.visible=!!v.label;if(k!==key){key=k;if(v.product!=='bifold'){openT=oneT=open=one=0}build(v);if(was)ops.forEach(p=>{if((!p.one||p.main)&&!p.rival)p.val=p.tgt=1})}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
+  update(v){const k=JSON.stringify({...v,view:0,label:0}),was=spec&&spec.product===v.product&&spec.style===v.style&&ops.some(p=>p.tgt>.01&&!p.one),turn=v.view!==view;spec=v;tag.visible=!!v.label;if(k!==key){key=k;if(v.product!=='bifold'){openT=oneT=open=one=0}build(v);if(was)ops.forEach(p=>{if(!p.one||p.main)p.val=p.tgt=p.full||1})}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
   stop(){if(raf)cancelAnimationFrame(raf);raf=0},
   hello(){if(calm)return;az=-1.0;azT=-.42;wake()},
   /* everything that opens */
   toggle(){if(stacks.length){openT=openT>.5?0:1;if(openT===0)oneT=0;if(calm){open=openT;one=openT}wake();return}
-    const on=api.info().open;ops.forEach(p=>{p.tgt=on?0:(p.one&&!p.main)||p.rival?0:1});finish()},
+    const on=api.info().open;ops.forEach(p=>{p.tgt=on||(p.one&&!p.main)?0:p.full||1});finish()},
   /* the extra movement: main door, tilt, or the top sash */
   toggleOne(){if(stacks.length){if(openT>.5)return;oneT=oneT>.5?0:1;if(calm)one=oneT;wake();return}
-    const a=ops.filter(p=>p.one),on=a.some(p=>p.tgt>.5);a.forEach(p=>{p.tgt=on?0:1;if(!on&&p.not)p.not.tgt=0;if(on&&p.first)p.first.tgt=0});finish()},
+    const a=ops.filter(p=>p.one),on=a.some(p=>p.tgt>.01);a.forEach(p=>{p.tgt=on?0:1;if(!on&&p.not)p.not.tgt=0;if(on&&p.first)p.first.tgt=0});finish()},
   /* what the buttons should say */
   info(){if(stacks.length)return{can:true,open:openT>.5,one:stacks.some(q=>q.main&&q.m%2===1)?'main':'',oneOn:oneT>.5};
-    const rest=ops.filter(p=>!p.one||p.main);const o=ops.filter(p=>p.one);return{can:ops.length>0,open:o.length&&o[0].main?rest.every(p=>p.tgt>.5):rest.some(p=>p.tgt>.5),one:!o.length?'':o[0].main?'main':spec.style==='Sash Window'?'top':'tilt',oneOn:o.some(p=>p.tgt>.5)}},
+    const rest=ops.filter(p=>!p.one||p.main);const o=ops.filter(p=>p.one);return{can:ops.length>0,open:o.length&&o[0].main?rest.every(p=>p.tgt>.01):rest.some(p=>p.tgt>.01),one:!o.length?'':o[0].main?'main':spec.style==='Sash Window'?'top':'tilt',oneOn:o.some(p=>p.tgt>.01)}},
   spin(){azT=null;spinLeft=spinLeft>0?0:Math.PI*2;wake()},
   /* picture for the download and the enquiry */
   snapshot(w,h){const a=az,b=open,c=one,e=el,z=zoom,s=new T.Vector2(),p=R.getPixelRatio(),keep=ops.map(q=>q.val);ops.forEach(q=>{q.val=0});R.getSize(s);const tv=tag.visible;tag.visible=false;az=view==='in'?Math.PI-.42:-.42;el=.13;open=one=0;zoom=1;R.setPixelRatio(1);R.setSize(w*2,h*2,false);pose(0,0);camSet(w/h);R.render(S,cam);
     const o=document.createElement('canvas');o.width=w*2;o.height=h*2;const x=o.getContext('2d'),g=x.createLinearGradient(0,0,0,h*2);g.addColorStop(0,'#dfe9f3');g.addColorStop(1,'#f4f6f8');x.fillStyle=g;x.fillRect(0,0,w*2,h*2);x.drawImage(canvas,0,0);
     tag.visible=tv;ops.forEach((q,i)=>{q.val=keep[i]});az=a;open=b;one=c;el=e;zoom=z;R.setPixelRatio(p);R.setSize(s.x,s.y,false);draw();return o},
-  seek(o,d,a,e){open=openT=o;one=oneT=d;ops.forEach(p=>{p.val=p.tgt=p.one&&!p.main?d:p.rival?0:p.main?Math.max(o,d):o;if(p.one&&!p.main&&o)p.val=p.tgt=0});if(a!==undefined)az=a;if(e!==undefined)el=e;azT=null;spinLeft=0;draw()}
+  seek(o,d,a,e){open=openT=o;one=oneT=d;ops.forEach(p=>{p.val=p.tgt=p.one&&!p.main?d:p.main?Math.max(o,d):o*(p.full||1);if(p.one&&!p.main&&o)p.val=p.tgt=0});if(a!==undefined)az=a;if(e!==undefined)el=e;azT=null;spinLeft=0;draw()}
 };
 return api};
