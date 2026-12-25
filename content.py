@@ -1009,7 +1009,7 @@ POSTS += [
 
 <h2>If you rent, or you are a landlord</h2>
 <p>Tell your landlord or agent early, with photos taken in the morning. Government guidance says landlords should look for the cause of damp and mould and not blame it on how tenants live. You can read <a href="https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2" rel="noopener">the guidance on GOV.UK</a>. If anyone in the home has breathing problems, or is very young or elderly, report mould straight away.</p>
-<p>Landlords and agents: we can check whether the glass, seals and vents are part of the problem. See <a href="{R}landlords-letting-agents/">our page for landlords and agents</a>.</p>
+<p>Landlords and agents: we can check whether the glass, seals and vents are part of the problem. See <a href="{R}awaabs-law-letting-agents/">our damp report planner and Awaab's Law page</a> or <a href="{R}landlords-letting-agents/">how we work with agents</a>.</p>
 
 <h2>Not sure which one you have?</h2>
 <p>Send a photo on WhatsApp or call {PHONE}. If it is ordinary condensation we will tell you, and it costs you nothing to ask.</p>

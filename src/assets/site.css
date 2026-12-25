@@ -1556,3 +1556,18 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 /* trickle vent page */
 .vent-pic{border-radius:16px;overflow:hidden}.vent-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 @media(min-width:901px){.care-cards.vent-three{grid-template-columns:repeat(3,1fr)}}
+
+/* Awaab's Law page and damp report planner */
+.law-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.2rem,3vw,2.2rem);max-width:62rem}.law-box p:not(.kicker){color:var(--ink-2);margin-top:.8rem}.law-box a{color:var(--navy);font-weight:600;text-decoration:underline}
+.dp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:start}
+.dp-form,.dp-out{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.1rem,2.6vw,2rem);min-width:0}.dp-form{display:grid;gap:1.4rem}
+.dp-form fieldset{border:0;padding:0;margin:0;min-width:0}.dp-form legend,.dp-two label{font-weight:700;font-size:1rem;padding:0;margin-bottom:.6rem;color:var(--ink)}
+.dp-opts{display:grid;gap:.5rem}.dp-pair{display:flex;gap:.5rem}.dp-pair .dp-opt{flex:1}
+.dp-opt{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500}.dp-opt input{width:1.2rem;height:1.2rem;flex:none;accent-color:var(--navy)}
+.dp-opt:has(input:checked){border-color:var(--navy);background:var(--stone)}.dp-opt:has(input:focus-visible){outline:3px solid var(--navy-2);outline-offset:2px}
+.dp-hint{font-size:.92rem;color:var(--ink-2);margin:0 0 .6rem}.dp-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end}.dp-two input{width:100%;min-height:3.1rem;border:1.5px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.dp-err{color:var(--err);font-weight:600;margin:0}.dp-empty{color:var(--ink-2);margin:0}
+.dp-out h3{font-size:1.15rem;margin:1.5rem 0 .6rem}.dp-out h3:first-child{margin-top:0}.dp-out ul{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}.dp-out li{border-left:4px solid var(--navy);padding:.1rem 0 .1rem .9rem}.dp-out li.other{border-color:#b7791f}.dp-out li b{display:block}.dp-out li span{color:var(--ink-2);font-size:.96rem}
+.dp-urgent{background:#fdecec;border-radius:10px;padding:.9rem 1rem;color:#7c1219;font-weight:600;margin:0 0 1.2rem}.dp-dates{width:100%;border-collapse:collapse}.dp-dates th,.dp-dates td{text-align:left;padding:.65rem .5rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}.dp-dates th{font-weight:500;color:var(--ink-2)}.dp-dates td{font-weight:700}
+.dp-act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+@media(max-width:900px){.dp{grid-template-columns:1fr}}@media(max-width:560px){.dp-two{grid-template-columns:1fr}.dp-act .btn,.dp-form>.btn{width:100%}}

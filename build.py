@@ -145,6 +145,7 @@ def wa_text(path):
     tail = " My postcode is ____. I’ll attach a photo."
     slug = path.strip("/").split("/")[-1]
     if "cat-flap" in slug: return "Hi Sam, I’d like a cat flap fitted in glass." + tail
+    if "awaabs" in slug: return "Hi Sam, I’m a landlord or letting agent with a damp or condensation report. The property postcode is ____. I’ll attach photos of the windows."
     if "landlords" in slug: return "Hi Sam, I’m a landlord or letting agent with a repair. The property postcode is ____. I’ll attach a photo."
     if "misted" in slug or "condensation" in slug: return "Hi Sam, my double glazing is misted. Number of panes: ____." + tail
     if any(k in slug for k in ("emergency", "broken")): return "Hi Sam, I have broken glass. My postcode is ____. Can the property be locked: yes / no. I’ll attach a photo."
@@ -1608,6 +1609,7 @@ def build_landlords():
    <li><a href="{R}services/emergency-glass-replacement/">Broken glass</a>: same-day board-up, standard units usually fitted next day</li>
    <li><a href="{R}services/window-door-repairs/">Hinges, handles, locks and dropped doors</a></li>
    <li><a href="{R}trickle-vent-fitting/">Trickle vents</a> added where a room has condensation</li>
+   <li><a href="{R}awaabs-law-letting-agents/">Damp and mould reports</a>: we check the windows and send you our findings</li>
    <li><a href="{R}services/new-windows-doors/">New windows and doors</a> when a repair is not worth it</li>
   </ul>
   <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>. We also look after <a href="{R}care-home-window-repairs/">care home windows and restrictors</a>.</p>
@@ -1722,7 +1724,7 @@ def build_trickle_vents():
  <h2>Replacing your windows?</h2><p>In England, the guidance for replacement windows asks for enough background ventilation in each room. <a href="{fensa}" rel="noopener">FENSA lists these minimum sizes</a>:</p>
  <div class="care-report"><table><thead><tr><th scope="col">Room</th><th scope="col">Minimum vent area</th></tr></thead><tbody><tr><th scope="row">Living rooms and bedrooms</th><td data-l="Minimum">8,000 mm²</td></tr><tr><th scope="row">Kitchen</th><td data-l="Minimum">8,000 mm²</td></tr><tr><th scope="row">Bathroom</th><td data-l="Minimum">4,000 mm²</td></tr></tbody></table></div>
  <p>One vent may not reach that size, so a room can need more than one. A window locked slightly open <a href="{gov}" rel="noopener">does not count</a>. If you are having <a href="{R}services/upvc-windows/">new uPVC windows</a>, ask us to include the vents in the quote.</p>
- <h2>Landlords and letting agents</h2><p>If a tenant reports wet windows or mould, send us photos of the room and the frames. We can fit vents, change <a href="{R}services/misted-glass-replacement/">failed glass units</a> and repair <a href="{R}services/window-hinge-repair/">windows that won't close properly</a> on the same visit. See <a href="{R}landlords-letting-agents/">how we work with agents</a>.</p>
+ <h2>Landlords and letting agents</h2><p>If a tenant reports wet windows or mould, send us photos of the room and the frames. We can fit vents, change <a href="{R}services/misted-glass-replacement/">failed glass units</a> and repair <a href="{R}services/window-hinge-repair/">windows that won't close properly</a> on the same visit. See <a href="{R}landlords-letting-agents/">how we work with agents</a> and <a href="{R}awaabs-law-letting-agents/">what Awaab's Law could mean for you</a>.</p>
  <h2>Trickle vent questions</h2>{faq_html(faqs, R)}</div>
  <aside class="side"><div class="box navy"><h3>Get a price from photos</h3><p>Send your postcode, the number of windows and a photo of the top of each frame.</p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div></aside></div></section>
@@ -1731,6 +1733,76 @@ def build_trickle_vents():
     page(path, "Trickle Vent Fitting London | Existing Windows", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
          {"@context": "https://schema.org", "@type": "Service", "name": "Trickle vent fitting to existing windows", "serviceType": "Window ventilation", "description": desc,
           "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="illus-trickle-vent-window", priority="0.8")
+
+def build_awaabs_law():
+    """Awaab's Law page for letting agents and landlords, with the damp report planner (src/assets/damp-planner.js).
+    Law checked on GOV.UK 25 Dec 2026: in force for social housing only; private renting is a consultation. Update LAW_CHECKED and the status box when that changes."""
+    from urllib.parse import quote
+    LAW_CHECKED = "25 December 2026"
+    path = "awaabs-law-letting-agents/"; R = "../"
+    cr = [("Home", ""), ("Landlords and letting agents", "landlords-letting-agents/"), ("Awaab's Law", path)]
+    cons = "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences/extending-awaabs-law-to-private-rented-tenancies-and-to-licences"
+    guid = "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords"
+    damp = "https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2"
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote("Hi Sam, I'm a landlord or letting agent with a damp or condensation report.\nProperty postcode: ____\nRooms affected: ____\nI'll attach photos of the windows.")
+    speed = "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in ["<b>Photos first</b>, so you know quickly if the windows are part of it", "<b>Findings in writing</b>, window by window, with a price for each repair", "<b>We say so</b> when the job needs a different trade"])
+    checks = [("The glass", "Is the water on the room side, or trapped between the panes? Trapped mist means the sealed unit has failed."),
+              ("The seals", "Worn or missing rubbers let cold air and rain in around the opening part of the window."),
+              ("The hinges and handle", "A window that will not open can't air the room. One that will not close lets the heat out."),
+              ("The vents", "We look for trickle vents, whether they open, and whether the frame could take one.")]
+    rows = [("Emergency hazard", "Investigate and make safe within 24 hours", "Broken outside glass, or a window or door that will not lock"),
+            ("Investigate a significant hazard", "Within 10 working days", "Photos and a visit to check the windows"),
+            ("Written summary to the tenant", "Within 3 working days of the investigation ending", "You can use our written findings for the window part"),
+            ("Make it safe", "Within 5 working days of the investigation ending", "Glass, seal, hinge and handle repairs"),
+            ("Work to stop it coming back", "Start within 5 working days, or within 12 weeks if that is not possible", "Trickle vents, new glass units or new windows")]
+    row_h = "".join(f'<tr><th scope="row">{a}</th><td data-l="Time limit">{b}</td><td data-l="Window jobs">{c}</td></tr>' for a, b, c in rows)
+    faqs = [("Does Awaab's Law apply to private landlords now?", f'No. It applies to social housing in England. The government is <a href="{cons}" rel="noopener">consulting on private renting</a>, and new regulations would be needed before it starts.'),
+            ("When will it start for private renting?", "No date has been set. The consultation says 2027 is the earliest it could feasibly start, and asks landlords, agents and tenants whether it should come in stages."),
+            ("Would the agent or the landlord be responsible?", "The consultation says the landlord would stay liable, even where an agent manages the repairs. It also says landlords may need new agreements with their agents, so it is worth checking what yours says about repairs and approval limits."),
+            ("Do private landlords have to deal with damp and mould today?", f'Yes. Homes must be fit to live in and free of the most serious hazards, and councils can take action. <a href="{damp}" rel="noopener">Government guidance</a> says to find the cause and not blame how tenants live.'),
+            ("Is this a full damp survey?", "No. We check windows, doors, glass, seals and vents. Damp from a roof, a pipe, a gutter or the ground needs a plumber, a roofer or a damp surveyor, and we will tell you if that is what we see."),
+            ("Will new windows cure mould?", f'Not by themselves. Damp air still needs a way out, so vents, extractor fans and heating matter too. Read our guide to <a href="{R}blog/condensation-on-windows-inside-outside-between/">condensation on windows</a>.')]
+    check_h = "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in checks)
+    signs = [("inside", "Water on the room side of the glass"), ("between", "Mist between the two panes"), ("mould", "Black mould on the frame, seal or sill"), ("stuck", "Window won't open, close or lock"),
+             ("draught", "Draught or rain coming in around the window"), ("broken", "Cracked or broken glass"), ("wall", "Damp patch on a wall or ceiling, or a leak")]
+    sign_h = "".join(f'<label class="dp-opt"><input type="checkbox" name="sign" value="{k}"><span>{esc(t)}</span></label>' for k, t in signs)
+    body = f"""<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}<h1>Awaab's Law: get ready for damp and mould reports</h1>
+  <p class="price-line">Window checks for letting agents and landlords in London.</p>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp photos</a><a class="btn btn-primary" href="#planner">Plan a damp report</a></div>
+  <ul class="speed">{speed}</ul></div>
+ <div><div class="vent-pic">{img(R, "ba-misted-glass-6-before", "uPVC bedroom window with both glass units misted between the panes, before we replaced them", eager=True)}</div><p class="sofa-cap">One of our jobs, before the new glass went in.</p></div>
+</div></section>
+<section class="tint"><div class="wrap"><div class="law-box"><p class="kicker">Where the law stands</p><h2>It is not law for private renting yet</h2>
+ <p>Awaab's Law gives social landlords in England fixed times to deal with dangerous hazards. It is named after Awaab Ishak, who was two when he died after living with mould in his family's flat in Rochdale.</p>
+ <p>The government wants to extend it to private renting. The <a href="{cons}" rel="noopener">consultation</a> is open until 31 December 2026. No start date has been set, and the consultation says 2027 is the earliest it could feasibly begin.</p>
+ <p class="sofa-small">Checked on GOV.UK on {LAW_CHECKED}. This page is general information, not legal advice.</p></div></div></section>
+<section id="planner"><div class="wrap"><div class="head"><div><p class="kicker">Free planner</p><h2>Had a damp report? Start here</h2><p class="lead">Tick what the tenant told you. You will see which parts look like a window job, who to call for the rest, and dates to aim for.</p></div></div>
+ <div class="dp"><form class="dp-form" id="dp-form" novalidate>
+  <fieldset><legend>1. What has been reported?</legend><div class="dp-opts">{sign_h}</div></fieldset>
+  <fieldset><legend>2. Is anyone in danger right now?</legend><p class="dp-hint">For example, an outside window or door that is broken and can't be secured, or water near electrics.</p>
+   <div class="dp-pair"><label class="dp-opt"><input type="radio" name="risk" value="no" checked><span>No</span></label><label class="dp-opt"><input type="radio" name="risk" value="yes"><span>Yes</span></label></div></fieldset>
+  <div class="dp-two"><div class="fld"><label for="dp-date">3. Date you were told</label><input type="date" id="dp-date" name="date" min="2026-01-01" max="2029-06-30"></div>
+   <div class="fld"><label for="dp-pc">Property postcode <span class="opt">(optional)</span></label><input type="text" id="dp-pc" name="postcode" maxlength="10" autocomplete="off" placeholder="e.g. IG1 1AA"></div></div>
+  <button type="submit" class="btn btn-primary">Show my plan</button><p class="dp-err" id="dp-err" role="alert" hidden></p>
+  <p class="sofa-small">Nothing you enter is saved or sent to us unless you choose to send it on WhatsApp.</p></form>
+  <div class="dp-out" id="dp-out" tabindex="-1" aria-live="polite"><p class="dp-empty">Your plan will show here.</p></div></div></div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Window check</p><h2>What we look at</h2></div></div><ul class="care-cards">{check_h}</ul>
+ <p class="care-note">You get photos and a short written note for each window: what we found, what we would repair and the price. Send photos first and we will tell you, free of charge, whether a visit is worth it. If you need us to visit and write it up, we agree that with you first.</p></div></section>
+<section><div class="wrap"><div class="head"><div><p class="kicker">Time limits</p><h2>What social landlords must do today</h2><p class="lead">The consultation uses these times as its starting point for private renting. The final rules may be different.</p></div></div>
+ <div class="care-report"><table><thead><tr><th scope="col">Step</th><th scope="col">Time limit</th><th scope="col">Where windows come in</th></tr></thead><tbody>{row_h}</tbody></table></div>
+ <p class="care-note">Source: <a href="{guid}" rel="noopener">GOV.UK guidance for social landlords</a>.</p></div></section>
+<section class="tint"><div class="wrap two"><div class="prose"><h2>Three things worth doing now</h2>
+ <ol><li><b>Write down the date of every report.</b> The time limits run from the day the landlord knew.</li><li><b>Ask for photos the same day.</b> A picture taken in the morning often shows whether it is the glass, the frame or the wall.</li><li><b>Agree approval limits with your landlords.</b> Small repairs then don't wait for a reply.</li></ol>
+ <h2>Questions from agents and landlords</h2>{faq_html(faqs, R)}</div>
+ <aside class="side"><div class="box navy"><h3>Send us a report</h3><p>Send the property postcode, photos of the windows and your work order number. We can arrange access with the tenant.</p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
+ <div class="box"><h3>Related pages</h3><p><a class="link" href="{R}landlords-letting-agents/">Repairs for landlords and agents</a></p><p><a class="link" href="{R}trickle-vent-fitting/">Trickle vent fitting</a></p><p><a class="link" href="{R}services/misted-glass-replacement/">Misted glass replacement</a></p><p><a class="link" href="{R}services/draughty-window-seal-replacement/">Window seal replacement</a></p></div>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p></div></aside></div></section>
+{cta_band(R)}"""
+    desc = "Is a damp or mould report a window job? Free planner for London letting agents, plus what Awaab's Law could mean for private renting. Call 07399 331633."
+    page(path, "Awaab's Law for Letting Agents: Damp & Window Checks", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
+         {"@context": "https://schema.org", "@type": "Service", "name": "Window and condensation checks for letting agents", "serviceType": "Window inspection and repair", "description": desc,
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="ba-misted-glass-6-before", priority="0.8", scripts=("damp-planner.js",))
 
 def build_reviews():
     R = "../"
@@ -2045,7 +2117,7 @@ def build_seo_files():
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
             "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
-            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
@@ -2285,6 +2357,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
