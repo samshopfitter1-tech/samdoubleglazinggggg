@@ -1656,3 +1656,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
   .wz-acts .btn{flex:1 1 100%;min-width:0;white-space:normal;text-align:center}
   .wz.pin .cfg-turn{gap:.35rem}
 }
+.wz .bifold-controls .opts button[data-master-side]{flex:1 1 6rem;text-align:center;font-weight:700}

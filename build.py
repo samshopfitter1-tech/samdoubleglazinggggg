@@ -276,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261225c">
+<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261225d">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -883,7 +883,7 @@ def build_design():
     sw = lambda k: "".join(f'<button type="button" class="sw" data-k="{k}" data-v="{v}" title="{n}" aria-label="{n}" style="--c:{v.split(":")[-1]}"{" data-wood" if v.startswith("wood") else ""}><i></i><span>{n}</span></button>' for v, n in CFG_COLOURS)
     body = f'''<section class="wz-hero"><div class="wrap"><h1>Window &amp; Door Configurator</h1><p>Design · Customise · Get a Free Quote</p></div></section>
 <section class="wz-sec"><div class="wrap">
-<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=1" data-rules=\'{json.dumps(rules)}\'>
+<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=2" data-rules=\'{json.dumps(rules)}\'>
  <ol class="wz-steps">{stp}</ol>
  <div class="wz-prog"><span>Step <b class="wz-n">1</b> of 8</span><div class="bar"><i></i></div><span class="pct">13% complete</span></div>
  <div class="wz-grid">
@@ -899,8 +899,9 @@ def build_design():
   <div class="wz-right">
    <div class="wz-pane" data-step="1"><h2>{ic("cube")}Choose your product</h2><p class="hint">Select the product you'd like to design. You can customise the style, size, colour and glass in the next steps.</p><div class="prods"></div></div>
    <div class="wz-pane" data-step="2"><h2>Style &amp; material</h2>
+    <div class="bifold-controls" hidden></div>
     <h3>Frame material</h3><div class="opts" data-group="material"><button type="button" data-k="material" data-v="uPVC">uPVC</button><button type="button" data-k="material" data-v="Aluminium">Aluminium</button></div>
-    <div class="bifold-controls" hidden></div><p class="wz-note" role="status" hidden></p>
+    <p class="wz-note" role="status" hidden></p>
     <div class="only-win"><h3>Opening style</h3><div class="opts"><button type="button" data-k="style" data-v="Casement">Casement</button><button type="button" data-k="style" data-v="Tilt &amp; Turn">Tilt &amp; Turn</button><button type="button" data-k="style" data-v="Bay Window">Bay Window</button><button type="button" data-k="style" data-v="Sash Window">Sash Window</button></div></div>
    </div>
    <div class="wz-pane" data-step="4"><h2>Size</h2><p class="hint">Enter the approximate size of the opening in millimetres.</p>
@@ -919,8 +920,8 @@ def build_design():
     <h3>Handle colour</h3><div class="opts">{"".join(f'<button type="button" class="hsw" data-k="handle" data-v="{n}" style="--c:{v}"><i></i>{n}</button>' for v, n in CFG_HANDLES)}</div>
    </div>
    <div class="wz-pane" data-step="5"><h2>Panel layout &amp; opening</h2>
-    <div class="standard-layout-controls"><h3 class="pc-h">Number of panels</h3><div class="opts pcount"></div>
-    <h3 class="op-h">Opening or fixed <small>(tap a panel)</small></h3><div class="ptoggles"></div></div><div class="bifold-controls" hidden></div><p class="wz-note" role="status" hidden></p>
+    <div class="bifold-controls" hidden></div><div class="standard-layout-controls"><h3 class="pc-h">Number of panels</h3><div class="opts pcount"></div>
+    <h3 class="op-h">Opening or fixed <small>(tap a panel)</small></h3><div class="ptoggles"></div></div><p class="wz-note" role="status" hidden></p>
     <p class="note tt-note" hidden>Tilt and turn windows open inwards: they tilt in at the top and turn in like a door.</p>
     <div class="dir-opt"><h3>Opening direction</h3><div class="opts"><button type="button" data-k="dir" data-v="Outward">Outward</button><button type="button" data-k="dir" data-v="Inward">Inward</button></div></div>
     <div class="hand-opt"><h3>Handle side <small>(seen from outside)</small></h3><div class="opts"><button type="button" data-k="hand" data-v="Left">Left</button><button type="button" data-k="hand" data-v="Right">Right</button></div></div>
@@ -942,7 +943,7 @@ def build_design():
 </div></section>'''
     page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
-         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225b",))
+         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225c",))
 
 def build_services():
     R = "../"

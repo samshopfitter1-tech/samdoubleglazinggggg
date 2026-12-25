@@ -41,6 +41,9 @@ const glassMat={
   Satin:new T.MeshPhysicalMaterial({color:0xeef3f5,roughness:.75,transparent:true,opacity:.72,envMapIntensity:.8,depthWrite:false,side:T.DoubleSide}),
   Stippolyte:new T.MeshPhysicalMaterial({color:0xd9e5ea,roughness:.22,transparent:true,opacity:.58,bumpMap:bump,bumpScale:5,envMapIntensity:1.5,depthWrite:false,side:T.DoubleSide})};
 
+/* a tag that names the main door while the customer chooses it */
+const tagTex=canvasTex(512,160,(x,w,h)=>{x.fillStyle='#d92732';x.beginPath();x.roundRect(6,6,w-12,h-12,70);x.fill();x.fillStyle='#fff';x.font='700 74px Poppins, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Main door',w/2,h/2+4)});tagTex.colorSpace=T.SRGBColorSpace;
+const tag=new T.Sprite(new T.SpriteMaterial({map:tagTex,depthTest:false,transparent:true,toneMapped:false}));tag.renderOrder=20;
 /* ---------- ground: patio outside, wood floor inside ---------- */
 const ground=new T.Group();S.add(ground);
 const patio=canvasTex(1024,1024,(x,w,h)=>{const rnd=seeded(9),n=2,q=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const b=196+rnd()*16;x.fillStyle=`rgb(${b+4},${b},${b-8})`;x.fillRect(i*q,j*q,q,q);for(let k=0;k<1500;k++){x.fillStyle=`rgba(${rnd()>.5?'255,252,245':'105,98,86'},${rnd()*.1})`;const r=1+rnd()*4;x.fillRect(i*q+rnd()*q,j*q+rnd()*q,r,r)}x.strokeStyle='#a9a294';x.lineWidth=6;x.strokeRect(i*q,j*q,q,q)}});
@@ -73,7 +76,7 @@ function lever(g,W,mat){const x=W-.036,y=1.0;for(const s of[1,-1]){const z=s*.03
 function pull(g,x,mat,s){for(const y of[-.055,.055])cyl(.006,.03,mat,x,1.02+y,s*.05,g,'z');const c=new T.Mesh(new T.CapsuleGeometry(.0072,.115,8,18),mat);c.position.set(x,1.02,s*.066);c.castShadow=true;g.add(c)}
 function hinge(g,s,H,mat){for(const y of[.28,H/2,H-.30]){cyl(.0085,.11,mat,-.002,y,s*.041,g);for(const q of[-1,1])bx(.034,.09,.006,mat,-.002+q*.018,y,s*.036,g)}}
 function build(v){
-  if(N)freeGroup(N);N=new T.Group();S.add(N);const W=v.w/1000,H=v.h/1000,inward=v.dir==='Inward';
+  tag.removeFromParent();if(N)freeGroup(N);N=new T.Group();S.add(N);const W=v.w/1000,H=v.h/1000,inward=v.dir==='Inward';
   O={x0:-W/2,x1:W/2,y0:0,y1:H};leafW=(W-2*F-.008)/v.panels;
   /* everything is built opening outwards; for doors that open inwards the set is turned over, so the two face colours swap */
   const mo=paintMat(inward?v.inn:v.out),mi=paintMat(inward?v.out:v.inn),hw=handleMat(v.handleName);
@@ -86,7 +89,7 @@ function build(v){
   /* first = the end the panels fold to. A set that folds the other way is the same set in a mirror. */
   const add=(m,right,main)=>{const g=new T.Group();g.scale.x=right?-1:1;g.position.x=right?O.x1-F-.004:O.x0+F+.004;N.add(g);const st={g,L:[],m,main,cars:[]};
     for(let i=0;i<m;i++){const l=leafMesh(leafW,H,mo,mi,v.glass);hinge(l,i%2?-1:1,H,i%2?mi:mo);g.add(l);st.L.push(l)}
-    const last=st.L[m-1];if(main)lever(last,leafW,hw);if(m>1)pull(st.L[0],leafW-.034,hw,-1);if(!main&&m>1)pull(last,leafW-.034,hw,-1);
+    const last=st.L[m-1];if(main){lever(last,leafW,hw);const k=Math.min(.85,leafW*1.02);tag.scale.set(k,k*.3125,1);tag.position.set(leafW/2,H*.74,0);last.add(tag)}if(m>1)pull(st.L[0],leafW-.034,hw,-1);if(!main&&m>1)pull(last,leafW-.034,hw,-1);
     for(let j=2;j<=m;j+=2){const c=new T.Group();bx(.088,.010,.026,steel,0,.0445,0,c);cyl(.007,.03,steel,0,.05,0,c);g.add(c);st.cars.push(c)}
     stacks.push(st)};
   if(v.master){add(v.panels-1,v.master==='Left',false);add(1,v.master==='Right',true)}else add(v.panels,v.fold==='Right',true);
@@ -143,15 +146,15 @@ host.addEventListener('keydown',e=>{const k={ArrowLeft:-.2,ArrowRight:.2}[e.key]
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();opt.lost&&opt.lost()});
 const nearest=a=>{const base=view==='in'?Math.PI+a:a;return base+Math.round((az-base)/(2*Math.PI))*2*Math.PI};
 return{
-  update(v){const k=JSON.stringify([v.w,v.h,v.panels,v.master,v.fold,v.dir,v.out,v.inn,v.glass,v.handleName]),turn=v.view!==view;spec=v;if(k!==key){key=k;build(v)}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
+  update(v){const k=JSON.stringify([v.w,v.h,v.panels,v.master,v.fold,v.dir,v.out,v.inn,v.glass,v.handleName]),turn=v.view!==view;spec=v;tag.visible=!!v.label;if(k!==key){key=k;build(v)}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
   stop(){if(raf)cancelAnimationFrame(raf);raf=0},
   hello(){if(calm)return;az=-1.0;azT=-.42;wake()},
   toggle(){openT=openT>.5?0:1;if(openT===0)oneT=0;if(calm){open=openT;one=openT}wake()},target:()=>openT,
   toggleOne(){if(openT>.5){return}oneT=oneT>.5?0:1;if(calm)one=oneT;wake()},oneTarget:()=>oneT,
   spin(){azT=null;spinLeft=spinLeft>0?0:Math.PI*2;wake()},
   /* picture for the download and the enquiry */
-  snapshot(w,h){const a=az,b=open,c=one,e=el,z=zoom,s=new T.Vector2(),p=R.getPixelRatio();R.getSize(s);az=view==='in'?Math.PI-.42:-.42;el=.13;open=one=0;zoom=1;R.setPixelRatio(1);R.setSize(w*2,h*2,false);pose(0,0);camSet(w/h);R.render(S,cam);
+  snapshot(w,h){const a=az,b=open,c=one,e=el,z=zoom,s=new T.Vector2(),p=R.getPixelRatio();R.getSize(s);const tv=tag.visible;tag.visible=false;az=view==='in'?Math.PI-.42:-.42;el=.13;open=one=0;zoom=1;R.setPixelRatio(1);R.setSize(w*2,h*2,false);pose(0,0);camSet(w/h);R.render(S,cam);
     const o=document.createElement('canvas');o.width=w*2;o.height=h*2;const x=o.getContext('2d'),g=x.createLinearGradient(0,0,0,h*2);g.addColorStop(0,'#dfe9f3');g.addColorStop(1,'#f4f6f8');x.fillStyle=g;x.fillRect(0,0,w*2,h*2);x.drawImage(canvas,0,0);
-    az=a;open=b;one=c;el=e;zoom=z;R.setPixelRatio(p);R.setSize(s.x,s.y,false);draw();return o},
+    tag.visible=tv;az=a;open=b;one=c;el=e;zoom=z;R.setPixelRatio(p);R.setSize(s.x,s.y,false);draw();return o},
   seek(o,d,a,e){open=openT=o;one=oneT=d;if(a!==undefined)az=a;if(e!==undefined)el=e;azT=null;spinLeft=0;draw()}
 }};

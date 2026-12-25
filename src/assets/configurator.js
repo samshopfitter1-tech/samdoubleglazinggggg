@@ -32,6 +32,8 @@ function limits(s){
 }
 function onePanelHand(s){return s.product==='windows'&&s.panels===1&&s.open[0]===true&&(s.style==='Casement'||s.style==='Tilt & Turn')}
 var uid=0;
+/* the main (everyday) door, seen from outside: always at the end the other panels fold away from */
+function mainSide(s){return foldTo(s)==='Left'?'Right':'Left'}
 /* side the bi-fold panels stack to, seen from outside */
 function foldTo(s){return s.bifoldMode==='321'&&s.panels>2?(s.masterSide==='Right'?'Left':'Right'):s.foldSide}
 function draw(s,opt){
@@ -195,6 +197,7 @@ function draw(s,opt){
           /* the panel that closes last: pull handle next to the everyday door, or the main handle when every panel folds */
           if(k===lead){var free=side==='Left'?px+pww-S*.55:px+S*.55;handle(free,by+bh*(s.bifoldMode==='321'&&n>2?.5:.52),true);if(!(s.bifoldMode==='321'&&n>2))handle(side==='Left'?px+S*.55:px+pww-S*.55,by+bh*.5,true)}
         }
+        if(!opt.size&&!opt.plain&&k===(mainSide(s)==='Left'?0:n-1)){var fz=Math.max(8,Math.min(13,pww*.15));o.push('<text x="'+(px+pww/2).toFixed(1)+'" y="'+(by+bh*.2).toFixed(1)+'" font-family="Poppins, Arial, sans-serif" font-size="'+fz.toFixed(1)+'" font-weight="700" fill="#10294B" text-anchor="middle"><tspan x="'+(px+pww/2).toFixed(1)+'">MAIN</tspan><tspan x="'+(px+pww/2).toFixed(1)+'" dy="'+(fz*1.1).toFixed(1)+'">DOOR</tspan></text>')}
         return;
       }
       /* hinge side */
@@ -326,7 +329,7 @@ function rows(){
   var P=PRODUCTS[st.product],no=st.open.filter(Boolean).length;
   var KIND=function(v){return v==='top'?'top-hung':v?'side-hung':'fixed'};
   var winLayout=st.panels+(st.panels===1?' panel: ':' panels: ')+st.open.map(KIND).join(', ')+(st.fan?'; top lights: '+st.fan.map(function(v){return v?'top opener':'fixed'}).join(', '):'');
-  var layout=st.product==='windows'&&st.style==='Sash Window'?'Two vertically sliding sashes':st.product==='windows'&&st.style==='Bay Window'?'Three-part bay (opening sides, fixed centre)':st.product==='windows'&&st.style==='Casement'?winLayout:st.product==='bifold'?(st.bifoldMode==='321'&&st.panels>2?st.panels+' panels: '+(st.panels-1)+' fold to the '+foldTo(st).toLowerCase()+', 1 everyday door on the '+st.masterSide.toLowerCase():st.panels+' panels, all fold to the '+st.foldSide.toLowerCase())+' (seen from outside)':st.product==='french'?(st.panels===2?'Pair of doors':'Pair of doors + 2 side panels'):st.panels+(st.panels===1?' panel (':' panels (')+no+' '+(st.product==='sliding'?'sliding':'opening')+', '+(st.panels-no)+' fixed)';
+  var layout=st.product==='windows'&&st.style==='Sash Window'?'Two vertically sliding sashes':st.product==='windows'&&st.style==='Bay Window'?'Three-part bay (opening sides, fixed centre)':st.product==='windows'&&st.style==='Casement'?winLayout:st.product==='bifold'?(st.panels+' panels, main door on the '+mainSide(st).toLowerCase()+'; '+(st.bifoldMode==='321'&&st.panels>2?'main door opens to the '+mainSide(st).toLowerCase()+', other '+(st.panels-1)+' fold to the '+foldTo(st).toLowerCase():'all '+st.panels+' fold to the '+foldTo(st).toLowerCase()))+' (seen from outside)':st.product==='french'?(st.panels===2?'Pair of doors':'Pair of doors + 2 side panels'):st.panels+(st.panels===1?' panel (':' panels (')+no+' '+(st.product==='sliding'?'sliding':'opening')+', '+(st.panels-no)+' fixed)';
   if(hasFrenchToplight(st))layout+='; '+st.frenchToplight+' toplight ('+st.toplightLayout+')';
   return[['Product',st.product==='windows'?(/window$/i.test(st.style)?st.style:st.style+' window'):P.full],['Material',st.material],['Size',st.w+' mm (W) × '+st.h+' mm (H)'],['Layout',layout],
     ['Opening',openText()],['Colour (outside)',COLOURS[st.out]],['Colour (inside)',COLOURS[st.in]],
@@ -398,8 +401,9 @@ function renderLayout(){
   var bcs=$$('.bifold-controls'),bh='';
   if(p==='bifold'){
     var N=st.panels,bt=function(k,v,on,t){return '<button type="button" data-'+k+'="'+v+'" aria-pressed="'+on+'">'+t+'</button>'},m1=st.bifoldMode==='321'&&N>2;
-    if(N>2)bh='<h3>How the doors open</h3><div class="opts">'+bt('bifold-mode','330',!m1,'All '+N+' panels to one side<small>'+(N%2?'They fold together and stack on one side. The last panel also opens on its own for every day.':'They fold together and stack on one side.')+'</small>')+bt('bifold-mode','321',m1,(N-1)+' panels one way, 1 door the other way<small>One everyday door opens on its own side. The others fold to the opposite side.</small>')+'</div>';
-    bh+=m1?'<h3>Everyday door position <small>(seen from outside)</small></h3><div class="opts">'+bt('master-side','Left',st.masterSide==='Left','Left')+bt('master-side','Right',st.masterSide==='Right','Right')+'</div>':'<h3>Which side they fold to <small>(seen from outside)</small></h3><div class="opts">'+bt('fold-side','Left',st.foldSide==='Left','Fold left')+bt('fold-side','Right',st.foldSide==='Right','Fold right')+'</div>';
+    var M=mainSide(st),ot=M==='Left'?'right':'left';
+    bh='<h3>Which is your main door? <small>(seen from outside)</small></h3><p class="hint" style="margin:-.3rem 0 .6rem">The one you will open and close every day.</p><div class="opts">'+bt('master-side','Left',M==='Left','Left door')+bt('master-side','Right',M==='Right','Right door')+'</div>';
+    if(N>2)bh+='<h3>How do all the doors open? <small>(seen from outside)</small></h3><div class="opts">'+bt('bifold-mode','330',!m1,'All '+N+' panels to the '+ot+'<small>'+(N%2?'The main door opens on its own, or folds away with the others.':'The panels fold in pairs, so the main door does not open on its own.')+'</small>')+bt('bifold-mode','321',m1,'Main door to the '+M.toLowerCase()+', the other '+(N-1)+' to the '+ot+'<small>The main door opens on its own side. The others fold the opposite way.</small>')+'</div>';
   }
   bcs.forEach(function(e){e.hidden=p!=='bifold';e.innerHTML=bh});
   if(bay){var info=document.createElement('p');info.className='note';info.textContent='Bay window: fixed centre section with opening side casements.';pt.appendChild(info)}if(sash){pt.hidden=false;var sinfo=document.createElement('p');sinfo.className='note';sinfo.textContent='Sash window: two vertically sliding sashes with a central meeting rail.';pt.appendChild(sinfo)}
@@ -482,7 +486,7 @@ function restore(){
     var L=limits(d);if(!(d.w>=L.w0&&d.w<=L.w1&&d.h>=L.h0&&d.h<=L.h1))return false;
     Object.keys(t).forEach(function(k){if(k in d)st[k]=d[k]});st.prev=d.prev||null;
     if(!countOK(st.panels)){Object.keys(t).forEach(function(k){st[k]=t[k]});return false}
-    st.step=1;return Math.max(1,Math.min(7,+d.step||1));
+    st.masterSide=mainSide(st);st.foldSide=foldTo(st);st.step=1;return Math.max(1,Math.min(7,+d.step||1));
   }catch(e){return false}
 }
 /* ---------- picture: drawing, or real 3D for the products that have it ---------- */
@@ -496,7 +500,7 @@ function paint(){
   var f=$('.flat3');f.hidden=!(T3&&st.product==='bifold');f.textContent=flat?'3D':'Drawing';
   if(on){T3.update(view3());labels3()}else if(T3)T3.stop();
 }
-function view3(){return{w:st.w,h:st.h,panels:st.panels,master:st.bifoldMode==='321'&&st.panels>2?st.masterSide:'',fold:foldTo(st),dir:st.dir,out:st.out,inn:st['in'],glass:st.glass,handle:HANDLES[st.handle],handleName:st.handle,view:st.view}}
+function view3(){return{w:st.w,h:st.h,panels:st.panels,master:st.bifoldMode==='321'&&st.panels>2?st.masterSide:'',fold:foldTo(st),dir:st.dir,out:st.out,inn:st['in'],glass:st.glass,handle:HANDLES[st.handle],handleName:st.handle,view:st.view,label:st.step===2||st.step===5}}
 function labels3(){var m=st.bifoldMode==='321'&&st.panels>2,one=m||st.panels%2===1;$('.open3').textContent=T3.target()>.5?'Close':'Open';$('.one3').hidden=!one||T3.target()>.5;$('.one3').textContent=T3.oneTarget()>.5?'Close one':'One door'}
 function load3d(){
   if(t3state)return;t3state='load';root.classList.add('load3d');
@@ -524,7 +528,7 @@ function go(n,quiet){
 }
 steps.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
 back.addEventListener('click',function(){go(st.step-1)});next.addEventListener('click',function(){go(st.step+1)});
-root.addEventListener('click',function(e){var bm=e.target.closest('[data-bifold-mode]');if(bm){st.bifoldMode=bm.dataset.bifoldMode;sync()}var ms=e.target.closest('[data-master-side]');if(ms){st.masterSide=ms.dataset.masterSide;sync()}var fs=e.target.closest('[data-fold-side]');if(fs){st.foldSide=fs.dataset.foldSide;sync()}var b=e.target.closest('[data-k]');if(b&&root.contains(b)){if(st.product==='bifold'&&b.dataset.k==='material'&&b.dataset.v==='uPVC')return;touched();note('');if(b.dataset.k==='style')pickStyle(b.dataset.v);else st[b.dataset.k]=b.dataset.v;sync()}
+root.addEventListener('click',function(e){var bm=e.target.closest('[data-bifold-mode]');if(bm){st.bifoldMode=bm.dataset.bifoldMode;sync()}var ms=e.target.closest('[data-master-side]');if(ms){touched();st.masterSide=ms.dataset.masterSide;st.foldSide=st.masterSide==='Left'?'Right':'Left';st.view='out';sync()}var b=e.target.closest('[data-k]');if(b&&root.contains(b)){if(st.product==='bifold'&&b.dataset.k==='material'&&b.dataset.v==='uPVC')return;touched();note('');if(b.dataset.k==='style')pickStyle(b.dataset.v);else st[b.dataset.k]=b.dataset.v;sync()}
   var v=e.target.closest('[data-view]');if(v){st.view=v.dataset.view;sync()}});
 function dims(){
   clearTimeout(window.__wd);var w=Math.round(parseFloat($('.in-w').value)),h=Math.round(parseFloat($('.in-h').value)),m=$('.dim-msg'),L=limits(st),okW=w>=L.w0&&w<=L.w1,okH=h>=L.h0&&h<=L.h1;
@@ -610,7 +614,7 @@ $('.again').addEventListener('click',function(){try{localStorage.removeItem(KEY)
 
 /* start: a link such as ?product=bifold wins, then the design from the last visit */
 var q=new URLSearchParams(location.search).get('product'),back2=1;
-if(q&&PRODUCTS[q])pickProduct(q);else{var rs=restore();if(rs){back2=rs;started=true}else applySug(suggestions()[0])}
+var rs=restore();if(q&&PRODUCTS[q]&&(!rs||st.product!==q))pickProduct(q);else if(rs){back2=rs;started=true}else applySug(suggestions()[0]);
 track('configurator_visit',{product:st.product});
 go(back2,true);sync();
 })();
