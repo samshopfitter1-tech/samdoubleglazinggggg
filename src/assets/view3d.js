@@ -9,8 +9,8 @@ function ok3d(){if(can===null)can=!slowNet&&!weak&&gl();return can}
 function track(w){if(window.sdgTrack)window.sdgTrack('view_3d',{type:w})}
 function video(box,play){box.innerHTML='';var v=document.createElement('video');v.controls=true;v.muted=true;v.playsInline=true;v.loop=false;v.preload='none';v.poster=box.dataset.poster;v.src=box.dataset.video;v.setAttribute('aria-label','Video: why double glazing mists up and how the glass is replaced');box.appendChild(v);box.classList.add('on');if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}track('video')}
 function three(box,embed){var f=document.createElement('iframe');f.title='3D: why double glazing mists up and how the glass is replaced';f.src=box.dataset.v3d+(embed?'#embed':'#full');f.allow='fullscreen';box.classList.add('load');
-  var done=false,t=setTimeout(function(){if(!done){done=true;video(box,true)}},15000);
-  function msg(e){if(e.source!==f.contentWindow||!e.data)return;if(e.data.v3d==='ready'){done=true;clearTimeout(t);box.classList.remove('load');box.classList.add('on')}if(e.data.v3d==='slow'){window.removeEventListener('message',msg);can=false;video(box,true)}}
+  var done=false,t=setTimeout(function(){window.removeEventListener('message',msg);if(!done&&f.isConnected){done=true;video(box,true)}},15000);
+  function msg(e){if(e.source!==f.contentWindow||!e.data)return;if(e.data.v3d==='ready'){done=true;clearTimeout(t);box.classList.remove('load');box.classList.add('on')}if(e.data.v3d==='slow'){clearTimeout(t);window.removeEventListener('message',msg);can=false;video(box,true)}}
   window.addEventListener('message',msg);box.appendChild(f);track('3d');return f}
 function tell(f,m){try{f.contentWindow.postMessage({v3dGo:m},location.origin)}catch(e){}}
 boxes.forEach(function(box){

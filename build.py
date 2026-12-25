@@ -1173,7 +1173,7 @@ def build_service(s):
         schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": "Why double glazing mists up and how the glass is replaced (3D)",
                        "description": "A 3D view of a misted double glazed window: what is inside the glass, how the edge seal fails, how the glass is measured, and how a new sealed unit is fitted in the same frame.",
                        "thumbnailUrl": DOMAIN + "/images/misted-glass-3d-poster.webp", "contentUrl": DOMAIN + "/videos/misted-glass-3d.mp4", "uploadDate": "2026-12-25T20:00:00+00:00", "duration": "PT55S"})
-    page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9", scripts=("view3d.js?v=2",) if s["slug"] in ("misted-glass-replacement", "window-door-repairs") else ())
+    page(path, s["title"], s["desc"], body, schema=schema, og=s["img"], priority="0.9", scripts=("view3d.js?v=3",) if s["slug"] in ("misted-glass-replacement", "window-door-repairs") else ())
 
 def build_areas():
     R = "../"
@@ -1974,7 +1974,7 @@ def build_conservatory_repairs():
                sections, faqs, "Conservatory repair questions", ("Get a price from photos", "Send your postcode, one photo of the whole side and one of the pane or door."),
                [("Misted glass replacement", "services/misted-glass-replacement/"), ("French and patio door repair", "services/patio-door-repair/"), ("Toughened and safety glass", "services/toughened-safety-glass/"), ("New conservatories", "services/conservatories/")],
                "Conservatory Glass Replacement & Door Repairs London", "Misted or broken conservatory glass replaced, and doors and windows repaired, across London. Frames kept. Guide prices online. Call 07399 331633.",
-               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes", scripts=("view3d.js?v=2",))
+               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes", scripts=("view3d.js?v=3",))
 
 def build_leaks():
     """Rain coming in at a window or door. Honest about leaks that are not the window."""
@@ -2119,7 +2119,7 @@ def build_price_index():
                [("Repair price list", "repair-prices/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("What affects the cost of misted glass", "blog/misted-glass-replacement-cost-london/"), ("Survey report repairs", "survey-report-window-repairs/")],
                "Misted Glass Replacement Prices: Real Jobs | London", desc,
                "Misted and broken window glass replacement", "Window glass replacement", "ba-misted-glass-5-after",
-               second='<a class="btn btn-primary" href="#prices">See the prices</a>', scripts=("view3d.js?v=2",))
+               second='<a class="btn btn-primary" href="#prices">See the prices</a>', scripts=("view3d.js?v=3",))
 
 def build_reviews():
     R = "../"
