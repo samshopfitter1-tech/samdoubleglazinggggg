@@ -1706,12 +1706,12 @@ def build_trickle_vents():
   <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
   <ul class="speed">{speed}</ul>
   <p class="lead">A trickle vent is a small opening at the top of the window. We fit them to uPVC windows across London that were made without one.</p></div>
- <div><div class="vent-pic">{img(R, "illus-trickle-vent-open", "Illustration of a hand opening a white trickle vent at the top of a white uPVC window", eager=True)}</div><p class="sofa-cap">Illustration: the vent opens and closes by hand.</p></div>
+ <div><div class="vent-pic">{img(R, "illus-trickle-vent-window", "Illustration of a slim white trickle vent on the window frame above the glass, open while the window is shut", eager=True)}</div><p class="sofa-cap">Illustration: vent open, window shut.</p></div>
 </div></section>
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Is this you?</p><h2>When a trickle vent can help</h2></div></div><ul class="care-cards">{sign_h}</ul>
  <p class="care-note">Is the mist <b>between</b> the two panes, where you can't wipe it? A vent will not clear that. The glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>.</p></div></section>
-<section><div class="wrap vent-two"><div><div class="vent-pic">{img(R, "illus-trickle-vent-window", "Illustration of a slim white trickle vent on the window frame above the glass, open while the window is shut")}</div><p class="sofa-cap">Illustration: vent open, window shut.</p></div><div><p class="kicker">How a vent works</p><h2>A slot in the frame, covered on both sides</h2>
- <p>Air comes in under the outside cover, through a slot in the frame and out of the vent inside the room. The cover helps keep rain and insects out.</p><p>The vent inside opens and closes by hand. The glass is not cut, and the window still opens and locks as before.</p></div></div></section>
+<section><div class="wrap"><div class="head"><div><p class="kicker">How a vent works</p><h2>A slot in the frame, covered on both sides</h2></div></div>
+ <ul class="care-cards vent-three"><li class="rv"><b>Outside cover</b><p>Air comes in under a cover on the outside of the frame. It helps keep rain and insects out.</p></li><li class="rv"><b>Slot through the frame</b><p>The air passes through a slot cut in the frame. The glass is not cut, and the window still opens and locks as before.</p></li><li class="rv"><b>Vent inside the room</b><p>The vent on the room side opens and closes by hand.</p></li></ul></div></section>
 <section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Fitting</p><h2>What happens when you book</h2></div></div><ol class="steps">{step_h}</ol></div></section>
 <section><div class="wrap two"><div class="prose"><h2>When we will say no</h2><p>Cutting a frame can't be undone, so we check first. We won't fit a vent if:</p>
  <ul><li>the frame is too slim, or has steel where the slot would go</li><li>the frame is cracked, loose or already letting water in</li><li>the building is listed, or your lease needs consent, and you don't have it yet</li></ul>
@@ -1727,7 +1727,7 @@ def build_trickle_vents():
     desc = "Trickle vents fitted to existing uPVC windows in London to let damp air out. We check your frame from photos and agree the price first. Call 07399 331633."
     page(path, "Trickle Vent Fitting London | Existing Windows", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
          {"@context": "https://schema.org", "@type": "Service", "name": "Trickle vent fitting to existing windows", "serviceType": "Window ventilation", "description": desc,
-          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="illus-trickle-vent-open", priority="0.8")
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="illus-trickle-vent-window", priority="0.8")
 
 def build_reviews():
     R = "../"

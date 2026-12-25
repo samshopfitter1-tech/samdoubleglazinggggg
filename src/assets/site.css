@@ -1555,5 +1555,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 
 /* trickle vent page */
 .vent-pic{border-radius:16px;overflow:hidden}.vent-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.vent-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}.vent-two p:not(.kicker){margin-top:.9rem}
-@media(max-width:860px){.vent-two{grid-template-columns:1fr}}
+@media(min-width:901px){.care-cards.vent-three{grid-template-columns:repeat(3,1fr)}}
