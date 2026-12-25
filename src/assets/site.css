@@ -1552,3 +1552,8 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .care-report table{width:100%;border-collapse:collapse;font-size:.98rem}.care-report th,.care-report td{text-align:left;padding:.8rem .7rem .8rem 0;border-bottom:1px solid var(--line);vertical-align:top}.care-report tbody tr:last-child>*{border-bottom:0}.care-report thead th{font-size:.88rem;color:var(--ink-2)}
 @media(max-width:900px){.care-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.care-cards{grid-template-columns:1fr}.care-report thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.care-report tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}.care-report tbody tr:last-child{border-bottom:0}.care-report tbody th,.care-report td{display:block;border:0;padding:.15rem 0}.care-report td::before{content:attr(data-l) ": ";font-weight:600}}
+
+/* trickle vent page */
+.vent-svg{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.vent-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}.vent-two p:not(.kicker){margin-top:.9rem}
+@media(max-width:860px){.vent-two{grid-template-columns:1fr}}

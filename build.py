@@ -1677,6 +1677,90 @@ def build_care_homes():
          {"@context": "https://schema.org", "@type": "Service", "name": "Window restrictor and window repairs for care homes", "serviceType": "Window repair", "description": desc,
           "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], og="illus-care-home-window-restrictor", priority="0.8")
 
+def vent_front_svg():
+    """Drawn front view of a closed window with a trickle vent in the top of the frame."""
+    slots = "".join(f'<rect x="{x}" y="167" width="46" height="12" rx="6" fill="#8a98a8"/>' for x in range(655, 960, 60))
+    return ('<svg class="vent-svg" viewBox="0 0 1200 900" role="img" aria-label="Drawing of a closed white window with a trickle vent in the top of the frame and fresh air coming through it" font-family="Poppins,system-ui,sans-serif" font-weight="700" font-size="46">'
+            '<defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ebf7"/><stop offset=".55" stop-color="#b9d7ea"/><stop offset="1" stop-color="#cfe5f3"/></linearGradient></defs>'
+            '<rect width="1200" height="900" fill="#eef1f5"/><rect x="60" y="800" width="1080" height="34" rx="6" fill="#fff" stroke="#c3ccd6" stroke-width="3"/>'
+            '<rect x="100" y="110" width="1000" height="690" rx="8" fill="#fff" stroke="#b4bfcb" stroke-width="4"/>'
+            '<rect x="170" y="240" width="370" height="490" fill="url(#vg)" stroke="#b4bfcb" stroke-width="4"/>'
+            '<rect x="580" y="226" width="470" height="520" rx="6" fill="#fff" stroke="#b4bfcb" stroke-width="4"/><rect x="640" y="286" width="350" height="400" fill="url(#vg)" stroke="#b4bfcb" stroke-width="4"/>'
+            '<path d="M200 480 L400 270 M200 560 L470 276" stroke="#fff" stroke-width="10" opacity=".6"/><path d="M670 480 L850 306" stroke="#fff" stroke-width="10" opacity=".6"/>'
+            '<rect x="600" y="470" width="22" height="66" rx="8" fill="#dfe5eb" stroke="#97a4b1" stroke-width="3"/><rect x="604" y="490" width="14" height="110" rx="7" fill="#fff" stroke="#97a4b1" stroke-width="3"/>'
+            f'<rect x="630" y="146" width="370" height="54" rx="12" fill="#f7f9fb" stroke="#7d8b99" stroke-width="4"/>{slots}'
+            '<g fill="none" stroke="#1f78b4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M700 222 C690 300 720 330 700 400 M676 372 L700 404 L728 376"/><path d="M815 222 C805 320 835 360 815 440 M791 412 L815 444 L843 416"/><path d="M930 222 C920 300 950 330 930 400 M906 372 L930 404 L958 376"/></g>'
+            '<path d="M470 172 H618" stroke="#C8232C" stroke-width="8"/><circle cx="626" cy="172" r="11" fill="#C8232C"/><rect x="130" y="130" width="342" height="84" rx="42" fill="#10294B"/><text x="301" y="188" fill="#fff" text-anchor="middle">Trickle vent</text>'
+            '<rect x="655" y="560" width="320" height="84" rx="42" fill="#1a5f91"/><text x="815" y="618" fill="#fff" text-anchor="middle">Fresh air in</text></svg>')
+
+def vent_section_svg():
+    """Drawn side cut through the top of the frame: outside cover, slot, inside vent."""
+    return ('<svg class="vent-svg" viewBox="0 0 1200 900" role="img" aria-label="Side view cut through the top of a window: air enters under the outside cover, passes through a slot in the frame and comes out of the vent inside the room" font-family="Poppins,system-ui,sans-serif" font-weight="700" font-size="44">'
+            '<rect width="1200" height="900" fill="#fff"/><rect width="420" height="900" fill="#e3f0f8"/><rect x="780" width="420" height="900" fill="#fbf4ea"/>'
+            '<text x="40" y="74" fill="#1a5f91">Outside</text><text x="1160" y="74" fill="#8a5a14" text-anchor="end">Inside</text>'
+            '<rect x="420" y="0" width="360" height="170" fill="#d5b8a5"/><path d="M420 56 H780 M420 113 H780 M540 0 V56 M660 56 V113 M540 113 V170" stroke="#b9967f" stroke-width="5"/>'
+            '<g fill="#fff" stroke="#7d8b99" stroke-width="6"><rect x="450" y="170" width="300" height="100"/><rect x="450" y="340" width="300" height="130"/></g>'
+            '<path d="M550 170 V270 M650 170 V270 M550 340 V470 M650 340 V470" stroke="#aeb9c4" stroke-width="5"/>'
+            '<path d="M480 470 H720 V520 H690 V900 M480 470 V520 H510 V900" fill="none" stroke="#7d8b99" stroke-width="5"/><rect x="545" y="500" width="26" height="400" fill="#b9d7ea" stroke="#6d9dbd" stroke-width="4"/><rect x="629" y="500" width="26" height="400" fill="#b9d7ea" stroke="#6d9dbd" stroke-width="4"/><rect x="571" y="500" width="58" height="34" fill="#9aa7b4"/>'
+            '<path d="M450 246 L388 262 Q372 268 372 286 V356 H392 V300 L450 286" fill="#f7f9fb" stroke="#5d6b79" stroke-width="6" stroke-linejoin="round"/>'
+            '<path d="M750 252 H806 Q830 252 830 276 V360 H750 V340 H806 V276 H750 Z" fill="#f7f9fb" stroke="#5d6b79" stroke-width="6" stroke-linejoin="round"/>'
+            '<g fill="none" stroke="#1f78b4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M250 430 C330 430 418 400 420 340 C422 306 450 305 500 305 H700 C770 305 780 300 782 240 C784 176 860 190 940 190"/><path d="M905 160 L944 190 L905 222"/></g>'
+            '<g stroke="#C8232C" stroke-width="7" fill="none"><path d="M210 236 V286 H366"/><path d="M600 612 V316"/><path d="M990 420 V312 H840"/></g><g fill="#C8232C"><circle cx="372" cy="286" r="10"/><circle cx="600" cy="312" r="10"/><circle cx="836" cy="312" r="10"/></g>'
+            '<g fill="#10294B"><rect x="22" y="160" width="376" height="78" rx="39"/><rect x="330" y="608" width="540" height="78" rx="39"/><rect x="822" y="418" width="336" height="78" rx="39"/></g>'
+            '<g fill="#fff" text-anchor="middle"><text x="210" y="214">Outside cover</text><text x="600" y="662">Slot through the frame</text><text x="990" y="472">Inside vent</text></g></svg>')
+
+def build_trickle_vents():
+    """Trickle vents fitted to existing windows. No promise to cure mould, no price until Sam sets one."""
+    from urllib.parse import quote
+    path = "trickle-vent-fitting/"; R = "../"
+    cr = [("Home", ""), ("Services", "services/"), ("Trickle vent fitting", path)]
+    fensa = "https://www.fensa.org.uk/Approved-Document-F"; gov = "https://www.gov.uk/guidance/approved-document-f-volume-1-dwellings-frequently-asked-questions"
+    guide = "https://www.gov.uk/government/publications/home-user-guide-template/existing-home-ventilation-guide"
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote("Hi Sam, I'd like trickle vents fitted to my windows.\nPostcode: ____\nNumber of windows: ____\nWhich rooms: ____\nI'll attach photos of the top of each frame.")
+    speed = "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in ["<b>Keep your windows</b> if the frames are suitable", "<b>Price agreed first</b>, with no call-out charge for the quote", "<b>Fully insured</b>, with public liability cover"])
+    signs = [("Wet glass every morning", "Water forms on the room side of the glass overnight and runs down to the sill."), ("Black spots near the frame", "Mould keeps coming back in the corners because damp air is staying in the room."),
+             ("Stuffy bedrooms", "The air feels stale by morning when the window has been shut all night."), ("You can't leave a window open", "It is a ground-floor room, a busy road or a child's bedroom.")]
+    steps = [("Send photos", "Show us the whole window and the top of the frame, inside and out. Tell us how many rooms need air."),
+             ("We check the frame", "We look for enough space above the glass, and for steel inside the frame that would block the slot."),
+             ("We fit the vent", "We cut the slot, clear out the shavings, then fix the vent inside and the cover outside."),
+             ("We show you how it works", "You see how to open and close it, and how to keep it clear of dust.")]
+    faqs = [("Will a trickle vent stop condensation and mould?", f'It lets damp air out, which helps, but it may not be enough on its own. Extractor fans, heating and drying clothes outdoors matter too. If water is coming through a wall, roof or pipe, that needs fixing first. Our guide to <a href="{R}blog/condensation-on-windows-inside-outside-between/">condensation on windows</a> explains how to tell the difference.'),
+            ("Will the room feel cold?", f'You may notice a little cool air close to the vent. Vents sit high up so the air mixes before it reaches you. You can close them, but <a href="{guide}" rel="noopener">government guidance</a> is to leave them open, even in winter.'),
+            ("Do my existing windows have to have trickle vents?", "Not just because they are there. The ventilation guidance applies when work is done, such as replacing the windows. Many people add vents to older windows because the room needs more air."),
+            ("Can you add a vent to any window?", "No. Most uPVC frames with enough space at the top are suitable. Very slim frames, some reinforced frames and some shaped windows are not. Send a photo and we will tell you before you book."),
+            ("Will it affect my window guarantee?", "It can. Cutting a slot changes the frame, so if your windows are still under someone else's guarantee, check with that company before we start."),
+            ("What does it cost?", "It depends on the number of windows, the type of vent and how easy the outside is to reach. We give you a written price from your photos, and there is no charge for the quote.")]
+    sign_h = "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in signs)
+    step_h = "".join(f'<li class="rv"><b>{a}</b><p>{t}</p></li>' for a, t in steps)
+    body = f"""<section class="phero"><div class="wrap phero-grid">
+ <div>{crumbs_html(R, cr)}<h1>Trickle vents fitted to your existing windows</h1>
+  <p class="price-line">Let damp air out and fresh air in, with the window shut.</p>
+  <div class="btn-row phero-cta"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a></div>
+  <ul class="speed">{speed}</ul>
+  <p class="lead">A trickle vent is a small opening at the top of the window. We fit them to uPVC windows across London that were made without one.</p></div>
+ <div>{vent_front_svg()}</div>
+</div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Is this you?</p><h2>When a trickle vent can help</h2></div></div><ul class="care-cards">{sign_h}</ul>
+ <p class="care-note">Is the mist <b>between</b> the two panes, where you can't wipe it? A vent will not clear that. The glass unit has failed and needs <a href="{R}services/misted-glass-replacement/">replacing</a>.</p></div></section>
+<section><div class="wrap vent-two"><div>{vent_section_svg()}</div><div><p class="kicker">How a vent works</p><h2>A slot in the frame, covered on both sides</h2>
+ <p>Air comes in under the outside cover, through a slot in the frame and out of the vent inside the room. The cover helps keep rain and insects out.</p><p>The vent inside opens and closes by hand. The glass is not cut, and the window still opens and locks as before.</p></div></div></section>
+<section class="tint"><div class="wrap"><div class="head"><div><p class="kicker">Fitting</p><h2>What happens when you book</h2></div></div><ol class="steps">{step_h}</ol></div></section>
+<section><div class="wrap two"><div class="prose"><h2>When we will say no</h2><p>Cutting a frame can't be undone, so we check first. We won't fit a vent if:</p>
+ <ul><li>the frame is too slim, or has steel where the slot would go</li><li>the frame is cracked, loose or already letting water in</li><li>the building is listed, or your lease needs consent, and you don't have it yet</li></ul>
+ <p>If the vent can't go in the frame, we will tell you. An extractor fan or a vent through the wall may suit the room better, and that is a job for another trade.</p>
+ <h2>Replacing your windows?</h2><p>In England, the guidance for replacement windows asks for enough background ventilation in each room. <a href="{fensa}" rel="noopener">FENSA lists these minimum sizes</a>:</p>
+ <div class="care-report"><table><thead><tr><th scope="col">Room</th><th scope="col">Minimum vent area</th></tr></thead><tbody><tr><th scope="row">Living rooms and bedrooms</th><td data-l="Minimum">8,000 mm²</td></tr><tr><th scope="row">Kitchen</th><td data-l="Minimum">8,000 mm²</td></tr><tr><th scope="row">Bathroom</th><td data-l="Minimum">4,000 mm²</td></tr></tbody></table></div>
+ <p>One vent may not reach that size, so a room can need more than one. A window locked slightly open <a href="{gov}" rel="noopener">does not count</a>. If you are having <a href="{R}services/upvc-windows/">new uPVC windows</a>, ask us to include the vents in the quote.</p>
+ <h2>Landlords and letting agents</h2><p>If a tenant reports wet windows or mould, send us photos of the room and the frames. We can fit vents, change <a href="{R}services/misted-glass-replacement/">failed glass units</a> and repair <a href="{R}services/window-hinge-repair/">windows that won't close properly</a> on the same visit. See <a href="{R}landlords-letting-agents/">how we work with agents</a>.</p>
+ <h2>Trickle vent questions</h2>{faq_html(faqs, R)}</div>
+ <aside class="side"><div class="box navy"><h3>Get a price from photos</h3><p>Send your postcode, the number of windows and a photo of the top of each frame.</p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
+ <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><a class="link" href="tel:{PHONE_TEL}" style="margin-top:.6rem">{ic("phone")}{PHONE_DISPLAY}</a></div></aside></div></section>
+{cta_band(R)}"""
+    desc = "Trickle vents fitted to existing uPVC windows in London to let damp air out. We check your frame from photos and agree the price first. Call 07399 331633."
+    page(path, "Trickle Vent Fitting London | Existing Windows", desc, body, schema=[crumbs_schema(cr), faq_schema(faqs),
+         {"@context": "https://schema.org", "@type": "Service", "name": "Trickle vent fitting to existing windows", "serviceType": "Window ventilation", "description": desc,
+          "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "London"}, "url": DOMAIN + "/" + path}], priority="0.8")
+
 def build_reviews():
     R = "../"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Reviews", "reviews/")])}
@@ -2230,6 +2314,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")
