@@ -1942,16 +1942,16 @@ def build_conservatory_repairs():
 <section class="tint"><div class="wrap"><div class="law-box"><p class="kicker">Before you message us</p><h2>We do not repair conservatory roofs</h2>
  <p>Water dripping from the ceiling, slipped roof panels and blocked gutters need a conservatory roof company. If water is coming in <b>beside a window or door</b>, that may be one for us. See <a href="{R}leaking-window-door-repair/">leaking windows and doors</a>.</p></div></div></section>
 <section><div class="wrap">{_head("Photos", "What to send us for a price")}{_steps([("The whole side", "Stand back so we can see every pane and door on that side."), ("The problem pane", "A close-up, with a tape measure across it if you have one."), ("The corner of the glass", "Look for a small etched stamp. It tells us if the glass is toughened."), ("Your postcode", "Add it to the message, and we will come back with a price or a question.")])}</div></section>
-{before_after(R, "misted-glass-replacement", "Misted glass we have replaced", limit=2)}"""
+<section class="ba-sec"><div class="wrap"><div class="ctitle"><h2>Misted glass we have replaced</h2><p>Real jobs, photographed before and after. Tap a photo to enlarge it.</p></div>{ba_cards(R, [x for x in ba_items() if x["b"] in ("ba-misted-glass-4-before", "ba-misted-glass-6-before")])}</div></section>"""
     topic_page("conservatory-glass-door-repairs/", "Conservatory repairs", "Conservatory glass, window and door repairs in London", "Misted or broken panes from £100 fitted. Your frames stay.",
                "Most tired conservatories do not need replacing. We change the glass, put the doors and windows right, and leave the frame where it is.",
                "Hi Sam, I need a repair in my conservatory.\nPostcode: ____\nProblem: misted glass / broken glass / door / window\nNumber of panes: ____\nI'll attach photos.",
                ["<b>One pane or many</b>, made to measure", "<b>New glass guaranteed for 10 years</b>, other parts for 5", "<b>No call-out charge</b> and no VAT added"],
-               _hero_img(R, "illus-conservatory-misted-pane", "Illustration of a white uPVC conservatory with one misted glass pane between two clear ones", "Illustration: one misted pane. We change the glass and keep the frame."),
+               f'<div style="border-radius:16px;overflow:hidden">{img(R, "card-misted-glass-panes", "Four misted window panes before, and the same window with clear new glass after", eager=True)}</div><p class="sofa-cap">One of our jobs, in a home window. We change conservatory glass the same way: new glass, same frame.</p>',
                sections, faqs, "Conservatory repair questions", ("Get a price from photos", "Send your postcode, one photo of the whole side and one of the pane or door."),
                [("Misted glass replacement", "services/misted-glass-replacement/"), ("French and patio door repair", "services/patio-door-repair/"), ("Toughened and safety glass", "services/toughened-safety-glass/"), ("New conservatories", "services/conservatories/")],
                "Conservatory Glass Replacement & Door Repairs London", "Misted or broken conservatory glass replaced, and doors and windows repaired, across London. Frames kept. Guide prices online. Call 07399 331633.",
-               "Conservatory glass, window and door repairs", "Conservatory repair", "illus-conservatory-misted-pane")
+               "Conservatory glass, window and door repairs", "Conservatory repair", "card-misted-glass-panes")
 
 def build_leaks():
     """Rain coming in at a window or door. Honest about leaks that are not the window."""
