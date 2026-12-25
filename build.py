@@ -1613,8 +1613,8 @@ def build_landlords():
   <p>See our <a href="{R}repair-prices/">repair prices</a>, and read <a href="{R}blog/landlords-epc-c-2030-windows/">EPC C by 2030: what landlords need to know</a>. We also look after <a href="{R}care-home-window-repairs/">care home windows and restrictors</a>.</p>
   <h2>Window and door repair questions from landlords and agents</h2>{faq_html(faqs, R)}
  </div>
- <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo, the tenant's contact details, your work order number and your approval limit. We ask you before any work above that limit.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email {EMAIL}</a></div>
- <div class="box"><h3>Trade and business enquiries</h3><p style="color:var(--ink-2)">You can also reach us at <a href="mailto:info@samdoubleglazingtrade.co.uk" style="overflow-wrap:anywhere;font-weight:600;text-decoration:underline">info@samdoubleglazingtrade.co.uk</a></p></div>
+ <aside class="side"><div class="box navy"><h3>Send us a job</h3><p>WhatsApp the property postcode, a photo, the tenant's contact details, your work order number and your approval limit. We ask you before any work above that limit.</p><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp us</a><a class="btn btn-light" href="mailto:{EMAIL}">Email us</a></div>
+ <div class="box"><h3>Trade and business enquiries</h3><p style="color:var(--ink-2)">You can also reach us at <a href="mailto:info@samdoubleglazingtrade.co.uk" style="display:inline-block;font-size:.93rem;letter-spacing:-.01em;overflow-wrap:anywhere;font-weight:600;text-decoration:underline">info@samdoubleglazingtrade.co.uk</a></p></div>
  <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p></div></aside>
 </div></section>
 {cta_band(R)}'''
