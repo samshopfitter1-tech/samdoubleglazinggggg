@@ -1711,3 +1711,7 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
   .wz .spec td:last-child:not(.lr){width:2.6rem;padding-right:0}
 }
 @media (max-width:360px){.wz .wz-nav .btn{min-width:0;white-space:normal;padding-left:.9rem;padding-right:.9rem}.wz .wz-mid{display:none}}
+/* while a size is typed on a phone, the picture stops holding the top of the screen, so the keyboard never hides the box */
+@media (max-width:960px){.wz.typing .wz-left{position:static!important}}
+@media (pointer:coarse){.wz .opts button,.wz .cfg-turn button,.wz .vt button,.wz .edit,.wz .edit-design,.wz .again{min-height:2.75rem}.wz.pin .cfg-turn button,.wz.pin .vt button{min-height:2.5rem}}
+.wz .btn-send[disabled]{opacity:.7;cursor:progress}

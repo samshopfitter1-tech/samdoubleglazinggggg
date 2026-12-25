@@ -256,13 +256,17 @@ $$('form.qform').forEach(function(form){
   var nx=form.querySelector('[name=_next]');if(nx)nx.value=new URL(form.dataset.next,location.href).href;
   var url=form.querySelector('[name=_url]');if(url)url.value=location.href;
 
+  var files=[]; /* photos added by the customer; needed by the WhatsApp fallback below */
   /* keep a draft so nothing is lost if sending fails */
   var DK='sdg-draft',DES=form.hasAttribute('data-design'),FIELDS=DES?['name','phone','postcode','email','description']:['name','phone','postcode','email','product','width_mm','height_mm','colour','handles','design_details','description'];
   var save=function(pending){try{var o={t:Date.now(),pending:!!pending,need:(form.querySelector('input[name=need]:checked')||{}).value||''};FIELDS.forEach(function(n){if(form[n])o[n]=form[n].value});localStorage.setItem(DK,JSON.stringify(o))}catch(e){}};
   var waText=function(){var r=(form.querySelector('input[name=need]:checked')||{}).value||'A quote';var t='Hi Sam, my website enquiry may not have sent.\nNeed: '+r;
     (DES?[['name','Name'],['postcode','Postcode'],['phone','Phone'],['description','Details'],['design_details','Specification']]:[['name','Name'],['postcode','Postcode'],['phone','Phone'],['description','Details'],['product','Product'],['width_mm','Width (mm)'],['height_mm','Height (mm)'],['colour','Colour'],['handles','Handles'],['design_details','Specification']]).forEach(function(p){if(form[p[0]]&&form[p[0]].value)t+='\n'+p[1]+': '+form[p[0]].value});
-    return t+(files.length?'\nI\'ll attach my photos here.':'')};
-  var showFail=function(){track('form_send_fail',{form:'quote'});fail.hidden=false;$('.wa-fallback',fail).href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText());fail.scrollIntoView({behavior:'smooth',block:'center'})};
+    return t+((files||[]).length?'\nI\'ll attach my photos here.':'')};
+  var showFail=function(){track('form_send_fail',{form:'quote'});fail.hidden=false;fallLink();fail.scrollIntoView({behavior:'smooth',block:'center'})};
+  /* always built from what the form holds at that moment */
+  var fallLink=function(){var a=$('.wa-fallback',fail);if(a)a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(waText())};
+  ['pointerdown','focusin','click'].forEach(function(ev){fail.addEventListener(ev,fallLink,true)});
   if(!$('body.thanks')){
     var dr=null;try{dr=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}
     if(dr&&Date.now()-dr.t<3*864e5&&!qs.get('design')){
@@ -275,7 +279,7 @@ $$('form.qform').forEach(function(form){
   $$('[data-need]').forEach(function(a){if(a.tagName!=='A')return;a.addEventListener('click',function(){setNeed(form,a.dataset.need)})});
 
   /* photos */
-  var drop=$('.drop',form),pick=$('.pick',form),thumbs=$('.thumbs',form),slots=$('.slots',form),files=[];
+  var drop=$('.drop',form),pick=$('.pick',form),thumbs=$('.thumbs',form),slots=$('.slots',form);
   var render=function(){thumbs.innerHTML='';files.forEach(function(f,i){var w=d.createElement('div');var u=URL.createObjectURL(f);w.innerHTML='<img alt=""><button type="button" aria-label="Remove photo">×</button>';$('img',w).src=u;$('img',w).alt='Photo '+(i+1)+': '+f.name;$('button',w).addEventListener('click',function(){files.splice(i,1);render()});thumbs.appendChild(w)});$('.cnt',drop).textContent=files.length?files.length+' of 6 photos added':'Up to 6 photos'};
   var add=function(list){Array.prototype.slice.call(list).forEach(function(f){if(/^image\//.test(f.type)&&files.length<6)files.push(f)});render()};
   if(drop){
@@ -361,6 +365,8 @@ $$('form.qform').forEach(function(form){
       HTMLFormElement.prototype.submit.call(form);
     });
   });
+  /* the configurator asks for the form back when a different design is to be sent after a confirmed one */
+  form.addEventListener('sdg-again',function(){var ty=$('.ty-panel',form.closest('.form-card')||form.parentNode);if(ty)ty.remove();form.hidden=false;sending=false;var bt=$('button[type=submit]',form);bt.disabled=false;bt.querySelector('span').textContent='Send Enquiry'});
   /* coming back to the page after a failed send */
   window.addEventListener('pageshow',function(ev){if(ev.persisted&&sending){sending=false;var btn=$('button[type=submit]',form);btn.disabled=false;btn.querySelector('span').textContent='Send Enquiry';showFail()}});
 });
@@ -400,7 +406,7 @@ window.gtag=window.gtag||gtag;
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
 function track(name,params){
   params=params||{};
-  dataLayer.push(Object.assign({event:name},params));
+  (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},params));
   if(window.__sdgGA)gtag('event',name,params);
   if(window.fbq){if(name==='generate_lead')fbq('track','Lead',params);else if(/phone_click|whatsapp_click|send_design_whatsapp|email_click/.test(name))fbq('track','Contact',{method:name})}
   /* cookieless counts in Vercel Web Analytics (no cookies, no personal data): each action is recorded

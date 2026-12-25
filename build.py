@@ -276,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261226a">
+<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261226b">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -290,7 +290,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 {mbar(R)}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><img alt=""><button class="nx" type="button" aria-label="Next">→</button><p></p></div>
 {cookie(R)}
-<script src="{R}assets/site.js?v=fixes-20261226a" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
+<script src="{R}assets/site.js?v=fixes-20261226b" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
 </body>
 </html>'''
     from urllib.parse import quote as _q
@@ -890,7 +890,7 @@ def build_design():
     sw = lambda k: "".join(f'<button type="button" class="sw" data-k="{k}" data-v="{v}" title="{n}" aria-label="{n}" style="--c:{v.split(":")[-1]}"{" data-wood" if v.startswith("wood") else ""}><i></i><span>{n}</span></button>' for v, n in CFG_COLOURS)
     body = f'''<section class="wz-hero"><div class="wrap"><h1>Window &amp; Door Configurator</h1><p>Design · Customise · Get a Free Quote</p></div></section>
 <section class="wz-sec"><div class="wrap">
-<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=6" data-rules=\'{json.dumps(rules)}\'>
+<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=7" data-rules=\'{json.dumps(rules)}\'>
  <ol class="wz-steps">{stp}</ol>
  <div class="wz-prog"><span>Step <b class="wz-n">1</b> of 8</span><div class="bar"><i></i></div><span class="pct">13% complete</span></div>
  <div class="wz-grid">
@@ -952,7 +952,7 @@ def build_design():
 </div></section>'''
     page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
-         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261226a",))
+         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261226b",))
 
 def build_services():
     R = "../"

@@ -38,7 +38,21 @@
         2400
       ]
     },
-    "fanlight_height": 300
+    "fanlight_height": 300,
+    "tilt_turn": {
+      "min_panel": 550,
+      "max_panel": 1100,
+      "limits": {
+        "w": [
+          550,
+          4800
+        ],
+        "h": [
+          550,
+          2400
+        ]
+      }
+    }
   },
   "french": {
     "door_min": 1000,
