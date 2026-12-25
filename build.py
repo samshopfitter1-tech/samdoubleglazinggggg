@@ -209,7 +209,7 @@ LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repair
 
 def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
-    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Care homes", "care-home-window-repairs/"), ("Window restrictors", "window-restrictor-fitting/"), ("Conservatory repairs", "conservatory-glass-door-repairs/"), ("Leaking windows &amp; doors", "leaking-window-door-repair/"), ("Survey report repairs", "survey-report-window-repairs/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
+    comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Care homes", "care-home-window-repairs/"), ("Window restrictors", "window-restrictor-fitting/"), ("Conservatory repairs", "conservatory-glass-door-repairs/"), ("Leaking windows &amp; doors", "leaking-window-door-repair/"), ("Survey report repairs", "survey-report-window-repairs/"), ("Glass price index", "glass-price-index/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
     soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
@@ -276,7 +276,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=fixes-20261225">
+<link rel="stylesheet" href="{R}assets/site.css?v=fixes-20261225b">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -290,7 +290,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 {mbar(R)}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><img alt=""><button class="nx" type="button" aria-label="Next">→</button><p></p></div>
 {cookie(R)}
-<script src="{R}assets/site.js?v=fixes-20261225" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
+<script src="{R}assets/site.js?v=fixes-20261225b" defer></script>{"".join(f'<script src="{R}assets/{x}" defer></script>' for x in scripts)}
 </body>
 </html>'''
     from urllib.parse import quote as _q
@@ -2044,6 +2044,60 @@ def build_survey_report():
                "Window and door repair quotes from a home survey report", "Window and door repair", "illus-survey-report-couple",
                second=f'<a class="btn btn-primary" href="#estimate">Get a guide price</a>', scripts=("survey-estimate.js",))
 
+def build_price_index():
+    """Real prices from finished glass jobs (data/price_index.json). All figures are worked out from that file. His own before/after photos only."""
+    from statistics import median
+    from datetime import date
+    R = "../"
+    D = load_json("price_index.json", {}); J = D["jobs"]
+    MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    mon = lambda w: f"{MON[int(w[5:7]) - 1]} {w[:4]}"
+    up = date.fromisoformat(D["updated"]); updated = f"{up.day} {MON[up.month - 1]} {up.year}"
+    gbp = lambda v: f"£{v:,.0f}"
+    one = sorted(j["total"] for j in J if j["units"] == 1); many = [j for j in J if j["units"] > 1]
+    each = sorted(j["total"] / j["units"] for j in many)
+    lon = [j for j in J if j["london"]]; lone = sorted(j["total"] for j in lon if j["units"] == 1)
+    n, u = len(J), sum(j["units"] for j in J)
+    first, last = mon(min(j["when"] for j in J)), mon(max(j["when"] for j in J))
+    def rows(js): return [(j["work"] + (f'<br><span class="pi-size">{j["size"]} mm</span>' if j["size"] else ""), j["area"], mon(j["when"]), str(j["units"]), f'<b>{gbp(j["total"])}</b>', gbp(j["total"] / j["units"])) for j in sorted(js, key=lambda x: x["when"], reverse=True)]
+    heads = ["What we replaced", "Area", "When", "Units", "Total paid", "Per unit"]
+    stats = [(gbp(median(one)), f"The middle price for one window unit. Half of our {len(one)} single-unit jobs cost less and half cost more."),
+             (f"{gbp(one[0])} to {gbp(one[-1])}", "The lowest and highest price for one window unit."),
+             (f"{gbp(each[0])} to {gbp(each[-1])}", f"Price per unit when two or more were replaced on one job ({len(many)} jobs)."),
+             (f"{n} jobs, {u} units", f"Finished between {first} and {last}. {len(lon)} of the jobs were in London.")]
+    why = [("Size", "More glass costs more. A small top pane costs less than a tall picture window."), ("Type of glass", "Toughened, frosted or patterned glass and glazing bars add to the price."),
+           ("How many", "One visit and one delivery are shared, so each unit usually costs less."), ("Getting there", "Travel, parking and upper floors all count. A long drive for one unit costs more.")]
+    how = [("Only finished jobs", "Every price is from work we completed. Quotes that never became a job are left out."), ("Glass only", "If a job also included a handle or a lock, we show the glass price on its own. Where we could not separate it, the job is left out."),
+           ("What the customer paid", "Supply, fitting and taking the old unit away. We are not VAT registered, so no VAT was added."), ("Private", "No names, streets or postcodes. Outside London we show the county only.")]
+    faqs = [("How much does it cost to replace a misted double glazed unit?", f"On our own jobs, one window unit cost between {gbp(one[0])} and {gbp(one[-1])} fitted, with a middle price of {gbp(median(one))}. Size, type of glass and travel all change the price."),
+            ("Is it cheaper to replace several units together?", f"Usually, yes. On our jobs with two or more units, the price came to between {gbp(each[0])} and {gbp(each[-1])} each. Small panes were at the lower end."),
+            ("Is this a quote for my window?", 'No. These are past jobs, so use them as a guide. Send a photo with rough sizes and we will give you a free price for yours.'),
+            ("Do I need a new window if the glass is misted?", f'Not if the frame is sound. We change the sealed glass unit and keep the frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.'),
+            ("How were these jobs chosen?", f"We went through our own invoices, messages and job records from {first} to {last}. We kept window glass jobs that were finished, with a clear price and a clear number of units. It is not every job we have done."),
+            ("Can I use these figures?", "Yes. Please say they come from Sam Double Glazing Ltd and link to this page, so people can see the date and how many jobs are behind them.")]
+    sections = f"""<section class="tint" id="prices"><div class="wrap">{_head("The short answer", "What our customers paid", f"Last updated {updated}.")}{_cards(stats)}
+ <p class="care-note">This is a small sample from one company, not a survey of the whole market. In London alone, one unit cost {gbp(lone[0])} to {gbp(lone[-1])}, with a middle price of {gbp(median(lone))} ({len(lone)} jobs).</p></div></section>
+<section><div class="wrap">{_head("One unit", "Jobs with one glass unit")}{_table([h for h in heads if h not in ("Units", "Per unit")], [(r[0], r[1], r[2], r[4]) for r in rows([j for j in J if j["units"] == 1])])}
+ <p class="care-note">Sizes marked “about” were measured by the customer or are the visible glass. We show a size only where we have one.</p></div></section>
+<section class="tint"><div class="wrap">{_head("Two or more units", "Jobs with several glass units")}{_table(heads, rows(many))}</div></section>
+<section class="ba-sec"><div class="wrap"><div class="ctitle"><h2>What the change looks like</h2><p>Our own misted glass jobs. The frames stayed and only the glass was changed. Tap a photo to enlarge it.</p></div>{ba_cards(R, [x for x in ba_items() if x["b"] in ("ba-misted-glass-4-before", "ba-misted-glass-6-before")])}
+ <p class="care-note">These photos show our work. They are not matched to a price in the lists above.</p></div></section>
+<section class="tint"><div class="wrap">{_head("Your price", "Why two windows can cost different amounts")}{_cards(why)}
+ <p class="care-note">For our normal prices, including hinges, handles and locks, see the <a href="{R}repair-prices/">repair price list</a>.</p></div></section>
+<section><div class="wrap">{_head("Doors", "Three door glass jobs", "Door glass is usually toughened safety glass, so we keep it out of the window figures.")}{_table(["What we replaced", "Area", "When", "Total paid"], [(j["work"], j["area"], mon(j["when"]), f'<b>{gbp(j["total"])}</b>') for j in sorted(D["doors"], key=lambda x: x["when"], reverse=True)])}</div></section>
+<section class="tint"><div class="wrap">{_head("How we made this list", "What counts, and what we left out")}{_cards(how)}</div></section>"""
+    hero = f'<div class="pi-hero">{ba_cards(R, [x for x in ba_items() if x["b"] == "ba-misted-glass-5-before"])}</div>'
+    desc = f"What customers paid us for misted and broken window glass: {n} finished jobs, {u} units. One unit {gbp(one[0])} to {gbp(one[-1])} fitted. Updated {MON[up.month - 1]} {up.year}."
+    topic_page("glass-price-index/", "Glass price index", "Misted and broken window glass: what our customers really paid", f"One window unit: {gbp(one[0])} to {gbp(one[-1])} fitted. Middle price {gbp(median(one))}.",
+               f"Most price guides give you an estimate. This page lists {n} real jobs we finished, with the price, the area and the month, so you can see what glass replacement costs before you ask for a quote.",
+               "Hi Sam, I saw your glass price index. I have a misted or broken window.\nPostcode: ____\nHow many panes: ____\nRough size: ____\nI'll attach a photo.",
+               [f"<b>{n} finished jobs</b>, {u} glass units", "<b>Supply and fitting included</b>, no VAT added", f"<b>Updated</b> {updated}"],
+               hero, sections, faqs, "Questions about these prices", ("Get your own price", "Send a photo of the window, the rough width and height, and your postcode."),
+               [("Repair price list", "repair-prices/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("What affects the cost of misted glass", "blog/misted-glass-replacement-cost-london/"), ("Survey report repairs", "survey-report-window-repairs/")],
+               "Misted Glass Replacement Prices: Real Jobs | London", desc,
+               "Misted and broken window glass replacement", "Window glass replacement", "ba-misted-glass-5-after",
+               second='<a class="btn btn-primary" href="#prices">See the prices</a>')
+
 def build_reviews():
     R = "../"
     body = f'''<section class="phero"><div class="wrap">{crumbs_html(R, [("Home", ""), ("Reviews", "reviews/")])}
@@ -2357,7 +2411,7 @@ def build_seo_files():
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
             "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
-            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window and door repair costs from a home survey report]({DOMAIN}/survey-report-window-repairs/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window and door repair costs from a home survey report]({DOMAIN}/survey-report-window-repairs/)", f"- [Glass price index: what customers paid for misted and broken window glass, from finished jobs]({DOMAIN}/glass-price-index/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
@@ -2597,6 +2651,6 @@ if __name__ == "__main__":
     shutil.copytree(SRC, OUT)
     process_uploads(); apply_admin_data()
     prepare_repair_guides()
-    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_blocks_of_flats(); build_restrictors(); build_conservatory_repairs(); build_leaks(); build_survey_report(); build_reviews(); build_about()
+    build_home(); build_door_styles(); build_composite_styles(); build_prices(); build_design(); build_services(); build_areas(); build_ilford(); build_towns(); build_landings(); build_sofa(); build_dagenham_repairs(); build_loughton_repairs(); build_chigwell_repairs(); build_work(); build_landlords(); build_care_homes(); build_trickle_vents(); build_awaabs_law(); build_blocks_of_flats(); build_restrictors(); build_conservatory_repairs(); build_leaks(); build_survey_report(); build_price_index(); build_reviews(); build_about()
     build_contact(); build_thanks(); build_privacy(); build_cookies(); build_terms(); build_blog(); build_404(); build_redirects(); build_seo_files(); build_admin(); build_netlify_files()
     print(f"Built {len(PAGES)} indexable pages into {OUT}")

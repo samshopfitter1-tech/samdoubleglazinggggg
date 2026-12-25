@@ -1580,3 +1580,6 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .dp-two select{width:100%;min-height:3.1rem;background-color:#fff}
 .sv-send{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:center}.sv-send figure{margin:0}.sv-send img{width:100%;height:auto;border-radius:16px;display:block}.sv-send .care-cards{grid-template-columns:1fr 1fr;margin:0}
 @media(max-width:900px){.sv-send{grid-template-columns:1fr}.sv-send figure{max-width:26rem}}@media(max-width:640px){.sv-send .care-cards{grid-template-columns:1fr}}
+
+/* glass price index */
+.pi-size{color:var(--ink-2);font-weight:400;font-size:.92rem}.pi-hero>*{display:grid!important;grid-template-columns:1fr!important;margin:0}.pi-hero .bacard{margin:0;width:100%;max-width:none}
