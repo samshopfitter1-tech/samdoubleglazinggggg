@@ -900,7 +900,7 @@ def build_design():
    <div class="wz-pane" data-step="1"><h2>{ic("cube")}Choose your product</h2><p class="hint">Select the product you'd like to design. You can customise the style, size, colour and glass in the next steps.</p><div class="prods"></div></div>
    <div class="wz-pane" data-step="2"><h2>Style &amp; material</h2>
     <h3>Frame material</h3><div class="opts" data-group="material"><button type="button" data-k="material" data-v="uPVC">uPVC</button><button type="button" data-k="material" data-v="Aluminium">Aluminium</button></div>
-    <p class="wz-note" role="status" hidden></p>
+    <div class="bifold-controls" hidden></div><p class="wz-note" role="status" hidden></p>
     <div class="only-win"><h3>Opening style</h3><div class="opts"><button type="button" data-k="style" data-v="Casement">Casement</button><button type="button" data-k="style" data-v="Tilt &amp; Turn">Tilt &amp; Turn</button><button type="button" data-k="style" data-v="Bay Window">Bay Window</button><button type="button" data-k="style" data-v="Sash Window">Sash Window</button></div></div>
    </div>
    <div class="wz-pane" data-step="4"><h2>Size</h2><p class="hint">Enter the approximate size of the opening in millimetres.</p>
@@ -942,7 +942,7 @@ def build_design():
 </div></section>'''
     page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
-         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225",))
+         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225b",))
 
 def build_services():
     R = "../"

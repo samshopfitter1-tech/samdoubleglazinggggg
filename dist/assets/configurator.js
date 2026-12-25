@@ -12,7 +12,7 @@ var PRODUCTS={
   bifold:{name:'Bi-fold doors',full:'Bi-fold doors',svc:{uPVC:'Bi-fold Doors',Aluminium:'Bi-fold Doors'},w:2400,h:2100,dir:'Outward',mat:'Aluminium'},
   sliding:{name:'Sliding doors',full:'Sliding patio doors',svc:{uPVC:'Patio Doors',Aluminium:'Aluminium Sliding Doors'},w:2400,h:2100,dir:'Sliding'}
 };
-var st={toplightLayout:'Full width',frenchToplight:'Fixed',product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'321',masterSide:'Right',foldSide:'Left',view:'out',step:1};
+var st={toplightLayout:'Full width',frenchToplight:'Fixed',product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],fan:null,pw:null,out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',handle:'Chrome',dir:'Outward',hand:'Right',bifoldMode:'330',masterSide:'Right',foldSide:'Left',view:'out',step:1};
 var started=false;function track(n,p){if(window.sdgTrack)window.sdgTrack(n,p||{})}
 function touched(){if(!started){started=true;track('configurator_start',{product:st.product})}}
 
@@ -337,7 +337,7 @@ function summaryText(){return rows().map(function(r){return r[0]+': '+r[1]}).joi
 /* ---------- UI ---------- */
 var view=$('.wz-svg'),steps=$$('.wz-steps button'),panes=$$('.wz-pane'),back=$('.btn-back'),next=$('.btn-next');
 function pickProduct(k){
-  var P=PRODUCTS[k];st.product=k;st.material=P.mat||'uPVC';st.style='Casement';st.w=P.w;st.h=P.h;st.dir=P.dir;st.bars='No';st.hand='Right';st.bifoldMode='321';st.masterSide='Right';st.foldSide='Left';st.prev=null;
+  var P=PRODUCTS[k];st.product=k;st.material=P.mat||'uPVC';st.style='Casement';st.w=P.w;st.h=P.h;st.dir=P.dir;st.bars='No';st.hand='Right';st.bifoldMode='330';st.masterSide='Right';st.foldSide='Left';st.prev=null;
   applySug(suggestions()[0]);
 }
 function pickStyle(v){
@@ -395,12 +395,13 @@ function renderLayout(){
   for(var n=min;n<=max;n++){if((p==='french'&&n===3)||!countOK(n))continue;(function(n){var b=document.createElement('button');b.type='button';b.textContent=n+(n===1?' panel':' panels');b.setAttribute('aria-pressed',st.panels===n);
     b.addEventListener('click',function(){touched();applyLayout(n,openPattern(p,n),null,null);note(refit());sync()});pc.appendChild(b)})(n)}
   var pt=$('.ptoggles');pt.innerHTML='';var can=(p==='windows'&&!bay&&!sash)||p==='sliding';$('.op-h').hidden=!can;pt.hidden=!(can||bay||sash);$('.pc-h').hidden=pc.hidden=bay||sash;
-  var bc=$('.bifold-controls');bc.hidden=p!=='bifold';bc.innerHTML='';
+  var bcs=$$('.bifold-controls'),bh='';
   if(p==='bifold'){
     var N=st.panels,bt=function(k,v,on,t){return '<button type="button" data-'+k+'="'+v+'" aria-pressed="'+on+'">'+t+'</button>'},m1=st.bifoldMode==='321'&&N>2;
-    if(N>2)bc.innerHTML='<h3>Bi-fold configuration</h3><div class="opts">'+bt('bifold-mode','321',m1,(N-1)+' folding panels + 1 everyday door<small>One door opens on its own. The others fold together.</small>')+bt('bifold-mode','330',!m1,N+' folding panels, all to one side<small>'+(N%2?'The last panel also opens on its own as an everyday door.':'All the panels fold together. There is no single everyday door.')+'</small>')+'</div>';
-    bc.innerHTML+=m1?'<h3>Everyday door position <small>(seen from outside)</small></h3><div class="opts">'+bt('master-side','Left',st.masterSide==='Left','Left')+bt('master-side','Right',st.masterSide==='Right','Right')+'</div>':'<h3>Folding direction <small>(seen from outside)</small></h3><div class="opts">'+bt('fold-side','Left',st.foldSide==='Left','Fold left')+bt('fold-side','Right',st.foldSide==='Right','Fold right')+'</div>';
+    if(N>2)bh='<h3>How the doors open</h3><div class="opts">'+bt('bifold-mode','330',!m1,'All '+N+' panels to one side<small>'+(N%2?'They fold together and stack on one side. The last panel also opens on its own for every day.':'They fold together and stack on one side.')+'</small>')+bt('bifold-mode','321',m1,(N-1)+' panels one way, 1 door the other way<small>One everyday door opens on its own side. The others fold to the opposite side.</small>')+'</div>';
+    bh+=m1?'<h3>Everyday door position <small>(seen from outside)</small></h3><div class="opts">'+bt('master-side','Left',st.masterSide==='Left','Left')+bt('master-side','Right',st.masterSide==='Right','Right')+'</div>':'<h3>Which side they fold to <small>(seen from outside)</small></h3><div class="opts">'+bt('fold-side','Left',st.foldSide==='Left','Fold left')+bt('fold-side','Right',st.foldSide==='Right','Fold right')+'</div>';
   }
+  bcs.forEach(function(e){e.hidden=p!=='bifold';e.innerHTML=bh});
   if(bay){var info=document.createElement('p');info.className='note';info.textContent='Bay window: fixed centre section with opening side casements.';pt.appendChild(info)}if(sash){pt.hidden=false;var sinfo=document.createElement('p');sinfo.className='note';sinfo.textContent='Sash window: two vertically sliding sashes with a central meeting rail.';pt.appendChild(sinfo)}
   var cas=p==='windows'&&st.style==='Casement',WRr=winRules();
   if(can)st.open.forEach(function(v,k){var b=document.createElement('button');b.type='button';b.className='ptg'+(v?' on':'');b.innerHTML='<span>Panel '+(k+1)+'</span><b>'+(cas?(v==='top'?'Top-hung':v?'Side-hung':'Fixed'):v?(p==='sliding'?'Sliding':'Opening'):'Fixed')+'</b>';
@@ -465,9 +466,9 @@ function sync(){
   paint();
   /* these lists are rebuilt, so put the keyboard focus back on the same button */
   var act=document.activeElement,lists=['.prods','.sugs','.pcount','.ptoggles','.bifold-controls'],li=null,ix=-1;
-  lists.forEach(function(c){var b=$(c);if(b&&b.contains(act)){li=c;ix=$$('button',b).indexOf(act)}});
+  lists.forEach(function(c){$$(c).forEach(function(b){if(b.contains(act)){li=b;ix=$$('button',b).indexOf(act)}})});
   renderProducts();renderSugs();renderLayout();setPressed();renderSpec();if(st.step===8)fillForm();
-  if(li){var nb=$$('button',$(li))[ix];if(nb)nb.focus({preventScroll:true})}
+  if(li){var nb=$$('button',li)[ix];if(nb)nb.focus({preventScroll:true})}
   save();
 }
 /* ---------- keep the design if the page is refreshed ---------- */
