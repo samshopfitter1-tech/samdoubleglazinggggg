@@ -1871,16 +1871,16 @@ def build_blocks_of_flats():
 <section><div class="wrap two"><div class="prose"><h2 style="margin-top:0">What we leave to other firms</h2>
  <p>It saves everyone time to say this early. We do not repair:</p><ul><li>fire doors, door closers and entry phone systems</li><li>composite front doors</li><li>sliding door rollers and tracks</li><li>skylights and pitched-roof windows</li></ul>
  <p>Many flat front doors are fire doors, so please check with your fire risk assessor or a fire door specialist before anyone changes one.</p></div>
- <aside class="side"><div class="box"><h3>Upstairs windows and children</h3><p style="color:var(--ink-2)">We also fit <a href="{R}window-restrictor-fitting/" style="text-decoration:underline;font-weight:600">window restrictors</a>, so a window opens for air but not wide enough to climb through.</p></div></aside></div></section>"""
+ <aside class="side"><div>{_hero_img(R, "ba-toughened-window-after", "New toughened glass unit fitted in an upper-floor window, with a cable restrictor on the bottom opening", "One of our jobs: new toughened glass in an upper-floor window.").replace('fetchpriority="high"', 'loading="lazy" decoding="async"')}</div><div class="box"><h3>Upstairs windows and children</h3><p style="color:var(--ink-2)">We also fit <a href="{R}window-restrictor-fitting/" style="text-decoration:underline;font-weight:600">window restrictors</a>, so a window opens for air but not wide enough to climb through.</p></div></aside></div></section>"""
     topic_page("block-management-window-repairs/", "Blocks of flats", "Window and door repairs for blocks of flats in London", "For block managers, freeholders and residents' companies.",
                "A stairwell window that will not shut, a misted unit in flat 6, a broken pane by the entrance. Send us the list and get one quote back.",
                "Hi Sam, we manage a block of flats and need a window or door repair.\nBlock address and postcode: ____\nFlat or area: ____\nWhat needs doing: ____\nI'll attach photos.",
                ["<b>Priced from photos</b>, with no call-out charge", "<b>No VAT added</b>, because we are not VAT registered", "<b>Public liability insured</b>, open 7 days, 7am to 10pm"],
-               _hero_img(R, "ba-toughened-window-after", "New toughened glass unit fitted in an upper-floor aluminium window, with a cable restrictor on the bottom opening", "One of our jobs: new toughened glass in an upper-floor window."),
+               _hero_img(R, "illus-block-of-flats", "Illustration of a four-storey brick block of flats in London with white uPVC windows, a glazed stairwell and a white communal entrance door", "Illustration of a typical London block."),
                sections, faqs, "Questions from block managers", ("Send us a job", "Block address, photos, your order number and your approval limit. We ask before doing any work above it."),
                [("Repairs for landlords and agents", "landlords-letting-agents/"), ("Broken glass and board-up", "services/emergency-glass-replacement/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("Repair prices", "repair-prices/")],
                "Window & Door Repairs for Blocks of Flats in London", "Window, door and glass repairs for block managers and freeholders in London. Priced flat by flat from photos. No VAT, no call-out charge. 07399 331633.",
-               "Window and door repairs for blocks of flats", "Window and door repair", "ba-toughened-window-after", parent=("Landlords and letting agents", "landlords-letting-agents/"))
+               "Window and door repairs for blocks of flats", "Window and door repair", "illus-block-of-flats", parent=("Landlords and letting agents", "landlords-letting-agents/"))
 
 def build_restrictors():
     """Window restrictors for homes and rented flats. No price until Sam sets one. DHS facts checked on GOV.UK Dec 2026."""
@@ -1915,11 +1915,11 @@ def build_restrictors():
                "A window restrictor holds the window at a small gap until an adult releases it. We supply and fit them to the windows you already have.",
                "Hi Sam, I'd like window restrictors fitted.\nPostcode: ____\nNumber of windows: ____\nWhich floor: ____\nI'll attach photos of the windows open and closed.",
                ["<b>Fitted to your existing windows</b> if the frames are sound", "<b>Price agreed first</b>, with no call-out charge", "<b>Parts guaranteed for 5 years</b>"],
-               _hero_img(R, "illus-care-home-window-restrictor", "Illustration of a white cable window restrictor with a key lock holding a window open at a small gap in a living room", "Illustration: a cable restrictor with a key."),
+               _hero_img(R, "illus-window-restrictor-home", "Illustration of a white cable window restrictor with a key lock holding an upstairs bedroom window open at a small gap", "Illustration: a cable restrictor with a key."),
                sections, faqs, "Window restrictor questions", ("Get a price from photos", "Send your postcode, the number of windows and a photo of one open and one closed."),
                [("Window handles and locks", "services/window-handle-lock-repair/"), ("Repairs for landlords and agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Window hinge repair", "services/window-hinge-repair/")],
                "Window Restrictor Fitting London | Child Safety", "Window restrictors supplied and fitted to existing windows in London homes, flats and rentals. Price from photos, no call-out charge. Call 07399 331633.",
-               "Window restrictor fitting", "Window restrictor installation", "illus-care-home-window-restrictor")
+               "Window restrictor fitting", "Window restrictor installation", "illus-window-restrictor-home")
 
 def build_conservatory_repairs():
     """Glass, windows and doors in an existing conservatory. Roofs are NOT repaired. Prices are the ones already on /repair-prices/."""
@@ -1947,11 +1947,11 @@ def build_conservatory_repairs():
                "Most tired conservatories do not need replacing. We change the glass, put the doors and windows right, and leave the frame where it is.",
                "Hi Sam, I need a repair in my conservatory.\nPostcode: ____\nProblem: misted glass / broken glass / door / window\nNumber of panes: ____\nI'll attach photos.",
                ["<b>One pane or many</b>, made to measure", "<b>New glass guaranteed for 10 years</b>, other parts for 5", "<b>No call-out charge</b> and no VAT added"],
-               _hero_img(R, "illus-conservatory", "Illustration of a white uPVC conservatory with French doors and low brick walls", "Illustration. We repair the glass, windows and doors, not the roof."),
+               _hero_img(R, "illus-conservatory-misted-pane", "Illustration of a white uPVC conservatory with one misted glass pane between two clear ones", "Illustration: one misted pane. We change the glass and keep the frame."),
                sections, faqs, "Conservatory repair questions", ("Get a price from photos", "Send your postcode, one photo of the whole side and one of the pane or door."),
                [("Misted glass replacement", "services/misted-glass-replacement/"), ("French and patio door repair", "services/patio-door-repair/"), ("Toughened and safety glass", "services/toughened-safety-glass/"), ("New conservatories", "services/conservatories/")],
                "Conservatory Glass Replacement & Door Repairs London", "Misted or broken conservatory glass replaced, and doors and windows repaired, across London. Frames kept. Guide prices online. Call 07399 331633.",
-               "Conservatory glass, window and door repairs", "Conservatory repair", "illus-conservatory")
+               "Conservatory glass, window and door repairs", "Conservatory repair", "illus-conservatory-misted-pane")
 
 def build_leaks():
     """Rain coming in at a window or door. Honest about leaks that are not the window."""
@@ -1980,11 +1980,11 @@ def build_leaks():
                "A leak does not always mean a new window. We find where the water gets in and repair that part. If it is the wall or the roof, we say so.",
                "Hi Sam, water is coming in at my window / door.\nPostcode: ____\nWhere I see it: ____\nOnly in wind and rain: yes / no\nI'll attach photos.",
                ["<b>We look for the cause first</b>, then price the repair", "<b>No call-out charge</b>, even if it is not the window", "<b>Parts guaranteed for 5 years</b>"],
-               _hero_img(R, "illus-worn-window-seal", "Illustration of a worn black rubber seal hanging loose from the corner of a white uPVC window", "Illustration: a worn seal like this can let rain in."),
+               _hero_img(R, "illus-leaking-window-sill", "Illustration of rainwater on the inside sill below a white uPVC window with a worn corner seal", "Illustration: rainwater on the inside sill."),
                sections, faqs, "Leaking window questions", ("Send us the leak", "A photo while it is wet is best. Add your postcode and which floor the window is on."),
                [("Draughty windows and seals", "services/draughty-window-seal-replacement/"), ("Window hinge repair", "services/window-hinge-repair/"), ("uPVC door repairs", "services/upvc-door-repairs/"), ("Conservatory repairs", "conservatory-glass-door-repairs/")],
                "Leaking Window & Door Repair London | uPVC", "Water coming through a window or door? We find the cause and repair seals, sealant, drainage or hinges across London. No call-out charge. 07399 331633.",
-               "Leaking window and door repair", "Window and door repair", "illus-worn-window-seal")
+               "Leaking window and door repair", "Window and door repair", "illus-leaking-window-sill")
 
 def build_reviews():
     R = "../"
