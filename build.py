@@ -883,7 +883,7 @@ def build_design():
     sw = lambda k: "".join(f'<button type="button" class="sw" data-k="{k}" data-v="{v}" title="{n}" aria-label="{n}" style="--c:{v.split(":")[-1]}"{" data-wood" if v.startswith("wood") else ""}><i></i><span>{n}</span></button>' for v, n in CFG_COLOURS)
     body = f'''<section class="wz-hero"><div class="wrap"><h1>Window &amp; Door Configurator</h1><p>Design · Customise · Get a Free Quote</p></div></section>
 <section class="wz-sec"><div class="wrap">
-<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=2" data-rules=\'{json.dumps(rules)}\'>
+<div class="wz" id="wz" data-wa="{WHATSAPP}" data-three="{R}assets/doors3d.js?v=3" data-rules=\'{json.dumps(rules)}\'>
  <ol class="wz-steps">{stp}</ol>
  <div class="wz-prog"><span>Step <b class="wz-n">1</b> of 8</span><div class="bar"><i></i></div><span class="pct">13% complete</span></div>
  <div class="wz-grid">
@@ -892,7 +892,7 @@ def build_design():
     <div class="wz-vtop"><span class="ext-badge">{ic("cube")}<em class="vlabel">External view</em></span><div class="vt" role="group" aria-label="View"><button type="button" data-view="out" aria-pressed="true">Outside</button><button type="button" data-view="in" aria-pressed="false">Inside</button></div></div>
     <div class="stage"><div class="turn"><div class="wz-svg"></div></div><div class="floor"></div></div>
     <div class="wz-3d"></div><p class="wz-load3">Loading 3D view…</p>
-    <div class="cfg-turn"><button type="button" class="open3 only3d" hidden>Open doors</button><button type="button" class="one3 only3d" hidden>Open one door</button><button type="button" class="spin">⟲ Turn</button><button type="button" class="flat3" hidden>Drawing</button><span>Drag to turn</span></div>
+    <div class="cfg-turn"><button type="button" class="open3 only3d" hidden>Open</button><button type="button" class="one3 only3d" hidden>One door</button><button type="button" class="spin">⟲ Turn</button><button type="button" class="flat3" hidden>Drawing</button><span class="turnhint">Drag to turn</span></div>
    </div>
    <div class="wz-sum"><h3>{ic("check")}Your configuration</h3><dl class="wz-dl"></dl></div>
   </div>
@@ -943,7 +943,7 @@ def build_design():
 </div></section>'''
     page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
-         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225c",))
+         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261225d",))
 
 def build_services():
     R = "../"

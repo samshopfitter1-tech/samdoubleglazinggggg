@@ -210,6 +210,7 @@ function draw(s,opt){
       if(isOpen==='top'){tmark(px+S,by+S,pww-2*S,bh-2*S);hbar(px+pww/2,by+bh-S*.55);return}
       vmark(px+S,by+S,pww-2*S,bh-2*S,hinge);
       if(showH){var hx2=hinge==='left'?px+pww-S*.55:px+S*.55;handle(hx2,by+(isDoor?bh*.52:bh*.5),isDoor&&s.product!=='french')}
+      if(s.product==='french'&&!opt.size&&!opt.plain&&k===(n===4?1:0)+(s.masterSide==='Right'?1:0)){var fq=Math.max(8,Math.min(13,pww*.15)),tx=(px+pww/2).toFixed(1);o.push('<text x="'+tx+'" y="'+(by+bh*.2).toFixed(1)+'" font-family="Poppins, Arial, sans-serif" font-size="'+fq.toFixed(1)+'" font-weight="700" fill="#10294B" text-anchor="middle"><tspan x="'+tx+'">MAIN</tspan><tspan x="'+tx+'" dy="'+(fq*1.1).toFixed(1)+'">DOOR</tspan></text>')}
     }else glass(px,by,pww,bh);
   });
   if(fan&&!(s.style==='Sash Window'||s.style==='Bay Window'))R(ix,iy+fanH,iw,tb,frame,'stroke="'+edge+'" stroke-width=".8"');
@@ -329,7 +330,7 @@ function rows(){
   var P=PRODUCTS[st.product],no=st.open.filter(Boolean).length;
   var KIND=function(v){return v==='top'?'top-hung':v?'side-hung':'fixed'};
   var winLayout=st.panels+(st.panels===1?' panel: ':' panels: ')+st.open.map(KIND).join(', ')+(st.fan?'; top lights: '+st.fan.map(function(v){return v?'top opener':'fixed'}).join(', '):'');
-  var layout=st.product==='windows'&&st.style==='Sash Window'?'Two vertically sliding sashes':st.product==='windows'&&st.style==='Bay Window'?'Three-part bay (opening sides, fixed centre)':st.product==='windows'&&st.style==='Casement'?winLayout:st.product==='bifold'?(st.panels+' panels, main door on the '+mainSide(st).toLowerCase()+'; '+(st.bifoldMode==='321'&&st.panels>2?'main door opens to the '+mainSide(st).toLowerCase()+', other '+(st.panels-1)+' fold to the '+foldTo(st).toLowerCase():'all '+st.panels+' fold to the '+foldTo(st).toLowerCase()))+' (seen from outside)':st.product==='french'?(st.panels===2?'Pair of doors':'Pair of doors + 2 side panels'):st.panels+(st.panels===1?' panel (':' panels (')+no+' '+(st.product==='sliding'?'sliding':'opening')+', '+(st.panels-no)+' fixed)';
+  var layout=st.product==='windows'&&st.style==='Sash Window'?'Two vertically sliding sashes':st.product==='windows'&&st.style==='Bay Window'?'Three-part bay (opening sides, fixed centre)':st.product==='windows'&&st.style==='Casement'?winLayout:st.product==='bifold'?(st.panels+' panels, main door on the '+mainSide(st).toLowerCase()+'; '+(st.bifoldMode==='321'&&st.panels>2?'main door opens to the '+mainSide(st).toLowerCase()+', other '+(st.panels-1)+' fold to the '+foldTo(st).toLowerCase():'all '+st.panels+' fold to the '+foldTo(st).toLowerCase()))+' (seen from outside)':st.product==='french'?(st.panels===2?'Pair of doors':'Pair of doors + 2 side panels')+', main door on the '+st.masterSide.toLowerCase()+' (seen from outside)':st.panels+(st.panels===1?' panel (':' panels (')+no+' '+(st.product==='sliding'?'sliding':'opening')+', '+(st.panels-no)+' fixed)';
   if(hasFrenchToplight(st))layout+='; '+st.frenchToplight+' toplight ('+st.toplightLayout+')';
   return[['Product',st.product==='windows'?(/window$/i.test(st.style)?st.style:st.style+' window'):P.full],['Material',st.material],['Size',st.w+' mm (W) × '+st.h+' mm (H)'],['Layout',layout],
     ['Opening',openText()],['Colour (outside)',COLOURS[st.out]],['Colour (inside)',COLOURS[st.in]],
@@ -405,7 +406,8 @@ function renderLayout(){
     bh='<h3>Which is your main door? <small>(seen from outside)</small></h3><p class="hint" style="margin:-.3rem 0 .6rem">The one you will open and close every day.</p><div class="opts">'+bt('master-side','Left',M==='Left','Left door')+bt('master-side','Right',M==='Right','Right door')+'</div>';
     if(N>2)bh+='<h3>How do all the doors open? <small>(seen from outside)</small></h3><div class="opts">'+bt('bifold-mode','330',!m1,'All '+N+' panels to the '+ot+'<small>'+(N%2?'The main door opens on its own, or folds away with the others.':'The panels fold in pairs, so the main door does not open on its own.')+'</small>')+bt('bifold-mode','321',m1,'Main door to the '+M.toLowerCase()+', the other '+(N-1)+' to the '+ot+'<small>The main door opens on its own side. The others fold the opposite way.</small>')+'</div>';
   }
-  bcs.forEach(function(e){e.hidden=p!=='bifold';e.innerHTML=bh});
+  if(p==='french')bh='<h3>Which is your main door? <small>(seen from outside)</small></h3><p class="hint" style="margin:-.3rem 0 .6rem">The one you will open first, every day.</p><div class="opts"><button type="button" data-master-side="Left" aria-pressed="'+(st.masterSide==='Left')+'">Left door</button><button type="button" data-master-side="Right" aria-pressed="'+(st.masterSide==='Right')+'">Right door</button></div>';
+  bcs.forEach(function(e){e.hidden=!bh;e.innerHTML=bh});
   if(bay){var info=document.createElement('p');info.className='note';info.textContent='Bay window: fixed centre section with opening side casements.';pt.appendChild(info)}if(sash){pt.hidden=false;var sinfo=document.createElement('p');sinfo.className='note';sinfo.textContent='Sash window: two vertically sliding sashes with a central meeting rail.';pt.appendChild(sinfo)}
   var cas=p==='windows'&&st.style==='Casement',WRr=winRules();
   if(can)st.open.forEach(function(v,k){var b=document.createElement('button');b.type='button';b.className='ptg'+(v?' on':'');b.innerHTML='<span>Panel '+(k+1)+'</span><b>'+(cas?(v==='top'?'Top-hung':v?'Side-hung':'Fixed'):v?(p==='sliding'?'Sliding':'Opening'):'Fixed')+'</b>';
@@ -427,7 +429,7 @@ function setPressed(){
   $$('[data-k]').forEach(function(b){var k=b.dataset.k,v=b.dataset.v;b.setAttribute('aria-pressed',String(st[k])===v)});
   $$('.only-win').forEach(function(e){e.hidden=st.product!=='windows'});
   $$('[data-group=material] [data-v="uPVC"]').forEach(function(e){e.hidden=st.product==='bifold'});$$('[data-group=material] [data-v="Aluminium"]').forEach(function(e){e.hidden=st.product==='windows'&&st.style==='Sash Window'});
-  $('.spin').setAttribute('aria-label',is3d()?'Turn the doors all the way round':'Turn the picture');
+  $('.spin').setAttribute('aria-label',is3d()?'Turn the design all the way round':'Turn the picture');
   $('.cn-out').textContent=COLOURS[st.out];$('.cn-in').textContent=COLOURS[st.in];
   $$('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===st.view)});
   $('.vlabel').textContent=st.view==='in'?'Internal view':'External view';
@@ -492,22 +494,32 @@ function restore(){
 /* ---------- picture: drawing, or real 3D for the products that have it ---------- */
 var T3=null,t3state='',flat=false,wasOpen=0;
 function can3d(){if(can3d.v===undefined){can3d.v=false;try{var c=document.createElement('canvas');can3d.v=!!(window.WebGL2RenderingContext&&c.getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]gl=1/.test(location.search)}))&&!(navigator.connection&&navigator.connection.saveData)}catch(e){}}return can3d.v}
-function is3d(){return !!T3&&!flat&&st.product==='bifold'}
+function is3d(){return !!T3&&!flat}
+var ready3=false;function wake3(){if(!ready3){ready3=true;paint()}}
 function paint(){
   view.innerHTML=draw(st,{plain:st.step<=3});
-  if(st.product==='bifold'&&!flat&&!T3&&t3state!=='bad'&&can3d())load3d();
-  var on=is3d();root.classList.toggle('is3d',on);$$('.only3d').forEach(function(e){e.hidden=!on});
-  var f=$('.flat3');f.hidden=!(T3&&st.product==='bifold');f.textContent=flat?'3D':'Drawing';
+  if(ready3&&!flat&&!T3&&t3state!=='bad'&&can3d())load3d();
+  var on=is3d();root.classList.toggle('is3d',on);$$('.only3d').forEach(function(e){e.hidden=!on});$('.turnhint').textContent=on?'Drag to turn · tap a window or door to open it':'Drag to turn';
+  var f=$('.flat3');f.hidden=!T3;f.textContent=flat?'3D':'Drawing';
   if(on){T3.update(view3());labels3()}else if(T3)T3.stop();
 }
-function view3(){return{w:st.w,h:st.h,panels:st.panels,master:st.bifoldMode==='321'&&st.panels>2?st.masterSide:'',fold:foldTo(st),dir:st.dir,out:st.out,inn:st['in'],glass:st.glass,handle:HANDLES[st.handle],handleName:st.handle,view:st.view,label:st.step===2||st.step===5}}
-function labels3(){var m=st.bifoldMode==='321'&&st.panels>2,one=m||st.panels%2===1;$('.open3').textContent=T3.target()>.5?'Close':'Open';$('.one3').hidden=!one||T3.target()>.5;$('.one3').textContent=T3.oneTarget()>.5?'Close one':'One door'}
+function view3(){
+  var n=st.panels,p=st.product,pw=p==='french'&&n===4?[sideShare(st.w),.5-sideShare(st.w)]:st.pw&&st.pw.length===n?st.pw:Array(n).fill(1/n),dir=p==='sliding'||(p==='windows'&&(st.style==='Bay Window'||st.style==='Sash Window'))?'Outward':st.dir;
+  return{product:p,style:p==='windows'?st.style:'',material:st.material,w:st.w,h:st.h,panels:n,open:st.open,fan:p==='windows'&&st.style==='Casement'?st.fan:null,fanH:winRules().fanH,pw:pw,bars:st.bars==='Yes',hand:onePanelHand(st)?st.hand:'',
+    light:hasFrenchToplight(st)?{h:toplightH(st.h),push:st.frenchToplight==='Push-opening',two:st.toplightLayout==='Two equal panels'}:null,
+    main:p==='french'?st.masterSide:'',master:p==='bifold'&&st.bifoldMode==='321'&&n>2?st.masterSide:'',fold:p==='bifold'?foldTo(st):'',dir:dir,out:st.out,inn:st['in'],glass:st.glass,handleName:st.handle,view:st.view,label:(p==='bifold'||p==='french')&&(st.step===2||st.step===5)};
+}
+function labels3(){
+  var i=T3.info(),o=$('.open3'),n=$('.one3');o.hidden=!i.can;o.textContent=i.open?'Close':'Open';
+  var t={main:['One door','Close one'],tilt:['Tilt','Close tilt'],top:['Open top','Close top']}[i.one];
+  n.hidden=!t||(i.open&&i.one==='main');if(t)n.textContent=t[i.oneOn?1:0];
+}
 function load3d(){
   if(t3state)return;t3state='load';root.classList.add('load3d');
   var sc=document.createElement('script');sc.src=root.dataset.three;sc.async=true;
   var fail=function(){t3state='bad';T3=null;root.classList.remove('load3d');paint()},tm=setTimeout(fail,20000);
   sc.onerror=function(){clearTimeout(tm);fail()};
-  sc.onload=function(){clearTimeout(tm);if(t3state==='bad')return;try{T3=window.SamDoors3D($('.wz-3d'),{lost:fail});t3state='on';root.classList.remove('load3d');track('configurator_3d',{product:st.product});paint();setPressed();T3.hello()}catch(e){fail()}};
+  sc.onload=function(){clearTimeout(tm);if(t3state==='bad')return;try{T3=window.SamDoors3D($('.wz-3d'),{lost:fail,change:function(){touched();labels3()}});t3state='on';root.classList.remove('load3d');track('configurator_3d',{product:st.product});paint();setPressed();T3.hello()}catch(e){fail()}};
   document.head.appendChild(sc);
 }
 function go(n,quiet){
@@ -617,4 +629,7 @@ var q=new URLSearchParams(location.search).get('product'),back2=1;
 var rs=restore();if(q&&PRODUCTS[q]&&(!rs||st.product!==q))pickProduct(q);else if(rs){back2=rs;started=true}else applySug(suggestions()[0]);
 track('configurator_visit',{product:st.product});
 go(back2,true);sync();
+/* the 3D part loads after the page itself, or as soon as somebody starts */
+if(document.readyState==='complete')setTimeout(wake3,300);else window.addEventListener('load',function(){setTimeout(wake3,500)});
+root.addEventListener('pointerdown',wake3,{once:true});
 })();
