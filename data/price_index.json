@@ -2,26 +2,26 @@
   "_note": "Real completed glass jobs, prices confirmed by Shamsher on 25 Dec 2026. No names, streets or postcodes here: this file feeds a public page. Outside London use the county only. Add a job only when it is finished and the price is confirmed.",
   "updated": "2026-12-25",
   "jobs": [
-    {"when": "2025-10", "area": "Abbey Wood", "london": true, "work": "Broken window unit", "units": 1, "size": "about 600 × 1000", "total": 180},
-    {"when": "2025-12", "area": "Ilford", "london": true, "work": "Broken bedroom window unit", "units": 1, "size": "about 800 × 500", "total": 150},
-    {"when": "2025-12", "area": "Walthamstow", "london": true, "work": "Double glazed window unit", "units": 1, "size": "", "total": 150},
-    {"when": "2026-01", "area": "Sidcup", "london": true, "work": "Misted first-floor window unit", "units": 1, "size": "", "total": 190},
-    {"when": "2026-01", "area": "East Sussex", "london": false, "work": "Broken ground-floor window unit", "units": 1, "size": "about 570 × 1150", "total": 250},
-    {"when": "2026-01", "area": "Hertfordshire", "london": false, "work": "Window unit with a hole in the outer pane", "units": 1, "size": "815 × 755", "total": 120},
-    {"when": "2026-03", "area": "Kent", "london": false, "work": "Cracked window unit in a flat", "units": 1, "size": "", "total": 290},
-    {"when": "2026-03", "area": "Bedfordshire", "london": false, "work": "Unit with glazing bars in a wooden frame", "units": 1, "size": "about 420 × 1120", "total": 250},
-    {"when": "2026-08", "area": "Hertfordshire", "london": false, "work": "Sealed window units", "units": 4, "size": "", "total": 480},
-    {"when": "2026-10", "area": "Ilford", "london": true, "work": "Window units", "units": 2, "size": "", "total": 250},
-    {"when": "2026-10", "area": "Romford", "london": true, "work": "Misted units, toughened glass", "units": 2, "size": "", "total": 320},
-    {"when": "2026-10", "area": "Essex", "london": false, "work": "Shattered window unit, toughened glass", "units": 1, "size": "", "total": 160},
-    {"when": "2026-10", "area": "Enfield", "london": true, "work": "Broken window unit", "units": 1, "size": "", "total": 120},
-    {"when": "2026-11", "area": "Twickenham", "london": true, "work": "Misted window units", "units": 4, "size": "two were about 525 × 265", "total": 280},
-    {"when": "2026-11", "area": "Kent", "london": false, "work": "Window unit in a flat", "units": 1, "size": "", "total": 150},
-    {"when": "2026-12", "area": "East London", "london": true, "work": "Misted window unit", "units": 1, "size": "", "total": 250}
+    {"when": "2025-10", "area": "Abbey Wood", "london": true, "work": "Broken window glass", "units": 1, "size": "about 600 × 1000", "total": 180},
+    {"when": "2025-12", "area": "Ilford", "london": true, "work": "Broken bedroom window glass", "units": 1, "size": "about 800 × 500", "total": 150},
+    {"when": "2025-12", "area": "Walthamstow", "london": true, "work": "Double glazed glass panel", "units": 1, "size": "", "total": 150},
+    {"when": "2026-01", "area": "Sidcup", "london": true, "work": "Misted first-floor window", "units": 1, "size": "", "total": 190},
+    {"when": "2026-01", "area": "East Sussex", "london": false, "work": "Broken ground-floor window glass", "units": 1, "size": "about 550 × 1150", "total": 250},
+    {"when": "2026-01", "area": "Hertfordshire", "london": false, "work": "Window glass with a hole in the outer pane", "units": 1, "size": "about 800 × 750", "total": 120},
+    {"when": "2026-03", "area": "Kent", "london": false, "work": "Cracked window glass in a flat", "units": 1, "size": "", "total": 290},
+    {"when": "2026-03", "area": "Bedfordshire", "london": false, "work": "Glass with decorative bars, in a wooden frame", "units": 1, "size": "about 400 × 1100", "total": 250},
+    {"when": "2026-08", "area": "Hertfordshire", "london": false, "work": "Double glazed glass panels", "units": 4, "size": "", "total": 480},
+    {"when": "2026-10", "area": "Ilford", "london": true, "work": "Window glass panels", "units": 2, "size": "", "total": 250},
+    {"when": "2026-10", "area": "Romford", "london": true, "work": "Misted windows, toughened glass", "units": 2, "size": "", "total": 320},
+    {"when": "2026-10", "area": "Essex", "london": false, "work": "Shattered window, toughened glass", "units": 1, "size": "", "total": 160},
+    {"when": "2026-10", "area": "Enfield", "london": true, "work": "Broken window glass", "units": 1, "size": "", "total": 120},
+    {"when": "2026-11", "area": "Twickenham", "london": true, "work": "Misted windows", "units": 4, "size": "two were about 550 × 250", "total": 280},
+    {"when": "2026-11", "area": "Kent", "london": false, "work": "Window glass in a flat", "units": 1, "size": "", "total": 150},
+    {"when": "2026-12", "area": "East London", "london": true, "work": "Misted window", "units": 1, "size": "", "total": 250}
   ],
   "doors": [
     {"when": "2026-04", "area": "Essex", "work": "French door glass, toughened", "total": 230},
     {"when": "2026-06", "area": "Wimbledon", "work": "Front door glass at a business", "total": 190},
-    {"when": "2026-12", "area": "Sidcup", "work": "Frosted safety glass beside a front door, 1940 × 130 mm", "total": 150}
+    {"when": "2026-12", "area": "Sidcup", "work": "Frosted safety glass beside a front door, about 1950 × 150 mm", "total": 150}
   ]
 }

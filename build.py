@@ -809,6 +809,7 @@ def build_home():
  <div class="ctitle"><h2>Our Services</h2><p>Professional installation, replacement and repairs for your home or business.</p></div>
  <div class="pgrid">{cards}</div>
  <div class="center" style="margin:1.2rem 0"><a class="link" href="{R}repair-prices/">View window and door repair prices {ic("arrow")}</a></div>
+ <div class="center" style="margin:0 0 1.2rem"><a class="link" href="{R}glass-price-index/">See real prices for misted glass {ic("arrow")}</a></div>
  <div class="center"><a class="btn btn-outline-red" href="{R}services/">View All Services {ic("arrow")}</a></div>
 </div></section>'''
     banner = f'''<section class="sec-tight"><div class="wrap"><div class="cfg-banner rv">
@@ -2057,29 +2058,30 @@ def build_price_index():
     one = sorted(j["total"] for j in J if j["units"] == 1); many = [j for j in J if j["units"] > 1]
     each = sorted(j["total"] / j["units"] for j in many)
     lon = [j for j in J if j["london"]]; lone = sorted(j["total"] for j in lon if j["units"] == 1)
+    lw = [j["when"] for j in lon if j["units"] == 1]; lfirst, llast = mon(min(lw)), mon(max(lw))
     n, u = len(J), sum(j["units"] for j in J)
     first, last = mon(min(j["when"] for j in J)), mon(max(j["when"] for j in J))
     def rows(js): return [(j["work"] + (f'<br><span class="pi-size">{j["size"]} mm</span>' if j["size"] else ""), j["area"], mon(j["when"]), str(j["units"]), f'<b>{gbp(j["total"])}</b>', gbp(j["total"] / j["units"])) for j in sorted(js, key=lambda x: x["when"], reverse=True)]
-    heads = ["What we replaced", "Area", "When", "Units", "Total paid", "Per unit"]
-    stats = [(gbp(median(one)), f"The middle price for one window unit. Half of our {len(one)} single-unit jobs cost less and half cost more."),
-             (f"{gbp(one[0])} to {gbp(one[-1])}", "The lowest and highest price for one window unit."),
-             (f"{gbp(each[0])} to {gbp(each[-1])}", f"Price per unit when two or more were replaced on one job ({len(many)} jobs)."),
-             (f"{n} jobs, {u} units", f"Finished between {first} and {last}. {len(lon)} of the jobs were in London.")]
+    heads = ["What we replaced", "Area", "When", "Glass panels", "Total paid", "Per panel"]
+    stats = [(gbp(median(one)), f"The middle price for one glass panel, on all our jobs. Half of our {len(one)} single-panel jobs cost less and half cost more."),
+             (f"{gbp(one[0])} to {gbp(one[-1])}", "The lowest and highest price for one glass panel, on all our jobs."),
+             (f"{gbp(each[0])} to {gbp(each[-1])}", f"Price for each panel when two or more were replaced on one job ({len(many)} jobs)."),
+             (f"{n} jobs, {u} panels", f"Finished between {first} and {last}. {len(lon)} of the jobs were in London.")]
     why = [("Size", "More glass costs more. A small top pane costs less than a tall picture window."), ("Type of glass", "Toughened, frosted or patterned glass and glazing bars add to the price."),
-           ("How many", "One visit and one delivery are shared, so each unit usually costs less."), ("Getting there", "Travel, parking and upper floors all count. A long drive for one unit costs more.")]
+           ("How many", "One visit and one delivery are shared, so each panel usually costs less."), ("Getting there", "Travel, parking and upper floors all count. A long drive for one panel costs more.")]
     how = [("Only finished jobs", "Every price is from work we completed. Quotes that never became a job are left out."), ("Glass only", "If a job also included a handle or a lock, we show the glass price on its own. Where we could not separate it, the job is left out."),
-           ("What the customer paid", "Supply, fitting and taking the old unit away. We are not VAT registered, so no VAT was added."), ("Private", "No names, streets or postcodes. Outside London we show the county only.")]
-    faqs = [("How much does it cost to replace a misted double glazed unit?", f"On our own jobs, one window unit cost between {gbp(one[0])} and {gbp(one[-1])} fitted, with a middle price of {gbp(median(one))}. Size, type of glass and travel all change the price."),
-            ("Is it cheaper to replace several units together?", f"Usually, yes. On our jobs with two or more units, the price came to between {gbp(each[0])} and {gbp(each[-1])} each. Small panes were at the lower end."),
+           ("What the customer paid", "Supply, fitting and taking the old glass away. We are not VAT registered, so no VAT was added."), ("Private", "No names, streets or postcodes. Outside London we show the county only.")]
+    faqs = [("How much does it cost to replace a misted double glazed unit?", f"In London, one unit (the sealed glass panel in the frame) cost our customers {gbp(lone[0])} to {gbp(lone[-1])} fitted, with a middle price of {gbp(median(lone))}. Across all our jobs, including outside London, it was {gbp(one[0])} to {gbp(one[-1])}, with a middle price of {gbp(median(one))}. Size, type of glass and travel all change the price."),
+            ("Is it cheaper to replace several glass panels together?", f"Usually, yes. On our jobs with two or more panels, the price came to between {gbp(each[0])} and {gbp(each[-1])} each. Small panes were at the lower end."),
             ("Is this a quote for my window?", 'No. These are past jobs, so use them as a guide. Send a photo with rough sizes and we will give you a free price for yours.'),
-            ("Do I need a new window if the glass is misted?", f'Not if the frame is sound. We change the sealed glass unit and keep the frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.'),
-            ("How were these jobs chosen?", f"We went through our own invoices, messages and job records from {first} to {last}. We kept window glass jobs that were finished, with a clear price and a clear number of units. It is not every job we have done."),
+            ("Do I need a new window if the glass is misted?", f'Not if the frame is sound. We change the glass panel and keep the frame. See <a href="{R}services/misted-glass-replacement/">misted glass replacement</a>.'),
+            ("How were these jobs chosen?", f"We went through our own invoices, messages and job records from {first} to {last}. We kept window glass jobs that were finished, with a clear price and a clear number of glass panels. It is not every job we have done."),
             ("Can I use these figures?", "Yes. Please say they come from Sam Double Glazing Ltd and link to this page, so people can see the date and how many jobs are behind them.")]
     sections = f"""<section class="tint" id="prices"><div class="wrap">{_head("The short answer", "What our customers paid", f"Last updated {updated}.")}{_cards(stats)}
- <p class="care-note">This is a small sample from one company, not a survey of the whole market. In London alone, one unit cost {gbp(lone[0])} to {gbp(lone[-1])}, with a middle price of {gbp(median(lone))} ({len(lone)} jobs).</p></div></section>
-<section><div class="wrap">{_head("One unit", "Jobs with one glass unit")}{_table([h for h in heads if h not in ("Units", "Per unit")], [(r[0], r[1], r[2], r[4]) for r in rows([j for j in J if j["units"] == 1])])}
- <p class="care-note">Sizes marked “about” were measured by the customer or are the visible glass. We show a size only where we have one.</p></div></section>
-<section class="tint"><div class="wrap">{_head("Two or more units", "Jobs with several glass units")}{_table(heads, rows(many))}</div></section>
+ <p class="care-note">This is a small sample from one company, not a survey of the whole market. A glass panel here means the sealed double glazed unit: two panes joined together that sit inside the window frame.</p></div></section>
+<section><div class="wrap">{_head("One panel", "Jobs with one glass panel")}{_table([h for h in heads if h not in ("Glass panels", "Per panel")], [(r[0], r[1], r[2], r[4]) for r in rows([j for j in J if j["units"] == 1])])}
+ <p class="care-note">Sizes are rounded to the nearest 50 mm. We show a size only where we have one.</p></div></section>
+<section class="tint"><div class="wrap">{_head("Two or more panels", "Jobs with several glass panels")}{_table(heads, rows(many))}</div></section>
 <section class="ba-sec"><div class="wrap"><div class="ctitle"><h2>What the change looks like</h2><p>Our own misted glass jobs. The frames stayed and only the glass was changed. Tap a photo to enlarge it.</p></div>{ba_cards(R, [x for x in ba_items() if x["b"] in ("ba-misted-glass-4-before", "ba-misted-glass-6-before")])}
  <p class="care-note">These photos show our work. They are not matched to a price in the lists above.</p></div></section>
 <section class="tint"><div class="wrap">{_head("Your price", "Why two windows can cost different amounts")}{_cards(why)}
@@ -2087,11 +2089,11 @@ def build_price_index():
 <section><div class="wrap">{_head("Doors", "Three door glass jobs", "Door glass is usually toughened safety glass, so we keep it out of the window figures.")}{_table(["What we replaced", "Area", "When", "Total paid"], [(j["work"], j["area"], mon(j["when"]), f'<b>{gbp(j["total"])}</b>') for j in sorted(D["doors"], key=lambda x: x["when"], reverse=True)])}</div></section>
 <section class="tint"><div class="wrap">{_head("How we made this list", "What counts, and what we left out")}{_cards(how)}</div></section>"""
     hero = f'<div class="pi-hero">{ba_cards(R, [x for x in ba_items() if x["b"] == "ba-misted-glass-5-before"])}</div>'
-    desc = f"What customers paid us for misted and broken window glass: {n} finished jobs, {u} units. One unit {gbp(one[0])} to {gbp(one[-1])} fitted. Updated {MON[up.month - 1]} {up.year}."
-    topic_page("glass-price-index/", "Glass price index", "Misted and broken window glass: what our customers really paid", f"One window unit: {gbp(one[0])} to {gbp(one[-1])} fitted. Middle price {gbp(median(one))}.",
-               f"Most price guides give you an estimate. This page lists {n} real jobs we finished, with the price, the area and the month, so you can see what glass replacement costs before you ask for a quote.",
+    desc = f"What customers paid us for misted and broken window glass: {n} finished jobs, {len(lon)} in London. One glass panel in London {gbp(lone[0])} to {gbp(lone[-1])} fitted. Updated {MON[up.month - 1]} {up.year}."
+    topic_page("glass-price-index/", "Glass price index", "Misted and broken window glass: what our customers really paid", f"In London, one double glazed panel cost {gbp(lone[0])} to {gbp(lone[-1])} fitted. Middle price: {gbp(median(lone))}.",
+               f"The London figures come from {len(lone)} single-panel jobs that Sam Double Glazing Ltd finished between {lfirst} and {llast}. Below are all {n} window glass jobs on our list, including homes outside London, with the price, the area and the month.",
                "Hi Sam, I saw your glass price index. I have a misted or broken window.\nPostcode: ____\nHow many panes: ____\nRough size: ____\nI'll attach a photo.",
-               [f"<b>{n} finished jobs</b>, {u} glass units", "<b>Supply and fitting included</b>, no VAT added", f"<b>Updated</b> {updated}"],
+               [f"<b>{n} finished jobs</b>, {u} glass panels", "<b>Supply and fitting included</b>, no VAT added", f"<b>Updated</b> {updated}"],
                hero, sections, faqs, "Questions about these prices", ("Get your own price", "Send a photo of the window, the rough width and height, and your postcode."),
                [("Repair price list", "repair-prices/"), ("Misted glass replacement", "services/misted-glass-replacement/"), ("What affects the cost of misted glass", "blog/misted-glass-replacement-cost-london/"), ("Survey report repairs", "survey-report-window-repairs/")],
                "Misted Glass Replacement Prices: Real Jobs | London", desc,
