@@ -1679,7 +1679,7 @@ def build_care_homes():
 
 def vent_front_svg():
     """Drawn front view of a closed window with a trickle vent in the top of the frame."""
-    slots = "".join(f'<rect x="{x}" y="167" width="46" height="12" rx="6" fill="#8a98a8"/>' for x in range(655, 960, 60))
+    slots = "".join(f'<rect x="{x}" y="167" width="40" height="12" rx="6" fill="#8a98a8"/>' for x in range(655, 940, 56))
     return ('<svg class="vent-svg" viewBox="0 0 1200 900" role="img" aria-label="Drawing of a closed white window with a trickle vent in the top of the frame and fresh air coming through it" font-family="Poppins,system-ui,sans-serif" font-weight="700" font-size="46">'
             '<defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ebf7"/><stop offset=".55" stop-color="#b9d7ea"/><stop offset="1" stop-color="#cfe5f3"/></linearGradient></defs>'
             '<rect width="1200" height="900" fill="#eef1f5"/><rect x="60" y="800" width="1080" height="34" rx="6" fill="#fff" stroke="#c3ccd6" stroke-width="3"/>'
