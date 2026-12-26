@@ -1717,3 +1717,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .wz .btn-send[disabled]{opacity:.7;cursor:progress}
 .wz .glaze-opts button{display:inline-flex;flex-direction:column;flex:1 1 11rem;text-align:left;border-radius:14px;padding:.6rem 1rem;min-height:2.75rem}
 .wz .glaze-opts small{font-weight:500;font-size:.78rem;opacity:.85;margin-top:.15rem}
+.wz .opts + .prows{margin-top:.6rem}

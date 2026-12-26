@@ -213,9 +213,9 @@ function sills(g,x0,x1,y,D,v){bar(x0-.05,x1+.05,y-.030,y-.001,-D,D+.015,v.mo,g);
 const mBoard=std(0xfaf9f5,.45);
 function bay(v,W,H,yb,d){ // three framed parts; the sides lean back to the wall
   const sp=v.bay.side/1000,a=v.bay.angle,n=v.panels,L=sp/Math.cos(a),dep=sp*Math.tan(a),c=W-2*sp,z0=.075,P=new T.Group();P.position.set(-W/2,yb,z0);N.add(P);
-  const at=(x,z,rot,w,cols)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;P.add(g);unit(g,w,H,cols,v,d)};
+  const at=(x,z,rot,w,cols)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;P.add(g);unit(g,w,H,cols,v,d,v.fan?v.fanH/1000-d.F-d.MU/2:0)};
   /* panel 0 is the left side, the last one the right side, the rest stand in the centre */
-  const set=(w,from,m)=>columns(w,Array(m).fill(1/m),d).map((q,i)=>({...q,kind:v.open[from+i],hinge:v.hinge[from+i],gr:v.grids.bay[from+i]}));
+  const set=(w,from,m)=>columns(w,Array(m).fill(1/m),d).map((q,i)=>({...q,kind:v.open[from+i],hinge:v.hinge[from+i],gr:v.grids.bay[from+i],...(v.fan?{top:!!v.fan[from+i],topGr:v.grids.top[from+i]}:{})}));
   at(0,0,-a,L,set(L,0,1));at(sp,dep,0,c,set(c,1,n-2));at(W-sp,dep,a,L,set(L,n-1,1));
   for(const x of[sp,W-sp]){cyl(.043,H,v.mo,x,H/2,dep+.004,P);cyl(.040,H-.001,v.mi,x,H/2,dep-.012,P)}
   for(const x of[0,W])bar(x-.03,x+.03,0,H,-.05,.03,v.mo,P);

@@ -76,8 +76,11 @@ function keepHinges(s){return s.open.map(function(v,k){return s.hinge[k]||(v===t
 function bayPanes(s,n){
   if(s.open.length===n+2)return;
   var h=keepHinges(s),e=s.open.length-1,o=s.open.slice(1,e).slice(0,n),g=h.slice(1,e).slice(0,n);while(o.length<n){o.push(false);g.push(null)}
+  if(s.fan){var f=s.fan.slice(1,e).slice(0,n);while(f.length<n)f.push(s.fan[1]);s.fan=[s.fan[0]].concat(f,s.fan[e])}
   s.open=[s.open[0]].concat(o,s.open[e]);s.hinge=[h[0]].concat(g,h[e]);s.panels=n+2;
 }
+/* small push-open windows along the top: casement and bay windows */
+function hasFan(s){return!!s.fan&&(isCas(s)||isBay(s))}
 function topH(s){return clamp(Math.round(s.fanH||FAN_H),250,Math.max(250,Math.floor(s.h*.45)))}
 /* which panel counts work at this width */
 function countOK(s,n){
@@ -94,7 +97,7 @@ function winCount(s){var W=s.w,R=rw(),n=W<=R.max?1:W<=R.two?2:W<=R.three?3:Math.
 function kinds(s,k){
   var R=rw(),w=frames(s)[k],a=[];
   if(isTT(s)){var t=rt();if(w>=t.min&&w<=t.max)a.push(true);if(w<=R.fix)a.push(false);return a.length?a:[true]}
-  var hh=s.fan&&!isBay(s)?s.h-topH(s):s.h;
+  var hh=hasFan(s)?s.h-topH(s):s.h;
   if(w<=R.max&&hh>=R.sideMinH)a.push(true);if(w<=R.fix)a.push('top');a.push(false);return a;
 }
 /* French doors: side panels and pair of doors always add up to the overall width */
@@ -229,19 +232,23 @@ function draw(s,opt){
   }else if(isBay(s)){
     /* the sides lean back towards the wall: smaller at the outer ends from outside, smaller at the centre from inside */
     var dep=Math.min(ih*.16,iw*bayOut(s)/W*.3),dO=mir?0:dep,dC=mir?dep:0,top=iy,bot=iy+ih,fw=frames(s);
-    var part=function(x0,d0,x1,d1,kind,hg,g){
-      var e=S/(x1-x0),dl=function(k){return d0+(d1-d0)*k},at=function(k,f){var d=dl(k),t=top+d+S,b=bot-d-S;return t+(b-t)*f},pts=function(k,b){var q=b?S:0;return n1(x0+(x1-x0)*k)+','+n1(top+dl(k)+q)+' '+n1(x0+(x1-x0)*(1-k))+','+n1(top+dl(1-k)+q)+' '+n1(x0+(x1-x0)*(1-k))+','+n1(bot-dl(1-k)-q)+' '+n1(x0+(x1-x0)*k)+','+n1(bot-dl(k)-q)};
+    var part=function(x0,d0,x1,d1,kind,hg,g,v0,v1){
+      var e=S/(x1-x0),yy=function(k,v){var d=d0+(d1-d0)*k,t=top+d,b=bot-d;return t+(b-t)*v},at=function(k,f){var t=yy(k,v0)+S,b=yy(k,v1)-S;return t+(b-t)*f},
+        pts=function(k,b){var q=b?S:0,a=x0+(x1-x0)*k,z=x0+(x1-x0)*(1-k);return n1(a)+','+n1(yy(k,v0)+q)+' '+n1(z)+','+n1(yy(1-k,v0)+q)+' '+n1(z)+','+n1(yy(1-k,v1)-q)+' '+n1(a)+','+n1(yy(k,v1)-q)};
       o.push('<polygon points="'+pts(0,0)+'" fill="'+frame+'" stroke="'+edge+'" stroke-width="1.4"/><polygon points="'+pts(e,1)+'" fill="'+GF+'" stroke="'+edge+'"/>');
       if(s.glass==='Stippolyte')o.push('<polygon points="'+pts(e,1)+'" fill="#fff" filter="url(#st'+id+')" style="mix-blend-mode:multiply" opacity=".75"/>');
       var i,k,x;if(g){var bw=Math.max(2,S*.35);for(i=1;i<g[0];i++){k=e+(1-2*e)*i/g[0];x=x0+(x1-x0)*k;R(x-bw/2,at(k,0),bw,at(k,1)-at(k,0),frame,'data-bar="v"')}for(i=1;i<g[1];i++)o.push('<path data-bar="h" d="M'+n1(x0+S)+' '+n1(at(e,i/g[1]))+' L'+n1(x1-S)+' '+n1(at(1-e,i/g[1]))+'" stroke="'+frame+'" stroke-width="'+n1(bw)+'" fill="none"/>')}
       if(!kind)return;
       if(kind==='top'){line('M'+n1(x0+S)+' '+n1(at(e,1))+' L'+n1((x0+x1)/2)+' '+n1(at(.5,0))+' L'+n1(x1-S)+' '+n1(at(1-e,1)));if(mir)flat((x0+x1)/2,at(.5,1)+S*.45);return}
       var L=hg==='left',f=L?1-e:e,t=L?e:1-e;line('M'+n1(x0+(x1-x0)*f)+' '+n1(at(f,0))+' L'+n1(x0+(x1-x0)*t)+' '+n1(at(t,.5))+' L'+n1(x0+(x1-x0)*f)+' '+n1(at(f,1)));
-      if(mir)lever(L?x1-S*.55:x0+S*.55,(top+bot)/2);
+      if(mir)lever(L?x1-S*.55:x0+S*.55,yy(.5,(v0+v1)/2));
     };
-    lay(wd).forEach(function(p,q){part(p.x,q===0?dO:dC,p.x+p.w,q===n-1?dO:dC,s.open[p.k],side(hingeOf(s,p.k)),grid(s,fw[p.k],H,'main'))});
+    var bf=hasFan(s)?s.fan:null,ft=bf?(topH(s)*sc-F)/ih:0;
+    lay(wd).forEach(function(p,q){var a=q===0?dO:dC,b=q===n-1?dO:dC,k=p.k;
+      if(bf)part(p.x,a,p.x+p.w,b,bf[k]?'top':false,'left',grid(s,fw[k],topH(s),'top'),0,ft);
+      part(p.x,a,p.x+p.w,b,s.open[k],side(hingeOf(s,k)),grid(s,fw[k],H-(bf?topH(s):0),'main'),ft,1)});
   }else if(s.product==='windows'){
-    var fan=isCas(s)&&s.fan?s.fan:null,fh=fan?topH(s)*sc-F:0,tb=fan?Math.max(3,F*.36):0,tt=isTT(s);
+    var fan=hasFan(s)?s.fan:null,fh=fan?topH(s)*sc-F:0,tb=fan?Math.max(3,F*.36):0,tt=isTT(s);
     lay(wd).forEach(function(p){
       var c=cell(p),k=p.k,y=iy,hh=ih,kd=s.open[k];
       if(fan){win(c,iy,fh-tb/2,fan[k]?'top':false,'left',grid(s,wd[k],topH(s),'top'));y=iy+fh+tb/2;hh=ih-fh-tb/2}
@@ -290,7 +297,7 @@ function kindName(s,v){return isTT(s)&&v?KIND.tt:v==='top'?KIND.top:v?KIND.side:
 function layoutName(s){
   var a=s.open.map(function(v){return kindName(s,v).toLowerCase()}),n=a.length,t,mid=a.slice(1,-1),f=s.fan,c=f?f.filter(Boolean).length:0;
   if(n>3&&a[0]===a[n-1]&&mid.every(function(x){return x===mid[0]}))t=a[0]===mid[0]?n+' '+a[0]:a[0]+' each end, '+mid[0]+' in the middle';else t=n>1&&a.every(function(x){return x===a[0]})?(n===2?'two ':n+' ')+a[0]:a.join(' + ');
-  if(f)t+=c===0?', fixed lights above':c===n?(n>1?', top openers above all':', top opener above'):', top opener above panel '+f.map(function(v,k){return v?k+1:0}).filter(Boolean).join(' and ');
+  if(f)t+=c===0?', fixed top lights':c===n?(n>1?', push-open top lights above all':', push-open top light above'):', push-open top light above panel '+f.map(function(v,k){return v?k+1:0}).filter(Boolean).join(' and ');
   return t.charAt(0).toUpperCase()+t.slice(1);
 }
 function fitKinds(s){var ch=false;s.open=s.open.map(function(v,k){var a=kinds(s,k);if(a.indexOf(v)>=0)return v;ch=true;return v===true&&a.indexOf('top')>=0?'top':false});return ch}
@@ -300,13 +307,16 @@ function suggestions(){
   var p=st.product,W=st.w,r=RULES[p]||{},out=[],R=rw(),i,n;
   var add=function(patch,label,sub,no){var c=copy(st);c.wd=null;c.hinge=[];c.fan=null;c.view='out';Object.keys(patch).forEach(function(k){c[k]=patch[k]});if(p==='windows'&&!no)fitKinds(c);out.push({s:c,label:label||layoutName(c),sub:sub||'',no:no||''})};
   if(isSash(st)){add({panels:1,open:[true]},'Vertical sliding sash',sashText(st).replace(/^t/,'T'));return out}
-  if(isBay(st)){n=clamp(st.open.length-2,bayRange(st).lo,bayRange(st).hi);[['Both sides open, fixed centre',true,false,true],['Left side opens',true,false,false],['Right side opens',false,false,true],['Both sides open, top-hung centre',true,'top',true]].forEach(function(q){add({panels:n+2,open:[q[1]].concat(Array(n).fill(q[2]),q[3])},q[0],'Sides '+bayCasement(st)+' mm · centre '+bayRange(st).c+' mm in '+n+(n===1?' pane':' panes'))});return out}
+  if(isBay(st)){n=clamp(st.open.length-2,bayRange(st).lo,bayRange(st).hi);var tl=st.h>=R.fanFrom,L=[['Both sides open, fixed centre',true,false,true]];
+    if(tl)L.push(['Both sides open, push-open top lights above all',true,false,true,2],['Both sides open, push-open top lights above the centre',true,false,true,1],['Fixed below, push-open top lights above all',false,false,false,2]);
+    L.push(['Left side opens',true,false,false],['Right side opens',false,false,true],['Both sides open, top-hung centre',true,'top',true]);
+    L.forEach(function(q){add({panels:n+2,open:[q[1]].concat(Array(n).fill(q[2]),q[3]),fan:q[4]?[q[4]===2].concat(Array(n).fill(true),q[4]===2):null},q[0],'Sides '+bayCasement(st)+' mm · centre '+bayRange(st).c+' mm in '+n+(n===1?' pane':' panes')+(q[4]?' · top lights '+topH(st)+' mm high':''))});return out}
   if(p==='windows'){
     n=winCount(st);var tt=isTT(st),fanOK=!tt&&st.h>=R.fanFrom,fill=function(v){return Array(n).fill(v)},ends=function(v,m){var a=fill(m);a[0]=a[n-1]=v;return a},T='top';
-    if(n===1){add({panels:1,open:[true]});if(!tt)add({panels:1,open:[T]});if(fanOK){add({panels:1,open:[true],fan:[true]});add({panels:1,open:[false],fan:[true]})}if(!tt)add({panels:1,open:[false]})}
-    else if(n===2){add({panels:2,open:[true,false]});add({panels:2,open:[false,true]});add({panels:2,open:[true,true]});if(fanOK){add({panels:2,open:[true,false],fan:[false,true]});add({panels:2,open:[true,true],fan:[true,true]})}else if(!tt)add({panels:2,open:[T,T]})}
+    if(n===1){add({panels:1,open:[true]});if(fanOK){add({panels:1,open:[true],fan:[true]});add({panels:1,open:[false],fan:[true]})}if(!tt){add({panels:1,open:[T]});add({panels:1,open:[false]})}}
+    else if(n===2){add({panels:2,open:[true,false]});if(fanOK){add({panels:2,open:[true,false],fan:[false,true]});add({panels:2,open:[true,true],fan:[true,true]});add({panels:2,open:[false,false],fan:[true,true]})}add({panels:2,open:[false,true]});add({panels:2,open:[true,true]});if(!fanOK&&!tt)add({panels:2,open:[T,T]})}
     else{add({panels:n,open:ends(true,false)});if(fanOK){add({panels:n,open:ends(true,false),fan:ends(false,true)});add({panels:n,open:ends(true,false),fan:fill(true)});add({panels:n,open:fill(false),fan:fill(true)})}else{add({panels:n,open:fill(true)});if(!tt)add({panels:n,open:ends(T,false)});add({panels:n,open:ends(false,true)})}}
-    var seen=[];return out.filter(function(x){if(seen.some(function(y){return sameLay(x.s,y.s)}))return false;seen.push(x);return true}).slice(0,5).map(function(x){var w=widths(x.s);x.sub=(x.s.panels===1?'Width '+W+' mm':'Each panel about '+Math.round(w[0]/10)*10+' mm')+(x.s.fan?' · top lights '+topH(x.s)+' mm high':'');return x});
+    var seen=[];return out.filter(function(x){if(seen.some(function(y){return sameLay(x.s,y.s)}))return false;seen.push(x);return true}).slice(0,6).map(function(x){var w=widths(x.s);x.sub=(x.s.panels===1?'Width '+W+' mm':'Each panel about '+Math.round(w[0]/10)*10+' mm')+(x.s.fan?' · top lights '+topH(x.s)+' mm high':'');return x});
   }
   if(p==='french'){
     [['None','Pair of doors, no side panels'],['Left','Pair of doors + left side panel'],['Right','Pair of doors + right side panel'],['Both','Pair of doors + 2 side panels']].forEach(function(q){
@@ -325,10 +335,11 @@ function fit(sized){
   var m='',n=st.panels,want=st.product==='french'?2:isSash(st)?1:n;
   if(isBay(st)){
     /* the two sides keep their choice; only the number of centre panes follows the width */
-    if(st.open.length<3){st.open=[true,false,true];st.hinge=[]}
+    if(st.open.length<3){st.open=[true,false,true];st.hinge=[];st.fan=null}
     var rg=bayRange(st),was=st.open.length-2;bayPanes(st,st.panels?clamp(was,rg.lo,rg.hi):rg.lo);
     if(sized&&st.open.length-2!==was)m='The centre now has '+(st.open.length-2)+(st.open.length===3?' pane':' panes')+' to suit the size.';
-    st.panels=st.open.length;st.fan=null;st.wd=null;if(fitKinds(st))m='One or more openings changed to suit the size.';return m;
+    st.panels=st.open.length;st.wd=null;if(st.fan&&(st.fan.length!==st.panels||st.h<rw().fanFrom)){st.fan=null;m='The top lights were removed: the window is not tall enough for them.'}
+    if(fitKinds(st))m='One or more openings changed to suit the size.';return m;
   }
   if(st.product==='french'){
     st.panels=2;st.open=[true,true];
@@ -372,11 +383,15 @@ function pickStyle(v){
 /* ---------- summary: every text and the reference come from here ---------- */
 function handSide(s,k){return hingeOf(s,k)==='left'?'right':'left'}
 function oneText(s,k,v){return kindName(s,v).toLowerCase()+(v===true?' (hinges '+hingeOf(s,k)+', handle '+handSide(s,k)+')':v==='top'?' (handle at the bottom)':'')}
+function fanText(s){
+  if(!hasFan(s))return'';var n=s.fan.length,c=s.fan.filter(Boolean).length;
+  return'. Top lights along the top, '+topH(s)+' mm high: '+(n===1?(c?'push-open':'fixed'):c===n?'all push-open':!c?'all fixed':s.fan.map(function(v,k){return'number '+(k+1)+' '+(v?'push-open':'fixed')}).join(', '));
+}
 function layoutText(s){
   var n=s.panels,w=widths(s),eq=!s.wd;
   if(isSash(s))return'Two sashes that slide up and down: '+sashText(s);
-  if(isBay(s)){var fr=frames(s),bn=n-2;return'Bay with a straight centre and two sides angled at '+s.bayA+'°, standing out about '+bayOut(s)+' mm. Left side, '+fr[0]+' mm wide: '+oneText(s,0,s.open[0])+'; '+s.open.slice(1,-1).map(function(v,k){return'centre'+(bn>1?' pane '+(k+1):'')+', '+fr[k+1]+' mm wide: '+oneText(s,k+1,v)}).join('; ')+'; right side, '+fr[n-1]+' mm wide: '+oneText(s,n-1,s.open[n-1])}
-  if(s.product==='windows')return(n===1?'1 panel: '+oneText(s,0,s.open[0]):n+' panels from left to right: '+s.open.map(function(v,k){return'panel '+(k+1)+' '+oneText(s,k,v)}).join('; ')+(eq?'':'. Panel widths '+w.join(' / ')+' mm'))+(s.fan?'. Top lights '+topH(s)+' mm high: '+s.fan.map(function(v,k){return(n>1?'top light '+(k+1)+' ':'')+(v?'opens (top-hung)':'fixed')}).join('; '):'');
+  if(isBay(s)){var fr=frames(s),bn=n-2;return'Bay with a straight centre and two sides angled at '+s.bayA+'°, standing out about '+bayOut(s)+' mm. Left side, '+fr[0]+' mm wide: '+oneText(s,0,s.open[0])+'; '+s.open.slice(1,-1).map(function(v,k){return'centre'+(bn>1?' pane '+(k+1):'')+', '+fr[k+1]+' mm wide: '+oneText(s,k+1,v)}).join('; ')+'; right side, '+fr[n-1]+' mm wide: '+oneText(s,n-1,s.open[n-1])+fanText(s)}
+  if(s.product==='windows')return(n===1?'1 panel: '+oneText(s,0,s.open[0]):n+' panels from left to right: '+s.open.map(function(v,k){return'panel '+(k+1)+' '+oneText(s,k,v)}).join('; ')+(eq?'':'. Panel widths '+w.join(' / ')+' mm'))+fanText(s);
   if(s.product==='french'){var f=frWidths(s);return'Pair of doors '+f.door+' mm wide'+(f.l&&f.r?', fixed side panels '+f.l+' mm (left) and '+f.r+' mm (right)':f.l?', fixed left side panel '+f.l+' mm':f.r?', fixed right side panel '+f.r+' mm':', no side panels')}
   if(s.product==='sliding')return n+' panels from left to right: '+slides(s).map(function(d,k){return'panel '+(k+1)+' '+(d===2?'slides either way':d?'slides to the '+(d>0?'right':'left'):'fixed')}).join('; ')+'. '+slideGeo(s).tracks+' tracks';
   var q=stacks(s);return n+' panels: '+(q.length===1?'all '+n+' fold to the '+q[0].side.toLowerCase():q.map(function(x){return x.n===1?'1 door opens to the '+x.side.toLowerCase():x.n+' fold to the '+x.side.toLowerCase()}).join(', '));
@@ -417,7 +432,7 @@ function parts(s){
   return s.open.map(function(v,k){return[(isBay(s)?(k===0||k===n-1?'bay side ':'bay centre '):'')+kindName(s,v),w[k],v===true?'hinge '+hingeOf(s,k):'',v===true?'handle '+handSide(s,k):v==='top'?'handle bottom':'']});
 }
 function spec(s){
-  var lt=hasLight(s),fan=isCas(s)&&s.fan;
+  var lt=hasLight(s),fan=hasFan(s);
   return JSON.stringify([cur(s).id,s.material,s.w,s.h,parts(s),openText(s),fan?['top lights',topH(s)].concat(s.fan):0,lt?['window above',lightH(s),s.lightN].concat(lightOpens(s)):0,
     s.product==='french'?s.main:0,s.product==='bifold'?stacks(s):0,isBay(s)?['bay',s.bayA,bayOut(s)]:0,s.out,s['in'],s.glass,s.glaze,barsText(s)?[s.bars,s.grid]:0,anyOpen(s)?s.handle:0]);
 }
@@ -494,9 +509,9 @@ function layHtml(){
   if(p==='windows'&&!isSash(st)){
     h+='<h3>'+(isBay(st)?'Each part of the bay':st.panels===1?'How it opens':'Each panel, from left to right')+SFO+'</h3><div class="prows">'+panelRows()+'</div>';
     if(isCas(st)&&!st.open.some(function(v,k){return kinds(st,k)[0]===true}))h+='<p class="note">'+(st.h<rw().sideMinH?'This window is too low for a side-hung opening.':'A side-hung opening needs a panel of '+rw().max+' mm or less, and two panels need at least '+2*rw().min+' mm in total. For something else at this size, send it to us and we will check it at the survey.')+'</p>';
-    if(isCas(st)&&st.h>=rw().fanFrom){
-      h+='<h3>Small windows along the top</h3><div class="opts">'+btn('fan:no',!st.fan,'None')+btn('fan:yes',!!st.fan,'Add top lights')+'</div>';
-      if(st.fan)h+='<div class="prows">'+st.fan.map(function(v,k){return'<div class="prow"><b>Top light '+(k+1)+'</b><div class="opts">'+btn('fank:'+k+':1',v,'Opens')+btn('fank:'+k+':0',!v,'Fixed')+'</div></div>'}).join('')+'</div>'+num('fanH','Height of the top lights',topH(st));
+    if((isCas(st)||isBay(st))&&st.h>=rw().fanFrom){
+      h+=ask('Small windows along the top (top lights)','They push open at the bottom, for fresh air.',[btn('fan:no',!st.fan,'None'),btn('fan:yes',!!st.fan,'Add push-open top lights')]);
+      if(st.fan)h+='<div class="prows">'+st.fan.map(function(v,k){return'<div class="prow"><b>'+(isBay(st)?'Above '+(k===0?'left side':k===st.panels-1?'right side':'centre'+(st.panels>3?' pane '+k:'')):'Top light '+(k+1))+'</b><div class="opts">'+btn('fank:'+k+':1',v,'Push-open')+btn('fank:'+k+':0',!v,'Fixed')+'</div></div>'}).join('')+'</div>'+num('fanH','Height of the top lights',topH(st));
     }
     if(isCas(st))h+='<p class="note">Upstairs bedroom? Ask us about fire-escape hinges at your survey.</p>';
   }
@@ -677,13 +692,13 @@ function paint(){
 }
 /* everything the 3D view needs, worked out by the same rules as the drawing and the summary */
 function view3(s){
-  s=s||st;var p=s.product,w=widths(s),W=s.w,lt=hasLight(s),lh=lt?lightH(s):0,f=p==='french'?frWidths(s):null,bay=isBay(s),sash=isSash(s),fan=isCas(s)&&s.fan?s.fan:null,
+  s=s||st;var p=s.product,w=widths(s),W=s.w,lt=hasLight(s),lh=lt?lightH(s):0,f=p==='french'?frWidths(s):null,bay=isBay(s),sash=isSash(s),fan=hasFan(s)?s.fan:null,
     v={product:p,style:p==='windows'?s.style:'',material:s.material,w:W,h:s.h,panels:w.length,pw:w.map(function(x){return x/W}),open:s.open,hinge:s.open.map(function(o,k){return hingeOf(s,k)}),fan:fan,fanH:fan?topH(s):0,
     main:s.main,dir:p==='sliding'||bay||sash?'Outward':s.dir,out:s.out,inn:s['in'],glass:s.glass,triple:s.glaze==='Triple',handleName:s.handle,view:s.view,label:(p==='bifold'||p==='french')&&(s.step===2||s.step===5)};
   if(p==='french'){v.doors={l:f.l/W,door:f.door/W,r:f.r/W};v.light=lt?{h:lh,n:s.lightN,open:lightOpens(s)}:null;v.grids={door:grid(s,f.door/2,s.h-lh,'main'),l:grid(s,f.l,s.h-lh,'main'),r:grid(s,f.r,s.h-lh,'main'),light:lt?grid(s,W/s.lightN,lh,'top'):null}}
   else if(p==='sliding')v.geo=slideGeo(s);
   else if(p==='bifold'){v.stacks=stacks(s);v.traffic=hasTraffic(s)}
-  else if(bay){v.bay={side:baySide(s),angle:bayRad(s)};v.grids={bay:frames(s).map(function(x){return grid(s,x,s.h,'main')})}}
+  else if(bay){v.bay={side:baySide(s),angle:bayRad(s)};v.grids={bay:frames(s).map(function(x){return grid(s,x,s.h-(fan?topH(s):0),'main')}),top:frames(s).map(function(x){return fan?grid(s,x,topH(s),'top'):null})}}
   else if(sash){v.sash=sashTop(s)/s.h;v.grids={up:grid(s,W,sashTop(s),'sashTop'),low:grid(s,W,s.h-sashTop(s),'sashLow')}}
   else v.grids={main:w.map(function(x){return grid(s,x,s.h-(fan?topH(s):0),'main')}),top:w.map(function(x){return fan?grid(s,x,topH(s),'top'):null})};
   return v;
