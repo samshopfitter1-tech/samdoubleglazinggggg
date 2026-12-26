@@ -2458,8 +2458,21 @@ def build_redirects():
         open(p, "w").write(f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{target}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={target}"></head><body><p>This page has moved to <a href="{target}">{target}</a>.</p></body></html>')
 
 def build_seo_files():
-    sm = "".join(f"<url><loc>{DOMAIN}/{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for p, pr in PAGES)
-    open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
+    # every video on a page is also listed in the sitemap and in llms.txt (taken from the page's own VideoObject data)
+    vids = {}
+    for p, _ in PAGES:
+        f = os.path.join(OUT, p, "index.html")
+        if not os.path.exists(f): continue
+        for t in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f).read(), re.S):
+            if '"VideoObject"' not in t: continue
+            d = json.loads(t)
+            if d.get("@type") == "VideoObject": vids.setdefault(p, []).append(d)
+    def video_xml(d):
+        m = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+)S)?", d.get("duration", "")); sec = int(m.group(1) or 0) * 60 + int(m.group(2) or 0) if m else 0
+        return ("<video:video>" + f'<video:thumbnail_loc>{esc(d["thumbnailUrl"])}</video:thumbnail_loc><video:title>{esc(d["name"])}</video:title><video:description>{esc(d["description"])}</video:description><video:content_loc>{esc(d["contentUrl"])}</video:content_loc>'
+                + (f"<video:duration>{sec}</video:duration>" if sec else "") + f'<video:publication_date>{d["uploadDate"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
+    sm = "".join(f"<url><loc>{DOMAIN}/{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>{''.join(video_xml(d) for d in vids.get(p, []))}</url>" for p, pr in PAGES)
+    open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you/\nDisallow: /admin/\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write(DOMAIN.split("//")[1] + "\n")
     llms = [f"# {BRAND}", "",
@@ -2470,7 +2483,7 @@ def build_seo_files():
             f"- Opening hours: {HOURS_TEXT}", "- Free quotes, priced from photos; no call-out charge",
             "- Guarantee on new windows and doors: frames 10 years, glass 10 years, locking mechanisms 5 years", "- Fully insured; FENSA certification on full window replacements through a FENSA-registered partner", "",
             "## Services"] + [f"- [{x['name']}]({DOMAIN}/services/{x['slug']}/): {x['desc']}" for x in SERVICES] + ["", "## Areas",
-            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window and door repair costs from a home survey report]({DOMAIN}/survey-report-window-repairs/)", f"- [Glass price index: what customers paid for misted and broken window glass, from finished jobs]({DOMAIN}/glass-price-index/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
+            f"- [Ilford]({DOMAIN}/double-glazing-ilford/)"] + [f"- [{t['name']}]({DOMAIN}/double-glazing-{t['slug']}/)" for t in TOWNS] + [f"- [{r['name']}]({DOMAIN}/areas/{r['slug']}/)" for r in REGIONS] + ["", "## Local repair pages"] + [f"- [{n}]({DOMAIN}/{p})" for n, p in LOCAL_LINKS] + ["", "## Landlords and letting agents", f"- [Repairs for landlords and letting agents]({DOMAIN}/landlords-letting-agents/)", f"- [Awaab's Law, damp reports and window checks]({DOMAIN}/awaabs-law-letting-agents/)", "", "## More services", f"- [Window and door repairs for blocks of flats]({DOMAIN}/block-management-window-repairs/)", f"- [Window restrictor fitting for homes, flats and rentals]({DOMAIN}/window-restrictor-fitting/)", f"- [Conservatory glass, window and door repairs (not roofs)]({DOMAIN}/conservatory-glass-door-repairs/)", f"- [Leaking window and door repair]({DOMAIN}/leaking-window-door-repair/)", f"- [Window and door repair costs from a home survey report]({DOMAIN}/survey-report-window-repairs/)", f"- [Glass price index: what customers paid for misted and broken window glass, from finished jobs]({DOMAIN}/glass-price-index/)", f"- [Window restrictor repairs for care homes]({DOMAIN}/care-home-window-repairs/)", f"- [Trickle vent fitting]({DOMAIN}/trickle-vent-fitting/)", "", "## Advice"] + [f"- [{x['title']}]({DOMAIN}/blog/{x['slug']}/)" for x in POSTS] + ["", "## Videos"] + [f"- [{d['name']}]({DOMAIN}/{p}): {d['description']}" for p, l in vids.items() for d in l] + ["", "## Contact", f"- [Get a free quote]({DOMAIN}/contact/)", f"- [Reviews]({DOMAIN}/reviews/)", ""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
