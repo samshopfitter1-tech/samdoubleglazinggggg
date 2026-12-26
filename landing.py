@@ -6,6 +6,84 @@ Only facts confirmed by the business are used here. Do not add prices, job locat
 """
 
 LANDINGS = [
+  # ------------------------------------------------------------------ New uPVC windows in Ilford
+  {
+    "path": "upvc-windows-ilford/",
+    "need": "install",
+    "crumbs": [("Double glazing Ilford", "double-glazing-ilford/"), ("New uPVC windows", None)],
+    "title": "New uPVC Windows Ilford | Supplied & Fitted",
+    "desc": "New uPVC windows supplied and fitted in Ilford by a local company. Free survey, made to measure, 10-year guarantee on frames and glass. 07399 331633.",
+    "h1": "New uPVC windows in Ilford, supplied and fitted",
+    "lead": "We measure, supply and fit new uPVC windows in Ilford, from one bedroom window to the whole house. We are based on Thornton Road, IG1, and the survey and written quote are free.",
+    "speed": ["<b>Free home survey</b>, usually the next day",
+              "<b>10-year guarantee</b> on frames and glass, 5 years on locking mechanisms",
+              "<b>Old windows removed</b> and taken away"],
+    "img": "work-rosewood-window", "alt": "New rosewood uPVC window with a top opener, fitted by Sam Double Glazing Ltd",
+    "img_caption": "One of our jobs: a rosewood uPVC window with a trickle vent.",
+    "wa": "Hi Sam, I'd like a quote for new uPVC windows in Ilford. Number of windows: ____. My postcode is ____. I'll attach photos.",
+    "service_name": "New uPVC windows in Ilford", "service_type": "uPVC window supply and installation",
+    "areas": ["Ilford", "Seven Kings", "Goodmayes", "Gants Hill", "Newbury Park", "Barkingside", "Redbridge"],
+    "sections": """
+<h2>Who fits new uPVC windows in Ilford?</h2>
+<p>Sam Double Glazing Ltd supplies and fits made-to-measure uPVC windows across Ilford, Seven Kings, Goodmayes, Gants Hill, Newbury Park and Barkingside. We are open 7 days, 7am to 10pm. We measure every opening before anything is ordered, take out the old windows and fit the new ones.</p>
+<h2>Choose your windows</h2>
+<ul class="ticks">
+ <li><strong>Styles:</strong> casement, bay and <a href="{R}services/tilt-and-turn-windows/">tilt and turn</a> windows</li>
+ <li><strong>Colours:</strong> white, anthracite grey, black, golden oak and rosewood</li>
+ <li><strong>Glass:</strong> clear or frosted, with Georgian bars if you want them</li>
+ <li><strong>Double or triple glazing:</strong> triple glazing costs about 15 to 20% more</li>
+ <li><strong>Security:</strong> multi-point locking, and child-safe restrictors</li>
+ <li><strong>Fresh air:</strong> <a href="{R}trickle-vent-fitting/">trickle vents</a>, so the room can air with the window shut</li>
+</ul>
+<p>Want to see it first? <a href="{R}design-your-window/">Design your window in 3D</a> and send us the picture for a price.</p>
+<h2>Which windows suit your home?</h2>
+<div class="ptable"><table><thead><tr><th>Your home</th><th>What often works</th><th>What we check</th></tr></thead><tbody>
+<tr><td>Victorian or Edwardian terrace</td><td>A ground-floor bay, with tall, narrow windows upstairs</td><td>Each bay section and opening is measured separately</td></tr>
+<tr><td>1930s semi</td><td>Casement windows with top openers in the bay</td><td>Bay shape, and frame lines that match the rest of the house</td></tr>
+<tr><td>Flat</td><td>Tilt and turn windows, which can be cleaned from inside</td><td>Your lease or freeholder may need to agree first</td></tr>
+<tr><td>Garage or extension</td><td>A new window made to fit a new opening</td><td>We measure when the brickwork is ready</td></tr>
+</tbody></table></div>
+<h2>How much do new uPVC windows cost in Ilford?</h2>
+<p>There is no single price, because every window is made to measure. These things change it most:</p>
+<ul>
+ <li>the size, and how many parts open</li>
+ <li>the colour you choose</li>
+ <li>frosted, toughened or triple glazed glass</li>
+ <li>a bay, or an upstairs window that is hard to reach</li>
+ <li>how many windows you have done together</li>
+</ul>
+<p>Send photos and rough sizes on WhatsApp for an estimate. After the free survey you get a written quote. We are not VAT registered, so no VAT is added.</p>
+<h2>From photo to fitted</h2>
+<ol>
+ <li><strong>Send photos and your postcode.</strong> We reply with an estimate.</li>
+ <li><strong>Free survey.</strong> We visit, usually the next day, measure every opening and agree the style, colour and glass.</li>
+ <li><strong>Written quote.</strong> Over £250, we need a 50% deposit when you order.</li>
+ <li><strong>Your windows are made to measure.</strong> We confirm the lead time with your quote.</li>
+ <li><strong>We fit them.</strong> A single window takes a few hours. A typical house often takes one to two days.</li>
+</ol>
+<h2>FENSA and Building Regulations</h2>
+<p>Replacement windows must meet Building Regulations. We are not FENSA registered ourselves. On supply-and-fit window replacements, the FENSA certificate comes through our registered partner, where applicable. Our <a href="{R}blog/do-i-need-a-fensa-certificate/">FENSA guide</a> explains when you need one.</p>
+<h2>You may not need new windows</h2>
+<p>If the frame is straight and solid and only the glass has misted, we can <a href="{R}misted-double-glazing-repairs-ilford/">change the glass and keep the frame</a> for £100 to £250 per window unit. Stiff hinges, handles and locks can be <a href="{R}double-glazing-repairs-ilford/">repaired</a> too. We will tell you if a repair makes more sense.</p>
+""",
+    "ba_titles": ["Garage door bricked up with a new window", "Garage door replaced"],
+    "ba_h2": "New windows we have fitted", "ba_note": "Real jobs, photographed before and after.",
+    "gallery": ["work-white-windows-back-door", "work-back-door-windows", "work-rosewood-window"],
+    "area_h2": "New windows near you",
+    "area_text": "We fit new windows across Ilford and nearby: <a href=\"{R}double-glazing-gants-hill-barkingside/\">Gants Hill and Barkingside</a>, <a href=\"{R}double-glazing-chadwell-heath-goodmayes/\">Goodmayes and Chadwell Heath</a>, <a href=\"{R}double-glazing-woodford-wanstead/\">Wanstead and Woodford</a>, <a href=\"{R}double-glazing-barking-dagenham/\">Barking and Dagenham</a> and <a href=\"{R}double-glazing-romford/\">Romford</a>. For doors, bifolds and everything else, see <a href=\"{R}double-glazing-ilford/\">double glazing in Ilford</a>.",
+    "postcodes": ["IG1", "IG2", "IG3", "IG4", "IG5", "IG6", "RM6", "E11", "E12"],
+    "faq_h2": "Questions about new uPVC windows",
+    "faqs": [
+      ("Can you replace just one window?", "Yes. In Ilford we fit single windows as well as whole houses."),
+      ("Can I have a different colour inside and outside?", "Often, yes. It depends on the colour, so tell us what you have in mind and we will confirm it with your quote."),
+      ("Do new windows need trickle vents?", "In many homes, yes. If your old windows have vents, the new ones normally need them too. We go through this at the survey."),
+      ("Do I need planning permission?", "Like-for-like windows in a house do not normally need it. Flats, listed buildings and conservation areas can be different, so check with Redbridge Council or your freeholder first."),
+      ("What guarantee do I get?", "10 years on frames, 10 years on glass and 5 years on locking mechanisms. We also hold public liability insurance."),
+    ],
+    "side": {"title": "Our guarantee", "items": ["Frames – 10 years", "Glass – 10 years", "Locking mechanisms – 5 years", "Public liability insured", "Free survey and written quote"]},
+    "related": [("Double glazing in Ilford", "double-glazing-ilford/"), ("uPVC windows across London", "services/upvc-windows/"), ("Aluminium windows", "services/aluminium-windows/"),
+                ("Design your window in 3D", "design-your-window/"), ("Recent work", "our-work/")],
+  },
   # ------------------------------------------------------------------ Glazier in London
   {
     "path": "glazier-london/",

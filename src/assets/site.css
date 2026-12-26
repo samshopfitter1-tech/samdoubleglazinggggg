@@ -1718,3 +1718,10 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 .wz .glaze-opts button{display:inline-flex;flex-direction:column;flex:1 1 11rem;text-align:left;border-radius:14px;padding:.6rem 1rem;min-height:2.75rem}
 .wz .glaze-opts small{font-weight:500;font-size:.78rem;opacity:.85;margin-top:.15rem}
 .wz .opts + .prows{margin-top:.6rem}
+
+/* second menu: For Business (one column) */
+.navin .dd-menu.dd-one{min-width:290px;display:block;padding:.6rem}
+.mobnav .mobh{margin:0;padding:.85rem 0;border-bottom:1px solid var(--line);font-weight:700;font-size:1.15rem;color:var(--ink)}
+@media (max-width:1240px) and (min-width:1081px){.navin>a,.navin .dd>button{padding:0 .62rem;font-size:.88rem}}
+@media (max-width:1339px) and (min-width:1241px){.navin>a,.navin .dd>button{padding:0 .72rem;font-size:.9rem}}
+.prose>.ctitle{margin-top:2.6rem}

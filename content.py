@@ -28,6 +28,7 @@ SERVICES = [
     "faqs": [
       ("How long do uPVC windows last?", "Good quality uPVC windows that are fitted properly last for many years with very little maintenance. Our 10-Year Frame Guarantee covers Frames – 10 years, Glass – 10 years and Locking mechanisms – 5 years."),
       ("Do you remove the old windows?", "Yes. We take out the old frames, fit the new windows, seal and finish them, and take the old windows away."),
+      ("Where do you fit uPVC windows?", "Across London and nearby Essex. In Ilford? See <a href=\"{R}upvc-windows-ilford/\">new uPVC windows in Ilford</a>."),
     ],
   },
   {

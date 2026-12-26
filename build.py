@@ -138,6 +138,8 @@ def crumbs_html(R, items):
 
 # ---------------------------------------------------------------- page shell
 NAV = [("3D Configurator", "design-your-window/"), ("Door Styles", "door-styles/"), ("Recent Work", "our-work/"), ("About Us", "about/"), ("Contact Us", "contact/")]
+NAV_BUSINESS = [("Care homes", "care-home-window-repairs/"), ("Blocks of flats", "block-management-window-repairs/"), ("Landlords and letting agents", "landlords-letting-agents/"),
+                ("Window restrictors", "window-restrictor-fitting/"), ("Damp reports and Awaab’s Law", "awaabs-law-letting-agents/")]
 MOB_EXTRA = [("Reviews", "reviews/"), ("Areas we cover", "areas/"), ("Blog", "blog/")]
 
 def html_attr(t): return t.replace("&", "&amp;").replace('"', "&quot;")
@@ -146,6 +148,7 @@ def wa_text(path):
     """Ready WhatsApp message for each page, so no button opens an empty chat."""
     tail = " My postcode is ____. I’ll attach a photo."
     slug = path.strip("/").split("/")[-1]
+    if slug == "upvc-windows-ilford": return "Hi Sam, I’d like a quote for new uPVC windows in Ilford. Number of windows: ____." + tail
     if "cat-flap" in slug: return "Hi Sam, I’d like a cat flap fitted in glass." + tail
     if "survey-report" in slug: return "Hi Sam, a home survey report has flagged the windows or doors. The property postcode is ____. I’ll attach the page from the report and any photos."
     if "block-management" in slug: return "Hi Sam, we manage a block of flats and need a window or door repair. The block postcode is ____. I’ll attach a photo."
@@ -176,6 +179,8 @@ def header(R, path):
         if s_.get("menu", True): groups.setdefault(s_["group"], []).append(s_)
     dd = "".join(f'<div class="ddg"><span>{g}</span>' + "".join(f'<a href="{R}services/{x["slug"]}/">{esc(x["name"])}</a>' for x in items) + "</div>" for g, items in groups.items()) + f'<a class="ddall" href="{R}services/"><b>All services</b> {ic("arrow")}</a>'
     links = "".join(f'<a href="{R}{p}"{cur(p)}>{esc(n)}</a>' for n, p in NAV)
+    biz = "".join(f'<a href="{R}{p}"{cur(p)}>{esc(n)}</a>' for n, p in NAV_BUSINESS)
+    biz_cur = ' class="on"' if path in [p for _, p in NAV_BUSINESS] else ""
     mob_sub = "".join(f'<a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a>' for s in SERVICES if s.get("menu", True))
     mob = "".join(f'<a href="{R}{p}">{esc(n)}</a>' for n, p in [("Home", "")] + NAV + MOB_EXTRA)
     home_cur = ' aria-current="page"' if path == "" else ""
@@ -194,17 +199,18 @@ def header(R, path):
  <div class="wrap navin">
   <a href="{R or './'}" class="home"{home_cur}>{ic("home")}Home</a>
   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"{svc_cur}>Our Services {ic("chev")}</button><div class="dd-menu">{dd}</div></div>
+  <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"{biz_cur}>For Business {ic("chev")}</button><div class="dd-menu dd-one">{biz}</div></div>
   {links}
   <a class="navcta" href="{quote_href}">Online Quote Form {ic("arrow")}</a>
  </div>
 </nav>
 <nav class="mobnav" id="mobnav" aria-label="Mobile">
- <a href="{R}services/">Our Services</a><div class="sub">{mob_sub}</div>{mob}
+ <a href="{R}services/">Our Services</a><div class="sub">{mob_sub}</div><p class="mobh">For Business</p><div class="sub">{biz}</div>{mob}
  <div class="btn-row"><a class="btn btn-primary" href="tel:{PHONE_TEL}">{ic("phone")}Call {PHONE_DISPLAY}</a><a class="btn btn-wa" href="https://wa.me/{WHATSAPP}">{ic("wa")}WhatsApp</a></div>
  <p style="margin-top:1.2rem;color:var(--mute);font-size:.9rem">{HOURS_SHORT} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </nav>'''
 
-LOCAL_LINKS = [("Glazier in London", "glazier-london/"), ("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
+LOCAL_LINKS = [("New uPVC Windows Ilford", "upvc-windows-ilford/"), ("Glazier in London", "glazier-london/"), ("Double Glazing Repairs Ilford", "double-glazing-repairs-ilford/"), ("Double Glazing Repairs Romford", "double-glazing-repairs-romford/"),
                ("Double Glazing Repairs Elm Park", "double-glazing-repairs-elm-park/"), ("Misted Double Glazing Repairs Ilford", "misted-double-glazing-repairs-ilford/"), ("Broken Glass Replacement Ilford", "broken-glass-replacement-ilford/"), ("Emergency Glazier East London", "emergency-glazier-east-london/"),
                ("Cat Flap Fitter East London", "cat-flap-fitter-east-london/"), ("Sofa Won't Fit? Window Removed and Refitted", "sofa-wont-fit-through-door/"), ("Window Repairs Dagenham", "window-repairs-dagenham/"),
                ("Window Repairs Loughton", "window-repairs-loughton/"), ("Window Repairs Chigwell", "window-repairs-chigwell/")]
@@ -278,7 +284,7 @@ def page(path, title, desc, body, schema=(), noindex=False, og=None, priority="0
 <link rel="icon" href="{R}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{R}favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/site.css?v=cfg-20261226d">
+<link rel="stylesheet" href="{R}assets/site.css?v=nav-20261226e">
 {schemas}
 <script>/* owner opt-out: open any page once with ?notrack=1 on a device to stop counting its visits (?notrack=0 turns counting back on) */(function(){{try{{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('sdg-notrack','1');if(q==='0')localStorage.removeItem('sdg-notrack')}}catch(e){{}}}})();window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};window.va('beforeSend',function(ev){{try{{if(localStorage.getItem('sdg-notrack'))return null}}catch(e){{}}return ev}});</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1241,7 +1247,7 @@ def build_ilford():
     places = ["Ilford town centre", "Seven Kings", "Goodmayes", "Newbury Park", "Gants Hill", "Barkingside", "Cranbrook", "Loxford", "Clementswood", "Redbridge", "Clayhall", "Hainault", "Chadwell Heath", "Wanstead"]
     pcs = ["IG1", "IG2", "IG3", "IG4", "IG5", "IG6", "IG7", "IG8", "IG11", "RM6", "E11", "E12"]
     chips = "".join(f'<a href="{R}contact/?postcode={p}">{p}</a>' for p in pcs)
-    install = [("uPVC windows", "upvc-windows", "casement and bay windows in white, anthracite grey, black and woodgrain finishes"),
+    install = [("uPVC windows", "upvc-windows", "casement and bay windows in white, anthracite grey, black and woodgrain finishes. <a href=\"../upvc-windows-ilford/\">New uPVC windows in Ilford</a>"),
                ("Aluminium windows", "aluminium-windows", "slim frames with more glass"),
                ("Tilt and turn windows", "tilt-and-turn-windows", "tilt in for air, turn in to clean, useful in flats"),
                ("French doors", "french-doors", "with side panels where the opening is wide"),
@@ -1407,6 +1413,7 @@ def build_landings():
                    f'poster="{R}images/{v["poster"]}.webp" width="540" height="960"><source src="{R}{v["src"]}" type="video/mp4"></video>'
                    f'<figcaption>{esc(v["caption"])}</figcaption></figure>')
         related = "".join(f'<li><a href="{R}{p}">{esc(n)}</a></li>' for n, p in L["related"])
+        side = L.get("side") or {"title": "Repair guarantee", "items": ["Replacement glass – 10 years", "Parts fitted during repairs – 5 years", "Public liability insured", "Free, no-obligation quotes"]}
         body = f"""<section class="phero"><div class="wrap phero-grid">
  <div>{crumbs_html(R, cr)}<h1>{esc(L["h1"])}</h1>
   <div class="btn-row phero-cta">{call + wab if L.get("call_first") else wab + call}</div>
@@ -1423,7 +1430,7 @@ def build_landings():
  </div>
  <aside class="side">
   <div class="box navy"><h3>Free quote, no call-out charge</h3><p>Send a photo and your postcode and we will come back with a price.</p><a class="btn btn-light" href="tel:{PHONE_TEL}">{ic("phone")}{PHONE_DISPLAY}</a><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{ic("wa")}WhatsApp a photo</a></div>
-  <div class="box"><h3>Repair guarantee</h3><ul class="ticks prose" style="margin:0"><li>Replacement glass – 10 years</li><li>Parts fitted during repairs – 5 years</li><li>Public liability insured</li><li>Free, no-obligation quotes</li></ul></div>
+  <div class="box"><h3>{side["title"]}</h3><ul class="ticks prose" style="margin:0">{"".join(f"<li>{x}</li>" for x in side["items"])}</ul></div>
   <div class="box"><h3>Opening hours</h3><p style="color:var(--ink-2)">{HOURS_TEXT}</p><p style="color:var(--ink-2);margin-top:.4rem">WhatsApp photos any time – late messages are answered by 8am.</p><p style="color:var(--ink-2);margin-top:.4rem">{SHORT_LEGAL}, {ADDRESS["street"]}, {ADDRESS["town"]}, {ADDRESS["postcode"]}</p></div>
  </aside>
 </div></section>
