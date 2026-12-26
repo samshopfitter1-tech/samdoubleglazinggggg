@@ -596,7 +596,7 @@ function setPressed(){
 function sideLabel(){$$('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===st.view)});$('.vlabel').textContent=st.view==='in'?'Seen from inside':'Seen from outside'}
 function renderSpec(){
   $('.wz-dl').innerHTML=rows().map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
-  var t='<tr><th>Reference</th><td>'+refCode()+'</td><td></td></tr>'+rows().map(function(r){return'<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td><td><button type="button" class="edit" data-go="'+r[2]+'" aria-label="Edit '+r[0].toLowerCase()+'">Edit</button></td></tr>'}).join('')+'<tr><td colspan="3" class="lr">'+LR+' Sizes are approximate: we measure and confirm everything at your free survey.</td></tr>';
+  var t='<tr><th>Reference</th><td>'+refCode()+'</td><td></td></tr>'+rows().map(function(r){return'<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td><td><button type="button" class="edit" data-go="'+r[2]+'" aria-label="Edit '+r[0].toLowerCase()+'">Edit</button></td></tr>'}).join('')+'<tr><td colspan="3" class="lr">'+LR+' Sizes are approximate: we measure and confirm everything at your free survey.'+(st.glaze==='Triple'?' Triple glazing costs about 15 to 20% more than double glazing. Your quote will show the exact price.':'')+'</td></tr>';
   $('.spec').innerHTML=t;$$('.spec .edit').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
 }
 

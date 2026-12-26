@@ -925,7 +925,7 @@ def build_design():
     <p class="note">Tap "Inside" above the picture to see the inside colour.</p>
    </div>
    <div class="wz-pane" data-step="6"><h2>Glass &amp; handles</h2>
-    <h3>Double or triple glazing</h3><div class="opts glaze-opts"><button type="button" data-k="glaze" data-v="Double">Double glazing<small>Two panes of glass</small></button><button type="button" data-k="glaze" data-v="Triple">Triple glazing<small>Three panes, keeps more heat in</small></button></div>
+    <h3>Double or triple glazing</h3><div class="opts glaze-opts"><button type="button" data-k="glaze" data-v="Double">Double glazing<small>Two panes of glass</small></button><button type="button" data-k="glaze" data-v="Triple">Triple glazing<small>Three panes, keeps more heat in. Costs about 15 to 20% extra.</small></button></div>
     <h3>Glass</h3><div class="opts glass-opts"><button type="button" data-k="glass" data-v="Clear"><i class="gsw g-clear"></i>Clear<small>See-through glass</small></button><button type="button" data-k="glass" data-v="Stippolyte"><i class="gsw g-stip"></i>Stippolyte<small>Obscure · dimpled bathroom glass</small></button><button type="button" data-k="glass" data-v="Satin"><i class="gsw g-satin"></i>Satin<small>Obscure · smooth frosted glass</small></button></div>
     <div class="bars-opt"><h3>Georgian bars</h3><div class="opts"><button type="button" data-k="bars" data-v="No">No bars</button><button type="button" data-k="bars" data-v="Yes">Georgian bars</button></div><div class="q-grid"></div></div>
     <p class="note">Doors and low windows need safety glass. We check this at the survey and include it in your quote.</p>
@@ -953,7 +953,7 @@ def build_design():
 </div></section>'''
     page("design-your-window/", f"3D Window & Door Designer | {BRAND}",
          "Design your uPVC or aluminium window, French, bi-fold or sliding door: choose the size, panel layout, colours, glass and handles, then get a free quote.",
-         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261226d",))
+         body, schema=[crumbs_schema(cr)], priority="0.7", scripts=("configurator.js?v=3d-20261226e",))
 
 def build_services():
     R = "../"
