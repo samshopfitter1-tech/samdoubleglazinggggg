@@ -263,7 +263,7 @@ SERVICES = [
     "slug": "upvc-window-repairs", "group": "Glass & repairs", "name": "uPVC Window Repairs", "h1": "uPVC Window Repairs in London", "short": "uPVC window repairs", "tag": "Windows that won't close, lock or open", "repair": True,
     "icon": "window", "img": "card-window-hinge-top", "alt": "Worn top hinge on a uPVC window before, and the new hinge we fitted after",
     "title": "uPVC Window Repairs London | Handles from £60 | Free Quotes",
-    "desc": "Window won't close, lock or open? uPVC windows repaired across London. Handles from £60, hinges from £80 fitted. No call-out charge. 07399 331633.",
+    "desc": "Window won't close, lock or open? uPVC windows repaired across London. Handles from £60, hinges from £150 a pair, fitted. No call-out charge. 07399 331633.",
     "intro": "Window won't close, lock or open? Send a photo on WhatsApp and get an estimate within 1 hour, 7am to 10pm. We repair uPVC and aluminium windows anywhere in London, and there is no call-out charge.",
     "offer": ["<strong><a href=\"{R}services/window-hinge-repair/\">Hinges</a>:</strong> windows that drop, stick or leave a gap", "<strong><a href=\"{R}services/window-handle-lock-repair/\">Handles</a>:</strong> loose, snapped or spinning, or the key is lost",
               "<strong>Locking mechanisms:</strong> windows stuck shut or stuck open", "<strong><a href=\"{R}services/draughty-window-seal-replacement/\">Seals</a>:</strong> draughts and whistling when the window is shut",
@@ -273,7 +273,7 @@ SERVICES = [
 <h2>What is wrong with your window, and what does it cost?</h2>
 <p>These are guide prices and include supply and fitting. The final price depends on size, type of glass, access and your location. Send a photo for an exact quote.</p>
 <div class="ptable"><table><thead><tr><th>What you see</th><th>Usual cause</th><th>Guide price, fitted</th></tr></thead><tbody>
-<tr><td>Window drops, sticks or leaves a gap</td><td>Worn hinges</td><td>Pair of hinges: £80 to £250</td></tr>
+<tr><td>Window drops, sticks or leaves a gap</td><td>Worn hinges</td><td>Pair of hinges: £150 to £250</td></tr>
 <tr><td>Handle is loose, snapped or the key is lost</td><td>Broken handle</td><td>New handle: from £60</td></tr>
 <tr><td>Handle turns but the window will not open or lock</td><td>Failed locking mechanism</td><td>New mechanism: from £150</td></tr>
 <tr><td>Mist or water between the two panes</td><td>Failed glass unit</td><td>New glass unit: £100 to £250</td></tr>
@@ -298,7 +298,7 @@ SERVICES = [
 <p>We are based in Ilford, so East London is closest: <a href="{R}double-glazing-repairs-ilford/">Ilford</a>, Barking, <a href="{R}window-repairs-dagenham/">Dagenham</a>, <a href="{R}double-glazing-repairs-romford/">Romford</a>, Stratford, Walthamstow, Wanstead and Woodford. We also travel across the rest of London.</p>
 """,
     "faqs": [
-      ("How much does it cost to repair a uPVC window in London?", "As a guide, a new handle is from £60, a pair of hinges £80 to £250 and a locking mechanism from £150, all fitted. A new double glazed unit is £100 to £250. Quotes are free and there is no call-out charge."),
+      ("How much does it cost to repair a uPVC window in London?", "As a guide, a new handle is from £60, a pair of hinges £150 to £250 and a locking mechanism from £150, all fitted. A new double glazed unit is £100 to £250. Quotes are free and there is no call-out charge."),
       ("Why won't my uPVC window close?", "Usually the hinges are worn, the window has dropped, or the lock no longer lines up with the frame. Our guide to <a href=\"{R}blog/window-wont-close/\">windows that won't close</a> explains more."),
       ("Can you repair a window another company fitted?", "Yes. We repair most uPVC and aluminium windows, whoever fitted them. A photo of the hinge, handle or lock helps us bring the right part."),
       ("How soon can you come?", "For most repairs we can visit the next day. Broken glass is measured the same day and can be boarded up if the house is not secure."),

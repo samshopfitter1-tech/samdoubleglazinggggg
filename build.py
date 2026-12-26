@@ -661,8 +661,8 @@ REPAIR_WA = "https://wa.me/" + WHATSAPP + "?text=" + __import__("urllib.parse").
 
 # Repair guides and the homepage symptom selector
 REPAIR_GUIDES = {
-    "upvc-window-dropped": ("My window has dropped", "A corner catches on the frame", "window", "A replacement pair of window hinges costs from £80 to £250 fitted, depending on size. We quote for realignment separately after checking how the window sits."),
-    "window-wont-close": ("My window won’t close", "The sash sticks or leaves a gap", "window", "A pair of window hinges costs from £80 to £250 fitted, depending on size. A window locking mechanism starts at £150. We check which part is at fault before recommending a replacement."),
+    "upvc-window-dropped": ("My window has dropped", "A corner catches on the frame", "window", "A replacement pair of window hinges costs from £150 to £250 fitted, depending on size. We quote for realignment separately after checking how the window sits."),
+    "window-wont-close": ("My window won’t close", "The sash sticks or leaves a gap", "window", "A pair of window hinges costs from £150 to £250 fitted, depending on size. A window locking mechanism starts at £150. We check which part is at fault before recommending a replacement."),
     "window-handle-spinning": ("My window handle spins", "The handle turns without engaging", "wrench", "A replacement window handle starts at £60. If the internal locking mechanism has failed, replacement starts at £150."),
     "misted-double-glazing-how-to-fix-it": ("My glass is misted", "There’s moisture between the panes", "glass", "A double-glazed window unit costs from £100 to £250 fitted, depending on size, and a small toughened unit starts at £140. We measure first and arrange fitting once the new unit is ready."),
     "door-lock-repair": ("My door won’t lock", "The key turns or the handle sticks", "door", "A replacement door gearbox starts at £190. If the locking points no longer line up with the frame, an adjustment may be enough. We quote for alignment after checking the door."),
@@ -1056,13 +1056,13 @@ PRICE_LINES = {
  "emergency-glass-replacement": "<b>Same-day board-up.</b> Window units £100 – £250 fitted. No call-out charge.",
  "toughened-safety-glass": "Small toughened window unit <b>from £140 fitted</b>. No call-out charge.",
  "door-glass-replacement": "Toughened glass for a uPVC door <b>£250 – £350 fitted</b>. No call-out charge.",
- "window-hinge-repair": "One pair of window hinges <b>£80 – £250 fitted</b>. No call-out charge.",
+ "window-hinge-repair": "One pair of window hinges <b>£150 – £250 fitted</b>. No call-out charge.",
  "window-handle-lock-repair": "New handle <b>from £60</b>, new locking mechanism <b>from £150</b>, fitted. No call-out charge.",
- "upvc-window-repairs": "Handles <b>from £60</b>, hinges <b>from £80 a pair</b>, fitted. No call-out charge.",
+ "upvc-window-repairs": "Handles <b>from £60</b>, hinges <b>from £150 a pair</b>, fitted. No call-out charge.",
  "door-lock-repair": "New door gearbox <b>from £190 fitted</b>. No call-out charge.",
  "upvc-door-repairs": "New door gearbox <b>from £190 fitted</b>. No call-out charge.",
  "patio-door-repair": "Sliding door glass <b>£250 – £450</b>, bifold door glass <b>£250 – £350 a panel</b>, fitted. No call-out charge.",
- "window-door-repairs": "Handles <b>from £60</b>, hinges <b>from £80 a pair</b>, fitted. No call-out charge.",
+ "window-door-repairs": "Handles <b>from £60</b>, hinges <b>from £150 a pair</b>, fitted. No call-out charge.",
 }
 FENSA_PAGES = {"new-windows-doors", "upvc-windows", "tilt-and-turn-windows", "aluminium-windows", "front-doors", "french-doors", "patio-doors", "bifold-doors", "aluminium-sliding-doors"}
 
@@ -1985,7 +1985,7 @@ def build_conservatory_repairs():
     faults = [("Misted panes", "Cloudy between the two sheets of glass, where you cannot wipe it."), ("Cracked or broken glass", "One pane can be changed on its own. The frame and the rest stay as they are."),
               ("Doors that drag or won't lock", "French doors drop with age and stop lining up with the locks."), ("Windows that let in a draught", "Worn hinges and flat seals stop the small top openers closing tight.")]
     prices = [("Window glass unit", "£100 to £250", "Depends on size"), ("Small toughened window unit", "From £140", "For low windows"), ("Toughened glass for a uPVC door, standard size", "£250 to £350", "Each door"),
-              ("Window hinges, one pair", "£80 to £250", "Depends on size"), ("Window handle", "From £60", "Loose, snapped or no key"), ("Door gearbox", "From £190", "If the lock has failed")]
+              ("Window hinges, one pair", "£150 to £250", "Depends on size"), ("Window handle", "From £60", "Loose, snapped or no key"), ("Door gearbox", "From £190", "If the lock has failed")]
     faqs = [("Do you repair conservatory roofs?", "No. We do not repair or replace roof panels, polycarbonate sheets, roof glass or gutters, and we do not fix roof leaks. A conservatory roof company is the right call for that. We look after the glass, windows and doors below the roof."),
             ("Can you change just one pane?", "Yes. We measure that pane, have a new unit made and fit it in the same frame."),
             ("Will the new pane match the others?", "We match clear or patterned glass as closely as we can. Older panes can have a slightly different tint, so tell us if they all sit side by side and you want them to look the same."),
@@ -2061,7 +2061,7 @@ def build_survey_report():
                 f'<label class="sv-qty" hidden><span>How many {unit}?</span><select name="qty-{k}">{opts}</select></label></div>')
     form = "".join(f'<fieldset><legend>{i}. {g}</legend><div class="dp-opts">{"".join(row(*x) for x in items)}</div></fieldset>' for i, (g, items) in enumerate(SURVEY_ITEMS, 1))
     rows = [("“Failed” or “misted” double glazing", "The seal round the glass has gone, so mist sits between the panes", f'<a href="{R}services/misted-glass-replacement/">New glass unit</a>. The frame stays', "£100 to £250 a pane"),
-            ("“Windows bind, drop or do not close”", "Worn hinges, or a sash that has moved", f'<a href="{R}services/window-hinge-repair/">New hinges</a> and adjustment', "£80 to £250 a pair"),
+            ("“Windows bind, drop or do not close”", "Worn hinges, or a sash that has moved", f'<a href="{R}services/window-hinge-repair/">New hinges</a> and adjustment', "£150 to £250 a pair"),
             ("“Defective handles or locks”", "A snapped handle, a lost key or a failed mechanism", f'<a href="{R}services/window-handle-lock-repair/">New handle or mechanism</a>', "Handle from £60, mechanism from £150"),
             ("“Safety glass could not be confirmed”", "No safety mark was seen on low glass or a door", "We look for the mark, and fit toughened glass if it is needed", "Small window unit from £140, uPVC door £250 to £350"),
             ("“Doors require easing or repair”", "The door has dropped, or its gearbox has worn", f'<a href="{R}services/upvc-door-repairs/">Realign the door</a> or fit a <a href="{R}services/door-lock-repair/">new gearbox</a>', "Gearbox from £190, alignment priced from photos"),
@@ -2091,7 +2091,7 @@ def build_survey_report():
 <section><div class="wrap">{_head("The numbers in your report", "What do the condition ratings mean?", "RICS home surveys give each part of the house a rating.")}{_cards([("Rating 3", "Serious, or needs repair, replacement or a closer look urgently. Get a price before you commit."), ("Rating 2", "Needs repair or replacement, but not serious or urgent."), ("Rating 1", "No repair needed now. Normal upkeep only."), ("NI", "Not inspected. Ask your surveyor why, then ask for photos.")])}
  <p class="care-note">Based on the <a href="https://www.rics.org/content/dam/ricsglobal/documents/standards/description_of_the_rics_home_survey_level_2.pdf" rel="noopener">RICS Home Survey description</a>.</p></div></section>
 <section class="tint"><div class="wrap">{_head("For a written quote", "What to send us")}<div class="sv-send"><figure>{img(R, "illus-survey-report-windowsill", "Illustration of a survey report and a phone on a windowsill beside a misted window")}<figcaption class="sofa-cap">Illustration: take a photo of the page and the window.</figcaption></figure>{_cards(send)}</div></div></section>"""
-    topic_page("survey-report-window-repairs/", "Survey report repairs", "Survey found window or door problems? Get a repair price", "Misted glass from £100, hinges from £80 a pair, handles from £60. Fitted.",
+    topic_page("survey-report-window-repairs/", "Survey report repairs", "Survey found window or door problems? Get a repair price", "Misted glass from £100, hinges from £150 a pair, handles from £60. Fitted.",
                "Your survey tells you what is wrong. It rarely tells you what it costs. Tick the problems below for a guide price, then send us the page for a written quote.",
                "Hi Sam, a home survey report has flagged the windows or doors.\nProperty postcode: ____\nWhat it says: ____\nI need the quote by: ____\nI'll attach the page from the report and any photos.",
                ["<b>Free guide price</b> in under a minute", "<b>Free written quote</b> within 24 hours of clear photos", "<b>No call-out charge</b>, and we say so if a repair will do"],
@@ -2374,7 +2374,7 @@ def build_prices():
         ("Toughened glass for a uPVC door (standard size)", "£250 – £350"),
         ("Bi-fold door glass (per panel)", "£250 – £350"),
         ("Sliding door glass", "£250 – £450"),
-        ("Window hinges (one pair)", "£80 – £250"),
+        ("Window hinges (one pair)", "£150 – £250"),
         ("Window handle", "From £60"),
         ("Window locking mechanism", "From £150"),
         ("Door gearbox", "From £190"),
@@ -2398,7 +2398,7 @@ def build_prices():
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Sam%2C%20please%20quote%20for%20a%20repair.%20My%20postcode%20is%20____.%20I%27ll%20attach%20a%20photo.">Send a photo on WhatsApp</a>
 <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
 <div class="box"><h3>Repair services</h3><ul class="ticks prose"><li><a href="../services/misted-glass-replacement/">Misted glass replacement</a></li><li><a href="../services/upvc-window-repairs/">uPVC window repairs</a></li><li><a href="../services/window-hinge-repair/">Window hinge repair</a></li><li><a href="../services/window-handle-lock-repair/">Window handles and locks</a></li><li><a href="../services/upvc-door-repairs/">uPVC door repairs</a></li><li><a href="../services/door-lock-repair/">Door lock repairs</a></li><li><a href="../survey-report-window-repairs/">Buying a home? Price up your survey report</a></li></ul></div></aside></div></section>"""
-    page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting: window glass units £100–£250, door glass £250–£350, sliding door glass £250–£450, hinge pairs £80–£250. Guide prices, no call-out charge.", body, schema=[crumbs_schema(cr)])
+    page(path, f"{title} | {BRAND}", "London window and door repair prices including fitting: window glass units £100–£250, door glass £250–£350, sliding door glass £250–£450, hinge pairs £150–£250. Guide prices, no call-out charge.", body, schema=[crumbs_schema(cr)])
 
 def build_terms():
     R = "../"
