@@ -25,5 +25,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/*.py": {
+      "excludeFiles": "{dist,src,3d-src,__pycache__}/**"
+    }
+  }
 }
