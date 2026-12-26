@@ -54,7 +54,7 @@ const brick=canvasTex(1024,1024,(x,w,h)=>{const rnd=seeded(33),rows=12,cols=4,bh
 brick.colorSpace=T.SRGBColorSpace;const mBrick=std(0xffffff,.95,{map:brick});
 
 /* ---------- doors ---------- */
-let N=null,X=null,ops=[],leaves=[],stacks=[],spec=null,key='',shape='',O=null,leafW=1,cars=[],plan=[];
+let N=null,X=null,ops=[],leaves=[],stacks=[],spec=null,key='',shape='',O=null,leafW=1,cars=[],plan=[],midDir=1,midUsed=false;
 const F=.055,TH=.07,YB=.052;
 const half={ // left half of each profile is the room side, right half the outside
   frame:[[0,0],[.044,0],[.044,.024],[F,.024],[F,.030],[F-.012,.030],[F-.012,.039],[.003,.039],[0,.036]],
@@ -62,12 +62,14 @@ const half={ // left half of each profile is the room side, right half the outsi
   sill:[[0,0],[.026,0],[.026,.028],[.040,.034],[.040,.040],[.030,.046],[.012,.056],[0,.052]]};
 const flip=a=>a.map(([d,z])=>[d,-z]).reverse();
 function freeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose()});g.parent?.remove(g)}
-function leafMesh(W,H,mo,mi,glass){const g=new T.Group(),b={x0:0,x1:W-.004,y0:YB,y1:H-F-.004},s=.062;
+/* double glazing: two sheets and one spacer; triple: three sheets and two spacers. Obscure glass is the outer sheet. */
+const sheets=v=>v.triple?[[-.015,'Clear'],[0,'Clear'],[.015,v.glass]]:v.glass==='Clear'?[[-.0125,'Clear'],[.0125,'Clear']]:[[0,v.glass]],spacers=v=>v.triple?[[-.0140,-.0012],[.0012,.0140]]:[[-.010,.010]];
+function leafMesh(W,H,mo,mi,v){const g=new T.Group(),b={x0:0,x1:W-.004,y0:YB,y1:H-F-.004},s=.062;
   ring(b,poly(half.leaf),mo,g);ring(b,poly(flip(half.leaf)),mi,g);
   for(const z of[-1,1])ring(b,poly(box(s-.004,z*.014-.0015,s+.0035,z*.014+.0015,.0006)),rubber,g);
-  ring(b,poly(box(s-.012,-.010,s+.009,.010,.0004)),spacer,g);
+  for(const[a,c]of spacers(v))ring(b,poly(box(s-.012,a,s+.009,c,.0004)),spacer,g);
   const w=b.x1-2*s+.01,h=b.y1-b.y0-2*s+.01,geo=new T.PlaneGeometry(w,h),uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w*3.2,uv.getY(i)*h*3.2);
-  for(const z of glass==='Clear'?[-.0125,.0125]:[0]){const m=new T.Mesh(geo,glassMat[glass]);m.position.set(b.x1/2,(b.y0+b.y1)/2,z);m.renderOrder=3;g.add(m)}
+  for(const[z,k]of sheets(v)){const m=new T.Mesh(geo,glassMat[k]);m.position.set(b.x1/2,(b.y0+b.y1)/2,z);m.renderOrder=3;g.add(m)}
   bx(.0052,b.y1-b.y0,.016,rubber,W-.002,(b.y0+b.y1)/2,0,g);bx(W-.004,.016,.012,rubber,b.x1/2,YB-.006,0,g);return g}
 /* lever handle and lock on both faces */
 function lever(g,W,mat){const x=W-.036,y=1.0;for(const s of[1,-1]){const z=s*.036,pl=new T.Mesh(new T.CapsuleGeometry(.0165,.20,8,24),mat);pl.scale.z=.32;pl.position.set(x,y-.02,z+s*.002);g.add(pl);
@@ -104,7 +106,7 @@ function buildBifold(v){const W=v.w/1000,H=v.h/1000,inward=v.dir==='Inward';
   N.add(rail({...O,y0:.0},'bottom',poly([[.026,.0175],[.036,.0188],[.0385,.021],[.036,.0232],[.026,.0245]]),steel));
   /* first = the end the panels fold to. A set that folds the other way is the same set in a mirror. */
   const add=(m,right,main)=>{const g=new T.Group();g.scale.x=right?-1:1;g.position.x=right?O.x1-F-.004:O.x0+F+.004;N.add(g);const st={g,L:[],m,main,cars:[]};
-    for(let i=0;i<m;i++){const l=leafMesh(leafW,H,mo,mi,v.glass);hinge(l,i%2?-1:1,H,i%2?mi:mo);g.add(l);st.L.push(l);plan.push({g:l,x0:.002,x1:leafW-.004,z0:-.033,z1:.033})}
+    for(let i=0;i<m;i++){const l=leafMesh(leafW,H,mo,mi,v);hinge(l,i%2?-1:1,H,i%2?mi:mo);g.add(l);st.L.push(l);plan.push({g:l,x0:.002,x1:leafW-.004,z0:-.033,z1:.033})}
     const last=st.L[m-1];if(main)lever(last,leafW,hw);if(main&&v.traffic){const k=Math.min(.85,leafW*1.02);tag.scale.set(k,k*.3125,1);tag.position.set(leafW/2,H*.74,0);last.add(tag)}if(m>1)pull(st.L[0],leafW-.034,hw,inward?1:-1);if(!main&&m>1)pull(last,leafW-.034,hw,inward?1:-1);
     for(let j=2;j<=m;j+=2){const c=new T.Group();bx(.088,.010,.026,steel,0,.0445,0,c);cyl(.007,.03,steel,0,.05,0,c);g.add(c);st.cars.push(c)}
     stacks.push(st)};
@@ -120,10 +122,10 @@ function bar(x0,x1,y0,y1,z0,z1,mat,g){const w=x1-x0,h=y1-y0,d=z1-z0,m=bx(w,h,d,m
 /* glass unit in a rectangle, with its spacer and optional Georgian bars */
 function pane(g,b,z,v,gr){
   const w=b.x1-b.x0,h=b.y1-b.y0,geo=new T.PlaneGeometry(w+.008,h+.008),uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w*3.2,uv.getY(i)*h*3.2);
-  for(const q of v.glass==='Clear'?[-.0125,.0125]:[0]){const m=new T.Mesh(geo,glassMat[v.glass]);m.position.set((b.x0+b.x1)/2,(b.y0+b.y1)/2,z+q);m.renderOrder=3;g.add(m)}
-  ring(b,poly(box(-.008,z-.010,.009,z+.010,.0004)),spacer,g);
+  for(const[q,k]of sheets(v)){const m=new T.Mesh(geo,glassMat[k]);m.position.set((b.x0+b.x1)/2,(b.y0+b.y1)/2,z+q);m.renderOrder=3;g.add(m)}
+  for(const[a,c]of spacers(v))ring(b,poly(box(-.008,z+a,.009,z+c,.0004)),spacer,g);
   if(gr){const[cols,rows]=gr,t=.011; // columns and rows come from the configurator, the same ones as in the drawing
-    for(const[a,c,m]of[[.0135,.0205,v.mo],[-.0205,-.0135,v.mi]]){for(let i=1;i<cols;i++){const x=b.x0+w*i/cols;bar(x-t,x+t,b.y0,b.y1,z+a,z+c,m,g)}for(let i=1;i<rows;i++){const y=b.y0+h*i/rows;bar(b.x0,b.x1,y-t,y+t,z+a,z+c-.0004,m,g)}}}}
+    const o=v.triple?.0025:0;for(const[a,c,m]of[[.0135+o,.0205+o,v.mo],[-.0205-o,-.0135-o,v.mi]]){for(let i=1;i<cols;i++){const x=b.x0+w*i/cols;bar(x-t,x+t,b.y0,b.y1,z+a,z+c,m,g)}for(let i=1;i<rows;i++){const y=b.y0+h*i/rows;bar(b.x0,b.x1,y-t,y+t,z+a,z+c-.0004,m,g)}}}}
 const dims=(alu,door)=>alu?{F:.045,MU:.052,S:door?.080:.056,D:.034}:{F:.058,MU:.070,S:door?.108:.080,D:.035}; // D is half the frame depth
 const inset=(b,q)=>({x0:b.x0+q,x1:b.x1-q,y0:b.y0+q,y1:b.y1-q});
 /* outer frame of one window */
@@ -191,7 +193,9 @@ function slidingDoors(g,W,H,v,d){
       for(const s of[1,-1]){for(const y of[-.085,.085])cyl(.007,.026,v.hw,hx,hy+y,s*.034,p,'z');const c2=new T.Mesh(new T.CapsuleGeometry(.0088,.19,8,18),v.hw);c2.position.set(hx,hy,s*.046);c2.castShadow=true;p.add(c2)}}
     P[k]={p,go,q:0};L.push(addOp(p,q=>{P[k].q=q;lay()},{sp:.42,full:G.full[k],solo:G.solo[k]}))}
   /* when every panel slides, some movements need the same space: opening one lets the other go back first */
-  if(L.every(Boolean)){if(n===2)L.forEach(o=>{o.grp=L});if(n===3){L[1].not=L[2];L[2].not=L[1]}if(n===4)[[0,1],[3,2]].forEach(([a,q])=>{L[a].not=L[q];L[q].not=L[a]})}
+  if(L.every(Boolean)){if(n===2)L.forEach(o=>{o.grp=L});if(n===3){const m=L[1],aim=()=>{P[1].go=Math.abs(P[1].go)*midDir;m.not=midDir>0?L[2]:L[0];lay()};L[0].not=L[2].not=m;aim();
+      /* the middle panel goes to the right the first time, to the left the next time */
+      m.mid=true;m.turn=()=>{if(m.val<.001&&m.used)midDir=-midDir;m.used=true;aim()};m.used=midUsed;m.mark=()=>{midUsed=true}}if(n===4)[[0,1],[3,2]].forEach(([a,q])=>{L[a].not=L[q];L[q].not=L[a]})}
   return D}
 function sashWindow(g,W,H,v,d){const F=d.F,D=.062,b={x0:0,x1:W,y0:0,y1:H},S=.052,mr=.040;
   ring(b,poly([[0,0],[F,0],[F,D-.004],[F-.004,D],[.002,D],[0,D-.002]]),v.mo,g);ring(b,poly([[0,0],[F,0],[F,-D+.004],[F-.004,-D],[.002,-D],[0,-D+.002]]),v.mi,g);
@@ -292,7 +296,7 @@ for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{pt.del
 function tapAt(e){const q=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
   const hit=ray.intersectObjects([N,X],true).find(h=>!h.object.isSprite);if(!hit)return;
   if(stacks.length){let o=hit.object,lf=null;while(o&&!lf){if(stacks.some(s=>s.L.includes(o)))lf=o;o=o.parent}if(!lf)return;const main=stacks.find(s=>s.main);if(openT<.5&&main.m%2===1&&main.L[main.m-1]===lf)api.toggleOne();else api.toggle()}
-  else{const p=hit.object.userData.op;if(!p)return;const on=p.tgt>.01||(p.not&&p.not.one&&p.not.tgt>.01);if(on){p.tgt=0;if(p.not&&p.not.one)p.not.tgt=0;if(p.first)p.first.tgt=0}else{p.tgt=1;if(p.grp)p.grp.forEach(o=>{if(o!==p)o.tgt=0});if(p.not)p.not.tgt=0;if(p.after)p.after.tgt=1}finish()}
+  else{const p=hit.object.userData.op;if(!p)return;const on=p.tgt>.01||(p.not&&p.not.one&&p.not.tgt>.01);if(on){p.tgt=0;if(p.not&&p.not.one)p.not.tgt=0;if(p.first)p.first.tgt=0}else{if(p.mid){p.turn();p.mark()}p.tgt=1;if(p.grp)p.grp.forEach(o=>{if(o!==p)o.tgt=0});if(p.not)p.not.tgt=0;if(p.after)p.after.tgt=1}finish()}
   opt.change&&opt.change()}
 const finish=()=>{if(calm)ops.forEach(p=>{p.val=p.tgt});wake()};
 canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.004),.45,1.3);wake()},{passive:false});
@@ -302,6 +306,7 @@ const nearest=a=>{const base=view==='in'?Math.PI+a:a;return base+Math.round((az-
 const V3=new T.Vector3();
 const api={
   /* set single movements by hand (tests only) */
+  mid(d){midDir=d;const m=ops.find(p=>p.mid);m.used=false;m.val=0;m.turn()},
   put(a){ops.forEach((p,i)=>{p.val=p.tgt=a[i]||0});draw()},count:()=>ops.length,
   measure(){pose(soft(open),soft(one));S.updateMatrixWorld(true);camSet(W0/H0||1.12);cam.updateMatrixWorld(true);
     const pl=plan.map(q=>[[q.x0,q.z0],[q.x1,q.z0],[q.x1,q.z1],[q.x0,q.z1]].map(([x,z])=>{V3.set(x,1,z).applyMatrix4(q.g.matrixWorld);return[+(V3.x*1000).toFixed(1),+(V3.z*1000).toFixed(1)]}));
@@ -309,7 +314,7 @@ const api={
     return{plan:pl,handle:plan.map(q=>q.h?plan.findIndex(o=>o.g===q.g&&!o.h):-1),fill:+m.toFixed(3)}},
   /* what is open stays open while only colour, glass, bars or size change; a different layout starts closed */
   update(v){const k=JSON.stringify({...v,view:0,label:0}),sh=JSON.stringify([v.product,v.style,v.panels,v.open,v.hinge,v.fan,v.dir,v.main,v.stacks,v.geo&&v.geo.track,v.geo&&v.geo.handle,v.light&&[v.light.n,v.light.open],v.doors&&[!!v.doors.l,!!v.doors.r],v.bay&&v.bay.angle]),same=sh===shape,was=ops.map(p=>[p.val,p.tgt]),turn=v.view!==view;spec=v;tag.visible=!!v.label;
-    if(k!==key){key=k;shape=sh;if(!same)openT=oneT=open=one=0;build(v);if(same)ops.forEach((p,i)=>{if(was[i]){p.val=was[i][0];p.tgt=was[i][1]}})}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
+    if(k!==key){key=k;shape=sh;if(!same){openT=oneT=open=one=0;midDir=1;midUsed=false}build(v);if(same)ops.forEach((p,i)=>{if(was[i]){p.val=was[i][0];p.tgt=was[i][1]}})}if(turn){view=v.view;spinLeft=0;azT=nearest(-.42);if(calm){az=azT;azT=null}}size();draw();wake()},
   stop(){if(raf)cancelAnimationFrame(raf);raf=0},
   hello(){if(calm)return;az=-1.0;azT=-.42;wake()},
   /* everything that opens */
@@ -317,10 +322,11 @@ const api={
     const on=api.info().open;ops.forEach(p=>{p.tgt=on||(p.one&&!p.main)||p.solo?0:p.full||1});finish()},
   /* the extra movement: main door, tilt, or the top sash */
   toggleOne(){if(stacks.length){if(openT>.5)return;oneT=oneT>.5?0:1;if(calm)one=oneT;wake();return}
+    const md=ops.find(p=>p.mid);if(md){if(md.tgt>.01)md.tgt=0;else{md.turn();md.mark();md.tgt=1;md.not.tgt=0}finish();return}
     const a=ops.filter(p=>p.one),on=a.some(p=>p.tgt>.01);a.forEach(p=>{p.tgt=on?0:1;if(!on&&p.not)p.not.tgt=0;if(on&&p.first)p.first.tgt=0});finish()},
   /* what the buttons should say */
   info(){if(stacks.length)return{can:true,open:openT>.5,one:stacks.some(q=>q.main&&q.m%2===1)?'main':'',oneOn:oneT>.5};
-    const rest=ops.filter(p=>!p.one||p.main);const o=ops.filter(p=>p.one);return{can:ops.length>0,open:o.length&&o[0].main?rest.every(p=>p.tgt>.01):rest.some(p=>p.tgt>.01),one:!o.length?'':o[0].main?'main':spec.style==='Sash Window'?'top':'tilt',oneOn:o.some(p=>p.tgt>.01)}},
+    const rest=ops.filter(p=>!p.one||p.main);const o=ops.filter(p=>p.one),md=ops.find(p=>p.mid);if(md)return{can:true,open:rest.some(p=>!p.solo&&p.tgt>.01),one:'mid',oneOn:md.tgt>.01,next:(md.used?-midDir:midDir)>0?'right':'left'};return{can:ops.length>0,open:o.length&&o[0].main?rest.every(p=>p.tgt>.01):rest.some(p=>p.tgt>.01),one:!o.length?'':o[0].main?'main':spec.style==='Sash Window'?'top':'tilt',oneOn:o.some(p=>p.tgt>.01)}},
   spin(){azT=null;spinLeft=spinLeft>0?0:Math.PI*2;wake()},
   /* picture for the download and the enquiry */
   snapshot(w,h,v){if(v)api.update(v);const a=az,b=open,c=one,e=el,z=zoom,s=new T.Vector2(),p=R.getPixelRatio(),keep=ops.map(q=>q.val);ops.forEach(q=>{q.val=0});R.getSize(s);const tv=tag.visible;tag.visible=false;az=-.42;el=.13;open=one=0;zoom=1;R.setPixelRatio(1);R.setSize(w*2,h*2,false);pose(0,0);camSet(w/h);R.render(S,cam);

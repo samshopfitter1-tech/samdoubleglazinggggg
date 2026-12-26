@@ -275,7 +275,7 @@ $$('form.qform').forEach(function(form){
       if(dr.pending&&Date.now()-dr.t<36e5)showFail();
     }
   }
-  form.addEventListener('input',function(){save(false)});form.addEventListener('change',function(){save(false)});
+  form.addEventListener('sdg-save',function(){save(false)});form.addEventListener('input',function(){save(false)});form.addEventListener('change',function(){save(false)});
   $$('[data-need]').forEach(function(a){if(a.tagName!=='A')return;a.addEventListener('click',function(){setNeed(form,a.dataset.need)})});
 
   /* photos */

@@ -13,7 +13,7 @@ var PRODUCTS=[
   {id:'casement',product:'windows',style:'Casement',name:'Casement Windows',sub:'The usual UK window. Opens from the side or the top.',w:1200,h:1200},
   {id:'tilt-and-turn',product:'windows',style:'Tilt & Turn',name:'Tilt & Turn Windows',sub:'Tilts in for air, or opens inwards like a door.',w:1200,h:1200},
   {id:'bay',product:'windows',style:'Bay Window',name:'Bay Windows',sub:'Three sections that stand out from the wall.',w:2400,h:1500},
-  {id:'sash',product:'windows',style:'Sash Window',name:'Sash Windows',sub:'Two halves that slide up and down.',w:900,h:1400},
+  {id:'sash',product:'windows',style:'Sash Window',name:'Sash Windows',sub:'Two sashes that slide up and down.',w:900,h:1400},
   {id:'french',product:'french',style:'',name:'French Doors',sub:'A classic pair of doors.',w:1500,h:2100},
   {id:'sliding',product:'sliding',style:'',name:'Sliding Patio Doors',sub:'Large glass panels that slide sideways.',w:2400,h:2100},
   {id:'bifold',product:'bifold',style:'',name:'Bi-fold Doors',sub:'Fold the doors back and open up the wall.',w:2400,h:2100}
@@ -22,7 +22,7 @@ function cur(s){return PRODUCTS.filter(function(p){return p.product===s.product&
 var FAN_H=(RULES.windows||{}).fanlight_height||300;
 var FRESH={product:'windows',material:'uPVC',style:'Casement',w:1200,h:1200,panels:2,open:[true,false],hinge:[],wd:null,fan:null,fanH:FAN_H,
   sides:'None',sideL:0,sideR:0,light:'None',lightN:1,light1:false,lightOpen:[false,false],bayW:0,bayA:45,sashR:.5,mode:'all',main:'Right',
-  out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',bars:'No',grid:'Auto',handle:'Chrome',dir:'Outward',view:'out',step:1,prev:null};
+  out:'#f7f7f5',in:'#f7f7f5',glass:'Clear',glaze:'Double',bars:'No',grid:'Auto',handle:'Chrome',dir:'Outward',view:'out',step:1,prev:null};
 function copy(o){return JSON.parse(JSON.stringify(o))}
 var st=copy(FRESH);
 var started=false;function track(n,p){if(window.sdgTrack)window.sdgTrack(n,p||{})}
@@ -67,8 +67,17 @@ function frames(s){var w=widths(s);if(isBay(s))w[0]=w[w.length-1]=bayCasement(s)
 /* sash window: height of the top sash; half the window unless the customer moves the meeting rail */
 function sashTop(s){return Math.round(s.h*s.sashR)}
 var SASH=[.35,.65];
+function sashText(s){var t=sashTop(s),b=s.h-t;return'top sash '+t+' mm, bottom sash '+b+' mm high'+(t===b?' (equal halves)':'')}
 /* side a panel is hinged on */
 function hingeOf(s,k){var h=s.hinge&&s.hinge[k];if(h==='left'||h==='right')return h;if(isBay(s))return k===0||(k<s.panels-1&&k-1<(s.panels-2)/2)?'left':'right';return s.panels===1||k<s.panels/2?'left':'right'}
+/* the hinge side of every panel written down, before the number of panels changes, so a customer's choice stays with its panel */
+function keepHinges(s){return s.open.map(function(v,k){return s.hinge[k]||(v===true?hingeOf(s,k):null)})}
+/* another number of panes in the centre of a bay: existing panes keep their opening and hinge, new ones are fixed */
+function bayPanes(s,n){
+  if(s.open.length===n+2)return;
+  var h=keepHinges(s),e=s.open.length-1,o=s.open.slice(1,e).slice(0,n),g=h.slice(1,e).slice(0,n);while(o.length<n){o.push(false);g.push(null)}
+  s.open=[s.open[0]].concat(o,s.open[e]);s.hinge=[h[0]].concat(g,h[e]);s.panels=n+2;
+}
 function topH(s){return clamp(Math.round(s.fanH||FAN_H),250,Math.max(250,Math.floor(s.h*.45)))}
 /* which panel counts work at this width */
 function countOK(s,n){
@@ -175,6 +184,7 @@ function draw(s,opt){
     if(s.glass==='Satin')R(x,y,ww,hh,'#fff','opacity=".3"');
     if(s.glass==='Stippolyte')R(x,y,ww,hh,'#fff','filter="url(#st'+id+')" style="mix-blend-mode:multiply" opacity=".75"');
     if(!OBS)o.push('<polygon points="'+(x+ww*.12).toFixed(1)+','+y.toFixed(1)+' '+(x+ww*.4).toFixed(1)+','+y.toFixed(1)+' '+(x+ww*.04).toFixed(1)+','+(y+hh*.5).toFixed(1)+' '+x.toFixed(1)+','+(y+hh*.36).toFixed(1)+'" fill="url(#rf'+id+')" opacity=".85"/>');
+    if(s.glaze==='Triple'){var tq=Math.max(1.6,S*.32);R(x+tq,y+tq,ww-2*tq,hh-2*tq,'none','stroke="'+edge+'" stroke-width=".8" opacity=".75"')}
     if(g){var b=Math.max(2,S*.35),i;for(i=1;i<g[0];i++)R(x+ww*i/g[0]-b/2,y,b,hh,frame,'data-bar="v"');for(i=1;i<g[1];i++)R(x,y+hh*i/g[1]-b/2,ww,b,frame,'data-bar="h"')}
   }
   function leaf(x,y,ww,hh,g){R(x,y,ww,hh,frame,'stroke="'+edge+'" stroke-width="1.2" rx="1"');glass(x+S,y+S,ww-2*S,hh-2*S,g)}
@@ -289,7 +299,7 @@ function sameLay(a,b){var f=function(s){return JSON.stringify([s.panels,s.open,s
 function suggestions(){
   var p=st.product,W=st.w,r=RULES[p]||{},out=[],R=rw(),i,n;
   var add=function(patch,label,sub,no){var c=copy(st);c.wd=null;c.hinge=[];c.fan=null;c.view='out';Object.keys(patch).forEach(function(k){c[k]=patch[k]});if(p==='windows'&&!no)fitKinds(c);out.push({s:c,label:label||layoutName(c),sub:sub||'',no:no||''})};
-  if(isSash(st)){add({panels:1,open:[true]},'Vertical sliding sash','Upper and lower half with a meeting rail in the middle');return out}
+  if(isSash(st)){add({panels:1,open:[true]},'Vertical sliding sash',sashText(st).replace(/^t/,'T'));return out}
   if(isBay(st)){n=clamp(st.open.length-2,bayRange(st).lo,bayRange(st).hi);[['Both sides open, fixed centre',true,false,true],['Left side opens',true,false,false],['Right side opens',false,false,true],['Both sides open, top-hung centre',true,'top',true]].forEach(function(q){add({panels:n+2,open:[q[1]].concat(Array(n).fill(q[2]),q[3])},q[0],'Sides '+bayCasement(st)+' mm · centre '+bayRange(st).c+' mm in '+n+(n===1?' pane':' panes'))});return out}
   if(p==='windows'){
     n=winCount(st);var tt=isTT(st),fanOK=!tt&&st.h>=R.fanFrom,fill=function(v){return Array(n).fill(v)},ends=function(v,m){var a=fill(m);a[0]=a[n-1]=v;return a},T='top';
@@ -316,10 +326,9 @@ function fit(sized){
   if(isBay(st)){
     /* the two sides keep their choice; only the number of centre panes follows the width */
     if(st.open.length<3){st.open=[true,false,true];st.hinge=[]}
-    var bo=st.open,rg=bayRange(st),mid=bo.slice(1,-1),was=mid.length,h0=st.hinge[0]||null,h1=st.hinge[bo.length-1]||null;
-    if(!st.panels)mid=Array(rg.lo).fill(false);while(mid.length<rg.lo)mid.push(mid[mid.length-1]);if(mid.length>rg.hi)mid=mid.slice(0,rg.hi);
-    if(mid.length!==was){st.hinge=[h0].concat(Array(mid.length).fill(null),h1);if(sized)m='The centre now has '+mid.length+(mid.length===1?' pane':' panes')+' to suit the size.'}
-    st.open=[bo[0]].concat(mid,bo[bo.length-1]);st.panels=st.open.length;st.fan=null;st.wd=null;if(fitKinds(st))m='One or more openings changed to suit the size.';return m;
+    var rg=bayRange(st),was=st.open.length-2;bayPanes(st,st.panels?clamp(was,rg.lo,rg.hi):rg.lo);
+    if(sized&&st.open.length-2!==was)m='The centre now has '+(st.open.length-2)+(st.open.length===3?' pane':' panes')+' to suit the size.';
+    st.panels=st.open.length;st.fan=null;st.wd=null;if(fitKinds(st))m='One or more openings changed to suit the size.';return m;
   }
   if(st.product==='french'){
     st.panels=2;st.open=[true,true];
@@ -346,7 +355,7 @@ function fit(sized){
 function useLayout(c){['panels','open','fan','wd','hinge','sides','sideL','sideR','mode'].forEach(function(k){st[k]=copy({v:c[k]}).v})}
 function note(t){$$('.wz-note').forEach(function(e){e.textContent=t||'';e.hidden=!t})}
 function pick(P){ /* a new product starts clean; colours, glass and handle colour stay as chosen */
-  var k=copy(FRESH);['out','in','glass','handle','view','step'].forEach(function(q){k[q]=st[q]});st=k;
+  var k=copy(FRESH);['out','in','glass','glaze','handle','view','step'].forEach(function(q){k[q]=st[q]});st=k;
   st.product=P.product;st.style=P.style;st.w=P.w;st.h=P.h;if(P.product==='bifold')st.material='Aluminium';if(P.style==='Tilt & Turn')st.dir='Inward';
   st.panels=0;fit();
 }
@@ -365,7 +374,7 @@ function handSide(s,k){return hingeOf(s,k)==='left'?'right':'left'}
 function oneText(s,k,v){return kindName(s,v).toLowerCase()+(v===true?' (hinges '+hingeOf(s,k)+', handle '+handSide(s,k)+')':v==='top'?' (handle at the bottom)':'')}
 function layoutText(s){
   var n=s.panels,w=widths(s),eq=!s.wd;
-  if(isSash(s))return'Two sashes that slide up and down: '+(sashTop(s)*2===s.h||Math.abs(s.sashR-.5)<.001?'equal halves':'top sash '+sashTop(s)+' mm, bottom sash '+(s.h-sashTop(s))+' mm high');
+  if(isSash(s))return'Two sashes that slide up and down: '+sashText(s);
   if(isBay(s)){var fr=frames(s),bn=n-2;return'Bay with a straight centre and two sides angled at '+s.bayA+'°, standing out about '+bayOut(s)+' mm. Left side, '+fr[0]+' mm wide: '+oneText(s,0,s.open[0])+'; '+s.open.slice(1,-1).map(function(v,k){return'centre'+(bn>1?' pane '+(k+1):'')+', '+fr[k+1]+' mm wide: '+oneText(s,k+1,v)}).join('; ')+'; right side, '+fr[n-1]+' mm wide: '+oneText(s,n-1,s.open[n-1])}
   if(s.product==='windows')return(n===1?'1 panel: '+oneText(s,0,s.open[0]):n+' panels from left to right: '+s.open.map(function(v,k){return'panel '+(k+1)+' '+oneText(s,k,v)}).join('; ')+(eq?'':'. Panel widths '+w.join(' / ')+' mm'))+(s.fan?'. Top lights '+topH(s)+' mm high: '+s.fan.map(function(v,k){return(n>1?'top light '+(k+1)+' ':'')+(v?'opens (top-hung)':'fixed')}).join('; '):'');
   if(s.product==='french'){var f=frWidths(s);return'Pair of doors '+f.door+' mm wide'+(f.l&&f.r?', fixed side panels '+f.l+' mm (left) and '+f.r+' mm (right)':f.l?', fixed left side panel '+f.l+' mm':f.r?', fixed right side panel '+f.r+' mm':', no side panels')}
@@ -389,10 +398,11 @@ function rows(s){
   if(s.product==='bifold')r.push(hasTraffic(s)?['Main door',mainPanelText(s)+', opens on its own',2]:['Main handle',mainPanelText(s)+'. No door opens on its own in this layout',2]);
   if(o)r.push(['Opening',o,s.product==='windows'?5:2]);
   if(hasLight(s)){var lo=lightOpens(s);r.push(['Window above the doors',lightH(s)+' mm high, '+(s.lightN===2?'two equal windows: left '+(lo[0]?'opens outward':'fixed')+', right '+(lo[1]?'opens outward':'fixed'):'one full-width window, '+(lo[0]?'opens outward (push-out)':'fixed')),5])}
-  r.push(['Colour outside',COLOURS[s.out],3],['Colour inside',COLOURS[s['in']],3],['Glass',s.glass==='Clear'?'Clear double glazing':'Obscure double glazing, '+s.glass,6]);
+  r.push(['Colour outside',COLOURS[s.out],3],['Colour inside',COLOURS[s['in']],3],['Glass',glassText(s),6]);
   if(b)r.push(['Georgian bars',b,6]);if(anyOpen(s))r.push(['Handles',s.handle+(s.product==='windows'?', on the inside':''),6]);
   return r;
 }
+function glassText(s){var g=s.glaze.toLowerCase()+' glazing';return s.glass==='Clear'?'Clear '+g:'Obscure '+g+', '+s.glass}
 function mainPanelText(s){var k=0;leaves(s).forEach(function(q,i){if(q.main)k=i});return'Panel '+(k+1)+' from the left'}
 var LR='Left, right and panel numbers are as seen from outside.';
 function summaryText(s){return rows(s).map(function(r){return r[0]+': '+r[1]}).join('; ')+'. '+LR}
@@ -409,7 +419,7 @@ function parts(s){
 function spec(s){
   var lt=hasLight(s),fan=isCas(s)&&s.fan;
   return JSON.stringify([cur(s).id,s.material,s.w,s.h,parts(s),openText(s),fan?['top lights',topH(s)].concat(s.fan):0,lt?['window above',lightH(s),s.lightN].concat(lightOpens(s)):0,
-    s.product==='french'?s.main:0,s.product==='bifold'?stacks(s):0,isBay(s)?['bay',s.bayA,bayOut(s)]:0,s.out,s['in'],s.glass,barsText(s)?[s.bars,s.grid]:0,anyOpen(s)?s.handle:0]);
+    s.product==='french'?s.main:0,s.product==='bifold'?stacks(s):0,isBay(s)?['bay',s.bayA,bayOut(s)]:0,s.out,s['in'],s.glass,s.glaze,barsText(s)?[s.bars,s.grid]:0,anyOpen(s)?s.handle:0]);
 }
 function refCode(s){
   var t=spec(s||st),a=2166136261,b=5381,i;for(i=0;i<t.length;i++){a=Math.imul(a^t.charCodeAt(i),16777619)>>>0;b=(Math.imul(b,33)^t.charCodeAt(i))>>>0}
@@ -490,8 +500,8 @@ function layHtml(){
     }
     if(isCas(st))h+='<p class="note">Upstairs bedroom? Ask us about fire-escape hinges at your survey.</p>';
   }
-  if(isSash(st)){var eq=Math.abs(st.sashR-.5)<.001,sm=Math.round(st.sashR*100);
-    h+=ask('Height of the two sashes','',[btn('sash:50',eq,'Equal halves','Most common'),btn('sash:40',!eq&&sm===40,'Smaller top sash','About 40 / 60'),btn('sash:60',!eq&&sm===60,'Smaller bottom sash','About 60 / 40')])+num('sashT','Top sash height',sashTop(st))+'<p class="note">The bottom sash is '+(st.h-sashTop(st))+' mm high. Both slide up and down past each other, with the catch and lifts on the inside.</p>'}
+  if(isSash(st)){var is=function(p){return sashTop(st)===Math.round(st.h*p/100)},eq=is(50);
+    h+=ask('Height of the two sashes','',[btn('sash:50',eq,'Equal halves','Most common'),btn('sash:40',!eq&&is(40),'Smaller top sash','About 40 / 60'),btn('sash:60',!eq&&is(60),'Smaller bottom sash','About 60 / 40')])+num('sashT','Top sash height',sashTop(st))+'<p class="note">The bottom sash is '+(st.h-sashTop(st))+' mm high. Both slide up and down past each other, with the catch and lifts on the inside.</p>'}
   if(p==='french'){
     var f=frWidths(st),R=rf();
     h+=ask('Fixed glass panels beside the doors'+SFO,'',[['None','No side panels'],['Left','Left only'],['Right','Right only'],['Both','Both sides']].map(function(q){var ok=sidesOK(st,q[0]),e=sidesNeed(q[0]);return btn('sides:'+q[0],st.sides===q[0],q[1],ok?'':st.w<e.min?'Needs at least '+e.min+' mm':'Up to '+e.max+' mm',!ok)}),'four');
@@ -521,17 +531,23 @@ function act(a){
   if(q[0]==='main'){st.main=q[1];st.view='out'}
   else if(q[0]==='mode')st.mode=q[1];
   else if(q[0]==='slide')st.open=q[1].split('').map(function(c){return c==='1'});
-  else if(q[0]==='panels'){var keep=st.fan;st.panels=k;st.wd=null;st.hinge=[];st.open=st.product==='sliding'?(k===2?[true,false]:k===3?[true,false,true]:[false,true,true,false]):st.product==='bifold'?Array(k).fill(true):k===1?[true]:k===2?[true,false]:Array(k).fill(false).map(function(_,i){return i===0||i===k-1});st.fan=keep?Array(k).fill(true):null}
+  else if(q[0]==='panels'){
+    if(k===st.panels)return;
+    if(st.product==='windows'){ /* panels already there keep their opening and hinge, new ones on the right are fixed */
+      var h=keepHinges(st).slice(0,k),o=st.open.slice(0,k),f=st.fan&&st.fan.slice(0,k);while(o.length<k){o.push(false);h.push(null);if(f)f.push(f[f.length-1])}
+      st.open=o;st.hinge=h;st.fan=f||null}
+    else{st.hinge=[];st.open=st.product==='sliding'?(k===2?[true,false]:k===3?[true,false,true]:[false,true,true,false]):Array(k).fill(true)}
+    st.panels=k;st.wd=null}
   else if(q[0]==='kind'){var v=q[2]==='side'?true:q[2]==='top'?'top':false;if(isTT(st)&&!v&&st.open.filter(Boolean).length===1&&st.open[k])m='At least one panel has to open in a tilt and turn window. For a fully fixed window choose Casement.';else st.open[k]=v}
   else if(q[0]==='hand'){while(st.hinge.length<st.panels)st.hinge.push(null);st.hinge[k]=q[2]==='left'?'right':'left'}
   else if(q[0]==='fan')st.fan=q[1]==='yes'?(st.fan||Array(st.panels).fill(true)):null;
   else if(q[0]==='fank')st.fan[k]=q[2]==='1';
-  else if(q[0]==='sides'){st.sides=q[1];st.sideL=st.sideR=0}
+  else if(q[0]==='sides'){if(st.sides!==q[1]){st.sides=q[1];st.sideL=st.sideR=0}}
   else if(q[0]==='light')st.light=q[1]==='None'?'None':'Fixed';
   else if(q[0]==='lightN')st.lightN=k;
   else if(q[0]==='lo'){if(st.lightN===2)st.lightOpen[k]=q[2]==='1';else st.light1=q[2]==='1'}
   else if(q[0]==='bayA')st.bayA=k;
-  else if(q[0]==='bayN'){var bm=st.open.slice(1,-1);while(bm.length<k)bm.push(false);st.hinge=[st.hinge[0]||null].concat(Array(k).fill(null),st.hinge[st.open.length-1]||null);st.open=[st.open[0]].concat(bm.slice(0,k),st.open[st.open.length-1]);st.panels=k+2}
+  else if(q[0]==='bayN')bayPanes(st,k);
   else if(q[0]==='sash')st.sashR=k/100;
   else if(q[0]==='grid')st.grid=q[1];
   else if(q[0]==='sb'){st.bars=q[1];st.grid=q[2]}
@@ -577,11 +593,14 @@ function setPc(v,from){
   if(from!==pcEl)pcEl.value=v;if(fPc&&from!==fPc)fPc.value=v;
   /* an old error never stays next to a new value */
   if(from!==fPc||goodPc(v)){pcMsg.hidden=true;pcEl.removeAttribute('aria-invalid');if(fPc){fPc.removeAttribute('aria-invalid');fPc.closest('.fld').classList.remove('bad')}}
+  if(form)form.dispatchEvent(new CustomEvent('sdg-save'));
 }
 function badPc(){pcEl.setAttribute('aria-invalid','true');pcMsg.hidden=false;pcEl.focus()}
 pcEl.addEventListener('input',function(){setPc(pcEl.value,pcEl)});
 pcEl.addEventListener('blur',function(){var g=goodPc(pcEl.value);if(g)setPc(g)});
 if(fPc)fPc.addEventListener('input',function(){setPc(fPc.value,fPc)});
+/* after a reload both boxes start with the same value */
+if(fPc&&pcEl.value!==fPc.value)setPc(pcEl.value||fPc.value);
 
 /* ---------- enquiry form: filled from the design, never typed twice ---------- */
 var picJob=0,picKey='',sentKey='',picBusy=false,sendB=form&&form.querySelector('.btn-send'),sendT=sendB&&sendB.querySelector('span'),sendWord=sendT&&sendT.textContent;
@@ -593,7 +612,7 @@ function fillForm(){
   if(form.hidden){if(key===sentKey||!document.querySelector('#wz .ty-status.ok'))return;form.dispatchEvent(new CustomEvent('sdg-again'))}
   var nr=form.querySelector('input[name=need][data-need=install]');if(nr&&!form.querySelector('input[name=need]:checked')){nr.checked=true;nr.dispatchEvent(new Event('change',{bubbles:true}))}
   setField('product',P.name);setField('material',s.material);setField('width_mm',s.w);setField('height_mm',s.h);setField('colour_outside',COLOURS[s.out]);setField('colour_inside',COLOURS[s['in']]);
-  setField('glass',s.glass==='Clear'?'Clear double glazing':'Obscure double glazing, '+s.glass);setField('georgian_bars',barsText(s)||'None');setField('handles',anyOpen(s)?s.handle:'None (does not open)');setField('layout',layoutText(s));setField('design_reference',ref);
+  setField('glass',glassText(s));setField('georgian_bars',barsText(s)||'None');setField('handles',anyOpen(s)?s.handle:'None (does not open)');setField('layout',layoutText(s));setField('design_reference',ref);
   setField('design_details','Configurator design (ref '+ref+') — '+summaryText(s));
   if(fPc&&pcEl.value)setPc(goodPc(pcEl.value)||pcEl.value.trim());
   $('.fd-ref').textContent=ref;$('.fd-list').innerHTML=rows(s).map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
@@ -634,7 +653,7 @@ function restore(){
     localStorage.removeItem('sdg-design');localStorage.removeItem('sdg-design-2');
     var o=JSON.parse(localStorage.getItem(KEY)||'null'),d=o&&o.s;if(!d||Date.now()-o.t>14*864e5)return false;
     var one=function(v,a){return a.indexOf(v)>=0},bool=function(a){return Array.isArray(a)&&a.every(function(v){return v===true||v===false||v==='top'})},P=PRODUCTS.filter(function(p){return p.product===d.product&&(p.product!=='windows'||p.style===d.style)})[0];
-    if(!P||!COLOURS[d.out]||!COLOURS[d['in']]||!HANDLES[d.handle]||!one(d.glass,['Clear','Stippolyte','Satin'])||!one(d.material,['uPVC','Aluminium'])||!one(d.dir,['Outward','Inward'])||!one(d.main,['Left','Right'])||!one(d.mode,['all','master','split'])||!one(d.sides,['None','Left','Right','Both'])||!one(d.light,['None','Fixed'])||!one(d.lightN,[1,2])||!one(d.bars,['No','Yes','Top'])||!/^(Auto|\d+x\d+)$/.test(d.grid)||!bool(d.open)||!bool(d.lightOpen)||(d.fan&&!bool(d.fan))||!one(d.light1,[true,false])||!one(d.bayA,[30,45,60])||!(d.sashR>=SASH[0]-.01&&d.sashR<=SASH[1]+.01)||
+    if(!P||!COLOURS[d.out]||!COLOURS[d['in']]||!HANDLES[d.handle]||!one(d.glass,['Clear','Stippolyte','Satin'])||(d.glaze&&!one(d.glaze,['Double','Triple']))||!one(d.material,['uPVC','Aluminium'])||!one(d.dir,['Outward','Inward'])||!one(d.main,['Left','Right'])||!one(d.mode,['all','master','split'])||!one(d.sides,['None','Left','Right','Both'])||!one(d.light,['None','Fixed'])||!one(d.lightN,[1,2])||!one(d.bars,['No','Yes','Top'])||!/^(Auto|\d+x\d+)$/.test(d.grid)||!bool(d.open)||!bool(d.lightOpen)||(d.fan&&!bool(d.fan))||!one(d.light1,[true,false])||!one(d.bayA,[30,45,60])||!(d.sashR>=SASH[0]-.01&&d.sashR<=SASH[1]+.01)||
       ![d.w,d.h,d.fanH,d.sideL,d.sideR,d.bayW].every(function(v){return typeof v==='number'&&isFinite(v)})||!Array.isArray(d.hinge)||(d.wd&&!(Array.isArray(d.wd)&&d.wd.every(function(v){return v>0}))))return false;
     var L=limits(d);if(!(d.w>=L.w0&&d.w<=L.w1&&d.h>=L.h0&&d.h<=L.h1))return false;
     var t=copy(FRESH);Object.keys(t).forEach(function(k){if(k in d)t[k]=d[k]});st=t;fit();var step=Math.max(1,Math.min(7,+d.step||1));st.step=1;return step;
@@ -660,7 +679,7 @@ function paint(){
 function view3(s){
   s=s||st;var p=s.product,w=widths(s),W=s.w,lt=hasLight(s),lh=lt?lightH(s):0,f=p==='french'?frWidths(s):null,bay=isBay(s),sash=isSash(s),fan=isCas(s)&&s.fan?s.fan:null,
     v={product:p,style:p==='windows'?s.style:'',material:s.material,w:W,h:s.h,panels:w.length,pw:w.map(function(x){return x/W}),open:s.open,hinge:s.open.map(function(o,k){return hingeOf(s,k)}),fan:fan,fanH:fan?topH(s):0,
-    main:s.main,dir:p==='sliding'||bay||sash?'Outward':s.dir,out:s.out,inn:s['in'],glass:s.glass,handleName:s.handle,view:s.view,label:(p==='bifold'||p==='french')&&(s.step===2||s.step===5)};
+    main:s.main,dir:p==='sliding'||bay||sash?'Outward':s.dir,out:s.out,inn:s['in'],glass:s.glass,triple:s.glaze==='Triple',handleName:s.handle,view:s.view,label:(p==='bifold'||p==='french')&&(s.step===2||s.step===5)};
   if(p==='french'){v.doors={l:f.l/W,door:f.door/W,r:f.r/W};v.light=lt?{h:lh,n:s.lightN,open:lightOpens(s)}:null;v.grids={door:grid(s,f.door/2,s.h-lh,'main'),l:grid(s,f.l,s.h-lh,'main'),r:grid(s,f.r,s.h-lh,'main'),light:lt?grid(s,W/s.lightN,lh,'top'):null}}
   else if(p==='sliding')v.geo=slideGeo(s);
   else if(p==='bifold'){v.stacks=stacks(s);v.traffic=hasTraffic(s)}
@@ -671,7 +690,7 @@ function view3(s){
 }
 function labels3(){
   var i=T3.info(),o=$('.open3'),n=$('.one3');o.hidden=!i.can;o.textContent=i.open?'Close':'Open';
-  var t={main:['One door','Close one'],tilt:['Tilt','Close tilt'],top:['Open top','Close top']}[i.one];
+  var t={main:['One door','Close one'],tilt:['Tilt','Close tilt'],top:['Open top','Close top'],mid:['Middle '+i.next,'Close middle']}[i.one];
   n.hidden=!t||(i.open&&i.one==='main');if(t)n.textContent=t[i.oneOn?1:0];
   if(!i.can)$('.turnhint').textContent='Drag to turn · this window does not open';
 }
