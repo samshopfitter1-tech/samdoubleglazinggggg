@@ -4,7 +4,26 @@
   "outputDirectory": "dist",
   "installCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
   "redirects": [
-    { "source": "/blog/adding-a-roof-window-to-your-loft", "destination": "/services/roof-lanterns/", "statusCode": 301 },
-    { "source": "/blog/adding-a-roof-window-to-your-loft/", "destination": "/services/roof-lanterns/", "statusCode": 301 }
+    {
+      "source": "/blog/adding-a-roof-window-to-your-loft",
+      "destination": "/services/roof-lanterns/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/adding-a-roof-window-to-your-loft/",
+      "destination": "/services/roof-lanterns/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/social-files/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
+        }
+      ]
+    }
   ]
 }
