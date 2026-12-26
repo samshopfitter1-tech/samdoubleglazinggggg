@@ -1725,3 +1725,4 @@ details.more>summary .opt{font-size:.8rem;font-weight:500;color:#5b6775}
 @media (max-width:1240px) and (min-width:1081px){.navin>a,.navin .dd>button{padding:0 .62rem;font-size:.88rem}}
 @media (max-width:1339px) and (min-width:1241px){.navin>a,.navin .dd>button{padding:0 .72rem;font-size:.9rem}}
 .prose>.ctitle{margin-top:2.6rem}
+.svc-words{margin:-1rem 0 2rem;max-width:62ch}.svc-words summary{cursor:pointer;font-weight:700;color:var(--navy);padding:.5rem 0}.svc-words p{margin:.5rem 0 0}

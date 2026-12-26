@@ -1147,7 +1147,13 @@ def build_service(s):
                        f'<figcaption>{esc(fg["caption"])}</figcaption></figure>' if fg.get("img")
                        else f'<h2>{esc(fg["title"])}</h2><p>{esc(fg["caption"])}</p>')
     v = s.get("video")
-    if v:
+    if v and v.get("voice"):  # spoken video: sound on, no loop, words written out below it
+        words = "".join(f"<p>{esc(p)}</p>" for p in v.get("transcript", []))
+        video_html += (f'<h2>{esc(v["title"])}</h2><figure class="svc-video rv"><video controls playsinline preload="none" '
+                       f'poster="{R}images/{v["poster"]}.webp" width="540" height="960"><source src="{R}{v["src"]}" type="video/mp4"></video>'
+                       f'<figcaption>{esc(v["caption"])}</figcaption></figure>'
+                       + (f'<details class="svc-words"><summary>Read what is said in the video</summary>{words}</details>' if words else ""))
+    elif v:
         video_html = (f'<h2>{esc(v["title"])}</h2><figure class="svc-video rv"><video controls muted loop playsinline preload="none" '
                       f'poster="{R}images/{v["poster"]}.webp" width="540" height="960"><source src="{R}{v["src"]}" type="video/mp4"></video>'
                       f'<figcaption>{esc(v["caption"])}</figcaption></figure>')
@@ -1195,7 +1201,8 @@ def build_service(s):
     if v:
         schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["caption"],
                        "thumbnailUrl": DOMAIN + "/images/" + v["poster"] + ".webp", "contentUrl": DOMAIN + "/" + v["src"],
-                       "uploadDate": "2026-12-20", "duration": v.get("duration", "PT13S")})
+                       "uploadDate": v.get("date", "2026-12-20"), "duration": v.get("duration", "PT13S"),
+                       **({"transcript": " ".join(v["transcript"])} if v.get("transcript") else {})})
     if s["slug"] == "misted-glass-replacement":
         schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": "Why double glazing mists up and how the glass is replaced (3D)",
                        "description": "A 3D view of a misted double glazed window: what is inside the glass, how the edge seal fails, how the glass is measured, and how a new sealed unit is fitted in the same frame.",
