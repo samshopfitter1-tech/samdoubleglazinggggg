@@ -30,9 +30,10 @@ GSC_VERIFY = ""
 
 # Social profiles — paste full URLs. Empty ones are hidden.
 SOCIAL = {
-    "facebook": "",
-    "instagram": "",
-    "tiktok": "",
+    "facebook": "https://www.facebook.com/profile.php?id=61596326174085",
+    "instagram": "https://www.instagram.com/samdoubleglazingltd/",
+    "tiktok": "https://www.tiktok.com/@samdoubleglazingltd",
+    "youtube": "https://www.youtube.com/@SamDoubleGlazingLtd",
 }
 
 # Review platforms.

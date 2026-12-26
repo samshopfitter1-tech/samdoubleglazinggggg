@@ -64,7 +64,9 @@ SOC = {
  "facebook": '<path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9a1 1 0 0 1 1-1z"/>',
  "instagram": '<path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.5-3.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
  "tiktok": '<path d="M16 2c.4 3 2.3 4.8 5 5v4c-1.9 0-3.5-.6-5-1.6V16a6 6 0 1 1-6-6v4a2 2 0 1 0 2 2V2z"/>',
+ "youtube": '<path fill-rule="evenodd" d="M4.5 5h15A2.5 2.5 0 0 1 22 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 16.5v-9A2.5 2.5 0 0 1 4.5 5zM10 8.5v7l6-3.5z"/>',
 }
+SOC_NAME = {"facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
 def ic(name, cls=""):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{(" class=%s" % cls) if cls else ""}>{IC[name]}</svg>'
 
@@ -211,7 +213,7 @@ def footer(R):
     svc = "".join(f'<li><a href="{R}services/{s["slug"]}/">{esc(s["name"])}</a></li>' for s in SERVICES)
     comp = "".join(f'<li><a href="{R}{p}">{n}</a></li>' for n, p in [("About us", "about/"), ("3D configurator", "design-your-window/"), ("Recent work", "our-work/"), ("Reviews", "reviews/"), ("Landlords &amp; agents", "landlords-letting-agents/"), ("Blocks of flats", "block-management-window-repairs/"), ("Care homes", "care-home-window-repairs/"), ("Window restrictors", "window-restrictor-fitting/"), ("Conservatory repairs", "conservatory-glass-door-repairs/"), ("Leaking windows &amp; doors", "leaking-window-door-repair/"), ("Survey report repairs", "survey-report-window-repairs/"), ("Glass price index", "glass-price-index/"), ("Trickle vents", "trickle-vent-fitting/"), ("Areas we cover", "areas/"), ("Blog", "blog/"), ("Get a free quote", "contact/")])
     legal = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Privacy policy", "privacy-policy/"), ("Cookie policy", "cookie-policy/"), ("Terms &amp; conditions", "terms/")]) + ('<a href="#" data-cookie-settings>Cookie settings</a>' if (GA_ID or GTM_ID or META_PIXEL_ID) else "")
-    soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {k.title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
+    soc = "".join(f'<a href="{u}" rel="noopener" aria-label="{BRAND} on {SOC_NAME[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOC[k]}</svg></a>' for k, u in SOCIAL.items() if u)
     soc = f'<div class="social">{soc}</div>' if soc else ""
     fnav = "".join(f'<a href="{R}{p}">{n}</a>' for n, p in [("Home", ""), ("About Us", "about/"), ("Services", "services/"), ("Recent Work", "our-work/"), ("Reviews", "reviews/"), ("Contact", "contact/")])
     return f'''<footer class="site-foot">
@@ -870,6 +872,10 @@ def build_home():
  <div class="btn-row" style="margin-top:1.4rem;justify-content:center"><a class="btn btn-primary" href="{R}door-styles/">See all door designs {ic("arrow")}</a> <a class="btn btn-outline" href="{R}composite-door-styles/">Composite door styles {ic("arrow")}</a></div>
 </div></section>'''
     services = services.replace("<h2>Our Services</h2>", "<h2>All Our Services</h2>")
+    services = services.replace("<p>Professional installation, replacement and repairs for your home or business.</p>",
+        f'<p><a href="{R}services/upvc-windows/">uPVC window installation and replacement</a>, <a href="{R}services/aluminium-windows/">aluminium window installation and replacement</a>, '
+        f'<a href="{R}services/tilt-and-turn-windows/">tilt and turn window installation</a>, <a href="{R}services/french-doors/">French door installation</a>, and '
+        f'<a href="{R}services/patio-doors/">patio door installation and replacement</a> in Ilford and across London. We also repair windows and doors.</p>')
     body = hero + options + symptom_links(R) + before_after(R, limit=None, more=True, heading="Our Recent Work") + reviews + tool + doorstyles + trust_row(R) + services + faq_quote + why + areas
     page("", f"Double Glazing London & Ilford | {BRAND}",
          f"Double glazing, uPVC and aluminium windows, French, patio and bi-fold doors across London. Misted glass replacement and repairs. Free quotes — {PHONE_DISPLAY}.",
@@ -2222,7 +2228,7 @@ def build_privacy():
 <ul>
 <li><strong>Vercel</strong> — hosts this website.</li>
 <li><strong>FormSubmit</strong> — passes quote-form enquiries and photos to our business email so we can reply to you.</li>
-<li><strong>Google</strong> — the contact page shows an embedded Google Map, which Google may use to set cookies when it loads.</li>
+<li><strong>Google</strong> — if you accept cookies, Google Analytics and Google Ads measure visits and enquiries. The contact page also shows an embedded Google Map, which Google may use to set cookies when it loads.</li>
 <li><strong>Render</strong> — hosts the system where we keep a record of quote-form enquiries.</li>
 <li><strong>Website hosting</strong> — our website host processes basic technical data (such as IP addresses) to deliver the site.</li>
 <li>Suppliers and manufacturers only where needed to make or fit your windows or doors (for example, delivery address).</li>
@@ -2247,11 +2253,12 @@ def build_cookies():
 <h2>Cookies we use</h2>
 <ul>
 <li><strong>Strictly necessary</strong> — remember your cookie choice. These are always on.</li>
-<li><strong>Analytics</strong> (Google Analytics 4, via Google Tag Manager) — show us which pages are visited and how people find the site. Only set if you accept analytics cookies.</li>
-<li><strong>Marketing</strong> (Meta Pixel) — measure visits from our Facebook and Instagram adverts. Only set if you accept marketing cookies.</li>
+<li><strong>Analytics</strong> (Google Analytics 4) — show us which pages are visited and how people find the site. Only set if you accept analytics cookies.</li>
+<li><strong>Marketing</strong> (Google Ads) — show us when a call, WhatsApp message or quote form came from one of our Google adverts. Only set if you accept marketing cookies.</li>
+<li><strong>Visitor counts without cookies</strong> (Vercel Web Analytics) — count page visits and button clicks. This does not use cookies.</li>
 <li><strong>Google Maps</strong> — the map on our contact page is provided by Google, which may set its own cookies when the map loads.</li>
 </ul>
-<h2>Your choices</h2><p>When you first visit, you can accept all cookies, reject non-essential cookies, or choose which types to allow. You can change your mind at any time by clearing this site's cookies in your browser settings, which shows the choice again.</p>
+<h2>Your choices</h2><p>When you first visit, you can accept all cookies, reject non-essential cookies, or choose which types to allow. You can change your mind at any time: select “Cookie settings” at the bottom of any page.</p>
 <h2>More information</h2><p>See our <a href="{R}privacy-policy/">privacy policy</a> for how we handle personal information, or contact us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></div></section>'''
     page("cookie-policy/", f"Cookie Policy | {BRAND}", f"How the {BRAND} website uses cookies, and how to accept, reject or manage them.", body,
